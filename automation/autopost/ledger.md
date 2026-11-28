@@ -91,6 +91,34 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/ISS-175 Knockback.md -> 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement (folded)
 - PSEUDO: Documents/Issues/ISS-183 Twinblast FX.md -> skipped: chore (FX asset wiring and notify placement; its muzzle socket finding is mentioned in 2026-11-29-pseudo-ranged-stances-anim-notify-shots)
 - PSEUDO: Documents/Issues/ISS-184 Ranged Stances.md -> 2026-11-29-pseudo-ranged-stances-anim-notify-shots
+- PSEUDO: Documents/Issues/ISS-190 Scan Soft Look.md -> skipped: chore (look-only scan tuning)
+- PSEUDO: Documents/Issues/ISS-192 Kwang FX.md -> skipped: chore (FX asset wiring and notify placement)
+- PSEUDO: Documents/Issues/ISS-194 Theme Color.md -> skipped: chore (look-only: glow colors follow the selected ammo)
+- PSEUDO: Documents/Issues/ISS-195 Drone Glow and Flashlight Key.md -> skipped: chore (look and a key binding)
+- PSEUDO: Documents/Issues/ISS-196 Enemy Overhead Bar Combat Only.md -> skipped: no general lesson (300-word visibility rule for the enemy bar)
+- PSEUDO: Documents/Issues/ISS-198 Shirt Slot Split.md -> skipped: chore (asset: mesh copy with split material slots)
+- PSEUDO: Documents/Issues/ISS-200 Stowed Draw Input.md -> skipped: covered by 2026-11-03-pseudo-pistols-wont-fire-after-swap (answers DBG-026; draw-only rule is on /wiki/pseudo/systems/controls)
+- PSEUDO: Documents/Issues/ISS-202 Polish Batch.md -> skipped: chore (polish batch)
+- PSEUDO: Documents/Issues/ISS-203 Greatsword Glow.md -> skipped: chore (look-only: material copy and glow color)
+- PSEUDO: Documents/Issues/ISS-204 Ammo Switch Blend.md -> skipped: covered by 2026-11-04-pseudo-ammo-switch-gun-dip
+- PSEUDO: Documents/Issues/ISS-205 PIE Unlock Default.md -> skipped: chore (cheat / PIE default)
+- PSEUDO: Documents/Issues/ISS-206 Dash Afterimage Weapons.md -> skipped: chore (look fix for the dash afterimage)
+- PSEUDO: Documents/Issues/ISS-207 Split Mesh Colors.md -> skipped: chore (fix of copied material function links; possible debugging-style post later: re-pointed MaterialFunctionCall nodes lost 178 input links)
+- PSEUDO: Documents/Issues/ISS-208 Kwang Twinblast SFX.md -> skipped: chore (asset copy and notify placement)
+- PSEUDO: Documents/Issues/ISS-209 Kwang Ult Particles.md -> skipped: chore (asset import)
+- PSEUDO: Documents/Issues/ISS-219 Run 2026-11-04 Feedback Batch.md -> skipped: chore (feedback batch; knockback legs part is DBG-029)
+- PSEUDO: Documents/Issues/ISS-225 Vortex Grenade.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst
+- PSEUDO: Documents/Issues/ISS-229 Vortex Grenade Fixes and Trails.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (folded: pull, Cluster, Glitch Field, sky throw; trail part is look-only)
+- PSEUDO: Documents/Issues/ISS-231 Ranged Trails Beam Dry Fire.md -> skipped: chore (look-only trails, beam and dry-fire sound)
+- PSEUDO: Documents/Issues/ISS-232 Grenade Rework.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (later rework of the same feature, written as one post)
+- PSEUDO: Documents/Issues/ISS-233 Status Effects and Debuff VFX.md -> 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh
+- PSEUDO: Documents/Issues/ISS-234 Melee Trails and Hit Streak.md -> skipped: chore (look-only melee trails)
+- PSEUDO: Documents/Issues/ISS-240 Combat VFX Feedback.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (folded: airburst by lifting the arc; Poison cap 5 used in 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh; rest is look feedback)
+- PSEUDO: Documents/Issues/ISS-242 Forward Dash Pose.md -> skipped: covered by 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash
+- PSEUDO: Documents/Issues/ISS-243 Laser Muzzle On The Client.md -> skipped: covered by 2026-11-05-pseudo-remote-shot-stale-muzzle
+- PSEUDO: Documents/Issues/ISS-244 Poison And Slow Particles.md -> skipped: chore (look-only follow-up; mentioned briefly in 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
+- PSEUDO: Documents/Issues/ISS-245 Trail Restyle And Distortion.md -> skipped: chore (look-only trail restyle; its distortion bugs are 2026-11-05-pseudo-distortion-effects-draw-nothing and 2026-11-05-pseudo-dash-distortion-cuts-body)
+- PSEUDO: Documents/Issues/ISS-246 Hit Feedback Signals.md -> 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker
 
 ## Handled after the cut-off
 
@@ -147,12 +175,17 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-26) -> nothing to post
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-28); ISS-008 still open
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-28) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-29); ISS-008 still open
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-29) -> nothing to post
 
 ## Wiki follow-ups
 
 
 ## Screenshots wanted
 
+- 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: the arc and area preview, the Gravity black hole and a Glitch / Aegis field sphere. Already captured (`Documents/Issues/Images/ISS-225/arc_area_preview.png`, `ISS-232/gravity_2.png`, `glitch_sphere.png`, `aegis_sphere.png`), Git LFS, not downloadable from this run.
+- 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: the Burn / Slow / Poison overlays on an enemy at gameplay distance (`Documents/Issues/Images/ISS-233/burn_far.png`, `slow.png`, `poison.png`, Git LFS).
+- 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`, Git LFS; debug spheres cover the crosshair there, a clean capture would be better).
 - 2026-11-29-pseudo-lock-on-screen-space-targeting: the `pseudo.Debug.LockOn 1` view (ellipse, green / red / grey markers, TARGET line). Already captured (`Documents/Debugging/Images/ISS-158/debug_candidates.png`, `debug_occluded.png`, `debug_out_of_view.png`, `debug_target.png`), Git LFS, not downloadable from this run.
 - 2026-11-29-pseudo-ranged-stances-anim-notify-shots: the heavy gun stance hold and the basic ammo regen bar under the crosshair (`Documents/Debugging/Images/ISS-184/11_basic_ammo_bar.png`, Git LFS).
 - 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement: the fall warning (danger pose with the vignette) just before a 1200 cm landing.
@@ -183,3 +216,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-25: linked today's posts in and corrected the wiki from ISS-134 / ISS-139: /wiki/pseudo/systems/defense (backward perfect dodge judged from the dash start, special ammo +1; link), /wiki/pseudo/systems/weapons (special ammo is refilled +1 up to its cap, emptied special stays selected, dry fire), /wiki/pseudo/systems/combo-and-cancels (light / heavy split is built; status line; link), /wiki/pseudo/systems/controls (RMB / triangle heavy combo and stowed draw attack), /wiki/pseudo/systems/damage-formula (link to the training dummy post), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> light / heavy build log).
 - 2026-11-26: linked today's posts in: /wiki/pseudo/systems/defense (slow motion section -> ranked skill nodes build log), /wiki/pseudo/systems/skill-tree (Learning a node -> ranked skill nodes build log), 2026-11-01-pseudo-coat-shards-anim-drive (Related line to the Max Distance cap build log).
 - 2026-11-28: linked today's posts in and corrected the wiki from ISS-173: /wiki/pseudo/systems/level-metrics (landing recovery now on every damaging landing from 500 cm, was 1000 cm; drop table row; double jump restarts the drop; link), /wiki/pseudo/systems/controls (Lock-on -> screen-space lock-on build log), /wiki/pseudo/systems/weapons (Ranged mode -> ranged stances build log), 2026-11-01-pseudo-lock-on-click-on-press (Related line).
+- 2026-11-29: linked today's posts in and corrected the wiki from ISS-233 / ISS-240: /wiki/pseudo/systems/elements (Poison is 3 damage per stack per second, was 2; new Burn and Slow subsection with a link; Status line lists Burn and Slow), /wiki/pseudo/systems/weapons (Ranged mode -> grenade build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the hit feedback build log).
