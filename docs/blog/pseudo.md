@@ -173,6 +173,9 @@ The full write-up is the framework doc in the repository. The decisions that sha
 - [A Thrown Grenade in UE5 GAS Multiplayer: a Server-Spawned Projectile, One Throw Function for Preview and Server, an Airburst by Lifting the Arc, and Exclusive Skill Upgrades](./2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst)
 - [Burn, Slow and Poison Status Effects in UE5 GAS: a Stack Limit That Refreshes the Timer, a Stronger Slow That Has to Replace the Running One, and Looks Driven by Replicated Tags](./2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
 - [Hit Feedback in UE5 Multiplayer: Which Machine Plays the Flash, Rumble, Sound and Hit Marker, a Marker Confirmed From PostGameplayEffectExecute, and a Recoil Kick That Leaves Aim Alone](./2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker)
+- [Ranged, Artillery and Flying Enemies in UE5: Backing Away on the Nav Mesh, a Lobbed Shell With SuggestProjectileVelocity_CustomArc, and a Flyer That Uses RequestDirectMove Instead of Navigation](./2026-12-01-pseudo-enemy-roles-ranged-artillery-flying)
+- [Attack Tokens in UE5: Limiting How Many Enemies Attack at Once, With One Return Point, EQS Strafe Spots and Detour Crowd](./2026-12-01-pseudo-attack-tokens-strafe-eqs)
+- [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer With Motion Warping, a Server Re-Check, Grab Assist and Two Warp Windows to Put the Hands on the Ledge](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check)
 
 **Putting a MetaHuman Face on a Paragon Body** (a five-part debugging series)
 

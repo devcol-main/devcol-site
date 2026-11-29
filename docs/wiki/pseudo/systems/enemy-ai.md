@@ -67,14 +67,14 @@ FPseudoEnemyAttack {
   MinRange/MaxRange 0 / 250 cm
   Cooldown          4 s
   Weight            1.0
-  TicketCost        2
+  TokenCost         2
   RequiredTags      (optional)
   HitSockets        hand_r, ...   (trace points on the enemy's mesh)
   DamageMultiplier, DamageElement, ElementGauge
 }
 ```
 
-**Tickets** are how a group of enemies avoids attacking all at once. Only so many attack tickets are available against a player at a time; a grunt's swing costs 1, an elite's heavy hit costs 2, and bosses and mid-bosses are exempt. Enemies without a ticket circle and wait their turn, which is what makes a crowd readable instead of a blender.
+**Tickets** are how a group of enemies avoids attacking all at once. Only so many attack tickets are available against a player at a time; a grunt's swing costs 1, an elite's heavy hit costs 2, and bosses and mid-bosses are exempt. Enemies without a ticket circle and wait their turn, which is what makes a crowd readable instead of a blender. In the build the tickets are called attack tokens: each player holds 3, the field is `TokenCost`, and waiting enemies strafe on spots picked by an EQS query. How the pool avoids leaking tokens is in [Attack Tokens in UE5](/blog/2026-12-01-pseudo-attack-tokens-strafe-eqs).
 
 Cooldowns are stored as world-time timestamps on the controller. World time is deliberate: when the player triggers slow motion, enemy cooldowns slow down with the world, so slow motion is a real advantage rather than a cosmetic one.
 
@@ -134,7 +134,7 @@ Bosses are where data alone runs out, so they get two layers.
 
 One rule keeps the two layers from fighting: **HP is never judged in a tree.** The tree reads the phase tag; only the phase component decides when the phase changes.
 
-Projectiles (the boss's thrown rock, later the ranged enemies) are their own server-judged actor and go through the same defense chain as a melee swing, so a perfect dodge works the same against both.
+Projectiles (the boss's thrown rock, the ranged enemies' bolts and the artillery shell) are their own server-judged actor and go through the same defense chain as a melee swing, so a perfect dodge works the same against both. How the ranged, artillery and flying roles were built is in [Ranged, Artillery and Flying Enemies in UE5](/blog/2026-12-01-pseudo-enemy-roles-ranged-artillery-flying).
 
 ## What's still open
 

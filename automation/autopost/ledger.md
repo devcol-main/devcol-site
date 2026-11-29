@@ -119,6 +119,10 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/ISS-244 Poison And Slow Particles.md -> skipped: chore (look-only follow-up; mentioned briefly in 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
 - PSEUDO: Documents/Issues/ISS-245 Trail Restyle And Distortion.md -> skipped: chore (look-only trail restyle; its distortion bugs are 2026-11-05-pseudo-distortion-effects-draw-nothing and 2026-11-05-pseudo-dash-distortion-cuts-body)
 - PSEUDO: Documents/Issues/ISS-246 Hit Feedback Signals.md -> 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker
+- PSEUDO: Documents/Issues/ISS-247 Gravity Looks.md -> skipped: chore (look-only: second Gravity black hole look and a Niagara color fix)
+- PSEUDO: Documents/Issues/ISS-248 Enemy Roles.md -> 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying
+- PSEUDO: Documents/Issues/ISS-249 Attack Tokens Strafe EQS.md -> 2026-12-01-pseudo-attack-tokens-strafe-eqs
+- PSEUDO: Documents/Issues/ISS-250 Parkour Base And Mantle.md -> 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check
 
 ## Handled after the cut-off
 
@@ -177,12 +181,17 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-28) -> nothing to post
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-29); ISS-008 still open
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-29) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-30); ISS-008 still open
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-30) -> nothing to post
 
 ## Wiki follow-ups
 
 
 ## Screenshots wanted
 
+- 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: before / after hands at the contact frame for the 1 m and 2 m mantle. Already captured (`Documents/Design/Images/Traversal/mantle_low_100_before.png`, `mantle_low_100_after.png`, `mantle_high_200_before.png`, `mantle_high_200_after.png`), Git LFS, not downloadable from this run.
+- 2026-12-01-pseudo-attack-tokens-strafe-eqs: the two EQS queries in the EQS editor and a six-enemy fight with three attacking (`Documents/Issues/Images/ISS-249/eqs_strafe.png`, `eqs_firing_spot.png`, `melee_fight.png`, Git LFS).
+- 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: the brute and the flyer, the siege minion, and the artillery landing ring (`Documents/Issues/Images/ISS-248/brute_and_flyer.png`, `siege_minion.png`, Git LFS; no ring capture exists).
 - 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: the arc and area preview, the Gravity black hole and a Glitch / Aegis field sphere. Already captured (`Documents/Issues/Images/ISS-225/arc_area_preview.png`, `ISS-232/gravity_2.png`, `glitch_sphere.png`, `aegis_sphere.png`), Git LFS, not downloadable from this run.
 - 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: the Burn / Slow / Poison overlays on an enemy at gameplay distance (`Documents/Issues/Images/ISS-233/burn_far.png`, `slow.png`, `poison.png`, Git LFS).
 - 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`, Git LFS; debug spheres cover the crosshair there, a clean capture would be better).
@@ -217,3 +226,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-26: linked today's posts in: /wiki/pseudo/systems/defense (slow motion section -> ranked skill nodes build log), /wiki/pseudo/systems/skill-tree (Learning a node -> ranked skill nodes build log), 2026-11-01-pseudo-coat-shards-anim-drive (Related line to the Max Distance cap build log).
 - 2026-11-28: linked today's posts in and corrected the wiki from ISS-173: /wiki/pseudo/systems/level-metrics (landing recovery now on every damaging landing from 500 cm, was 1000 cm; drop table row; double jump restarts the drop; link), /wiki/pseudo/systems/controls (Lock-on -> screen-space lock-on build log), /wiki/pseudo/systems/weapons (Ranged mode -> ranged stances build log), 2026-11-01-pseudo-lock-on-click-on-press (Related line).
 - 2026-11-29: linked today's posts in and corrected the wiki from ISS-233 / ISS-240: /wiki/pseudo/systems/elements (Poison is 3 damage per stack per second, was 2; new Burn and Slow subsection with a link; Status line lists Burn and Slow), /wiki/pseudo/systems/weapons (Ranged mode -> grenade build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the hit feedback build log).
+- 2026-11-30: linked today's posts in and corrected the wiki from ISS-249: /wiki/pseudo/systems/enemy-ai (attack struct field is `TokenCost`, 3 tokens per player, EQS strafe; links to the tokens and enemy roles build logs), /wiki/pseudo/systems/level-metrics (Limits -> mantle build log), 2026-11-15-pseudo-enemy-ai-statetree-core (Related line).

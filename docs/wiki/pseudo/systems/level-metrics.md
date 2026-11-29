@@ -92,7 +92,7 @@ How coyote time, fall damage and the landing break-fall are kept in sync between
 | Max gap, sprint double jump (unlock) | 1100 cm | 1200 |
 | Max gap, sprint double jump + air dash (unlock) | 1300 cm | 1400 |
 
-The single-jump ledge is higher than the jump apex (150 against 127.5) because the capsule steps up onto a corner it barely reaches.
+The single-jump ledge is higher than the jump apex (150 against 127.5) because the capsule steps up onto a corner it barely reaches. These limits are for a plain jump; mantling and grab assist reach higher, see [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer](/blog/2026-12-01-pseudo-parkour-mantle-motion-warping-server-check).
 
 <figure>
   <img src="/blog/pseudo-level-metrics-3.png" alt="Close view of the heights row: blocks labeled H 50 through H 400 rising in a line, next to a row of low blocks labeled STEP 20 through STEP 60" loading="lazy">
