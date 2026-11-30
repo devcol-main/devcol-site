@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-02: [Ending a UE5 GAS Dash When the Move Ends, Not When the Montage Does: bStopWhenAbilityEnds, a Stop That Came Back as OnInterrupted, and FlushServerMoves](./2026-12-02-pseudo-dash-ends-at-root-motion-finish)
+- 2026-12-02: [Parkour, Part 3: A Slope Slide in UE5 Multiplayer With No Ability and No RPC: a Custom Movement Mode Started Inside PhysWalking, IsMovingOnGround and a Floor Check That Caused Corrections](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc)
+- 2026-12-02: [Parkour, Part 2: A Predicted Ladder in UE5 Multiplayer With a MOVE_Custom Rail Mode, Exits Sent as Target Data, a Simulated-Proxy Fix in PhysCustom and Walk-In Grabs](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail)
 - 2026-12-01: [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer With Motion Warping, a Server Re-Check, Grab Assist and Two Warp Windows to Put the Hands on the Ledge](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check)
 - 2026-12-01: [Attack Tokens in UE5: Limiting How Many Enemies Attack at Once, With One Return Point, EQS Strafe Spots and Detour Crowd](./2026-12-01-pseudo-attack-tokens-strafe-eqs)
 - 2026-12-01: [Ranged, Artillery and Flying Enemies in UE5: Backing Away on the Nav Mesh, a Lobbed Shell With SuggestProjectileVelocity_CustomArc, and a Flyer That Uses RequestDirectMove Instead of Navigation](./2026-12-01-pseudo-enemy-roles-ranged-artillery-flying)

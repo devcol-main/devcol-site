@@ -104,3 +104,5 @@ Still open: both clips are placeholders taken from a sample traversal set and re
 - Test grab assist with the margin set to 0 as a control, so you know the margin is what grabs.
 - Put `DisableFootIK` curves in the montage, and measure the pelvis-to-foot distance to be sure IK is not stretching the legs.
 - Check that a plain jump, a step, a thin wall and a low roof still do nothing.
+
+Next: [Part 2, the ladder](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail) and [Part 3, the slope slide](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc).

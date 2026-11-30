@@ -123,6 +123,10 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/ISS-248 Enemy Roles.md -> 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying
 - PSEUDO: Documents/Issues/ISS-249 Attack Tokens Strafe EQS.md -> 2026-12-01-pseudo-attack-tokens-strafe-eqs
 - PSEUDO: Documents/Issues/ISS-250 Parkour Base And Mantle.md -> 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check
+- PSEUDO: Documents/Issues/ISS-251 Parkour Ladder.md -> 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail
+- PSEUDO: Documents/Issues/ISS-255 Parkour Slope Slide.md -> 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc
+- PSEUDO: Documents/Issues/ISS-256 Traversal Point Markers.md -> skipped: chore (look-only world marker and scan outline colour for ladders / poles)
+- PSEUDO: Documents/Issues/ISS-260 Dash Recovery And Side Roll.md -> 2026-12-02-pseudo-dash-ends-at-root-motion-finish
 
 ## Handled after the cut-off
 
@@ -183,6 +187,8 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-29) -> nothing to post
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-30); ISS-008 still open
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-30) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-01); ISS-008 still open; ISS-252 still open (#252 / #253 hang jumps, bar, pole turn), left for a later run
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-01) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -208,6 +214,8 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-23-pseudo-puzzle-gimmick-signal-system: `pseudo.Debug.Gimmicks 1` view of the sequence puzzle (numbered links) and the dice display.
 - 2026-11-22-pseudo-hit-direction-indicator-camera-pitch: the hit edge at the bottom for a back hit with the camera pitched down and the attacker below (after the fix).
 - 2026-11-22-pseudo-combat-ui-overhead-boss-bars: the boss bar at the top and an elite overhead bar in the same frame.
+- 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail: side view of the hands on the rungs mid-climb and the top exit (no capture exists).
+- 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: mid-slide on the 20 degree slope, own camera and the other player's view. Already captured (`Documents/Design/Images/Traversal/slide_20_own_camera.png`, `slide_20_other_view.png`, `slide_20_host_side.png`, `slide_20_other_side.png`), Git LFS, not downloaded in this run.
 
 ## Maintenance log
 
@@ -227,3 +235,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-28: linked today's posts in and corrected the wiki from ISS-173: /wiki/pseudo/systems/level-metrics (landing recovery now on every damaging landing from 500 cm, was 1000 cm; drop table row; double jump restarts the drop; link), /wiki/pseudo/systems/controls (Lock-on -> screen-space lock-on build log), /wiki/pseudo/systems/weapons (Ranged mode -> ranged stances build log), 2026-11-01-pseudo-lock-on-click-on-press (Related line).
 - 2026-11-29: linked today's posts in and corrected the wiki from ISS-233 / ISS-240: /wiki/pseudo/systems/elements (Poison is 3 damage per stack per second, was 2; new Burn and Slow subsection with a link; Status line lists Burn and Slow), /wiki/pseudo/systems/weapons (Ranged mode -> grenade build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the hit feedback build log).
 - 2026-11-30: linked today's posts in and corrected the wiki from ISS-249: /wiki/pseudo/systems/enemy-ai (attack struct field is `TokenCost`, 3 tokens per player, EQS strafe; links to the tokens and enemy roles build logs), /wiki/pseudo/systems/level-metrics (Limits -> mantle build log), 2026-11-15-pseudo-enemy-ai-statetree-core (Related line).
+- 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).

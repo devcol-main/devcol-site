@@ -44,7 +44,7 @@ Dash and sprint share one button (Shift on PC, circle / B on a gamepad), Souls s
 
 I first had it the other way: dash on press, and holding Shift after the dash turned into a sprint. The timing was exact, but every sprint began with a dash you didn't ask for. Dashing on release would normally cost precision for the perfect dodge, so the server takes the **release time** as the dash start (step 1 below) and the 120 ms window is measured from there. The grace clamp didn't change.
 
-A dash with no stick input is a backstep in combat and a forward dash out of combat. Stepping back is almost always what you want when an enemy is in your face; out of combat, a dash is just a way to move faster. The dash has a 0.6 s cooldown and covers about 450 units in 0.35 s.
+A dash with no stick input is a backstep in combat and a forward dash out of combat. Stepping back is almost always what you want when an enemy is in your face; out of combat, a dash is just a way to move faster. The dash has a 0.6 s cooldown and covers about 450 units in 0.35 s. The dash ends when the move ends, so an attack, guard or shot can start right after it; how that was built is in [Ending a UE5 GAS Dash When the Move Ends](/blog/2026-12-02-pseudo-dash-ends-at-root-motion-finish).
 
 Guarding with the weapon stowed draws the melee weapon instantly, with no draw animation. A guard press that has to wait for a draw is a guard that comes too late.
 

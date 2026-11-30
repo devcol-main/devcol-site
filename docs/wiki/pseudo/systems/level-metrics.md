@@ -160,6 +160,7 @@ Both are rounded *down* to the grid. The critical path only uses base movement; 
 - **35 degrees or less**: comfortable ramps; sprint keeps its speed.
 - **40 degrees**: still walkable, but reads as steep. Used rarely.
 - **45 degrees or more**: not walkable, the player slides off. Used for rock faces that say "you can't climb this", preferably 50 or more so it reads as a wall rather than a slope you almost made.
+- **Marked slide slopes**: a walkable slope tagged as a slide surface (8 degrees or steeper) starts a slide when the player walks down it. How it was built: [Parkour, Part 3: A Slope Slide](/blog/2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc). Ladders are covered in [Part 2](/blog/2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail).
 
 ### Space
 
