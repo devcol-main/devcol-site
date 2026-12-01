@@ -149,3 +149,5 @@ All of them are in a project settings section, so they can be tuned without code
 - **Cap hit sounds with one concurrency group** and spatialize them.
 - **If you aim from the camera, keep recoil off the camera rotation.** An FOV punch and a crosshair kick read as recoil without moving the aim.
 - **Test the listen host as an attacker.** Predicted-cue logic often covers the remote client and the server copy, and misses the host.
+
+Related: the camera kick for the player who gets hit is in [A UE5 Camera Shake for Hits Taken That Feels Like Weight, Not Jitter](./2026-12-03-pseudo-hit-taken-camera-shake-kick-direction).

@@ -189,6 +189,19 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-30) -> nothing to post
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-01); ISS-008 still open; ISS-252 still open (#252 / #253 hang jumps, bar, pole turn), left for a later run
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-01) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-267 Dash Booster FX.md -> skipped: chore (look-only VFX pass; the dash body cut is covered by 2026-11-05-pseudo-dash-distortion-cuts-body)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-268 Vortex Grenade Looks And Overload Knockback.md -> skipped: chore (mostly a look pass on the grenade preview; the blast knockback is a small extension of the existing knockback reaction)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-269 Bullet Holes Shotgun Sparks Drone Aim.md -> skipped: chore (look-only: bullet-hole decals, muzzle sparks, drone aim point)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-270 Status Looks On Skeletal Mesh.md -> skipped: chore (look-only status VFX; the Burn crash is covered by 2026-11-05-pseudo-burn-status-recursion-crash)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-271 Melee Distortion Pair And Motion Blur Trail.md -> skipped: chore (look-only trail pass; the body cut is covered by 2026-11-05-pseudo-sword-distortion-cuts-body-front)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-277 Poison Drips And Puddle.md -> skipped: chore (look-only poison VFX and old asset deletion)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-278 Test Combat Layout.md -> skipped: chore (test map layout)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-283 Status Look Missing When Already Running.md -> skipped: covered by 2026-11-07-pseudo-status-look-missing-on-client
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-284 Camera Shake Feel And Hit Direction.md -> 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-285 Camera Next To Walls.md -> 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-286 Dither Fade For Marked Objects.md -> 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-02); ISS-008 and ISS-252 still open; issue records from ISS-292 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-02) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -216,6 +229,9 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-22-pseudo-combat-ui-overhead-boss-bars: the boss bar at the top and an elite overhead bar in the same frame.
 - 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail: side view of the hands on the rungs mid-climb and the top exit (no capture exists).
 - 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: mid-slide on the 20 degree slope, own camera and the other player's view. Already captured (`Documents/Design/Images/Traversal/slide_20_own_camera.png`, `slide_20_other_view.png`, `slide_20_host_side.png`, `slide_20_other_side.png`), Git LFS, not downloaded in this run.
+- 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade: wall on the right with the camera on the left shoulder, back to the wall with the dither fade, and the client seeing the faded host fully drawn. Already captured (`Documents/Design/Images/Camera/ISS-285_1_wall_right_shift_left.png`, `ISS-285_3_back_to_wall_dither_fade.png`, `ISS-285_5_client_sees_faded_host.png`), Git LFS, not downloadable from this run.
+- 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. Already captured (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`), Git LFS, not downloadable from this run.
+- 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: a short clip of a heavy hit from the side (camera pushed away from the attacker); no capture exists.
 
 ## Maintenance log
 
@@ -236,3 +252,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-29: linked today's posts in and corrected the wiki from ISS-233 / ISS-240: /wiki/pseudo/systems/elements (Poison is 3 damage per stack per second, was 2; new Burn and Slow subsection with a link; Status line lists Burn and Slow), /wiki/pseudo/systems/weapons (Ranged mode -> grenade build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the hit feedback build log).
 - 2026-11-30: linked today's posts in and corrected the wiki from ISS-249: /wiki/pseudo/systems/enemy-ai (attack struct field is `TokenCost`, 3 tokens per player, EQS strafe; links to the tokens and enemy roles build logs), /wiki/pseudo/systems/level-metrics (Limits -> mantle build log), 2026-11-15-pseudo-enemy-ai-statetree-core (Related line).
 - 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).
+- 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).

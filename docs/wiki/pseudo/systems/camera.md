@@ -69,9 +69,11 @@ A spring arm already shortens itself when something blocks the line between char
 
 These collision settings live on the spring arm, not in each camera mode. A wall is a wall in every state.
 
+When a wall blocks the camera's shoulder while the other side is open, the camera moves to the open side instead of collapsing toward the character ([how the shoulder shift was built](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)). Props marked as fade objects ignore the camera and dither out when they get between the camera and the player ([fade objects build log](/blog/2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)).
+
 ### When the camera is inside the character
 
-When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second.
+When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second. The fade is a masked dither driven by custom primitive data; [the shoulder shift build log](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade) shows how it works.
 
 ## Character rotation
 
