@@ -182,6 +182,9 @@ The full write-up is the framework doc in the repository. The decisions that sha
 - [A UE5 Camera Shake for Hits Taken That Feels Like Weight, Not Jitter: a One-Push Kick Pattern, One Shake Channel, and a Push Measured From the Player, Not the Camera](./2026-12-03-pseudo-hit-taken-camera-shake-kick-direction)
 - [UE5 Over-the-Shoulder Camera Next to a Wall: Why the Spring Arm Collapses the Shoulder Offset, a Shift to the Open Side, and a Dither Fade With Custom Primitive Data](./2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)
 - [Crates and Pillars That Fade Instead of Pulling the Camera In: One Role per Object, LineTraceComponent on Camera-Ignored Props, and the Aim Trace That Hit a Faded Pillar in UE5](./2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)
+- [Parkour, Part 4: Vaulting Thin Walls in UE5 Multiplayer: a Vault That Runs Only When the Mantle Finds No Floor, a Landing Search Behind the Wall and a Server Re-Scan](./2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback)
+- [Shots That Pass Through Walls When the Gun Pokes Through Them in UE5: a Capsule-to-Muzzle Line Trace for Bullets and a Sphere Sweep Start for Projectiles](./2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep)
+- [Per-Map Rules in UE5 With One Data Asset: Stage Data Found by the Game Mode, an Attribute Block as a Gameplay Effect With an Ongoing Tag Requirement, and One Save Switch](./2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement)
 
 **Putting a MetaHuman Face on a Paragon Body** (a five-part debugging series)
 

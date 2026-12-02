@@ -202,6 +202,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-286 Dither Fade For Marked Objects.md -> 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-02); ISS-008 and ISS-252 still open; issue records from ISS-292 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-02) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-292 Parkour Vault.md -> 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-293 Muzzle Through Walls.md -> 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-297 Grenade Area Preview Look And Hide On Throw.md -> skipped: chore (look pass on the grenade area ring, plus hiding the aim visuals during a throw)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-300 Projectile Start Next To Walls.md -> 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep (redesign of the projectile part of ISS-293)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-302 Opening Stage Data.md -> 2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-03); ISS-008 and ISS-252 still open; issue records from ISS-303 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-03) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -233,6 +240,9 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. Already captured (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`), Git LFS, not downloadable from this run.
 - 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: a short clip of a heavy hit from the side (camera pushed away from the attacker); no capture exists.
 
+- 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback: the vault frozen mid-move from the own camera and from the other player's view. Already captured (`Documents/Design/Images/Traversal/vault_100_own_camera.png`, `vault_100_other_view.png`), Git LFS, not downloadable from this run.
+- 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
+
 ## Maintenance log
 
 - 2026-11-13: wiki follow-up done: /wiki/pseudo/systems/defense "Status" now says the forward dash holds a single sprint pose and only back/left/right use borrowed evade clips (DBG-031).
@@ -253,3 +263,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-30: linked today's posts in and corrected the wiki from ISS-249: /wiki/pseudo/systems/enemy-ai (attack struct field is `TokenCost`, 3 tokens per player, EQS strafe; links to the tokens and enemy roles build logs), /wiki/pseudo/systems/level-metrics (Limits -> mantle build log), 2026-11-15-pseudo-enemy-ai-statetree-core (Related line).
 - 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).
 - 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).
+- 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).

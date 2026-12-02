@@ -105,4 +105,4 @@ Still open: both clips are placeholders taken from a sample traversal set and re
 - Put `DisableFootIK` curves in the montage, and measure the pelvis-to-foot distance to be sure IK is not stretching the legs.
 - Check that a plain jump, a step, a thin wall and a low roof still do nothing.
 
-Next: [Part 2, the ladder](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail) and [Part 3, the slope slide](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc).
+Next: [Part 2, the ladder](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail), [Part 3, the slope slide](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc) and [Part 4, the vault over thin walls](./2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback).
