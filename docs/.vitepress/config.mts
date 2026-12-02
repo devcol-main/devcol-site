@@ -83,6 +83,7 @@ const sidebar: Record<string, SidebarItem[]> = {
         { text: 'Bukang Run', link: '/projects/bukang-run' },
         { text: 'Press Plane', link: '/projects/press-plane' },
         { text: 'Rock Paper Scissors - Advance', link: '/projects/rock-paper-scissors-advance' },
+        { text: 'Toy Claw', link: '/projects/toy-claw' },
       ],
     },
     {
