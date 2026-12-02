@@ -10,7 +10,7 @@ outline: deep
 
 Arcade Web is a set of small games that run right here on devcol.net. Each one is a short arcade game you can finish in a minute or two, on a phone or a desktop, with nothing to install.
 
-They're built without a game engine or a framework. Rendering is Canvas 2D, every sound is synthesized with WebAudio, and each build ships its own font and assets with no CDN, which keeps a whole game between roughly 120 and 170 KB.
+They're built without a game engine or a framework. Rendering is Canvas 2D, every sound is synthesized with WebAudio, and each build ships its own font and assets with no CDN, which keeps a whole game between roughly 165 and 270 KB. Each game opens with a five-second DevCol logo intro, once per browser tab, that a tap or key press skips.
 
 ## The games
 
