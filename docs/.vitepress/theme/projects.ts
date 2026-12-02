@@ -106,6 +106,14 @@ export const groups: Group[] = [
         fit: 'contain',
         badge: 'Released',
       },
+      {
+        title: 'Toy Claw',
+        href: '/projects/toy-claw',
+        blurb: 'A 3D claw machine with real physics, five modes, daily missions and a 15-toy collection.',
+        tags: ['Unity', 'WebGL', 'URP'],
+        img: '/projects/toy-claw-card.jpg',
+        badge: 'Play in browser',
+      },
     ],
   },
   {
