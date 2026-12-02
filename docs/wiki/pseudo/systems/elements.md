@@ -62,12 +62,16 @@ A **perfect input doubles the gauge** of that hit. That's one of the three rewar
 
 Poison is the first status in the build, and it's the template for the rest:
 
-- 2 damage per stack per second, up to 5 stacks, for 6 seconds.
+- 3 damage per stack per second, up to 5 stacks, for 6 seconds.
 - A new proc adds a stack and refreshes the duration. When the duration runs out, one stack drops, not all of them.
 - Damage over time ignores crits, armor and the bonus bucket. It's `damage per stack × stacks × (1 − Resist)`.
 - It's removed on death.
 
 While testing it I found that the engine multiplies a periodic effect's output by its stack count on its own, so five stacks did 50 damage instead of 10: my formula already multiplied by stacks. Telling the engine I handle stacks myself fixed it.
+
+### Burn and Slow
+
+Burn (fire) and Slow (ice) run through the same buildup path. Burn deals 3 damage per second for 4 seconds and doesn't stack; a new hit refreshes its timer. Slow takes 30 % off movement speed for 3 seconds; a stronger slow replaces the running one and a weaker one only refreshes the timer. The elemental ammo currently fills the gauge in one hit, so every hit applies or refreshes its status. How they were built is in [Burn, Slow and Poison Status Effects in UE5 GAS](/blog/2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh).
 
 ## Element shields
 
@@ -131,4 +135,4 @@ See [Dice](/wiki/pseudo/systems/dice) for how rolls are graded.
 
 ## Status
 
-In the build and tested with a host and a client: an element on every hit (from the weapon or the attack), all ten resistances with the cap and immunity, status buildup and decay, Poison, and element shields with overflow. The reaction table, auras, the internal cooldown, Elemental Mastery and the other statuses come in Stage 2.
+In the build and tested with a host and a client: an element on every hit (from the weapon or the attack), all ten resistances with the cap and immunity, status buildup and decay, Poison, Burn and Slow, and element shields with overflow. The reaction table, auras, the internal cooldown, Elemental Mastery and the other statuses come in Stage 2.

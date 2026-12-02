@@ -36,7 +36,7 @@ Writing it as one chain matters because every defensive feature becomes "insert 
 | Parry | About 200 ms after the press | Adds 20 to the attacker's groggy gauge |
 | **Perfect parry** | About 80 ms before the hit lands | 50 groggy and a stagger on the attacker, a counter attack, **dice pip charge** |
 | Dodge (dash) | 350 ms of invulnerability | Avoids the hit |
-| **Perfect dodge** | The first 120 ms of the dash | A counter attack, a short slow motion, **pip charge**, basic pistol ammo refilled to full |
+| **Perfect dodge** | The first 120 ms of the dash | A counter attack, a short slow motion, **pip charge**, basic pistol ammo refilled to full, +1 round of the selected special ammo |
 
 Guard and parry share one button (L1 on a gamepad, E on PC). Pressing it starts the guard and the parry timing check at the same moment, so there's no delay to decide whether you meant to guard or parry. Holding keeps guarding.
 
@@ -44,7 +44,7 @@ Dash and sprint share one button (Shift on PC, circle / B on a gamepad), Souls s
 
 I first had it the other way: dash on press, and holding Shift after the dash turned into a sprint. The timing was exact, but every sprint began with a dash you didn't ask for. Dashing on release would normally cost precision for the perfect dodge, so the server takes the **release time** as the dash start (step 1 below) and the 120 ms window is measured from there. The grace clamp didn't change.
 
-A dash with no stick input is a backstep in combat and a forward dash out of combat. Stepping back is almost always what you want when an enemy is in your face; out of combat, a dash is just a way to move faster. The dash has a 0.6 s cooldown and covers about 450 units in 0.35 s.
+A dash with no stick input is a backstep in combat and a forward dash out of combat. Stepping back is almost always what you want when an enemy is in your face; out of combat, a dash is just a way to move faster. The dash has a 0.6 s cooldown and covers about 450 units in 0.35 s. The dash ends when the move ends, so an attack, guard or shot can start right after it; how that was built is in [Ending a UE5 GAS Dash When the Move Ends](/blog/2026-12-02-pseudo-dash-ends-at-root-motion-finish).
 
 Guarding with the weapon stowed draws the melee weapon instantly, with no draw animation. A guard press that has to wait for a draw is a guard that comes too late.
 
@@ -59,6 +59,8 @@ So the server judges by **timestamps**, not by state at hit time:
 3. When an enemy hit lands, the server compares the hit time with the stored press times and walks the chain: dash invulnerability (perfect dodge if it's inside the first 120 ms) → perfect parry → parry → held guard → damage.
 
 Because the parry window counts from the press, a quick tap still parries a hit that lands after you let go. Holding the button only matters for the plain guard.
+
+A dodge straight back usually takes you out of reach, so the attack never touches you and step 3 never runs. For that case the server also checks every attack that misses: if it would have hit the spot where you stood when the dash started (with 50 cm of extra room), and the dash started inside the perfect window, it's a perfect dodge too. A dodge against an attack that was never going to reach you earns nothing. How that check works: [A Perfect Dodge That Never Gets Hit](/blog/2026-11-26-pseudo-backward-perfect-dodge-dash-start-check).
 
 How this is built with Gameplay Ability System target data, and what dash and guard are allowed to cancel, is in [Fair Parry and Dodge Windows on a UE5 Listen Server](/blog/2026-11-17-pseudo-server-judged-parry-dodge).
 
@@ -154,6 +156,10 @@ In slow motion the world slows down and the player is compensated so they move a
 
 In multiplayer only shared moments slow the whole world. Personal effects like a perfect-dodge slow motion use camera and post-processing effects instead, so one player's dodge doesn't slow everyone else.
 
+How the perfect-dodge slow motion (Glitch Time) was built, including ending it on any attack and easing the world in and out, is in [Perfect-Dodge Slow Motion in UE5 GAS](/blog/2026-11-25-pseudo-glitch-time-perfect-dodge-slow-motion).
+
+Four ranked skill nodes widen the perfect window and lengthen, speed up or reward ending the slow motion. How their values reach the defense code is in [Ranked Passive Skills in UE5 GAS](/blog/2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes).
+
 ## Planned extras
 
 These are designed but come after the vertical slice:
@@ -179,3 +185,5 @@ Updated 2026-10-21: the defense issue is built. Added the real window lengths, t
 Updated 2026-10-21: hit reactions and groggy are built. Added the two reaction axes, the tier list, the groggy numbers (4 s, +50 % damage taken, 3 s drain), player reactions with get-up invulnerability, break-fall, and enemy area attacks with their warning ring. Fixed the parry rows: parries fill the attacker's gauge, they don't lower it.
 
 Updated 2026-10-24: dash and sprint now share one button (tap = dash on release, hold = sprint with no dash); the dash is judged from the release time. A perfect dodge now refills basic pistol ammo to full instead of a partial ammo / mana refill.
+
+Updated 2026-11-26: a well-timed dodge that takes you out of reach now counts as a perfect dodge if the attack would have hit your dash start. A perfect dodge also adds one round of the selected special ammo.

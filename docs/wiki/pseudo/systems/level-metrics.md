@@ -92,7 +92,7 @@ How coyote time, fall damage and the landing break-fall are kept in sync between
 | Max gap, sprint double jump (unlock) | 1100 cm | 1200 |
 | Max gap, sprint double jump + air dash (unlock) | 1300 cm | 1400 |
 
-The single-jump ledge is higher than the jump apex (150 against 127.5) because the capsule steps up onto a corner it barely reaches.
+The single-jump ledge is higher than the jump apex (150 against 127.5) because the capsule steps up onto a corner it barely reaches. These limits are for a plain jump; mantling and grab assist reach higher, see [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer](/blog/2026-12-01-pseudo-parkour-mantle-motion-warping-server-check).
 
 <figure>
   <img src="/blog/pseudo-level-metrics-3.png" alt="Close view of the heights row: blocks labeled H 50 through H 400 rising in a line, next to a row of low blocks labeled STEP 20 through STEP 60" loading="lazy">
@@ -104,11 +104,11 @@ The single-jump ledge is higher than the jump apex (150 against 127.5) because t
 | Metric | Measured |
 |---|---|
 | Fall damage | None up to 500 cm, then linear up to 40% of max health at 1500 cm (capped) |
-| Landing recovery | From 1000 cm |
+| Landing recovery | Every landing that deals fall damage (from 500 cm, the same threshold) |
 | Break-fall | Press Jump within ±0.15 s of touching the ground on a landing that would hurt: no damage, no recovery |
 | Interact range | 250 cm, nearest object in front; blocked if a living enemy is within 1000 cm |
 
-Fall height is measured from the last apex, not from the take-off point, so a jump off a high ledge counts its full drop. Break-fall and Luck details are on the [Defense](/wiki/pseudo/systems/defense) page.
+Fall height is measured from the last apex, not from the take-off point, so a jump off a high ledge counts its full drop, and a double jump in mid-fall starts a new drop. Why damage, recovery and the fall warning share one threshold is in [Hard Landings and Knockback in UE5](/blog/2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement). Break-fall and Luck details are on the [Defense](/wiki/pseudo/systems/defense) page.
 
 ## The design rules
 
@@ -147,7 +147,8 @@ Both are rounded *down* to the grid. The critical path only uses base movement; 
 | 250 | Skill double-jump ledge |
 | 300 and up | Blocks every jump |
 | 450 or less | A free drop, no damage |
-| 1000 and up | A drop with landing recovery; kept off the critical path |
+| 500 and up | A drop with fall damage and landing recovery |
+| 1000 and up | Kept off the critical path |
 
 ### Slopes
 
@@ -159,6 +160,7 @@ Both are rounded *down* to the grid. The critical path only uses base movement; 
 - **35 degrees or less**: comfortable ramps; sprint keeps its speed.
 - **40 degrees**: still walkable, but reads as steep. Used rarely.
 - **45 degrees or more**: not walkable, the player slides off. Used for rock faces that say "you can't climb this", preferably 50 or more so it reads as a wall rather than a slope you almost made.
+- **Marked slide slopes**: a walkable slope tagged as a slide surface (8 degrees or steeper) starts a slide when the player walks down it. How it was built: [Parkour, Part 3: A Slope Slide](/blog/2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc). Ladders are covered in [Part 2](/blog/2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail).
 
 ### Space
 

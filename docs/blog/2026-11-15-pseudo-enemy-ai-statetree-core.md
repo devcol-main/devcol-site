@@ -99,3 +99,5 @@ Playing against it turned up more. The nav mesh had never been built, because my
 - The grunt can't path around other pawns, so the dummies blocked it.
 
 If you're building something similar, the parts I'd copy are the controller-owned rules, one ability with a spec per attack activated by handle, and a validated data asset that includes the body.
+
+Related: the same tree and attack ability later got ranged, artillery and flying enemies ([Ranged, Artillery and Flying Enemies in UE5](./2026-12-01-pseudo-enemy-roles-ranged-artillery-flying)) and a limit on how many attack at once ([Attack Tokens in UE5](./2026-12-01-pseudo-attack-tokens-strafe-eqs)).

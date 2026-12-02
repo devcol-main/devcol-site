@@ -19,7 +19,7 @@ Gamepad names below are PlayStation, with Xbox in brackets.
 |---|---|---|---|
 | Move / look | WASD / mouse | WASD / mouse, always aiming (strafe + crosshair) | WASD / mouse |
 | Light attack / fire | LMB | LMB fires the selected ammo (hold = automatic; laser: hold to charge, release to shoot) | LMB: draw and attack |
-| Heavy / charge | RMB | Not used yet | — |
+| Heavy / charge | RMB: heavy combo | Not used yet | RMB: draw and heavy attack |
 | Jump | Space | Space | Space |
 | Dash | Tap Shift (dash on release) | Tap Shift | Tap Shift |
 | Sprint | Hold Shift 0.2 s or more | Hold Shift | Hold Shift |
@@ -41,7 +41,7 @@ Gamepad names below are PlayStation, with Xbox in brackets.
 |---|---|---|---|
 | Move / look | Left / right stick | Left / right stick, always aiming | Left / right stick |
 | Light attack / fire | ▢ (X) | ▢ fires the selected ammo (hold = automatic / charge) | ▢: draw and attack |
-| Heavy / charge | △ (Y) | Not used yet | — |
+| Heavy / charge | △ (Y): heavy combo | Not used yet | △: draw and heavy attack |
 | Jump | ✕ (A) | ✕ | ✕ |
 | Dash | Tap ◯ (B), dash on release | Tap ◯ | Tap ◯ |
 | Sprint | Hold ◯ 0.2 s or more, or hold L3 | Same | Same |
@@ -75,7 +75,7 @@ Sprint ends when you release the button, attack, fire while aiming, guard, roll 
 
 On a gamepad, holding L3 sprints at once with no threshold, for players who'd rather keep ◯ as a pure dodge.
 
-The 0.2 s threshold isn't a constant in code. It's a project setting today and becomes a per-player option in the settings menu, because how long a "tap" is varies from person to person.
+The 0.2 s threshold isn't a constant in code. It's a project setting, and players can override it in the settings menu, because how long a "tap" is varies from person to person. A player who never changes it keeps following the project default.
 
 How the judge is built (one input action, real-time threshold, dash on release) is in [Tap to Dodge, Hold to Sprint on One Key in UE5](/blog/2026-11-20-pseudo-dodge-tap-sprint-hold).
 
@@ -85,7 +85,7 @@ R (R2) taps to roll one die of the selected type, and holds to go All-in. What A
 
 ### Lock-on
 
-With a melee weapon, wheel click (R3) locks on, presses again to switch target, and a hold releases the lock. Lock-on is soft: the camera assists but you keep control of it.
+With a melee weapon, wheel click (R3) locks on, presses again to switch target, and a hold releases the lock. Lock-on is soft: the camera assists but you keep control of it. It only picks enemies you can see on screen, near the centre first; how candidates are chosen and when the lock breaks is in [Lock-On That Only Picks What the Camera Shows](/blog/2026-11-29-pseudo-lock-on-screen-space-targeting).
 
 ## Why ranged changes the layout
 
@@ -108,7 +108,7 @@ The settings menu has a Controls tab with a keyboard-and-mouse column and a game
 
 Look, the menu key and mouse-wheel ammo cycling are fixed. Assigning the same key to two actions is allowed and only shows a warning; I'd rather let a player make an odd layout on purpose than block one they chose.
 
-The tap/hold threshold, look sensitivity and invert Y are per-player settings in the same tab. Settings are saved per user, separately from the game save, so a new playthrough keeps your layout.
+The tap/hold threshold, look sensitivity and invert Y are per-player settings in the same tab. Settings are saved per user, separately from the game save, so a new playthrough keeps your layout. How the settings screen and remapping were built is in the [settings and key remapping build log](/blog/2026-11-22-pseudo-settings-menu-key-remapping-commonui).
 
 ## Related pages
 

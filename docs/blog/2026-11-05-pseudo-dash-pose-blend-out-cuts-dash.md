@@ -96,3 +96,5 @@ The unarmed dip I'd left on the polish list in the foot bugs post (`ball_l` at -
 **The rule for this dash, written down:** section length ≥ dash duration + blend-out.
 
 **A curve read through the montage weight can go above 1.** Scaling the value chooses when it crosses a threshold during the blend, without touching the code or graph that reads it, and without changing anything for other clips that share the threshold.
+
+Related: a later change made the dash ability end when the move ends instead of on the blend-out, so the next action is not blocked. See [Ending a UE5 GAS Dash When the Move Ends](./2026-12-02-pseudo-dash-ends-at-root-motion-finish).

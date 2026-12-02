@@ -69,9 +69,11 @@ A spring arm already shortens itself when something blocks the line between char
 
 These collision settings live on the spring arm, not in each camera mode. A wall is a wall in every state.
 
+When a wall blocks the camera's shoulder while the other side is open, the camera moves to the open side instead of collapsing toward the character ([how the shoulder shift was built](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)). Props marked as fade objects ignore the camera and dither out when they get between the camera and the player ([fade objects build log](/blog/2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)).
+
 ### When the camera is inside the character
 
-When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second.
+When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second. The fade is a masked dither driven by custom primitive data; [the shoulder shift build log](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade) shows how it works.
 
 ## Character rotation
 
@@ -83,7 +85,7 @@ In combat that would be a problem, since you want to attack what you're looking 
 
 Some sections need a camera that has nothing to do with the player's state. The mode component has one more entry point for that: `SetOverrideMode`, which places a mode above every tag rule until it's cleared, blended like any other mode change.
 
-The first user is a 2D side-scrolling section. Its mode, `DA_CameraMode_Side2D`, uses a long arm (1100 cm), a small offset up (Z 60), a narrow FOV (55, to flatten the perspective) and heavier lag (8), with a slower 0.6 s blend. While it's active the arm stops following the player's control rotation and holds the volume's side-on rotation instead, with a little rotation lag so turns don't snap.
+The first user is a 2D side-scrolling section ([how the section was built](/blog/2026-11-23-pseudo-2d-side-scroll-plane-constraint)). Its mode, `DA_CameraMode_Side2D`, uses a long arm (1100 cm), a small offset up (Z 60), a narrow FOV (55, to flatten the perspective) and heavier lag (8), with a slower 0.6 s blend. While it's active the arm stops following the player's control rotation and holds the volume's side-on rotation instead, with a little rotation lag so turns don't snap.
 
 Leaving the section is the delicate part. If the override was simply cleared, the camera would swing back to wherever the control rotation pointed before the section, which could be anywhere. Instead, on exit the control rotation is set to the side view first, and then the normal mode blends in from there, so nothing pops.
 
