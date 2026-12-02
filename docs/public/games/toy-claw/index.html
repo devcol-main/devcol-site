@@ -44,9 +44,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/c106fcbefdd53ae4c4a42cbe572244de.data.unityweb",
-        frameworkUrl: buildUrl + "/490ae9ad80e53b81bd12ab425409ea3c.framework.js.unityweb",
-        codeUrl: buildUrl + "/ca62940b817a0cee4221968c4267c9cd.wasm.unityweb",
+        dataUrl: buildUrl + "/15039b777332513e1531dff1b85f9b60.data.unityweb",
+        frameworkUrl: buildUrl + "/1e7bb87f4709faadc248e8248b3b76c4.framework.js.unityweb",
+        codeUrl: buildUrl + "/3454e0dd0e6e76604a08f7b6dd4b07dc.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-container",
         companyName: "devcol",
@@ -60,7 +60,7 @@
         }
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/a7ab7f515e007155b0d70ded80ee6b2e.loader.js";
+      script.src = buildUrl + "/577bfae2813d9494057f727f28dbb86f.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (p) { barFill.style.width = Math.round(p * 100) + "%"; })
           .then(function (instance) { window.toyClaw = instance; loading.classList.add("done"); canvas.focus(); })
