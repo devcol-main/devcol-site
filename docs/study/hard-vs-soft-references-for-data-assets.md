@@ -32,6 +32,24 @@ The hard reference is the default for a reason. It's simpler: no load call, no n
 
 A montage is not small on its own terms. It references its animation sequences, which reference the skeleton. Notifies on the montage can reference Niagara systems and sound cues. If a data asset holds the montage by hard pointer, loading the data asset loads all of that.
 
+<FlowLanes
+  title="What loading the pawn data pulls in"
+  :lanes="[
+  { label: 'Hard references', steps: [
+      { title: 'Load the pawn data' },
+      { title: 'Every weapon\'s combo graph' },
+      { title: 'Every attack montage', tone: 'warn' },
+      { title: 'Sequences, skeleton, Niagara, sounds', sub: 'Resident whether the weapon is used or not.', tone: 'warn' },
+    ] },
+  { label: 'Soft references', steps: [
+      { title: 'Load the pawn data', sub: 'Paths only.' },
+      { title: 'Equip a weapon', sub: 'Async load of that weapon\'s montages.' },
+      { title: 'FStreamableHandle', sub: 'Held while the weapon is equipped.', code: true },
+      { title: 'Weapon changes', sub: 'Release the handle; the montages can unload.', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 That's fine when the data asset is only loaded at the moment the montage is about to play. It stops being fine when the data asset is loaded by something that doesn't need the montage yet. The classic case is a "list of everything" asset: a pawn data asset that maps every weapon to its combo graph. With hard references, loading the pawn loads every weapon's every attack, even though the player can hold one melee weapon at a time.
 
 ## When hard is the right call

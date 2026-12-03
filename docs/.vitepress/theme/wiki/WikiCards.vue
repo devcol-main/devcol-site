@@ -11,7 +11,7 @@ defineProps<{ cards: Card[]; wide?: boolean }>()
     <a v-for="c in cards" :key="c.link" :href="c.link" class="card">
       <div class="media">
         <img v-if="c.img" :src="c.img" :alt="c.alt ?? ''" loading="lazy">
-        <div v-else class="stat"><span class="big">{{ c.stat }}</span><span class="sl">{{ c.statLabel }}</span></div>
+        <div v-else class="stat"><span class="big" :class="{ long: (c.stat ?? '').length > 7 }">{{ c.stat }}</span><span class="sl">{{ c.statLabel }}</span></div>
       </div>
       <div class="body">
         <span class="ct">{{ c.title }}</span>
@@ -31,6 +31,7 @@ defineProps<{ cards: Card[]; wide?: boolean }>()
 .stat { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; text-align: center;
   background: linear-gradient(135deg, var(--vp-c-default-soft), transparent 70%); }
 .big { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--vp-c-text-1); font-family: var(--vp-font-family-mono); }
+.big.long { font-size: 22px; }
 .sl { font-size: 12px; color: var(--vp-c-text-2); }
 .body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
 .ct { font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--vp-c-text-1); }

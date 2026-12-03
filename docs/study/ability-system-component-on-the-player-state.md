@@ -25,6 +25,22 @@ With the ASC on the character, the owner and avatar are the same actor. Destroy 
 
 With the ASC on the PlayerState, the owner is the PlayerState (which persists for the whole session) and the avatar is whichever pawn is possessed right now. Swapping pawns just means pointing the ASC at a new avatar.
 
+<FlowLanes
+  title="Where the ability state lives, and what a pawn swap destroys"
+  :lanes="[
+  { label: 'ASC on the character', steps: [
+      { title: 'Character', sub: 'Owner and avatar are the same actor.' },
+      { title: 'Character destroyed', sub: 'The ASC goes with it.', tone: 'warn' },
+      { title: 'Lost', sub: 'Every active effect, cooldown and attribute value.', tone: 'muted' },
+    ] },
+  { label: 'ASC on the PlayerState', steps: [
+      { title: 'PlayerState (owner)', sub: 'Holds the ASC and attribute sets for the whole session.', tone: 'accent' },
+      { title: 'Possessed pawn (avatar)', sub: 'Plays montages, gets hit, moves.' },
+      { title: 'Pawn swapped', sub: 'Point the ASC at the new avatar. Nothing is lost.' },
+    ] },
+  ]"
+/>
+
 ```cpp
 APseudoPlayerState::APseudoPlayerState()
 {
@@ -78,6 +94,20 @@ void APseudoPlayerCharacter::InitAbilityActorInfo()
 }
 ```
 
+<FlowLanes
+  title="InitAbilityActorInfo has to run on both machines"
+  :lanes="[
+  { label: 'Server', steps: [
+      { title: 'PossessedBy', sub: 'The controller possesses the pawn.', code: true },
+      { title: 'InitAbilityActorInfo(PS, this)', sub: 'Owner = PlayerState, avatar = this pawn.', code: true },
+    ] },
+  { label: 'Owning client', steps: [
+      { title: 'OnRep_PlayerState', sub: 'The PlayerState has replicated to the pawn.', code: true },
+      { title: 'InitAbilityActorInfo(PS, this)', sub: 'Without this, the client\'s abilities do nothing.', code: true },
+    ] },
+  ]"
+/>
+
 If only the server path exists, everything looks right in a single-process test: abilities activate, damage applies. Then a client joins and its abilities do nothing, or its montages don't play, because the client's ASC never learned who its avatar is. The pawn's `GetAbilitySystemComponent()` returns the PlayerState's ASC, so anything that asks the pawn for its ASC still finds it.
 
 PSEUDO's single player is a listen server with one player, so I test with two players in PIE from the first day. The check is short: on the client, `showdebug abilitysystem` should show a valid ASC with the right avatar.
@@ -88,6 +118,17 @@ Because the state lives on the PlayerState, a pawn swap is: unpossess the old pa
 
 - On possess, the new pawn's ability sets are granted.
 - On unpossess, the old pawn's grants are removed through the handles stored when they were granted.
+
+<FlowLanes
+  title="A pawn swap"
+  :lanes="[
+  { steps: [
+      { title: 'Unpossess the old pawn', sub: 'Its ability sets are removed with the handles stored at grant time.' },
+      { title: 'Spawn and possess the new pawn', sub: 'The ASC on the PlayerState stays put.' },
+      { title: 'Grant the new pawn\'s sets', sub: 'Stacks, unlocks and shared attributes carry over.', tone: 'accent' },
+    ] },
+  ]"
+/>
 
 The result is that the hub character can't roll dice or use combat abilities, and the combat character gets them automatically, without either class knowing about the other. The per-pawn differences sit in a pawn data asset, covered in [One Character Class, Two Roles](/study/pawn-data-and-input-tags).
 

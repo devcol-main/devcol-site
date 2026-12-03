@@ -74,6 +74,26 @@ Health is clamped at zero, so a second hit that lands before the death animation
 
 `GetHealth()` is `BlueprintPure`, so a health bar widget can bind to it directly and read the current value each time it draws.
 
+<FlowLanes
+  title="Damage, healing and score paths"
+  :lanes="[
+  { label: 'Damage', steps: [
+      { title: 'ApplyDamage()', sub: 'The mine, on actors in its radius', code: true },
+      { title: 'TakeDamage()', sub: 'Super first, then clamp to 0..MaxHealth', code: true },
+      { title: 'OnDeath()', sub: 'When health reaches 0, guarded by bIsDead.', tone: 'warn', code: true },
+    ] },
+  { label: 'Healing', steps: [
+      { title: 'Healing item' },
+      { title: 'AddHealth()', sub: 'Clamped so it can\'t pass MaxHealth', code: true },
+    ] },
+  { label: 'Score', steps: [
+      { title: 'Coin' },
+      { title: 'GetGameState<T>()', code: true },
+      { title: 'GameState', sub: 'The score belongs to the game, not the character.', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 ## What OnDeath usually needs
 
 Reaching zero health should do a few separate things, and `OnDeath()` is the one place to put them:

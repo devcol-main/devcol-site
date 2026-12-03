@@ -39,6 +39,18 @@ Layer Blueprints (Twinblast skeleton)
 
 Four pieces, each with one job: C++ computes, the main Animation Blueprint decides *which state* the body is in, the interface names the slots that differ per weapon, and each layer Blueprint fills those slots for one weapon.
 
+<FlowLanes
+  title="Who does what"
+  :lanes="[
+  { steps: [
+      { title: 'UPseudoAnimInstance', sub: 'C++: speed, direction, falling, weapon mode, tag map', code: true },
+      { title: 'ABP_Twinblast', sub: 'Main Anim Blueprint: the state machine calls layers', code: true },
+      { title: 'ALI_PseudoLayers', sub: 'Interface: Idle, Locomotion, Jump, UpperBody_Action', code: true },
+      { title: 'Linked layer Blueprint', sub: 'Ranged (native Twinblast) or Melee (Kwang, retargeted)', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 ## Anim Layer Interfaces and Linked Anim Layers
 
 An **Anim Layer Interface** is an asset that declares named animation functions, called layers, without implementing them. Each layer takes a pose in (optionally) and returns a pose. Here there are four: idle, locomotion, jump, and an upper-body action slot.
@@ -71,6 +83,18 @@ The switch is driven by gameplay tags on the character's Ability System Componen
 |---|---|---|
 | `Combat.Mode.Ranged` | `ABP_Layers_Twinblast_Ranged` | Pistols |
 | `Combat.Mode.Melee` | `ABP_Layers_Twinblast_Melee` | Greatsword on `hand_r` |
+
+<FlowLanes
+  title="Switching weapon mode"
+  :lanes="[
+  { steps: [
+      { title: 'Combat.Mode.Melee', sub: 'Tag added on the ASC', code: true },
+      { title: 'Tag change callback', sub: 'One entry point on the character.' },
+      { title: 'LinkAnimClassLayers(Melee)', sub: 'Same state machine, sword animations', code: true },
+      { title: 'Greatsword shown, pistols hidden', tone: 'accent' },
+    ] },
+  ]"
+/>
 
 Using a tag instead of a function call from the weapon code has a nice side effect: anything that can block a tag can block a mode. PSEUDO's stages restrict weapons (the first stage is melee only), and that restriction is just a blocked mode tag. The animation side never has to know about stages.
 
@@ -113,6 +137,19 @@ Retargeting can run live, every frame. For a shipping game there's no reason to 
 4. Preview two or three representative attacks and fix problems *before* exporting anything.
 5. Export only what you need.
 6. **Author montages and notifies on the retargeted assets, not the sources.** Hit windows and combo windows belong to the animation the game actually plays. Putting them on the Kwang originals would mean re-exporting every time a window moved.
+
+<FlowLanes
+  title="Getting the sword moveset onto Twinblast"
+  :lanes="[
+  { steps: [
+      { title: 'Kwang animations', sub: 'Different skeleton and proportions.', tone: 'muted' },
+      { title: 'RTG_Kwang_to_Twinblast', sub: 'Direct, no hub skeleton', code: true },
+      { title: 'Export Selected Animations', sub: 'Baked offline onto the Twinblast skeleton.' },
+      { title: 'Montages and notifies', sub: 'Authored on the exported assets, not the sources.', tone: 'accent' },
+    ] },
+  ]"
+  caption="No runtime retargeting: the melee layer plays ordinary Twinblast animations."
+/>
 
 ### What to check for a weapon retarget
 

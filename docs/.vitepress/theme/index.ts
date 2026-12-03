@@ -22,6 +22,7 @@ import WikiCards from './wiki/WikiCards.vue'
 import WikiLoop from './wiki/WikiLoop.vue'
 import DiceRoller from './wiki/DiceRoller.vue'
 import ButterflyGrades from './wiki/ButterflyGrades.vue'
+import FlowLanes from './wiki/FlowLanes.vue'
 
 // Projects page: cards fade up once as they scroll in, then drop the class so hover feels instant.
 const REVEAL = '.projects-page .project-card, .projects-page .pg-head, .projects-hero, .blog-filters'
@@ -218,6 +219,7 @@ export default {
     app.component('WikiLoop', WikiLoop)
     app.component('DiceRoller', DiceRoller)
     app.component('ButterflyGrades', ButterflyGrades)
+    app.component('FlowLanes', FlowLanes)
   },
   setup() {
     const route = useRoute()

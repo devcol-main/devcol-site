@@ -35,6 +35,19 @@ Excel (.xlsx)
         → gameplay (stat init effects, ability numbers, spawn data)
 ```
 
+<FlowLanes
+  title="From a spreadsheet to gameplay"
+  :lanes="[
+  { steps: [
+      { title: 'Excel (.xlsx)', sub: 'Where the numbers are edited.', tone: 'muted' },
+      { title: 'CSV', sub: 'UTF-8, committed to the repo, diffable.', tone: 'accent' },
+      { title: 'DataTable', sub: 'Reimported in the editor.' },
+      { title: 'Data subsystem', sub: 'Lookup maps by row ID, built once.' },
+      { title: 'Gameplay', sub: 'Stat init effects, ability numbers, spawn data.' },
+    ] },
+  ]"
+/>
+
 The CSV is the file under version control, not the `.xlsx`. A CSV diff shows exactly which number changed in a commit; a binary spreadsheet diff shows nothing. The source CSVs live in a `Data/` folder at the project root, and the imported tables live under `Content/Data/Tables/`.
 
 At runtime, a subsystem on the GameInstance builds lookup maps from the tables once and answers every query by row ID. Gameplay code never holds a DataTable pointer and never searches rows itself.
@@ -49,6 +62,23 @@ A DataAsset never stores a number that belongs in a table. It stores the ID of t
 | `DT_Skills` | `Skill.Twinblast.Q` | Cooldown, Cost, DamageScale, AbilityClass (soft ref), InputTag |
 | `DT_Monsters` | `Monster.Grunt01` | PawnClass (soft ref), StatsRow, DropTableId |
 | `DT_Drops` | `Drop.Grunt01` | ItemId, Chance |
+
+<FlowLanes
+  title="A DataAsset stores the row ID, never the number"
+  :lanes="[
+  { steps: [
+      { title: 'DA_Pawn_SC', sub: 'StatsRow handle', code: true },
+      { title: 'Char.SC.Twinblast', sub: 'Row ID', code: true },
+      { title: 'DT_CharacterStats', sub: 'MaxHealth, AttackPower, Defense, ...', code: true },
+      { title: 'Instant Gameplay Effect', sub: 'SetByCaller magnitudes filled from the row.', tone: 'accent' },
+    ] },
+  { steps: [
+      { title: 'Monster.Grunt01', sub: 'DT_Monsters row', code: true },
+      { title: 'StatsRow, DropTableId', sub: 'IDs, not values', code: true },
+      { title: 'Drop.Grunt01', sub: 'DT_Drops: ItemId, Chance', code: true },
+    ] },
+  ]"
+/>
 
 So the pawn data for the combat character has a `StatsRow` handle pointing at `Char.SC.Twinblast`, and the actual health and attack values live only in the stats sheet. A monster row points at a stats row and a drop table by ID. Every number has exactly one home.
 
