@@ -151,6 +151,8 @@ export function install(G) {
   // ---- actions ----
   function signIn() {
     if (busy) return
+    // A full-page redirect while offline would replace the game with a browser error page.
+    if (navigator.onLine === false) { say('You are offline. Try again when you are connected.', 'err'); return }
     busy = true
     say('Opening Discord…')
     try { G.save.flush() } catch (e) { /* ignore */ }

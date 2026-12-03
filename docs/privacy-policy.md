@@ -4,7 +4,7 @@ title: Privacy Policy
 
 # Privacy Policy
 
-**Last updated: October 30, 2026**
+**Last updated: December 3, 2026**
 
 This Privacy Policy describes how DevCol ("we," "us," or "this site," reachable at [devcol.net](https://devcol.net)) handles information when you visit.
 
@@ -49,6 +49,14 @@ The games share an online Top 10 on devcol.net. There is no account or login. Su
 - **Retention**: an entry and its key are deleted 12 months after that player's last submit. Reports are deleted after 90 days.
 - **Deleting your scores**: open Options in any of the games and choose **Online scores → Delete mine**. This removes your entries from every game and deletes your key. If you cleared your browser data and lost the key, contact us (see [Contact](/contact)) with the game, the name shown, the score, and roughly when you played, and we will delete the entry.
 - **Where it is stored**: Cloudflare (Workers and D1), the same service as the site analytics. Source code: [devcol-analytics](https://github.com/devcol-main/devcol-analytics).
+
+## DevCol World
+
+[DevCol World](https://devcol.net/world/) is a 3D map of the site that you can walk, drive, sail and fly around. It has no account or login, and it does not send your progress anywhere.
+
+- **What is saved in your browser**: so you can pick up where you left off, World stores one entry in your browser's local storage (key `devcol-world-v1`). It holds the places and waypoints you have reached, the vehicles you have unlocked, the fuel cells you have collected, a count of rings passed, where you last stood and where you left your vehicles, and whether you have seen the first-visit hint. It is stored only on your device. You can erase it with **Reset progress** in the World menu or by clearing your browser's site data.
+- **Continue code**: the World menu shows a short code (for example `DC-XXXX-XXXX`) that is calculated on your device from the places, waypoints, unlocks and fuel cells above. If you type it into World on another device, that device gets the same progress. Nothing is uploaded to create or use a code. Anyone who has your code can copy your progress to their own device, but the code contains nothing else.
+- **What is sent to a server**: no World progress, code or position. Opening the World page is counted like any other page by the Site Analytics described above, and nothing more is recorded about what you do inside it.
 
 ## Data We Do Not Collect
 
