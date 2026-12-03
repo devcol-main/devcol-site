@@ -39,7 +39,7 @@ The design goal is to **ask, not answer**. PSEUDO doesn't have a lesson. It has 
 
 Three works sit behind the tone:
 
-- **The Butterfly Dream (Zhuangzi).** Zhuangzi dreams he is a butterfly, wakes, and can't tell whether he is a man who dreamed of being a butterfly or a butterfly now dreaming of being a man. The butterfly is the game's central motif because of this story. See [Butterflies: The Signal System](/wiki/pseudo/lore/butterfly-signals).
+- **The Butterfly Dream (Zhuangzi).** Zhuangzi dreams he is a butterfly, wakes, and can't tell whether he is a man who dreamed of being a butterfly or a butterfly now dreaming of being a man. The butterfly is the game's central motif because of this story. See [Butterflies: The Signal System](/wiki/pseudo/world/butterfly-signals).
 - **The Matrix.** A world that runs on rules someone else wrote, and small wrongnesses that give it away.
 - **Inception.** Layers of reality and the objects people carry to tell them apart.
 

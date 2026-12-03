@@ -72,7 +72,7 @@ devcol-site/
 │   │       └── site.ts       # "Now building" project, hero phrases, social links
 │   ├── blog/                 # DevLog posts (grouped by project)
 │   ├── projects/             # portfolio pages
-│   ├── wiki/                 # PSEUDO design docs (lore, systems)
+│   ├── wiki/                 # PSEUDO design docs (systems, world)
 │   ├── study/                # study notes
 │   ├── public/               # static assets, web games, CNAME
 │   └── index.md              # landing page (<HomePage />)

@@ -118,8 +118,8 @@ devcol-site/  (GitHub repo — https://github.com/devcol-main/devcol-site)
 │   ├── arcade/                   # 웹에서 바로 플레이하는 게임 (index + 게임별 플레이 페이지, theme/arcade.ts가 목록)
 │   └── wiki/                     # 문서형 위키 (게임별 분리)
 │       ├── index.md              #   위키 허브
-│       └── pseudo/               #   PSEUDO Wiki: index.md, systems/, lore/
-│                                 #   (옛 /wiki/systems·/wiki/lore 주소는 public/wiki/의 리다이렉트 HTML)
+│       └── pseudo/               #   PSEUDO Wiki: index.md, systems/, world/ (2026-12-03 Lore→World 개명)
+│                                 #   (옛 /wiki/systems·/wiki/lore·/wiki/pseudo/lore 주소는 public/wiki/의 리다이렉트 HTML)
 ├── .github/workflows/deploy.yml  # main push 시 자동 빌드·배포
 ├── package.json                  # docs:dev / docs:build / docs:preview
 └── README.md

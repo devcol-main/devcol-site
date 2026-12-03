@@ -172,13 +172,13 @@ const sidebar: Record<string, SidebarItem[]> = {
           ],
         },
         {
-          text: 'Lore',
+          text: 'World',
           collapsed: true,
           items: [
-            { text: 'All Lore', link: '/wiki/pseudo/lore/' },
-            { text: 'World and Tone', link: '/wiki/pseudo/lore/world-and-tone' },
-            { text: 'Butterfly Signals', link: '/wiki/pseudo/lore/butterfly-signals' },
-            { text: 'Symbols and Motifs', link: '/wiki/pseudo/lore/symbols-and-motifs' },
+            { text: 'All World Pages', link: '/wiki/pseudo/world/' },
+            { text: 'World and Tone', link: '/wiki/pseudo/world/world-and-tone' },
+            { text: 'Butterfly Signals', link: '/wiki/pseudo/world/butterfly-signals' },
+            { text: 'Symbols and Motifs', link: '/wiki/pseudo/world/symbols-and-motifs' },
           ],
         },
       ],
@@ -267,7 +267,7 @@ const nav = pruneNav([
         items: [
           { text: 'Overview', link: '/wiki/pseudo/' },
           { text: 'Systems', link: '/wiki/pseudo/systems/' },
-          { text: 'Lore', link: '/wiki/pseudo/lore/' },
+          { text: 'World', link: '/wiki/pseudo/world/' },
         ],
       },
     ],

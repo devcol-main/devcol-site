@@ -1,6 +1,6 @@
 ---
 title: "Wiki"
-description: "Game design references for the games built on DevCol, one wiki per game. Right now that's the PSEUDO Wiki: systems, numbers and lore for a solo Unreal Engine 5 action RPG."
+description: "Game design references for the games built on DevCol, one wiki per game. Right now that's the PSEUDO Wiki: systems, numbers and the world of a solo Unreal Engine 5 action RPG."
 ---
 
 # Wiki
@@ -13,7 +13,7 @@ The [DevLog](/blog/) is a record of what happened while building each game. A wi
 
 - **[Overview](/wiki/pseudo/)**: how the wiki is organized and how to read the numbers.
 - **[Systems](/wiki/pseudo/systems/)**: dice, combos, defense, weapons, damage, elements, progression, camera, enemies and controls.
-- **[Lore](/wiki/pseudo/lore/)**: the world, its symbols, and the tone of the story, without the twists.
+- **[World](/wiki/pseudo/world/)**: the world, its symbols, and the tone of the story, without the twists.
 
 ## More wikis
 

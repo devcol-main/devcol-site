@@ -13,7 +13,7 @@ Every page here is written from the working design documents in the game's repos
 ## Sections
 
 - **[Systems](/wiki/pseudo/systems/)**: how the game plays. Dice, combat, elements, damage, progression.
-- **[Lore](/wiki/pseudo/lore/)**: the world, its symbols, and the tone of the story, without the twists.
+- **[World](/wiki/pseudo/world/)**: the world, its symbols, and the tone of the story, without the twists.
 
 ## How to read the numbers
 

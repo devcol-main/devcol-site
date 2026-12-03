@@ -11,7 +11,7 @@ The butterfly is PSEUDO's main symbol. It's on the logo, it flies out of good di
 
 ## Why a butterfly
 
-The motif comes from Zhuangzi's Butterfly Dream: a man dreams he's a butterfly, wakes, and can't say for sure which of the two is dreaming the other. In lucid-dreaming circles the butterfly stands for the boundary between waking and dreaming, and for transformation, since a butterfly is the end of a metamorphosis. Both fit a game about a man who logs in to another world every day. (More on the setup in [World and Tone](/wiki/pseudo/lore/world-and-tone).)
+The motif comes from Zhuangzi's Butterfly Dream: a man dreams he's a butterfly, wakes, and can't say for sure which of the two is dreaming the other. In lucid-dreaming circles the butterfly stands for the boundary between waking and dreaming, and for transformation, since a butterfly is the end of a metamorphosis. Both fit a game about a man who logs in to another world every day. (More on the setup in [World and Tone](/wiki/pseudo/world/world-and-tone).)
 
 The game never explains this. There's no codex entry about Zhuangzi. The butterfly just keeps showing up at the moments that matter: loading, a great roll, a clean streak, a cleared stage. The meaning is meant to build up through repetition rather than through text.
 
