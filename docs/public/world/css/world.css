@@ -129,6 +129,15 @@ body.show-updown #t-up, body.show-updown #t-down { display: block; }
 .reset { margin-top: 14px; }
 .copy { margin-top: 18px; color: var(--muted); font-size: 13px; text-align: center; }
 
+/* Optional account section (js/engine/account.js; only exists when sign-in is switched on) */
+.acct { margin-top: 4px; }
+.acct .row { flex-wrap: wrap; }
+.acct-state { font-weight: 700; }
+.acct-line { min-height: 1.3em; margin: 4px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.acct-line.err { color: var(--accent); }
+.acct-line.ok { color: #2a7d4f; }
+.acct button[disabled] { opacity: 0.6; cursor: default; }
+
 /* Map */
 .map-stage { position: relative; width: 100%; background: #bfe6fb; border-radius: 14px; overflow: hidden; line-height: 0; }
 .map-stage canvas { width: 100%; height: auto; display: block; }
