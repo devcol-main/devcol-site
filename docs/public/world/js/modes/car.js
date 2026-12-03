@@ -95,10 +95,8 @@ export function install(G) {
 
   // ---- terrain test: dry land for the whole footprint ----
   const dry = (x, z) => { const h = G.heightAt(x, z); return h >= (G.waterAt(x, z) > 0 ? 0.65 : 0.3) }
-  let _fx = 0, _fz = 0
   const okAt = (x, z, h) => {
     const sx = Math.sin(h), cx = Math.cos(h)
-    _fx = sx; _fz = cx
     return dry(x, z) && dry(x + sx * 1.9, z + cx * 1.9) && dry(x - sx * 1.9, z - cx * 1.9) && dry(x + cx * 1.0, z - sx * 1.0) && dry(x - cx * 1.0, z + sx * 1.0)
   }
 

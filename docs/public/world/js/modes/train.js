@@ -142,7 +142,7 @@ export function install(G) {
       label: () => (boardable(k) ? 'Board the train' : null),
       hint: () => 'Next stop: ' + stations[(k + 1) % 4].name,
       onEnter: () => { G.unlock('train'); waitAt = k },
-      onLeave: () => { if (waitAt === k) { waitAt = -1; hurryLatch = false; hidePill() } },
+      onLeave: () => { if (waitAt === k) { waitAt = -1; hurryLatch = false; hidePill() }; tag.set({ sub: 'Train station' }) },
       onUse: () => board(k),
     })
     return { st, ring, tag, top, name: st.name }
