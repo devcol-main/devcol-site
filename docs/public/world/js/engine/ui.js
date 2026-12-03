@@ -1,0 +1,242 @@
+// DOM UI over the canvas. Styling lives in css/world.css. Panels (menu, map) are modal: while one is open
+// G.input.blocked is true so the player stands still.
+import * as L from '../layout.js'
+import * as THREE from '../../vendor/three.module.min.js'
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag)
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') el.className = attrs[k]
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), attrs[k])
+    else if (attrs[k] !== false && attrs[k] !== undefined) el.setAttribute(k, attrs[k])
+  }
+  for (const c of kids.flat()) if (c != null) el.append(c.nodeType ? c : document.createTextNode(c))
+  return el
+}
+
+const MODE_NAMES = { walk: 'On foot', car: 'Car', train: 'Train', boat: 'Boat', plane: 'Plane', rocket: 'Rocket', 'planet-walk': 'On foot' }
+const isExternal = to => /^https?:/i.test(to)
+
+export function createUI(G, root) {
+  const labels = new Map()
+  const panels = {}
+  let openPanel = null
+  let lastFocus = null
+  const v3 = new THREE.Vector3()
+  let kbd = false
+  addEventListener('keydown', e => { kbd = true; if (e.key === 'Escape' && openPanel) openPanel.close() }, true)
+  addEventListener('pointerdown', () => { kbd = false }, true)
+
+  const brand = h('a', { id: 'brand', href: '/', 'aria-label': 'devcol home' }, 'devcol ', h('b', null, 'World'))
+  const btnMap = h('button', { id: 'btn-map', type: 'button', onclick: () => toggleMap() }, 'Map')
+  const btnMenu = h('button', { id: 'btn-menu', type: 'button', onclick: () => (panels.menu.isOpen() ? panels.menu.close() : panels.menu.open()) }, 'Menu')
+  const toastBox = h('div', { id: 'toasts', role: 'status', 'aria-live': 'polite' })
+  const labelBox = h('div', { id: 'labels', 'aria-hidden': 'true' })
+  const hud = h('div', { id: 'hud' })
+  const promptKey = h('kbd', null, 'E')
+  const promptLabel = h('b'), promptHint = h('small')
+  const promptEl = h('button', { id: 'prompt', type: 'button', hidden: true, onclick: () => G.input.pressAction() }, promptKey, h('span', null, promptLabel, promptHint))
+  const hintCard = h('div', { id: 'hint', hidden: true, role: 'note' })
+  const fadeEl = h('div', { id: 'fade' })
+  const panelBox = h('div', { id: 'panels' })
+
+  // Touch controls: the stick itself is positioned by input.js.
+  const stick = h('div', { id: 'stick' }, h('i'))
+  const holdBtn = (id, text, name, label) => {
+    const b = h('button', { id, type: 'button', class: 'tbtn', 'aria-label': label }, text)
+    b.addEventListener('pointerdown', e => { e.preventDefault(); G.input.hold(name, true); b.classList.add('down') })
+    const up = () => { G.input.hold(name, false); b.classList.remove('down') }
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up)
+    return b
+  }
+  const tapBtn = (id, text, fn, label) => {
+    const b = h('button', { id, type: 'button', class: 'tbtn', 'aria-label': label }, text)
+    b.addEventListener('pointerdown', e => { e.preventDefault(); fn() })
+    return b
+  }
+  const tAction = tapBtn('t-action', 'Use', () => G.input.pressAction(), 'Use')
+  const tExit = tapBtn('t-exit', 'Exit', () => G.input.pressExit(), 'Leave vehicle')
+  const tBoost = holdBtn('t-boost', 'Boost', 'boost', 'Boost')
+  const tUp = holdBtn('t-up', 'Up', 'up', 'Climb')
+  const tDown = holdBtn('t-down', 'Down', 'down', 'Descend')
+  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tExit, tAction)
+
+  root.append(brand, labelBox, hud, hintCard, touchBox, promptEl, toastBox, h('div', { id: 'topbtns' }, btnMap, btnMenu), panelBox, fadeEl)
+
+  const ui = {
+    modalOpen: false,
+    panels,
+    prompt(label, hint) {
+      promptLabel.textContent = label
+      promptHint.textContent = hint || ''
+      promptHint.hidden = !hint
+      promptEl.hidden = false
+      tAction.textContent = label.split(' ')[0].slice(0, 7)
+      document.body.classList.add('has-prompt')
+    },
+    clearPrompt() { promptEl.hidden = true; document.body.classList.remove('has-prompt') },
+    toast(text, kind) {
+      const t = h('div', { class: 'toast ' + (kind || 'info') }, text)
+      toastBox.append(t)
+      while (toastBox.children.length > 3) toastBox.firstChild.remove()
+      setTimeout(() => t.classList.add('out'), 3200)
+      setTimeout(() => t.remove(), 3700)
+    },
+    // { mode, hint, exit: 'Get out' | false, boost: 'Boost' | false, updown: bool }; hint text is the keyboard help.
+    setHud(o) {
+      if (o.mode !== undefined || o.hint !== undefined) {
+        hud.replaceChildren(h('b', null, MODE_NAMES[o.mode] || o.mode || ''), o.hint ? h('span', null, o.hint) : null)
+      }
+      const flag = (name, v) => document.body.classList.toggle(name, !!v)
+      flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown)
+      if (o.exit) tExit.textContent = typeof o.exit === 'string' ? o.exit : 'Exit'
+      if (o.boost) tBoost.textContent = typeof o.boost === 'string' ? o.boost : 'Boost'
+    },
+    // Floating name tag. Same id updates it. Returns { remove(), set(partial) }.
+    label3d(id, o) {
+      let l = labels.get(id)
+      if (!l) {
+        l = { el: h('div', { class: 'tag' }, h('b'), h('small')), max: 90, scene: 'island', x: 0, y: 0, z: 0, shown: false }
+        l.el.style.display = 'none'
+        labelBox.append(l.el)
+        labels.set(id, l)
+      }
+      const set = p => {
+        Object.assign(l, p)
+        if (p.text !== undefined) l.el.firstChild.textContent = p.text
+        if (p.sub !== undefined) { l.el.lastChild.textContent = p.sub; l.el.lastChild.hidden = !p.sub }
+        if (p.cls !== undefined) l.el.className = 'tag ' + p.cls
+      }
+      set(o)
+      return { set, remove() { l.el.remove(); labels.delete(id) } }
+    },
+    fade(toBlack, ms) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      const t = reduce ? 0 : ms === undefined ? 350 : ms
+      fadeEl.style.transitionDuration = t + 'ms'
+      fadeEl.classList.toggle('black', !!toBlack)
+      return new Promise(r => setTimeout(r, t + 20))
+    },
+    hint(text, onDone) {
+      hintCard.replaceChildren(h('p', null, text), h('button', { type: 'button', onclick: () => { hintCard.hidden = true; onDone && onDone() } }, 'Got it'))
+      hintCard.hidden = false
+    },
+    hideHint() { hintCard.hidden = true },
+    openMenu() { panels.menu.open() },
+    openMap() { ui.toast('Map is not ready yet') },
+    closeMap() { if (panels.map) panels.map.close() },
+    // Generic modal panel. Returns { el, body, open(), close(), isOpen(), onOpen }.
+    createPanel(id, title) {
+      const body = h('div', { class: 'body' })
+      const closeBtn = h('button', { type: 'button', class: 'x', 'aria-label': 'Close' }, '×')
+      const sec = h('section', { class: 'panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' }, h('header', null, h('h2', null, title), closeBtn), body)
+      const wrap = h('div', { class: 'panel-wrap', id: 'panel-' + id, hidden: true }, sec)
+      const p = {
+        id, el: wrap, body, onOpen: null,
+        isOpen: () => !wrap.hidden,
+        open() {
+          if (openPanel && openPanel !== p) openPanel.close()
+          lastFocus = document.activeElement
+          if (p.onOpen) p.onOpen(body)
+          wrap.hidden = false
+          openPanel = p
+          ui.modalOpen = true
+          G.input.blocked = true
+          G.ui.clearPrompt()
+          const f = sec.querySelector('input,button:not(.x),a[href]') || closeBtn
+          requestAnimationFrame(() => f.focus({ preventScroll: true }))
+        },
+        close() {
+          if (wrap.hidden) return
+          wrap.hidden = true
+          if (openPanel === p) { openPanel = null; ui.modalOpen = false; G.input.blocked = false }
+          // keyboard users get their place back; after a mouse/touch close drop focus so Space/Enter still reach the game
+          if (kbd && lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }) } catch (e) { /* ignore */ } } else if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
+        },
+      }
+      closeBtn.addEventListener('click', () => p.close())
+      wrap.addEventListener('pointerdown', e => { if (e.target === wrap) p.close() })
+      wrap.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.stopPropagation(); p.close() } else if (e.key === 'Tab') {
+          const f = [...sec.querySelectorAll('a[href],button:not([disabled]),input,[tabindex="0"]')].filter(x => x.offsetParent !== null)
+          if (!f.length) return
+          const first = f[0], last = f[f.length - 1]
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+        }
+      })
+      panelBox.append(wrap)
+      panels[id] = p
+      return p
+    },
+    update() {
+      const cam = G.camera, cp = cam.position, sc = G.player.scene
+      for (const l of labels.values()) {
+        const dx = l.x - cp.x, dy = l.y - cp.y, dz = l.z - cp.z, d2 = dx * dx + dy * dy + dz * dz
+        let show = l.scene === sc && d2 < l.max * l.max
+        if (show) {
+          v3.set(l.x, l.y, l.z).project(cam)
+          show = v3.z < 1 && Math.abs(v3.x) < 1.15 && Math.abs(v3.y) < 1.2
+        }
+        if (!show) { if (l.shown) { l.el.style.display = 'none'; l.shown = false } continue }
+        if (!l.shown) { l.el.style.display = ''; l.shown = true }
+        const x = (v3.x * 0.5 + 0.5) * innerWidth, y = (-v3.y * 0.5 + 0.5) * innerHeight
+        const d = Math.sqrt(d2)
+        l.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-100%)`
+        l.el.style.opacity = Math.min(1, (l.max - d) / (l.max * 0.3)).toFixed(2)
+        l.el.style.zIndex = 1000 - (d | 0)
+      }
+      if (G.input.map && !(openPanel && openPanel.id !== 'map')) toggleMap()
+    },
+  }
+
+  function toggleMap() {
+    const m = panels.map
+    if (m && m.isOpen()) m.close()
+    else ui.openMap()
+  }
+
+  // ---- Menu ----
+  const menu = ui.createPanel('menu', 'devcol World')
+  menu.onOpen = body => renderMenu(body)
+  function renderMenu(body) {
+    const s = G.save
+    const rank = G.rank()
+    const nEnt = L.ENTRANCES.filter(e => s.visited(e.id)).length
+    const nWp = L.WAYPOINTS.filter(w => s.waypoint(w.id)).length
+    const unlockList = h('ul', { class: 'unlocks' }, L.UNLOCKS.map(u => {
+      const has = G.has(u.id)
+      return h('li', { class: has ? 'has' : '' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, has ? '✓' : '·'), h('span', null, h('b', null, u.name), ' ', h('small', null, has ? 'Rank: ' + u.rank : u.how)))
+    }))
+    const links = h('ul', { class: 'links' }, L.SITE_LINKS.map(l => h('li', null, h('a', { href: l.to, target: isExternal(l.to) ? '_blank' : false, rel: isExternal(l.to) ? 'noopener' : false }, l.name))))
+    const code = h('input', { type: 'text', id: 'code-in', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'DC-XXXX-XXXX', maxlength: '16', 'aria-label': 'Enter a continue code' })
+    const msg = h('p', { class: 'msg', role: 'status' })
+    const myCode = h('code', { id: 'my-code' }, s.exportCode())
+    const copy = h('button', { type: 'button', onclick: () => {
+      const t = myCode.textContent
+      const done = () => { msg.textContent = 'Code copied.' }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => { msg.textContent = 'Select the code and copy it.' })
+      else msg.textContent = 'Select the code and copy it.'
+    } }, 'Copy')
+    const apply = h('button', { type: 'button', onclick: () => {
+      if (s.importCode(code.value)) { msg.textContent = 'Progress restored.'; renderMenu(body) } else msg.textContent = 'That code is not valid.'
+    } }, 'Use code')
+    code.addEventListener('keydown', e => { if (e.key === 'Enter') apply.click() })
+    const confirmRow = h('div', { class: 'confirm', hidden: true }, h('span', null, 'Erase all progress and start over?'),
+      h('button', { type: 'button', class: 'danger', onclick: () => { s.reset(); location.reload() } }, 'Yes, reset'),
+      h('button', { type: 'button', onclick: () => { confirmRow.hidden = true; resetBtn.hidden = false } }, 'Cancel'))
+    const resetBtn = h('button', { type: 'button', class: 'ghost', onclick: () => { confirmRow.hidden = false; resetBtn.hidden = true } }, 'Reset progress')
+    body.replaceChildren(
+      h('div', { class: 'rank' }, h('small', null, 'Rank'), h('b', null, rank)),
+      h('p', { class: 'stats' }, `Places visited ${nEnt}/${L.ENTRANCES.length} · Waypoints ${nWp}/${L.WAYPOINTS.length} · Fuel cells ${s.fuelCount()}/${L.FUEL_CELLS.length}`),
+      h('h3', null, 'Unlocks'), unlockList,
+      h('h3', null, 'Controls'), h('p', { class: 'small' }, 'Move: WASD or arrows. Run: Shift. Use: E, Enter or Space. Leave vehicle: Q. Map: M. On a phone use the stick and buttons.'),
+      h('h3', null, 'Site'), links,
+      h('h3', null, 'Continue code'), h('p', { class: 'small' }, 'Your progress is saved in this browser. Use a code to carry it to another device.'),
+      h('div', { class: 'row' }, myCode, copy), h('div', { class: 'row' }, code, apply), msg,
+      h('div', { class: 'reset' }, resetBtn, confirmRow),
+      h('p', { class: 'copy' }, '© devcol. All rights reserved.'),
+    )
+  }
+
+  return ui
+}
