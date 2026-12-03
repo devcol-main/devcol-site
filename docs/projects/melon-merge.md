@@ -12,6 +12,11 @@ Melon Merge is a drop-and-merge puzzle in the style of the fruit merging games t
 
 <GameFrame slug="melon-merge" title="Melon Merge, a fruit merging puzzle game" hint="Click the game once to use the keyboard." />
 
+<figure class="clip">
+  <video src="/projects/melon-merge-1.mp4" poster="/projects/melon-merge-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Melon Merge in the browser build on this site."></video>
+  <figcaption>Melon Merge in the browser build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 - Move the pointer to aim, and release to drop. On a phone, drag and lift your finger. On a keyboard, `←` and `→` move the fruit and `Space` or `↓` drops it. The keyboard only works after the game has focus, so click it once first.
@@ -44,6 +49,8 @@ A merge scores more the bigger the fruit that merged:
 | Pineapple | 36 |
 | Melon | 45 (makes a watermelon) |
 | Watermelon | 55 (both vanish) |
+
+<WikiChart type="bar" title="Points for merging two of each fruit" :categories="['Cherry','Strawberry','Grape','Tangerine','Apple','Pear','Peach','Pineapple','Melon','Watermelon']" :series="[{ name: 'Points', values: [1, 3, 6, 10, 15, 21, 28, 36, 45, 55] }]" :decimals="0" />
 
 Your score is the sum of all your merges, so chains are where the points are. The Top 10 also records the biggest fruit you made and how many merges you did.
 

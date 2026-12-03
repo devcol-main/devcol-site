@@ -30,6 +30,8 @@ The first build started at 11 m/s and added 0.55 m/s every 100 m, up to 28 m/s. 
 | Nov 21 | 11 m/s | +0.95 m/s per 100 m | 36 m/s, reached at about 2.6 km |
 | Dec 3 | 17 m/s (61 km/h) | +1.8 m/s per 100 m | 46 m/s (166 km/h), reached at about 1.6 km |
 
+<WikiChart type="line" title="Speed by distance in each build" :series="[{ name: 'Nov 13', points: [[0, 11], [3091, 28], [3500, 28]] }, { name: 'Nov 21', points: [[0, 11], [2632, 36], [3500, 36]] }, { name: 'Dec 3', points: [[0, 17], [1611, 46], [3500, 46]] }]" x-label="Distance (m)" unit=" m/s" :decimals="1" :y-max="50" caption="From the start speed, ramp and cap in the table above. The ramp is drawn as a straight line." />
+
 The section lengths were cut down at the same time. The canal went from 500 m to 400 m, the barrier net zone now starts at 400 m instead of 500 m and Busan Port at 1,000 m instead of 1,200 m, and the open sea begins at 2,000 m instead of 2,500 m. The current speed is shown under the score now, because "it got faster" is easier to feel when you can read the number.
 
 ## Diving: from an oxygen meter to obstacles that wait underneath

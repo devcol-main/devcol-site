@@ -17,6 +17,11 @@ The rules and feel are inspired by the Jet Rush game on CrazyGames. Everything h
   <figcaption>The start of a run. The panel shows the score, the best score, and the distance flown next to the best distance. The strip at the bottom lists the keys for the first four seconds of each run.</figcaption>
 </figure>
 
+<figure class="clip">
+  <video src="/projects/jet-rush-1.mp4" poster="/projects/jet-rush-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Jet Rush run in the browser build on this site."></video>
+  <figcaption>A Jet Rush run in the browser build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 ### Keyboard
@@ -129,6 +134,10 @@ Everything gets harder with distance, never with time:
 | Towers among non-slab boxes | 20% | rises in a straight line | 40% at 2,500 m |
 | Corridor and gate gap | 3 columns | 2 columns from 500 m | 1 column from 1,400 m |
 | Rows with floating boxes | 30% | rises in a straight line | 60% at 2,000 m |
+
+<WikiChart type="line" title="Speed by distance flown" :series="[{ name: 'Speed', points: [[0, 24], [45, 25], [90, 26], [135, 27], [180, 28], [225, 29], [270, 30], [315, 31], [360, 32], [405, 33], [450, 34], [495, 35], [540, 36], [585, 37], [630, 38], [675, 39], [720, 40], [765, 41], [810, 42], [855, 43], [900, 44], [945, 45], [990, 46], [1035, 47], [1080, 48], [1125, 49], [1170, 50], [1215, 51], [1260, 52], [1305, 53], [1350, 54], [1395, 55], [1440, 56], [1485, 57], [1530, 58], [1575, 59], [1620, 60], [1665, 61], [1710, 62], [1755, 63], [1800, 64], [1845, 65], [1890, 66], [1935, 67], [1980, 68], [2025, 68], [2070, 68], [2115, 68], [2160, 68], [2205, 68], [2250, 68], [2295, 68], [2340, 68], [2385, 68], [2430, 68], [2475, 68], [2500, 68]] }]" x-label="Distance (m)" unit=" m/s" :decimals="0" :y-max="80" caption="+1 m/s every 45 m, capped at 68 m/s from 1,980 m. Boost multiplies this by up to 1.35." />
+
+<WikiChart type="line" title="How crowded the track gets" :series="[{ name: 'Box density', points: [[0, 18], [2500, 42]] }, { name: 'Towers', points: [[0, 20], [2500, 40]] }, { name: 'Rows with floating boxes', points: [[0, 30], [2000, 60], [2500, 60]] }]" x-label="Distance (m)" unit="%" :decimals="0" :y-max="70" />
 
 Boost multiplies the current speed by up to 1.35, so the top speed with boost is about 92 m/s. It ramps in over 0.35 s when you press it and out over 0.5 s when you let go. Boost does not change the world, so it is a pure trade: the same track, less time to react, twice the distance points.
 

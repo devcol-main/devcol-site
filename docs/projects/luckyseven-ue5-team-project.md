@@ -34,7 +34,31 @@ We looked at three options:
 
 We went with components. `ANinjaCharacter` keeps only what every stage uses (move, jump, health) and creates the parkour and wire components in its constructor, all inactive. Each level has its own player controller. When a level loads, `ANinjaGameMode::InitGame()` looks up the map name in a Data Asset that pairs level names with controller classes and uses the first match. After the controller possesses the character, it passes in the list of component classes for that stage, and only those are turned on. The base controller binds the shared inputs, and each stage controller adds its own: the wire in Stage 1, attacks and the inventory in Stage 2, and in Stage 3 the combat keys, the wire, and a key to start the next wave.
 
+<FlowLanes
+  title="How a stage turns on its abilities"
+  :lanes="[
+  { steps: [
+      { title: 'Level loads' },
+      { title: 'ANinjaGameMode::InitGame()', sub: 'Map name looked up in a Data Asset', code: true },
+      { title: 'Stage player controller', sub: 'The first match for that map.' },
+      { title: 'Possesses ANinjaCharacter', sub: 'All stage components exist, inactive.' },
+      { title: 'Turns on that stage\'s components', sub: 'Parkour and wire, attacks and inventory, building.', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 This meant the person working on parkour and the person working on the wire never had to touch each other's code or the character class. A new stage ability is a new component plus one line in that stage's controller.
+
+<FlowLanes
+  title="Three stages, one character"
+  :lanes="[
+  { steps: [
+      { title: 'Stage 1: escape', sub: 'No fighting. Parkour and a grappling wire, away from monsters.' },
+      { title: 'Stage 2: combat', sub: 'A weapon unlocks attacks, bombs and caltrops. Guard, parry, inventory.' },
+      { title: 'Stage 3: defense', sub: 'Build by day, hold the Nexus (200 health) against waves at night.', tone: 'accent' },
+    ] },
+  ]"
+/>
 
 ## Stage 1: the escape
 
@@ -134,6 +158,19 @@ The dungeon generator runs in its own level, separate from the three main stages
 3. If the new room's boxes overlap an existing room, destroy it and try again. Otherwise, remove the used exit from the list and add the new room's exits.
 4. Repeat until the room count is reached, with each step queued on a short timer instead of a loop in one frame.
 5. Replace the last room with a boss room, put doors on every exit that was used, and cover the unused ones with walls.
+
+<FlowLanes
+  title="The dungeon generator, one room at a time"
+  :lanes="[
+  { steps: [
+      { title: 'Starting room', sub: 'Collect its exits.' },
+      { title: 'Random room on a random open exit' },
+      { title: 'Overlap check', sub: 'RoomOverlap channel. Overlaps: destroy and retry.', tone: 'warn' },
+      { title: 'Repeat on a short timer', sub: 'Until the room count is reached.' },
+      { title: 'Finish', sub: 'Boss room last, doors on used exits, walls on the rest.', tone: 'accent' },
+    ] },
+  ]"
+/>
 
 Room overlap uses a separate collision channel, `RoomOverlap`, which ignores everything by default. A seed setting of -1 gives a new layout every time, and any other number gives the same layout every time, which made it easier to test a specific dungeon. The generator can also do ceilings, more than one floor, stairs, and elevators, but we turned those off for difficulty and time. Doors also stay up the first time you go through and only close on the way back.
 

@@ -10,6 +10,11 @@ outline: deep
 
 Toy Claw is a claw machine with real physics. The toys pile up, lean on each other and slide off the claw on the way to the chute, the same way they do in an arcade. Move the claw over a toy as long as you like, press **GRAB**, and the claw goes all the way down, closes, and carries whatever it caught to the chute.
 
+<figure class="clip">
+  <video src="/projects/toy-claw-1.mp4" poster="/projects/toy-claw-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Toy Claw, recorded in the web build on this site."></video>
+  <figcaption>Toy Claw, recorded in the web build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 | Input | Action |

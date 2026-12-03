@@ -64,6 +64,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Unreal Engine',
+      collapsed: true,
       items: [
         { text: 'LuckySeven: A Three-Stage UE5 Team Project', link: '/projects/luckyseven-ue5-team-project' },
         { text: 'Game Loop & UI Redesign', link: '/projects/game-loop-ui-redesign' },
@@ -74,12 +75,14 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'C++',
+      collapsed: true,
       items: [
         { text: 'TEAM8-Text-Console-RPG', link: '/projects/team8-text-console-rpg' },
       ],
     },
     {
       text: 'Unity',
+      collapsed: true,
       items: [
         { text: 'Bukang Run', link: '/projects/bukang-run' },
         { text: 'Press Plane', link: '/projects/press-plane' },
@@ -89,6 +92,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Arcade Web',
+      collapsed: true,
       items: [
         { text: 'Overview', link: '/projects/arcade-web' },
         { text: 'Jet Rush', link: '/projects/jet-rush' },
@@ -99,6 +103,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Tools (AI-Assisted)',
+      collapsed: true,
       items: [
         { text: 'iCUE Scheduler', link: '/projects/icue-scheduler' },
         { text: 'Brightness Scheduler', link: '/projects/brightness-scheduler' },

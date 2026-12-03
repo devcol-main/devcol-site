@@ -1275,3 +1275,11 @@ html.dark .img-light {
   line-height: 1.45;
   color: var(--vp-c-text-2);
 }
+
+/* Gameplay clips on project pages: <figure class="clip"><video …></figure>, several in <div class="clip-grid"> */
+.vp-doc figure.clip { margin: 20px 0 24px; }
+.vp-doc figure.clip video { display: block; width: 100%; max-width: 640px; max-height: 70vh; border-radius: 10px; border: 1px solid var(--vp-c-divider); background: #000; }
+.vp-doc figure.clip figcaption { margin-top: 6px; font-size: 13px; color: var(--vp-c-text-2); }
+.vp-doc .clip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 20px 0 24px; }
+.vp-doc .clip-grid figure.clip { margin: 0; }
+.vp-doc .clip-grid video { aspect-ratio: 16 / 10; object-fit: contain; }

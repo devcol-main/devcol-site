@@ -23,6 +23,11 @@ Getting her out took several tries. A water pump was used to push her toward the
 
 Meanwhile the canal turned into a tourist spot. Crowds came to see her, flash photography at night became a problem, and shark-shaped ice cream sold out at nearby stores. Almost every obstacle in the game comes from one of those news stories. The thing you collect is mackerel, Busan's city fish.
 
+<figure class="clip">
+  <video src="/projects/bukang-run-1.mp4" poster="/projects/bukang-run-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bukang Run, recorded in the web build on this site."></video>
+  <figcaption>Bukang Run, recorded in the web build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 | Input | Action |

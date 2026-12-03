@@ -12,6 +12,11 @@ Stack Up is a one-button tower stacking game. A block slides back and forth acro
 
 <GameFrame slug="stack-up" title="Stack Up, a one-button tower stacking game" hint="Click the game once, then Space works too." />
 
+<figure class="clip">
+  <video src="/projects/stack-up-1.mp4" poster="/projects/stack-up-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Stack Up run in the browser build on this site."></video>
+  <figcaption>A Stack Up run in the browser build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 <figure class="theme-img">

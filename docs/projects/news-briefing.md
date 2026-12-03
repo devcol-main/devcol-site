@@ -37,6 +37,20 @@ The repository holds everything the routine needs:
 
 Every morning the routine reads those files, collects the numbers, fills in the template, checks its own work against the list, commits the file, and posts to Slack through an incoming webhook. A bot account sends the message so that it arrives as a phone push notification.
 
+<FlowLanes
+  title="One morning run"
+  :lanes="[
+  { steps: [
+      { title: '07:30 KST', sub: 'Scheduled Claude routine.' },
+      { title: 'Read the repo', sub: 'Procedure, watchlist, sources, templates.' },
+      { title: 'Collect numbers', sub: 'Free sources and web search, cross-checked.' },
+      { title: 'Fill the template', sub: 'Then check it against the self-check list.' },
+      { title: 'Commit the briefing', sub: 'Skipped if today\'s file already exists.' },
+      { title: 'Slack push', sub: 'Incoming webhook, bot account.', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 ## Rules it follows
 
 Most of the work went into rules that keep the output trustworthy:
