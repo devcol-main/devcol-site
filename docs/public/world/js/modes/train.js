@@ -95,6 +95,9 @@ export function install(G) {
   }
 
   // ================= stations =================
+  // The roof fades out while the walker is near, otherwise the follow camera looks at nothing but roof.
+  const roofMats = []
+  const roofMat = hex => { const m = K.mat(hex).clone(); m.transparent = true; roofMats.push(m); return m }
   const stations = T.stations.map((st, k) => {
     const base = G.heightAt(st.x, st.z), top = base + PLAT.h, acc = ACCENTS[st.id] || '#e2574c'
     const g = K.grp(root, st.x, base, st.z, st.h)
@@ -104,7 +107,7 @@ export function install(G) {
       K.add(g, K.box(0.18, 2.55, 0.18), '#fff6e6', sx, PLAT.h + 1.275, sz * 3.8)
       G.addCollider(st.x + st.ox * sx + st.tx * sz * 3.8, st.z + st.oz * sx + st.tz * sz * 3.8, 0.22)
     }))
-    const roof = K.add(g, K.box(4.0, 0.2, 9.4), acc, 0, 3.05, 0)
+    const roof = K.add(g, K.box(4.0, 0.2, 9.4), roofMat(acc), 0, 3.05, 0)
     roof.rotation.z = -0.06
     K.add(g, K.box(0.1, 1.5, 6.2), '#fff6e6', 1.58, PLAT.h + 0.75, 0)
     // bench
@@ -338,6 +341,12 @@ export function install(G) {
   // while the train is inside the hill the camera waits at the exit mouth, so the train is seen coming out
   const mArc = T.mouths.map(m => T.arcOfPoint(m.x, m.z))
   const mIn = T.mouths.length === 2 ? (T.delta(mArc[1], mArc[0]) > 0 ? 0 : 1) : -1
+  let wasTun = false, camSide = 1 // +1: inside the loop, -1: outside
+  const blockedAt = (x, z) => {
+    const cs = G.colliders
+    for (let i = 0; i < cs.length; i++) { const c = cs[i], m = c.r + 3; if (Math.abs(x - c.x) < m && Math.abs(z - c.z) < m && Math.hypot(x - c.x, z - c.z) < m) return true }
+    return false
+  }
   const camera = {
     kind: 'custom',
     update(cam, dt) {
@@ -346,12 +355,19 @@ export function install(G) {
       let wx, wy, wz, lx, ly, lz
       const xm = mIn < 0 ? null : T.mouths[1 - mIn]
       const ph = mIn < 0 ? -99 : T.delta(S.s, mArc[mIn]), pe = mIn < 0 ? 99 : T.delta(S.s, mArc[1 - mIn])
-      if (xm && ph > -5 && pe < 9) {
+      const inTun = !!xm && ph > -5 && pe < 9
+      if (inTun && !wasTun) snapCam = true // hard cut: a smooth swing would pass through the hill
+      wasTun = inTun
+      if (inTun) {
         wx = xm.x + xm.ux * 15 - xm.uz * 7; wz = xm.z + xm.uz * 15 + xm.ux * 7; wy = G.heightAt(xm.x, xm.z) + 3.4
         lx = xm.x + xm.ux * 1; lz = xm.z + xm.uz * 1; ly = G.heightAt(xm.x, xm.z) + 2.2
       } else {
         const ox = Math.cos(tmp.h), oz = -Math.sin(tmp.h)
-        wx = tmp.x - tmp.tx * 4 - ox * 10.5; wz = tmp.z - tmp.tz * 4 - oz * 10.5; wy = gy + 4.6
+        wx = tmp.x - tmp.tx * 4 - ox * 10.5 * camSide; wz = tmp.z - tmp.tz * 4 - oz * 10.5 * camSide; wy = gy + 4.6
+        if (blockedAt(wx, wz)) { // a building or tree stands where the camera wants to be: try the other side of the track
+          const ax = tmp.x - tmp.tx * 4 + ox * 10.5 * camSide, az = tmp.z - tmp.tz * 4 + oz * 10.5 * camSide
+          if (!blockedAt(ax, az)) { camSide = -camSide; wx = ax; wz = az; snapCam = true }
+        }
         lx = tmp.x + tmp.tx * 2; lz = tmp.z + tmp.tz * 2; ly = gy + 1.9
       }
       const k = snapCam ? 1 : 1 - Math.exp(-4.5 * dt)
@@ -369,7 +385,7 @@ export function install(G) {
     camera,
     enter() {
       riding = true
-      snapCam = true
+      snapCam = true; camSide = 1
       T.at(S.s, tmp)
       camPos.set(tmp.x - tmp.tx * 4 - Math.cos(tmp.h) * 10.5, G.heightAt(tmp.x, tmp.z) + 4.6, tmp.z - tmp.tz * 4 + Math.sin(tmp.h) * 10.5)
       camLook.set(tmp.x, G.heightAt(tmp.x, tmp.z) + 1.9, tmp.z)
@@ -405,6 +421,10 @@ export function install(G) {
     } else if (pillText) hidePill()
 
     if (!inIsland) return
+    let near = 99
+    if (G.player.mode === 'walk') for (let i = 0; i < T.stations.length; i++) near = Math.min(near, Math.hypot(G.player.x - T.stations[i].x, G.player.z - T.stations[i].z))
+    const ro = near < 8 ? 0.22 : near > 13 ? 1 : 0.22 + ((near - 8) / 5) * 0.78
+    for (let i = 0; i < roofMats.length; i++) roofMats[i].opacity += (ro - roofMats[i].opacity) * (1 - Math.exp(-8 * dt))
     // cars
     const d = S.v * dt
     for (let i = 0; i < 4; i++) {

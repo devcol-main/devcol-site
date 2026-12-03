@@ -365,5 +365,5 @@ export function install(G) {
       G.switchScene('planet', { resume: true })
     })
   }
-  G.planet = { walker: walk, spots, S0, F0, games: games.map(g => ({ id: g.def.id, p: g.p, ringP: g.ringP })), exitP: EP, rocketP, rocketLift: () => rk.lift }
+  G.planet = { cols: env.cols, walker: walk, spots, S0, F0, games: games.map(g => ({ id: g.def.id, p: g.p, ringP: g.ringP })), exitP: EP, rocketP, rocketLift: () => rk.lift }
 }
