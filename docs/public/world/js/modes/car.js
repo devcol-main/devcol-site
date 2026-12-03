@@ -1,1 +1,288 @@
-export function install(G) {} // drivable car parked at the Garage (unlock ring, enter/exit, saved position via G.save.vehicle('car'))
+// Car: a small open roadster parked in front of the Garage. Drive it with the same screen-relative stick as the walker,
+// but with acceleration, a limited turn rate and a road/off-road speed difference. Soft: nothing can be damaged.
+// The car stays on dry land, slides along G.colliders and the train platforms, and is nudged off the rail strip.
+import * as THREE from '../../vendor/three.module.min.js'
+import { trackLayout, railSdf, PLAT } from './train-layout.js'
+
+const ROAD_MAX = 18.5, OFF_MAX = 10.5, BOOST_K = 1.4 // m/s: about 3x the walker's 6.2 on a road
+const ACC = 13, BRAKE = 22, TURN = 2.7, CAR_R = 1.4, WHEEL_R = 0.46, SCALE = 0.92
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v)
+const angDiff = (a, b) => ((a - b + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI
+
+function buildCar(K) {
+  const root = new THREE.Group()
+  const body = K.grp(root, 0, 0, 0)
+  const add = (geo, c, x, y, z, o) => K.add(body, geo, c, x, y, z, o)
+  const orange = '#ff9440', red = '#e2574c', trim = '#f6f3ea', dark = '#2f3a52'
+  add(K.box(1.9, 0.55, 4.0), orange, 0, 0.74, 0)
+  add(K.box(1.7, 0.2, 3.8), dark, 0, 0.42, 0)
+  add(K.box(1.74, 0.16, 1.35), orange, 0, 1.08, 1.4)
+  add(K.box(1.74, 0.16, 1.0), orange, 0, 1.08, -1.55)
+  add(K.box(0.34, 0.02, 1.36), red, 0, 1.17, 1.4).castShadow = false
+  add(K.box(0.34, 0.02, 1.0), red, 0, 1.17, -1.55).castShadow = false
+  ;[-1, 1].forEach(sx => {
+    add(K.box(0.1, 0.34, 1.7), orange, sx * 0.92, 1.18, -0.25)
+    add(K.box(0.62, 0.2, 0.55), dark, sx * 0.45, 1.12, -0.2)
+    add(K.box(0.62, 0.6, 0.16), dark, sx * 0.45, 1.4, -0.58)
+    // windshield frame post, leaning back
+    const post = add(K.box(0.08, 0.8, 0.08), trim, sx * 0.84, 1.55, 0.66); post.rotation.x = -0.52
+    add(K.box(0.12, 0.8, 0.12), trim, sx * 0.78, 1.42, -1.0)
+    add(K.cyl(0.2, 0.2, 0.1, 10), K.glow('#ffe9a8', 1), sx * 0.62, 0.93, 2.02).rotation.x = Math.PI / 2
+    add(K.box(0.34, 0.2, 0.08), K.glow('#ff5a4a', 0.9), sx * 0.62, 0.95, -2.02)
+  })
+  const glass = add(K.box(1.6, 0.72, 0.04), K.mat('#8fd3ff', { opacity: 0.5, rough: 0.2 }), 0, 1.5, 0.66)
+  glass.rotation.x = -0.52; glass.castShadow = false
+  add(K.box(1.74, 0.08, 0.1), trim, 0, 1.86, 0.43)
+  add(K.box(1.7, 0.12, 0.12), trim, 0, 1.84, -1.0)
+  add(K.box(0.9, 0.22, 0.06), dark, 0, 0.86, 2.03)
+  add(K.box(1.98, 0.2, 0.28), trim, 0, 0.6, 2.08)
+  add(K.box(1.98, 0.2, 0.28), trim, 0, 0.6, -2.08)
+  const sw = add(K.torus(0.2, 0.04, 6, 12), dark, 0.45, 1.42, 0.24); sw.rotation.x = -0.9
+  // wheels: steer group > spin group > tyre + hub + a bar so the spin is visible
+  const wheels = []
+  ;[[-1, 1.3], [1, 1.3], [-1, -1.3], [1, -1.3]].forEach((q, i) => {
+    const steer = K.grp(root, q[0] * 0.95, WHEEL_R, q[1]), spin = K.grp(steer, 0, 0, 0)
+    K.add(spin, K.cyl(WHEEL_R, WHEEL_R, 0.32, 14), dark, 0, 0, 0).rotation.z = Math.PI / 2
+    K.add(spin, K.cyl(0.24, 0.24, 0.35, 8), '#ffd166', 0, 0, 0).rotation.z = Math.PI / 2
+    K.add(spin, K.box(0.36, 0.1, 0.62), '#cfd3de', 0, 0, 0)
+    wheels.push({ steer, spin, front: i < 2 })
+  })
+  const driver = K.character({ shirt: '#5aa9e6' })
+  driver.group.scale.setScalar(K.CHAR_SCALE * 0.95)
+  driver.group.position.set(0.45, 0.58, -0.2)
+  driver.group.visible = false
+  body.add(driver.group)
+  root.scale.setScalar(SCALE)
+  root.rotation.order = 'YXZ'
+  return { root, body, wheels, driver }
+}
+
+export function install(G) {
+  const K = G.kit, L = G.L, p = G.player
+  const T = trackLayout()
+
+  // ---- roads, for the on-road speed bonus ----
+  const segs = [] // x0, z0, x1, z1, half width
+  const addPoly = (pts, hw) => { for (let i = 0; i < pts.length - 1; i++) segs.push(pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z, hw) }
+  L.ROAD_SPURS.forEach(s => {
+    const c = new THREE.CatmullRomCurve3(s.pts.map(q => new THREE.Vector3(q[0], 0, q[1])), false, 'centripetal')
+    addPoly(c.getPoints(Math.max(6, Math.ceil(c.getLength() / 2.5))), s.width / 2)
+  })
+  const RR = L.RING_ROAD, AS = L.AIRSTRIP, RL = L.RAIL
+  const ellD = (x, z, e) => { // approximate distance to an ellipse outline
+    const px = x - e.x, pz = z - e.z, k0 = Math.hypot(px / e.rx, pz / e.rz)
+    if (k0 < 1e-6) return Math.min(e.rx, e.rz)
+    const k1 = Math.hypot(px / (e.rx * e.rx), pz / (e.rz * e.rz))
+    return Math.abs((k0 * (k0 - 1)) / k1)
+  }
+  const roadDist = (x, z) => {
+    let m = ellD(x, z, RR) - RR.width / 2
+    const pd = Math.hypot(x - L.PLAZA.x, z - L.PLAZA.z) - L.PLAZA.r
+    if (pd < m) m = pd
+    for (let i = 0; i < segs.length; i += 5) {
+      const x0 = segs[i], z0 = segs[i + 1], ex = segs[i + 2] - x0, ez = segs[i + 3] - z0
+      let t = ((x - x0) * ex + (z - z0) * ez) / (ex * ex + ez * ez)
+      t = t < 0 ? 0 : t > 1 ? 1 : t
+      const d = Math.hypot(x - x0 - ex * t, z - z0 - ez * t) - segs[i + 4]
+      if (d < m) m = d
+    }
+    const s = Math.sin(AS.h), c = Math.cos(AS.h), dx = x - AS.x, dz = z - AS.z
+    const al = Math.abs(dx * s + dz * c) - AS.len / 2, ac = Math.abs(dx * c - dz * s) - AS.width / 2
+    const rd = Math.hypot(Math.max(al, 0), Math.max(ac, 0)) + Math.min(Math.max(al, ac), 0)
+    return rd < m ? rd : m
+  }
+
+  // ---- terrain test: dry land for the whole footprint ----
+  const dry = (x, z) => { const h = G.heightAt(x, z); return h >= (G.waterAt(x, z) > 0 ? 0.65 : 0.3) }
+  let _fx = 0, _fz = 0
+  const okAt = (x, z, h) => {
+    const sx = Math.sin(h), cx = Math.cos(h)
+    _fx = sx; _fz = cx
+    return dry(x, z) && dry(x + sx * 1.9, z + cx * 1.9) && dry(x - sx * 1.9, z - cx * 1.9) && dry(x + cx * 1.0, z - sx * 1.0) && dry(x - cx * 1.0, z + sx * 1.0)
+  }
+
+  // ---- solid things: colliders and train platforms (circle vs oriented box) ----
+  const out = [0, 0]
+  function slide(x, z) {
+    for (let pass = 0; pass < 2; pass++) {
+      const cs = G.colliders
+      for (let i = 0; i < cs.length; i++) {
+        const c = cs[i], dx = x - c.x, dz = z - c.z, m = c.r + CAR_R
+        if (Math.abs(dx) > m || Math.abs(dz) > m) continue
+        const d2 = dx * dx + dz * dz
+        if (d2 < m * m) { const d = Math.sqrt(d2) || 1e-4; x = c.x + (dx / d) * m; z = c.z + (dz / d) * m }
+      }
+      for (let i = 0; i < T.stations.length; i++) {
+        const st = T.stations[i], dx = x - st.x, dz = z - st.z
+        if (Math.abs(dx) > 12 || Math.abs(dz) > 12) continue
+        const al = dx * st.tx + dz * st.tz, ac = dx * st.ox + dz * st.oz
+        const hl = PLAT.half + CAR_R, hw = PLAT.hw + CAR_R
+        if (Math.abs(al) < hl && Math.abs(ac) < hw) {
+          // push out through the nearest face
+          const pl = hl - Math.abs(al), pw = hw - Math.abs(ac)
+          if (pl < pw) { const k = (al < 0 ? -pl : pl); x += st.tx * k; z += st.tz * k } else { const k = (ac < 0 ? -pw : pw); x += st.ox * k; z += st.oz * k }
+        }
+      }
+    }
+    out[0] = x; out[1] = z
+  }
+
+  const car = buildCar(K)
+  G.scenes.island.add(car.root)
+  const S = { x: 0, z: 0, y: 0, h: 0, v: 0, steer: 0, roll: 0, pitch: 0, spin: 0, bounce: 0, road: 0, dh: 0 }
+  let driving = false, exiting = false, ring = null
+
+  function sync() {
+    car.root.position.set(S.x, S.y, S.z)
+    car.root.rotation.set(S.pitch, S.h, 0)
+    car.body.rotation.z = S.roll
+    car.body.position.y = S.bounce
+    for (let i = 0; i < 4; i++) {
+      const w = car.wheels[i]
+      w.spin.rotation.x = S.spin
+      if (w.front) w.steer.rotation.y = S.steer
+    }
+  }
+  function place(x, z, h) {
+    S.x = x; S.z = z; S.h = h; S.v = 0; S.y = G.heightAt(x, z); S.steer = S.roll = S.pitch = S.bounce = 0
+    sync()
+  }
+
+  // Physics common to driving and to a car that is just settling after the driver left. `tv`: target speed, `th`: target heading or null.
+  function step(dt, tv, th, allowBoost) {
+    let dh = 0
+    if (th !== null) {
+      const err = angDiff(th, S.h)
+      const rate = TURN * clamp(0.3 + Math.abs(S.v) / 5, 0.3, 1)
+      dh = clamp(err, -rate * dt, rate * dt)
+      S.h += dh
+    }
+    if (tv > S.v) S.v = Math.min(tv, S.v + ACC * dt)
+    else S.v = Math.max(tv, S.v - BRAKE * dt)
+    const px = S.x, pz = S.z
+    let nx = S.x + Math.sin(S.h) * S.v * dt, nz = S.z + Math.cos(S.h) * S.v * dt
+    if (S.v > 0.01) {
+      if (!okAt(nx, nz, S.h)) {
+        if (okAt(nx, S.z, S.h)) nz = S.z
+        else if (okAt(S.x, nz, S.h)) nx = S.x
+        else { nx = S.x; nz = S.z }
+      }
+      slide(nx, nz)
+      if (okAt(out[0], out[1], S.h)) { nx = out[0]; nz = out[1] } else { nx = px; nz = pz }
+      const moved = Math.hypot(nx - px, nz - pz), want = S.v * dt
+      if (want > 1e-4 && moved < want * 0.6) S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt)
+      S.x = nx; S.z = nz
+    }
+    // rails: a stopped car is eased off the track strip
+    if (Math.abs(S.v) < 1.5) {
+      const d = railSdf(S.x, S.z)
+      if (Math.abs(d) < 2.7) {
+        const sg = d >= 0 ? 1 : -1, ex = (S.x - RL.x) / (RL.rx * RL.rx), ez = (S.z - RL.z) / (RL.rz * RL.rz), l = Math.hypot(ex, ez) || 1
+        const push = Math.min(2.2 * dt, 2.7 - Math.abs(d))
+        const qx = S.x + (ex / l) * sg * push, qz = S.z + (ez / l) * sg * push
+        if (okAt(qx, qz, S.h)) { S.x = qx; S.z = qz }
+      }
+    }
+    const k = 1 - Math.exp(-14 * dt)
+    const gy = G.heightAt(S.x, S.z)
+    S.y += (gy - S.y) * k
+    const fx = Math.sin(S.h), fz = Math.cos(S.h)
+    const yf = G.heightAt(S.x + fx * 1.6, S.z + fz * 1.6), yb = G.heightAt(S.x - fx * 1.6, S.z - fz * 1.6)
+    S.pitch += (Math.atan2(yb - yf, 3.2) + clamp((tv - S.v) * -0.004, -0.05, 0.05) - S.pitch) * k
+    const turn = dt > 0 ? dh / dt : 0
+    S.roll += (clamp(turn * S.v * 0.0055, -0.1, 0.1) - S.roll) * k
+    S.steer += (clamp(turn * 0.16, -0.42, 0.42) - S.steer) * (1 - Math.exp(-12 * dt))
+    S.spin += (S.v * dt) / WHEEL_R
+    S.bounce = Math.sin(G.time * 22) * 0.012 * clamp(S.v / ROAD_MAX, 0, 1)
+    sync()
+  }
+
+  // ---- parking: save the spot and put a Drive ring there ----
+  function setRing() {
+    if (ring) { ring.remove(); ring = null }
+    ring = G.interact.add({
+      id: 'car-drive', x: S.x, z: S.z, r: 3.6, label: 'Drive the car', hint: 'Steer with WASD, Q to get out',
+      enabled: () => G.has('car') && !driving, onUse: () => G.setMode('car'),
+    })
+  }
+  function park() {
+    G.save.vehicle('car', { x: S.x, z: S.z, h: S.h })
+    setRing()
+  }
+
+  const gar = G.world.parts && G.world.parts.garage
+  const front = gar ? gar.front : { x: L.GARAGE.x + 3, z: L.GARAGE.z - 6.3, h: 2.7 }
+  const saved = G.save.vehicle('car')
+  if (saved && G.isLand(saved.x, saved.z) && okAt(saved.x, saved.z, saved.h || 0)) place(saved.x, saved.z, saved.h || 0)
+  else place(front.x, front.z, front.h)
+  setRing()
+  car.root.visible = true
+
+  // The garage ring: reaching it hands over the car.
+  if (gar) {
+    const side = { x: Math.cos(front.h), z: -Math.sin(front.h) }
+    G.interact.add({
+      id: 'garage', x: front.x - side.x * 6.5, z: front.z - side.z * 6.5, r: 3, label: 'Garage', hint: 'Your car is parked here',
+      enabled: () => !G.has('car'), onEnter: () => { G.unlock('car') }, onUse: () => { G.unlock('car') },
+    })
+  }
+
+  // a parked car that is not being driven may still be rolling or sitting on the rails: let it settle
+  let unsettled = false
+  G.addUpdater(dt => {
+    if (driving || G.player.scene !== 'island') return
+    if (Math.abs(S.v) > 0.05 || Math.abs(railSdf(S.x, S.z)) < 2.69) { step(dt, 0, null); unsettled = true } else if (unsettled) { unsettled = false; park() }
+  })
+
+  const ctrl = {
+    camera: { kind: 'follow', yaw: 0, pitch: 0.58, dist: 19, lookY: 2.2 },
+    enter() {
+      driving = true; exiting = false
+      if (ring) { ring.remove(); ring = null }
+      car.driver.group.visible = true
+      p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
+      G.ui.setHud({ mode: 'car', hint: 'WASD / arrows drive · Shift boost · Q get out', exit: 'Get out', boost: 'Boost', updown: false })
+    },
+    exit() {
+      driving = false
+      car.driver.group.visible = false
+    },
+    update(dt) {
+      const inp = G.input
+      if (inp.exit && !exiting) exiting = true
+      let tv = 0, th = null
+      const ix = inp.move.x, iy = inp.move.y, mag = Math.min(1, Math.hypot(ix, iy))
+      if (!exiting && mag > 0.08) {
+        const cy = ctrl.camera.yaw
+        const dx = -Math.sin(cy) * iy + Math.cos(cy) * ix, dz = -Math.cos(cy) * iy - Math.sin(cy) * ix
+        th = Math.atan2(dx, dz)
+        const err = Math.abs(angDiff(th, S.h))
+        const target = S.road
+        const cap = (OFF_MAX + (ROAD_MAX - OFF_MAX) * target) * (inp.boost ? BOOST_K : 1)
+        tv = cap * mag * (err > 2 ? 0.3 : 0.45 + 0.55 * Math.max(0, Math.cos(err)))
+      }
+      // surface: smooth between road and grass so the speed change is not a jolt
+      const onRoad = roadDist(S.x, S.z) < 0.5 ? 1 : 0
+      S.road += (onRoad - S.road) * (1 - Math.exp(-3 * dt))
+      step(dt, tv, th)
+      p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
+      ctrl.camera.dist += (19 + clamp(Math.abs(S.v), 0, 26) * 0.35 - ctrl.camera.dist) * (1 - Math.exp(-2 * dt))
+      if (exiting && Math.abs(S.v) < 0.8) {
+        S.v = 0
+        const s = Math.sin(S.h), c = Math.cos(S.h)
+        // get out on the left (+x of the car), else the right, else behind
+        const tries = [[c, -s], [-c, s], [-s, -c], [s, c]]
+        let gx = S.x + c * 2.8, gz = S.z - s * 2.8
+        for (let i = 0; i < tries.length; i++) {
+          const x = S.x + tries[i][0] * 2.8, z = S.z + tries[i][1] * 2.8
+          if (G.isLand(x, z)) { gx = x; gz = z; break }
+        }
+        park(); unsettled = true
+        G.setMode('walk', { x: gx, z: gz, h: S.h })
+      }
+    },
+  }
+  G.modes.register('car', ctrl)
+  G.car = { ctrl, state: S, park }
+}

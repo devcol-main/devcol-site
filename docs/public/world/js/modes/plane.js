@@ -1,1 +1,422 @@
-export function install(G) {} // plane, airstrip parking ring, flight, sky isle landings and the Site Stats entrance
+// The plane: parked at the airstrip behind a pilot-licence ring, scripted take-off, arcade free flight with a chase camera,
+// ring gates, three landing spots (airstrip, Sky Isle, Cloud Rest Stop) with scripted approaches, and the sky dressing.
+// State machine: parked (walk mode) -> takeoff -> fly -> landing -> parked. Position of a parked plane is saved.
+import * as THREE from '../../vendor/three.module.min.js'
+import * as L from '../layout.js'
+import { buildPlane, CG } from './plane-model.js'
+import { makePath } from './plane-path.js'
+import { dressAirstrip, paintPad, makeBeacon, buildClouds, buildRingGates } from './plane-dress.js'
+import { dressIsles } from './plane-isles.js'
+
+const CRUISE = 34, BOOST = 52, MIN_SPEED = 25 // m/s
+const MAX_ROLL = 0.85, YAW_K = 1.1, MAX_PITCH = 0.55
+const TO_SPEED = 30, LIFT_SPEED = 23
+const RING_HIT = 7.8
+const ZONE_R = 95
+const HINT = 'A / D or arrows bank · Up arrow or stick up climbs, Down dives · R / F climb or descend · Shift boost'
+const TAU = Math.PI * 2
+
+const angDiff = (a, b) => ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v)
+
+export function install(G) {
+  const K = G.kit, scene = G.scenes.island, p = G.player
+  const A = L.AIRSTRIP
+
+  // ---------------------------------------------------------------- world dressing
+  const isles = dressIsles(G, scene)
+  const stats = L.ENTRANCES.find(e => e.id === 'stats')
+  if (stats) G.world.addEntrance({ id: stats.id, name: stats.name, sub: stats.sub, to: stats.to, x: stats.x, z: stats.z, y: stats.y, kind: stats.kind, build: g => isles.buildObservatory(g), tagY: 9.5, collider: false })
+  isles.finish()
+  const air = dressAirstrip(G, scene)
+
+  // ---------------------------------------------------------------- landing spots
+  const spots = []
+  const gyAir = G.heightAt(A.parking.x, A.parking.z) + 0.14
+  spots.push({ id: 'airstrip', name: 'Airstrip', platform: false, gy: gyAir, park: { x: A.parking.x, z: A.parking.z, h: Math.PI }, zone: { x: A.x, z: A.z, y: G.heightAt(A.x, A.z) + 0.14 }, ringR: 4.2 })
+  L.SKY_ISLES.forEach(s => {
+    const lane = isles.lanes[s.id]
+    spots.push({ id: s.id, name: s.name, platform: true, gy: s.y, park: { x: s.pad.x, z: s.pad.z, h: lane.h }, zone: { x: s.pad.x, z: s.pad.z, y: s.y }, lane, isle: s, ringR: 3.8 })
+    const near = [].concat(L.WAYPOINTS.filter(w => w.y === s.y && w.x !== undefined), L.FUEL_CELLS.filter(f => f.y === s.y)).map(o => Math.hypot(o.x - s.pad.x, o.z - s.pad.z) - 2)
+    paintPad(K, scene, s.pad.x, s.y, s.pad.z, Math.min(s.pad.r * 0.72, ...near, 7), lane.h)
+  })
+  spots.forEach(sp => { sp.beacon = makeBeacon(scene, sp.zone.x, sp.zone.y, sp.zone.z, 75, '#fff0b0') })
+
+  // ---------------------------------------------------------------- the plane
+  const model = buildPlane(K)
+  model.root.visible = true
+  scene.add(model.root)
+  const eul = new THREE.Euler(0, 0, 0, 'YXZ')
+  let state = 'parked'
+  let cur = spots[0] // spot the plane is parked at
+  let px = cur.park.x, pz = cur.park.z, ph = cur.park.h
+  let pitch = 0, roll = 0, speed = 0
+  let collider = null
+  const pt = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 1 }
+
+  const sv = G.save.vehicle('plane')
+  if (sv) {
+    let bd = 40, bs = null
+    spots.forEach(sp => { const d = Math.hypot(sv.x - sp.park.x, sv.z - sp.park.z); if (d < bd) { bd = d; bs = sp } })
+    if (bs) { cur = bs; px = sv.x; pz = sv.z; ph = sv.h }
+  }
+
+  function setPose() {
+    model.root.position.set(p.x, p.y, p.z)
+    eul.set(-pitch, p.h, roll)
+    model.root.quaternion.setFromEuler(eul)
+  }
+  function showParked() {
+    pitch = roll = 0
+    model.root.position.set(px, cur.gy + CG, pz)
+    eul.set(0, ph, 0)
+    model.root.quaternion.setFromEuler(eul)
+    if (!cur.platform && !collider) collider = G.addCollider(px, pz, 1.7)
+  }
+  function dropCollider() {
+    if (!collider) return
+    const i = G.colliders.indexOf(collider)
+    if (i >= 0) G.colliders.splice(i, 1)
+    collider = null
+  }
+  // The walker stands just behind the tail, which is also the centre of the Fly ring.
+  const behind = (sp, x, z, h) => ({ x: x - Math.sin(h) * 5.6, z: z - Math.cos(h) * 5.6 })
+
+  function parkNow() {
+    px = p.x; pz = p.z; ph = p.h
+    G.save.vehicle('plane', { x: px, z: pz, h: ph, y: cur.gy })
+    G.save.flush()
+  }
+
+  // ---------------------------------------------------------------- rings in the sky
+  const gates = buildRingGates(G, scene)
+  const got = new Uint8Array(L.RINGS.length)
+  let gotN = 0
+  let prevX = 0, prevY = 0, prevZ = 0
+
+  function resetRings() { got.fill(0); gotN = 0; for (let i = 0; i < got.length; i++) gates.setDone(i, false) }
+  function checkRings() {
+    for (let i = 0; i < gates.rings.length; i++) {
+      if (got[i]) continue
+      const r = gates.rings[i], c = r.def
+      const d0 = (prevX - c.x) * r.nx + (prevZ - c.z) * r.nz, d1 = (p.x - c.x) * r.nx + (p.z - c.z) * r.nz
+      if (d0 * d1 > 0 || d0 === d1) continue
+      const t = d0 / (d0 - d1)
+      const dx = prevX + (p.x - prevX) * t - c.x, dy = prevY + (p.y - prevY) * t - c.y, dz = prevZ + (p.z - prevZ) * t - c.z
+      if (dx * dx + dy * dy + dz * dz > RING_HIT * RING_HIT) continue
+      got[i] = 1; gotN++
+      gates.setDone(i, true); gates.pulse(i)
+      if (!G.save.flag('ring' + i)) { G.save.flag('ring' + i, 1); G.save.addRing() }
+      G.ui.toast(gotN === got.length ? 'Ring course complete' : 'Ring ' + gotN + ' / ' + got.length)
+    }
+  }
+
+  // ---------------------------------------------------------------- flight HUD (own DOM, own style)
+  const st = document.createElement('style')
+  st.textContent = '#flight{position:absolute;left:calc(14px + var(--safe-l,0px));top:calc(58px + var(--safe-t,0px));z-index:2;display:flex;flex-direction:column;gap:6px;pointer-events:none;font:700 13px var(--font,system-ui)}' +
+    '#flight[hidden]{display:none}#flight>div{display:flex;align-items:center;gap:8px;width:max-content;padding:5px 11px;background:rgba(255,255,255,.92);border-radius:999px;box-shadow:var(--shadow);color:var(--ink,#1d2433)}' +
+    '#flight small{font-weight:600;color:var(--muted,#5a6478)}#flight .arrow{width:22px;height:22px;flex:none;transition:transform .1s linear}' +
+    '#flight .nav.ok{background:#e6f7ec;outline:2px solid #2a9d5c}#flight .nav.ok::after{content:"in range";font-size:11px;color:#2a9d5c}'
+  document.head.appendChild(st)
+  const hudEl = document.createElement('div')
+  hudEl.id = 'flight'; hudEl.hidden = true
+  hudEl.innerHTML = '<div class="nav"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 20 12 15 4 20Z" fill="#d2463f"/></svg><span class="nt"></span></div><div class="alt"></div><div class="rg"></div>'
+  const uiRoot = document.getElementById('ui')
+  uiRoot.appendChild(hudEl)
+  const elArrow = hudEl.querySelector('.arrow'), elNt = hudEl.querySelector('.nt'), elNav = hudEl.querySelector('.nav'), elAlt = hudEl.querySelector('.alt'), elRg = hudEl.querySelector('.rg')
+  let hudT = 0, lastNav = '', lastAlt = '', lastRg = ''
+  function updateHud() {
+    let best = null, bd = 1e9
+    for (let i = 0; i < spots.length; i++) { const z = spots[i].zone, d = Math.hypot(z.x - p.x, z.z - p.z); if (d < bd) { bd = d; best = spots[i] } }
+    const dx = best.zone.x - p.x, dz = best.zone.z - p.z
+    const rel = Math.atan2(dx * -Math.cos(p.h) + dz * Math.sin(p.h), dx * Math.sin(p.h) + dz * Math.cos(p.h))
+    elArrow.style.transform = 'rotate(' + (rel * 57.3).toFixed(0) + 'deg)'
+    const nav = best.name + ' ' + Math.round(bd) + ' m'
+    if (nav !== lastNav) { elNt.textContent = nav; lastNav = nav }
+    elNav.classList.toggle('ok', state === 'fly' && inCone(best))
+    const alt = 'Alt ' + Math.round(p.y) + ' m · ' + Math.round(speed) + ' m/s'
+    if (alt !== lastAlt) { elAlt.textContent = alt; lastAlt = alt }
+    const rg = 'Ring ' + gotN + ' / ' + got.length
+    if (rg !== lastRg) { elRg.textContent = rg; lastRg = rg }
+  }
+
+  // ---------------------------------------------------------------- flight limits
+  const BUMPS = [{ x: A.hangar.x, z: A.hangar.z, r: 14, top: 17 }, { x: L.LAUNCH_PAD.x, z: L.LAUNCH_PAD.z, r: 16, top: 36 }]
+  L.ENTRANCES.forEach(e => { if (e.kind === 'lighthouse') BUMPS.push({ x: e.x, z: e.z, r: 14, top: 36 }); else if (e.kind === 'library') BUMPS.push({ x: e.x, z: e.z, r: 12, top: 22 }) })
+  const terrainFloor = (x, z) => {
+    let f = Math.max(L.FLIGHT.minAlt, Math.max(0, G.heightAt(x, z)) + 8)
+    for (let i = 0; i < BUMPS.length; i++) { const b = BUMPS[i]; if (Math.hypot(x - b.x, z - b.z) < b.r && b.top > f) f = b.top }
+    return f
+  }
+  const coneH = s => s.r * 1.5
+  // radius of the isle's rocky underside at a depth below its top
+  const undersideR = (s, depth) => (depth < 1.6 ? s.r : Math.max(0, s.r * 0.8 * (1 - (depth - 1.6) / coneH(s))))
+
+  function inCone(sp) {
+    const dx = p.x - sp.zone.x, dz = p.z - sp.zone.z, h = Math.hypot(dx, dz), dy = p.y - sp.zone.y
+    return h < ZONE_R && dy > 4 && dy < 12 + h * 0.55
+  }
+
+  // ---------------------------------------------------------------- take-off
+  let tk = null
+  function beginTakeoff() {
+    const sp = cur, cy = sp.gy + CG
+    p.x = px; p.z = pz; p.h = ph; p.y = cy
+    const f = { x: Math.sin(ph), z: Math.cos(ph) }
+    let keys, gEnd
+    if (sp.platform) {
+      keys = [{ x: px, y: cy, z: pz, tx: f.x * 20, ty: 0, tz: f.z * 20 }, { x: px + f.x * 60, y: cy, z: pz + f.z * 60, tx: f.x * 20, ty: 0, tz: f.z * 20 }]
+      gEnd = sp.lane.run + 1.2
+    } else {
+      const ex = A.x, ez = pz - 20 // onto the runway centre line, 20 m ahead
+      keys = [{ x: px, y: cy, z: pz, tx: f.x * 22, ty: 0, tz: f.z * 22 }, { x: ex, y: cy, z: ez, tx: f.x * 22, ty: 0, tz: f.z * 22 }]
+      gEnd = 1e9
+    }
+    tk = { t: 0, d: 0, v: 0, path: makePath(keys), gEnd, air: false, dip: false, vy: 0, y: cy, lastH: ph }
+    speed = 0; pitch = 0; roll = 0
+    resetRings()
+    dropCollider()
+  }
+  function updateTakeoff(dt) {
+    tk.t += dt
+    tk.v = Math.min(TO_SPEED, tk.v + (tk.air ? 6 : 12) * dt)
+    if (tk.dip) tk.v += 6 * dt
+    tk.d += tk.v * dt
+    tk.path.at(tk.d, pt)
+    p.x = pt.x; p.z = pt.z
+    const h = Math.atan2(pt.tx, pt.tz)
+    const dh = angDiff(tk.lastH, h)
+    tk.lastH = h
+    p.h += angDiff(p.h, h)
+    const cy = cur.gy + CG
+    if (!tk.air) {
+      if (cur.platform && tk.d >= tk.gEnd) { tk.air = true; tk.dip = tk.v < LIFT_SPEED + 2; tk.vy = 0 } else if (tk.v >= LIFT_SPEED) { tk.air = true; tk.vy = 0 }
+    }
+    let rollT = 0
+    if (tk.air) {
+      if (tk.dip) {
+        tk.vy = Math.max(-12, tk.vy - 11 * dt)
+        pitch += (clamp(Math.atan2(tk.vy, tk.v), -0.4, 0.3) - pitch) * (1 - Math.exp(-5 * dt))
+        if (tk.v >= LIFT_SPEED + 2) tk.dip = false
+      } else {
+        pitch += (0.22 - pitch) * (1 - Math.exp(-2.6 * dt))
+        tk.vy = tk.v * Math.sin(pitch)
+      }
+      tk.y += tk.vy * dt
+      if (!cur.platform || Math.hypot(p.x - cur.isle.x, p.z - cur.isle.z) < cur.isle.r) tk.y = Math.max(tk.y, cur.gy + CG)
+      rollT = clamp(-dh / Math.max(dt, 1e-3) * 0.9, -0.5, 0.5)
+    }
+    roll += (rollT - roll) * (1 - Math.exp(-6 * dt))
+    p.y = tk.y
+    speed = tk.v
+    model.prop.rotation.z += dt * (12 + tk.v)
+    if (tk.t >= 3 && tk.air && !tk.dip && tk.v >= 26 || tk.t > 4.5) beginFlight()
+    setPose()
+  }
+
+  // ---------------------------------------------------------------- free flight
+  let lastEdge = -99
+  function beginFlight() {
+    state = 'fly'
+    tk = null
+    speed = Math.max(speed, MIN_SPEED)
+    prevX = p.x; prevY = p.y; prevZ = p.z
+  }
+  function updateFly(dt) {
+    const inp = G.input
+    const iy = clamp(inp.move.y + (inp.up ? 1 : 0) - (inp.down ? 1 : 0), -1, 1)
+    roll += (inp.move.x * MAX_ROLL - roll) * (1 - Math.exp(-4.5 * dt))
+    let yawRate = -Math.sin(roll) * YAW_K
+    // world edge: blend in a turn back toward the centre
+    const rr = Math.hypot(p.x, p.z), edge = L.WORLD_RADIUS - 70
+    if (rr > edge) {
+      const k = clamp((rr - edge) / 70, 0, 1)
+      const want = Math.atan2(-p.x, -p.z), d = angDiff(p.h, want)
+      yawRate = yawRate * (1 - k) + clamp(d * 2.2, -1.1, 1.1) * k
+      if (G.time - lastEdge > 20 && rr > edge + 25) { lastEdge = G.time; G.ui.toast('Turning back: that is the edge of the map') }
+    }
+    p.h += yawRate * dt
+    // pitch: input, eased away from the altitude limits
+    let pT = iy * MAX_PITCH
+    const dxl = Math.sin(p.h) * speed * 1.3, dzl = Math.cos(p.h) * speed * 1.3
+    const fl = Math.max(terrainFloor(p.x, p.z), terrainFloor(p.x + dxl * 0.5, p.z + dzl * 0.5), terrainFloor(p.x + dxl, p.z + dzl))
+    if (p.y < fl + 10) pT = Math.max(pT, clamp((fl + 10 - p.y) * 0.06, 0, 0.5))
+    if (p.y > L.FLIGHT.maxAlt - 20) pT = Math.min(pT, (L.FLIGHT.maxAlt - p.y) * 0.04)
+    pitch += (pT - pitch) * (1 - Math.exp(-3 * dt))
+    const vT = (inp.boost ? BOOST : CRUISE) - pitch * 12
+    speed += (Math.max(MIN_SPEED, vT) - speed) * (1 - Math.exp(-1.3 * dt))
+    const cp = Math.cos(pitch)
+    prevX = p.x; prevY = p.y; prevZ = p.z
+    p.x += Math.sin(p.h) * cp * speed * dt
+    p.z += Math.cos(p.h) * cp * speed * dt
+    p.y += Math.sin(pitch) * speed * dt
+    // hard floor and ceiling (recovered smoothly), sky isles
+    const f0 = terrainFloor(p.x, p.z)
+    if (p.y < f0) p.y += (f0 - p.y) * (1 - Math.exp(-10 * dt)) + 0.02
+    if (p.y > L.FLIGHT.maxAlt) p.y = L.FLIGHT.maxAlt
+    for (let i = 0; i < L.SKY_ISLES.length; i++) {
+      const s = L.SKY_ISLES[i], dx = p.x - s.x, dz = p.z - s.z, d = Math.hypot(dx, dz) || 1e-3
+      const top = s.y
+      if (p.y > top - 3 && d < s.r + 6) {
+        // above the isle: float up to clear the observatory and the trees
+        if (p.y < top + 14) p.y += (top + 14 - p.y) * (1 - Math.exp(-4 * dt))
+      }
+      if (p.y < top + 5 && p.y > top - coneH(s) - 6) {
+        const w = undersideR(s, top - p.y) + 3
+        if (d < w) {
+          p.x = s.x + (dx / d) * w; p.z = s.z + (dz / d) * w
+          const away = Math.atan2(dx, dz)
+          p.h += clamp(angDiff(p.h, away), -1, 1) * 1.5 * dt
+        }
+      }
+    }
+    model.prop.rotation.z += dt * (26 + speed)
+    checkRings()
+    setPose()
+  }
+
+  // ---------------------------------------------------------------- landing
+  let ld = null
+  function beginLanding(sp) {
+    const cy = sp.gy + CG
+    const cp = Math.cos(pitch), tx = Math.sin(p.h) * cp, ty = Math.sin(pitch), tz = Math.cos(p.h) * cp
+    const park = sp.park
+    let keys
+    if (sp.platform) {
+      const d = Math.hypot(park.x - p.x, park.z - p.z, cy - p.y)
+      const fx = Math.sin(park.h), fz = Math.cos(park.h)
+      keys = [{ x: p.x, y: p.y, z: p.z, tx: tx * d * 0.9, ty: ty * d * 0.9, tz: tz * d * 0.9 }, { x: park.x, y: cy, z: park.z, tx: fx * clamp(d * 0.5, 16, 40), ty: 0, tz: fz * clamp(d * 0.5, 16, 40) }]
+    } else {
+      const tz0 = A.z + A.len / 2 - 6 // touch down near the south end, roll north, taxi east onto the pad
+      const d = Math.hypot(A.x - p.x, tz0 - p.z, cy - p.y)
+      keys = [
+        { x: p.x, y: p.y, z: p.z, tx: tx * d * 0.9, ty: ty * d * 0.9, tz: tz * d * 0.9 },
+        { x: A.x, y: cy, z: tz0, tx: 0, ty: 0, tz: -clamp(d * 0.5, 18, 40) },
+        { x: park.x, y: cy, z: park.z, tx: 0, ty: 0, tz: -10 },
+      ]
+    }
+    const path = makePath(keys)
+    ld = { sp, path, t: 0, T: clamp(path.length / 17, 3.2, 5.2), lastH: p.h }
+    state = 'landing'
+    G.ui.clearPrompt()
+  }
+  function updateLanding(dt) {
+    ld.t += dt
+    const tau = Math.min(1, ld.t / ld.T)
+    ld.path.at(ld.path.length * (1 - (1 - tau) * (1 - tau)), pt)
+    p.x = pt.x; p.y = pt.y; p.z = pt.z
+    const h = Math.atan2(pt.tx, pt.tz), dh = angDiff(ld.lastH, h)
+    ld.lastH = h
+    p.h += angDiff(p.h, h)
+    pitch = Math.asin(clamp(pt.ty, -1, 1))
+    roll += (clamp(-dh / Math.max(dt, 1e-3) * 0.9, -0.5, 0.5) * (1 - tau) - roll) * (1 - Math.exp(-6 * dt))
+    speed = ld.path.length * 2 * (1 - tau) / ld.T
+    model.prop.rotation.z += dt * (10 + speed)
+    setPose()
+    if (tau >= 1) finishLanding()
+  }
+  function finishLanding() {
+    const sp = ld.sp
+    ld = null
+    cur = sp
+    p.x = sp.park.x; p.z = sp.park.z; p.h = sp.park.h; p.y = sp.gy + CG
+    pitch = roll = 0
+    setPose()
+    parkNow()
+    state = 'parked'
+    if (!sp.platform) collider = G.addCollider(px, pz, 1.7)
+    placeFlyRing()
+    G.ui.toast('Landed at ' + sp.name)
+    const w = behind(sp, px, pz, ph)
+    G.setMode('walk', { x: w.x, z: w.z, h: ph, y: sp.platform ? sp.gy : G.heightAt(w.x, w.z) })
+  }
+
+  // ---------------------------------------------------------------- rings the walker can stand in
+  const missing = () => L.VILLAGE_ENTRANCE_IDS.filter(id => !G.save.visited(id))
+  const entName = id => (L.ENTRANCES.find(e => e.id === id) || { name: id }).name
+  const lic = behind(spots[0], spots[0].park.x, spots[0].park.z, spots[0].park.h)
+  G.interact.add({
+    id: 'plane-licence', x: lic.x, z: lic.z, r: 5.2, ring: '#ffcf4a',
+    enabled: () => !G.has('plane'),
+    label: () => { const m = missing(); return m.length ? 'Pilot licence: visit ' + m.length + ' more village entrance' + (m.length > 1 ? 's' : '') : 'Pilot licence' },
+    hint: () => { const m = missing(); return m.length ? 'Still to visit: ' + m.map(entName).join(', ') : 'Stand here to collect it' },
+    onEnter() { if (!missing().length) G.unlock('plane') },
+    onUse() { if (!missing().length) G.unlock('plane') },
+  })
+  let flyRing = null
+  function placeFlyRing() {
+    if (flyRing) flyRing.remove()
+    const w = behind(cur, px, pz, ph)
+    flyRing = G.interact.add({
+      id: 'plane-fly', x: w.x, z: w.z, y: cur.platform ? cur.gy : undefined, r: cur.ringR, ring: '#ffcf4a',
+      enabled: () => G.has('plane') && state === 'parked',
+      label: 'Fly',
+      hint: () => 'Take off from ' + cur.name,
+      onUse() { G.setMode('plane', { takeoff: true }) },
+    })
+  }
+  spots.forEach(sp => {
+    G.interact.add({
+      id: 'plane-land-' + sp.id, x: sp.zone.x, z: sp.zone.z, r: ZONE_R, ring: false, modes: ['plane'],
+      enabled: () => state === 'fly' && inCone(sp),
+      label: () => 'Land at ' + sp.name,
+      hint: 'Automatic approach',
+      onUse() { beginLanding(sp) },
+    })
+  })
+
+  // ---------------------------------------------------------------- mode controller
+  const ctrl = {
+    camera: { kind: 'chase', dist: 23, height: 6.5, lookAhead: 16 },
+    enter(o) {
+      if (o && o.takeoff) { state = 'takeoff'; beginTakeoff() }
+      hudEl.hidden = false
+      lastNav = lastAlt = lastRg = ''
+      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Boost', updown: true })
+      setPose()
+    },
+    exit() {
+      hudEl.hidden = true
+      if (state !== 'parked') { // pulled out mid-air by something else: the plane goes back to where it was parked
+        state = 'parked'; tk = null; ld = null
+        showParked()
+        placeFlyRing()
+      }
+    },
+    update(dt) {
+      if (state === 'takeoff') updateTakeoff(dt)
+      else if (state === 'fly') updateFly(dt)
+      else if (state === 'landing') updateLanding(dt)
+      hudT -= dt
+      if (hudT <= 0) { hudT = 0.1; updateHud() }
+    },
+  }
+  G.modes.register('plane', ctrl)
+
+  // ---------------------------------------------------------------- per-frame extras
+  const snap2 = v => Math.round(v / 2) * 2
+  G.addUpdater(dt => {
+    const t = G.time
+    gates.update(dt, t)
+    isles.update(t)
+    air.update(t)
+    clouds.update(t)
+    for (let i = 0; i < spots.length; i++) spots[i].beacon.material.opacity = 0.85 + Math.sin(t * 1.6 + i) * 0.15
+    // while flying, the shadow box sits halfway between the plane and the ground so both the plane and its shadow fit
+    if (G.player.mode === 'plane' && G.player.scene === 'island' && G.sun) {
+      const tx = snap2(p.x), tz = snap2(p.z), ty = snap2(Math.max(0, p.y * 0.5))
+      G.sun.target.position.set(tx, ty, tz)
+      G.sun.position.set(tx - 28, ty + 52, tz + 30)
+    }
+  })
+
+  const keep = []
+  L.RINGS.forEach(r => keep.push({ x: r.x, y: r.y, z: r.z, r: 18 }))
+  L.SKY_ISLES.forEach(s => keep.push({ x: s.x, y: s.y, z: s.z, r: s.r + 14 }))
+  keep.push({ x: A.x, y: 22, z: A.z, r: 52 })
+  const clouds = buildClouds(G, scene, keep)
+
+  showParked()
+  placeFlyRing()
+  G.plane = { spots, debug: isles.debug, get state() { return state }, rings: got, begin: () => G.setMode('plane', { takeoff: true }), land: id => beginLanding(spots.find(s => s.id === id)) }
+}
