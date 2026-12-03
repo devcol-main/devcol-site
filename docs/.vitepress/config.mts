@@ -272,6 +272,7 @@ const nav = pruneNav([
     activeMatch: '^/arcade/',
     items: [
       { text: 'All Games', link: '/arcade/' },
+      { text: 'Toy Claw', link: '/arcade/toy-claw' },
       { text: 'Bukang Run', link: '/arcade/bukang-run' },
       { text: 'Jet Rush', link: '/arcade/jet-rush' },
       { text: 'Melon Merge', link: '/arcade/melon-merge' },

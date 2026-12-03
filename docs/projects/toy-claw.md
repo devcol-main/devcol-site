@@ -6,11 +6,9 @@ outline: deep
 
 # Toy Claw
 
-*Unity 6 · URP · WebGL and Android*
+*Unity 6 · URP · WebGL and Android* · [Play in the browser](/arcade/toy-claw)
 
 Toy Claw is a claw machine with real physics. The toys pile up, lean on each other and slide off the claw on the way to the chute, the same way they do in an arcade. Move the claw over a toy as long as you like, press **GRAB**, and the claw goes all the way down, closes, and carries whatever it caught to the chute.
-
-<GameFrame slug="toy-claw" title="Toy Claw, a 3D claw-machine game" hint="The first load is about 14 MB. Click the game once to use the keyboard." />
 
 ## How to play
 
