@@ -188,7 +188,27 @@ function rps(g, c) {
   return { tagY: 8.2, colliders: [[px[0], pz[0], 1.7], [px[1], pz[1], 1.7], [px[2], pz[2], 1.7]], update(t) { rock.rotation.y = t * 0.7; rock.position.y = y + 1.3 + Math.sin(t * 1.5) * 0.08; paper.rotation.y = Math.sin(t * 1.1) * 0.5; for (let i = 0; i < 2; i++) blades[i][0].rotation.z = blades[i][1] * (0.18 + (Math.sin(t * 1.8) * 0.5 + 0.5) * 0.35); sc.rotation.y = Math.sin(t * 0.8) * 0.25 } }
 }
 
+// ---- Toy Claw: a glass claw-machine cabinet with a swinging claw over a pile of toys ----
+function toyClaw(g, c) {
+  plinth(g, 4.2)
+  add(g, K.box(4.4, 1.6, 4.4), c, 0, Y0 + 0.8, 0)
+  add(g, K.box(4.6, 0.5, 4.6), c, 0, Y0 + 6.05, 0)
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) add(g, K.box(0.3, 4.2, 0.3), cream, x, Y0 + 3.7, z)
+  add(g, K.box(4.1, 4.2, 4.1), K.mat('#bfe8ff', { opacity: 0.22 }), 0, Y0 + 3.7, 0).castShadow = false
+  add(g, K.box(1.3, 0.7, 0.3), dark, 1.1, Y0 + 0.75, 2.2)
+  add(g, K.cyl(0.14, 0.14, 0.6, 6), '#e2574c', -1.2, Y0 + 1.75, 1.7)
+  add(g, K.ico(0.26), '#e2574c', -1.2, Y0 + 2.1, 1.7)
+  const toys = ['#ffd166', '#e2574c', '#5aa9e6', '#57c06a', '#9b8cff', '#ffb347']
+  toys.forEach((col, i) => { const a = i * 1.05; add(g, i % 2 ? K.ico(0.55) : K.dod(0.55), col, Math.cos(a) * 1.1, Y0 + 2.05 + (i % 3) * 0.12, Math.sin(a) * 1.1) })
+  const arm = K.grp(g, 0, Y0 + 5.8, 0)
+  add(arm, K.cyl(0.07, 0.07, 1.6, 6), steel, 0, -0.8, 0)
+  add(arm, K.cyl(0.3, 0.3, 0.25, 8), steel, 0, -1.65, 0)
+  for (let i = 0; i < 3; i++) { const a = i * 2.094, f = add(arm, K.box(0.12, 0.8, 0.12), steel, Math.cos(a) * 0.32, -2.1, Math.sin(a) * 0.32); f.rotation.z = Math.cos(a) * 0.35; f.rotation.x = -Math.sin(a) * 0.35 }
+  return { tagY: 8.6, colliders: [[0, 0, 3.1]], update(t) { arm.position.x = Math.sin(t * 0.7) * 1.2; arm.position.z = Math.cos(t * 0.5) * 1.0; arm.position.y = Y0 + 5.8 - (Math.sin(t * 0.9) * 0.5 + 0.5) * 0.9 } }
+}
+
 export const BUILDERS = {
+  'toy-claw': toyClaw,
   'jet-rush': jetRush, 'melon-merge': melonMerge, 'bug-squash': bugSquash, 'stack-up': stackUp, 'press-plane': pressPlane, 'rps-advance': rps,
 }
 

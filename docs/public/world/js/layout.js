@@ -113,6 +113,7 @@ export const ARCADE_GAMES = [
   { id: 'bug-squash', name: 'Bug Squash', sub: 'Whack-a-mole in a terminal', to: '/arcade/bug-squash', lat: -0.35, lon: 0.55, color: '#9b8cff' },
   { id: 'stack-up', name: 'Stack Up', sub: 'One-button tower', to: '/arcade/stack-up', lat: 0.15, lon: -1.1, color: '#ffb347' },
   { id: 'press-plane', name: 'Press Plane', sub: 'Hold to climb', to: '/arcade/press-plane', lat: -0.45, lon: -0.6, color: '#e2574c' },
+  { id: 'toy-claw', name: 'Toy Claw', sub: '3D claw machine', to: '/arcade/toy-claw', lat: -0.1, lon: -2.2, color: '#ff7eb6' },
   { id: 'rps-advance', name: 'Rock Paper Scissors', sub: 'Advance', to: '/arcade/rock-paper-scissors-advance', lat: 0.2, lon: 2.6, color: '#3fb5a0' },
 ]
 export const PLANET_SPAWN = { lat: 0.2, lon: 0.15 }
