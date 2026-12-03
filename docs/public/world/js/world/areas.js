@@ -149,7 +149,7 @@ export function buildLaunchPad(G, scene) {
 }
 
 export function buildGarage(G, scene) {
-  const g0 = L.GARAGE, y = G.heightAt(g0.x, g0.z), ry = 2.7
+  const g0 = L.GARAGE, y = G.heightAt(g0.x, g0.z), ry = g0.h
   const g = K.grp(scene, g0.x, y, g0.z, ry)
   K.add(g, K.box(10, 4, 7), '#e8dcc6', 0, 2, 0)
   K.add(g, K.box(10.8, 0.5, 7.8), '#46587a', 0, 4.2, 0)

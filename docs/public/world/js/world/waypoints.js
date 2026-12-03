@@ -147,7 +147,7 @@ export function install(G) {
     })
     // places
     c.font = '700 13px system-ui, sans-serif'
-    const places = [['Garage', L.GARAGE.x, L.GARAGE.z + 14], ['Airstrip', L.AIRSTRIP.x, L.AIRSTRIP.z + L.AIRSTRIP.len / 2 + 14], ['Launch Pad', L.LAUNCH_PAD.x, L.LAUNCH_PAD.z - 14], ['Harbor', 150, 22], ['Lake', L.LAKE.x, L.LAKE.z + 4]]
+    const places = [['Garage', L.GARAGE.x - 4, L.GARAGE.z + 22], ['Airstrip', L.AIRSTRIP.x, L.AIRSTRIP.z + L.AIRSTRIP.len / 2 + 14], ['Launch Pad', L.LAUNCH_PAD.x, L.LAUNCH_PAD.z - 14], ['Harbor', 150, 22], ['Lake', L.LAKE.x, L.LAKE.z + 4]]
     places.forEach(q => { c.fillStyle = '#3b4a68'; c.fillText(q[0], px(q[1]), pz(q[2])) })
     L.ENTRANCES.forEach(e => {
       const done = G.save.visited(e.id)

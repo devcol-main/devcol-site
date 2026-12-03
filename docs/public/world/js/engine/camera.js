@@ -39,7 +39,8 @@ export function createCamera(G) {
         want.set(focus.x - sx * c.dist * zoom, focus.y + c.height, focus.z - sz * c.dist * zoom)
         look.set(focus.x + sx * c.lookAhead, focus.y + 1, focus.z + sz * c.lookAhead)
       } else {
-        const d = c.dist * zoom, cp = Math.cos(c.pitch), sp = Math.sin(c.pitch)
+        const d = c.dist * zoom * (cam.aspect < 1 ? 1.45 : 1) // portrait phones see too little width otherwise
+        const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch)
         want.set(focus.x + Math.sin(c.yaw) * d * cp, focus.y + c.lookY + sp * d, focus.z + Math.cos(c.yaw) * d * cp)
         look.set(focus.x, focus.y + c.lookY, focus.z)
       }

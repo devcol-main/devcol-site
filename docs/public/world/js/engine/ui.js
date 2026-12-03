@@ -85,7 +85,7 @@ export function createUI(G, root) {
     // { mode, hint, exit: 'Get out' | false, boost: 'Boost' | false, updown: bool }; hint text is the keyboard help.
     setHud(o) {
       if (o.mode !== undefined || o.hint !== undefined) {
-        hud.replaceChildren(h('b', null, MODE_NAMES[o.mode] || o.mode || ''), o.hint ? h('span', null, o.hint) : null)
+        hud.replaceChildren(h('b', null, MODE_NAMES[o.mode] || o.mode || ''), ...(o.hint ? [h('span', null, o.hint)] : []))
       }
       const flag = (name, v) => document.body.classList.toggle(name, !!v)
       flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown)

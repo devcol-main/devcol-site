@@ -65,7 +65,7 @@ export function createTerrain() {
   L.WAYPOINTS.forEach(w => { if (w.x !== undefined) reserve(w.x, w.z, 2.5, true, 3) })
   L.FUEL_CELLS.forEach(f => reserve(f.x, f.z, 3, true, 3))
   reserve(L.GARAGE.x, L.GARAGE.z, 9, false, 11)
-  reserve(L.GARAGE.x + 4, L.GARAGE.z - 8, 5, false, 6) // car parking spot in front of the garage
+  reserve(L.GARAGE.x + Math.sin(L.GARAGE.h) * 7, L.GARAGE.z + Math.cos(L.GARAGE.h) * 7, 6, false, 7) // car parking spot in front of the garage
   reserve(L.LAUNCH_PAD.x, L.LAUNCH_PAD.z, L.LAUNCH_PAD.r + 4, false, L.LAUNCH_PAD.r + 5)
   reserve(L.AIRSTRIP.hangar.x, L.AIRSTRIP.hangar.z, 11, false, 12)
   reserve(L.AIRSTRIP.parking.x, L.AIRSTRIP.parking.z, 8, false, 9)

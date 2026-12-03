@@ -51,7 +51,7 @@ export const ROAD_SPURS = [
   { id: 'station', width: 5, pts: [[0, 62], [0, 90]] },
 ]
 
-export const GARAGE = { x: -47, z: 76, h: 0.6 } // the car is parked just in front (north-east) of it
+export const GARAGE = { x: -53, z: 60, h: 0.45 } // doors face south-east so the follow camera sees the car parked in front
 
 // Rail: one ellipse, trains run clockwise seen from above (east -> south -> west -> north).
 // A point on the track at angle a: (x + rx*cos a, z + rz*sin a). Stations list their angle.
