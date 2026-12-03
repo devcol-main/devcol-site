@@ -11,9 +11,13 @@ The [DevLog](/blog/) is a record of what happened while building each game. A wi
 
 [PSEUDO](/blog/pseudo) is a stylish action RPG I'm building solo in Unreal Engine 5, where a 2d6 dice roll decides how strong your skills land.
 
-- **[Overview](/wiki/pseudo/)**: how the wiki is organized and how to read the numbers.
-- **[Systems](/wiki/pseudo/systems/)**: dice, combos, defense, weapons, damage, elements, progression, camera, enemies and controls.
-- **[World](/wiki/pseudo/world/)**: the world, its symbols, and the tone of the story, without the twists.
+<WikiCards :cards="[
+  { title: 'Overview', link: '/wiki/pseudo/', text: 'How the wiki is organized, the core loop, and how to read the numbers.', img: '/blog/pseudo-dice-hud-02.jpg', alt: 'An All-in roll of 6 and 6' },
+  { title: 'Systems', link: '/wiki/pseudo/systems/', text: 'Dice, combos, defense, weapons, damage, elements, progression, camera, enemies and controls.', img: '/blog/pseudo-glitch-time-01.jpg', alt: 'Slow motion after a perfect dodge' },
+  { title: 'World', link: '/wiki/pseudo/world/', text: 'The world, its symbols, and the tone of the story, without the twists.', img: '/blog/pseudo-scan-03.jpg', alt: 'The scene drawn as columns of zeros and ones' },
+]" />
+
+<WikiChart type="bar" title="What a 2d6 roll gives you" :categories="['Crit fail','Failure','Normal','Success','Crit success']" :series="[{ name: 'Chance', values: [2.8, 25.0, 44.4, 25.0, 2.8] }]" unit="%" caption="The five grades every PSEUDO roll is judged by. The full rules are on the Dice page." />
 
 ## More wikis
 

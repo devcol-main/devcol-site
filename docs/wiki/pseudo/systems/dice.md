@@ -52,6 +52,8 @@ Two things fall out of the curve:
 
 <WikiChart type="bar" title="Chance of each grade" :categories="['Crit fail','Failure','Normal','Success','Crit success']" :series="[{ name: '2d6', values: [2.8, 25.0, 44.4, 25.0, 2.8] }, { name: 'Advantage', values: [0.5, 10.2, 37.0, 44.9, 7.4] }]" unit="%" caption="Advantage moves about 20 points of probability from Failure and Normal into Success, and makes a critical success more than twice as likely." />
 
+<DiceRoller />
+
 Results are keyed by **grade**, not by sum. The DataTable has one row per (type, grade) pair, so a sum of 9 and a sum of 11 give the same Success effect. That keeps the table small (15 rows plus doubles) and keeps each grade's identity clear.
 
 ### Doubles

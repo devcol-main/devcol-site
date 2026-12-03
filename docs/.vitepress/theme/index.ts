@@ -18,6 +18,10 @@ import SiteStats from './SiteStats.vue'
 import PostByline from './PostByline.vue'
 import LogoMark from './LogoMark.vue'
 import WikiChart from './WikiChart.vue'
+import WikiCards from './wiki/WikiCards.vue'
+import WikiLoop from './wiki/WikiLoop.vue'
+import DiceRoller from './wiki/DiceRoller.vue'
+import ButterflyGrades from './wiki/ButterflyGrades.vue'
 
 // Projects page: cards fade up once as they scroll in, then drop the class so hover feels instant.
 const REVEAL = '.projects-page .project-card, .projects-page .pg-head, .projects-hero, .blog-filters'
@@ -210,6 +214,10 @@ export default {
     app.component('BlogIndex', BlogIndex)
     app.component('SiteStats', SiteStats)
     app.component('WikiChart', WikiChart)
+    app.component('WikiCards', WikiCards)
+    app.component('WikiLoop', WikiLoop)
+    app.component('DiceRoller', DiceRoller)
+    app.component('ButterflyGrades', ButterflyGrades)
   },
   setup() {
     const route = useRoute()

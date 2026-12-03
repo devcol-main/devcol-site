@@ -60,6 +60,8 @@ Every [2d6 roll](/wiki/pseudo/systems/dice) ends with butterflies, and each grad
 | **Critical success (12)** | Amber | A swarm | Brightest |
 | Doubles (any) | That grade's color | Twice as many | |
 
+<ButterflyGrades />
+
 A critical failure isn't a red explosion. It's one ember butterfly, flying slowly. The failure is felt through the emptiness of the screen, not through a punishment effect. One open question is whether a critical success should end with a single burst through every color; that's undecided.
 
 ## Streaks: perfect combo inputs
