@@ -48,6 +48,11 @@ Rampage is the Stage 1 boss: a heavy brute built from Paragon's Rampage model. T
 | First numbers | Max health 1500, defense 20, attack power 12 |
 | Size | Scale 1 in data; the level instance is at scale 2 for a visual check |
 
+<figure>
+  <img src="/blog/pseudo-training-map-02.jpg" alt="Inside the boss arena: Rampage close to the camera with motion blur, its health bar at the top of the screen." loading="lazy">
+  <figcaption>Rampage in its arena on the test map, with the boss bar at the top.</figcaption>
+</figure>
+
 ### Phases
 
 | Phase | Starts at | Change | Transition |

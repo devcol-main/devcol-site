@@ -109,7 +109,7 @@ Run `npm run schedule` to see the queue. Today is in Asia/Seoul time. Give each 
 ## 4. Wire them in
 For every new post:
 - `docs/blog/index.md`: add `- YYYY-MM-DD: [Title](./slug)` under the right `## PSEUDO` or `## Tumble Teams` heading, newest first (date = the post's `date`, i.e. its `publishAt` day).
-- `docs/blog/pseudo.md` "Reading order" (debugging notes, chronological; issue posts go under a "Build logs" sub-list there, create it on first use) or `docs/blog/tumble-teams.md` reading order.
+- `docs/blog/pseudo.md` "Reading order" (debugging notes, chronological; issue posts go under the "Build logs" group there) or `docs/blog/tumble-teams.md` reading order. Each group there is a folded `::: details <Group name>` block closed by `:::`; add the link inside the right block and keep a new group in the same form.
 - The DevLog sidebar is generated from `docs/blog/index.md` and each post's `category` / `sidebar` front matter. Do not edit `docs/.vitepress/config.mts` for new posts.
 Then append one line per handled source to the "Handled after the cut-off" list in `automation/autopost/ledger.md`, skipped sources included, with the reason.
 

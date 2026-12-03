@@ -34,13 +34,16 @@ I read Epic's Lyra sample for reference and don't build on top of it. I rebuild 
 
 ## Reading order
 
-**DevLogs**
+Each group is folded; open the one you want.
+
+::: details DevLogs
 
 - [DevLog #1: Building a Server-Authoritative Chat Plugin in UE5](./2026-08-11-tumble-teams-devlog-01-chatcore)
 - [DevLog #2: Data-Driven Input and Preparing for GAS in UE5](./2026-10-03-tumble-teams-devlog-02-input-and-pawn-init)
 - [DevLog #3: Five Minigames on One Match Flow](./2026-10-24-tumble-teams-devlog-03-minigame-playlist)
+:::
 
-**Debugging notes and write-ups** (in order of when they happened)
+::: details Debugging notes and write-ups (in order of when they happened)
 
 - [Why Enter Wouldn't Open My UE5 Chat Box (and Why It Crashed with Two Players)](./2026-09-10-tumble-teams-chat-focus-bugs)
 - [Why Only the Listen-Server Host Couldn't Move: BeginPlay Runs Before Possess in UE5](./2026-09-18-tumble-teams-listen-server-host-cant-move)
@@ -50,6 +53,7 @@ I read Epic's Lyra sample for reference and don't build on top of it. I rebuild 
 - [Moving Health into GAS Attributes in UE5, and Head-Up Bars for Every Player](./2026-10-02-tumble-teams-gas-health-and-head-ui)
 - [Server-Side Damage and Hit Detection for Melee Abilities in UE5 GAS](./2026-10-03-tumble-teams-damage-and-hit-detection)
 - [Why Mixamo Animations Broke on My Character, and the Retargeting Pipeline That Fixed It](./2026-10-03-tumble-teams-mixamo-retargeting)
+:::
 
 ## Where it stands
 

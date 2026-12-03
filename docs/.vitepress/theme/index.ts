@@ -17,6 +17,7 @@ import BlogIndex from './BlogIndex.vue'
 import SiteStats from './SiteStats.vue'
 import PostByline from './PostByline.vue'
 import LogoMark from './LogoMark.vue'
+import WikiChart from './WikiChart.vue'
 
 // Projects page: cards fade up once as they scroll in, then drop the class so hover feels instant.
 const REVEAL = '.projects-page .project-card, .projects-page .pg-head, .projects-hero, .blog-filters'
@@ -208,6 +209,7 @@ export default {
     app.component('GameFrame', GameFrame)
     app.component('BlogIndex', BlogIndex)
     app.component('SiteStats', SiteStats)
+    app.component('WikiChart', WikiChart)
   },
   setup() {
     const route = useRoute()

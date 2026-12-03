@@ -1253,3 +1253,25 @@ html.dark .img-light {
   text-align: center;
   color: var(--vp-c-text-3);
 }
+
+/* Screenshot grid on overview pages: <div class="shot-grid"><figure>…</figure>…</div> */
+.vp-doc .shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+.vp-doc .shot-grid figure { margin: 0; }
+.vp-doc .shot-grid img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+}
+.vp-doc .shot-grid figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}

@@ -73,6 +73,8 @@ The element of a hit comes from the attack if it overrides it, otherwise from th
 
 Armor is `k / (k + Defense)` instead of a flat subtraction. A flat `damage − defense` makes weak hits do nothing against armored enemies. The ratio form always lets some damage through, and it has diminishing returns: the first 20 Defense matters more than the next 20. With `k = 100`, Defense 20 takes off about 17%, and Defense 100 takes off half.
 
+<WikiChart type="line" title="Share of damage that gets through armor" :series="[{ name: 'k = 100', points: [[0, 1.000], [5, 0.952], [10, 0.909], [15, 0.870], [20, 0.833], [25, 0.800], [30, 0.769], [35, 0.741], [40, 0.714], [45, 0.690], [50, 0.667], [55, 0.645], [60, 0.625], [65, 0.606], [70, 0.588], [75, 0.571], [80, 0.556], [85, 0.541], [90, 0.526], [95, 0.513], [100, 0.500]] }, { name: 'k = 20', points: [[0, 1.000], [5, 0.800], [10, 0.667], [15, 0.571], [20, 0.500], [25, 0.444], [30, 0.400], [35, 0.364], [40, 0.333], [45, 0.308], [50, 0.286], [55, 0.267], [60, 0.250], [65, 0.235], [70, 0.222], [75, 0.211], [80, 0.200], [85, 0.190], [90, 0.182], [95, 0.174], [100, 0.167]] }]" x-label="Defense" :decimals="2" :y-max="1" caption="The armor term k / (k + Defense). It never reaches zero, and each extra point of Defense is worth less than the one before." />
+
 ## Worked examples
 
 All with the greatsword, the default player at Strength 10, against a training dummy with Defense 20. "Seen" means I hit the dummy in the running game and the number matched. The dummy logs every term of the formula for each hit; how it works is in [Training Dummies in UE5 Without a New Enemy Class](/blog/2026-11-26-pseudo-training-dummies-combat-test-map).
@@ -87,6 +89,13 @@ All with the greatsword, the default player at Strength 10, against a training d
 | Defense 50 | 10 | ×1.10 | 1.0 | 0.10 | ×1 | ×0.667 | **8.07** | Yes |
 
 The last two rows test the data path, not the balance: I changed Strength with a cheat, changed the armor constant in project settings, and edited the enemy's Defense in the CSV and reimported it. Each change showed up in the next hit without touching code.
+
+<WikiChart type="bar" title="Damage per hit in the worked examples" :categories="['Normal','1 perfect','2 perfects','Crit','STR 30, k=20','Defense 50']" :series="[{ name: 'Damage', values: [10.08, 11.00, 11.92, 15.13, 8.45, 8.07] }]" :decimals="2" />
+
+<figure>
+  <img src="/blog/pseudo-training-map-01.jpg" alt="Top-down editor view of the test map: three walled boss arenas at the top, the open training floor below with the dummies as small dots." loading="lazy">
+  <figcaption>The test map where these numbers were checked: boss arenas along the top, the training floor with the dummies below.</figcaption>
+</figure>
 
 With elements, the same normal hit does 15.13 as Fire against a dummy weak to Fire (−0.5), 5.04 as Ice against 0.5 resistance, 2.52 as Lightning (0.9, clamped to 0.75), and 0 as Dark against an immune dummy.
 

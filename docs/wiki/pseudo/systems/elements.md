@@ -40,6 +40,8 @@ Every character has one resistance per element. Resistance multiplies damage by 
 | 0.75 | The cap: no stacking goes past this |
 | 1 or more | **Immune**: zero damage, zero buildup |
 
+<WikiChart type="bar" title="Damage taken by resistance" :categories="['−0.5','0','0.5','0.75 (cap)','1+']" :series="[{ name: 'Damage taken', values: [150, 100, 50, 25, 0] }]" unit="%" :decimals="0" x-label="Resistance" />
+
 Negative resistance goes down to −1. Immunity can only be broken by lowering the resistance, which is what Dark's Erosion and the Corrode reaction are for. An immune enemy is a puzzle, not a wall.
 
 Enemy resistances come from a CSV table with one column per element, one row per enemy type.

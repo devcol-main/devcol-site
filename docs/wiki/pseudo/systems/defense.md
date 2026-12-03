@@ -38,6 +38,8 @@ Writing it as one chain matters because every defensive feature becomes "insert 
 | Dodge (dash) | 350 ms of invulnerability | Avoids the hit |
 | **Perfect dodge** | The first 120 ms of the dash | A counter attack, a short slow motion, **pip charge**, basic pistol ammo refilled to full, +1 round of the selected special ammo |
 
+<WikiChart type="timeline" title="Defensive windows, measured from the button press or dash start" :rows="[{ label: 'Parry', start: 0, end: 200, series: 0 }, { label: 'Dodge invulnerability', start: 0, end: 350, series: 0 }, { label: 'Perfect dodge', start: 0, end: 120, series: 1 }]" :row-series="['Normal window', 'Perfect window']" :domain="[0, 400]" unit=" ms" caption="The perfect parry isn't on this chart because it's measured the other way: the press has to come within about 80 ms before the hit lands." />
+
 Guard and parry share one button (L1 on a gamepad, E on PC). Pressing it starts the guard and the parry timing check at the same moment, so there's no delay to decide whether you meant to guard or parry. Holding keeps guarding.
 
 Dash and sprint share one button (Shift on PC, circle / B on a gamepad), Souls style. A tap shorter than 0.2 s is a dash, and the dash starts **on release**. Holding past 0.2 s is a sprint with no dash at all. L3 also sprints on a gamepad.
@@ -108,6 +110,8 @@ The second axis is a gauge, closer to Sekiro's posture. Every attack has a poise
 | Perfect parry | 50 on the attacker, plus a stagger |
 | Curse critical success (dice) | 60 |
 
+<WikiChart type="bar" title="Groggy added per source" :categories="['Normal swing','Finisher','Parry','Perfect parry','Curse crit']" :series="[{ name: 'Groggy', values: [10, 25, 20, 50, 60] }]" :decimals="0" caption="Greatsword swings, and what a parry or a Curse critical success adds to the attacker's gauge." />
+
 A full gauge makes the target groggy for 4 seconds: its AI pauses and it takes 50 % more damage. Then the gauge resets. If nothing adds to it for 3 seconds, a partial gauge drains away. That means a groggy break needs steady pressure, and parrying is a way to break a strong enemy, not just a way to survive one. Vitality and Strength will feed the gauge (your own poise and your poise damage) once stats touch it.
 
 The order on the server is fixed: damage, then wake a sleeping target, then groggy, then tier against resistance, then immunity, then the reaction itself.
@@ -148,6 +152,11 @@ The grunt's slam is the first one. Right now there's only about 0.3 s between th
 ## Slow motion without slow controls
 
 A perfect dodge triggers a brief slow motion. PSEUDO handles all time effects through one subsystem with a request stack: several effects can ask for slow motion at once, the slowest wins, and when one ends the next one takes over.
+
+<figure>
+  <img src="/blog/pseudo-glitch-time-01.jpg" alt="The game in Glitch Time: green tinted screen with scanlines, a horizontal band shifted sideways, and an afterimage of the player." loading="lazy">
+  <figcaption>Glitch Time after a perfect dodge: the green tint, scanlines and an afterimage of the player.</figcaption>
+</figure>
 
 In slow motion the world slows down and the player is compensated so they move at normal speed. Two rules come out of that:
 

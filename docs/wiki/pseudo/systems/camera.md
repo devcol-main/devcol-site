@@ -22,6 +22,8 @@ The camera sits on a spring arm with a base `TargetArmLength` of 400 cm. Each st
 | Sprint | 10 | +40 | 10 | 85 | stronger | Pulled back with the widest FOV, which sells speed |
 | Lock-on | 60 | +40 | 40 | 75 | base | Combat values, a little higher, blended in 0.3 s |
 
+<WikiChart type="bar" title="Field of view per camera mode" :categories="['Idle','Combat','Sprint','Lock-on']" :series="[{ name: 'FOV', values: [65, 75, 85, 75] }]" unit="°" :decimals="0" />
+
 A few notes on those numbers:
 
 - **Y = +40 puts the camera over the right shoulder.** I started at -40 (left shoulder) and switched on the first day of tuning. With the camera on the right, the character sits on the left of the screen and the space ahead and to the right, where most of the action is, stays open.

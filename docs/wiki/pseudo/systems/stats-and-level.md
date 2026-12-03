@@ -41,6 +41,10 @@ Each primary feeds its derived values through a curve, one row per mapping, in a
 | DEX → Ranged damage bonus | 0 | +100% | +150% |
 | LUK → Crit damage | 0 | +0.5 | +0.75 |
 
+<WikiChart type="line" title="Max HP from Vitality" :series="[{ name: 'Max HP bonus', points: [[0, 0], [100, 500], [200, 750]] }]" x-label="Vitality" :decimals="0" />
+
+<WikiChart type="line" title="Damage and crit bonuses from Strength and Dexterity" :series="[{ name: 'STR → melee, DEX → ranged', points: [[0, 0], [100, 100], [200, 150]] }, { name: 'DEX → crit chance', points: [[0, 0], [100, 25], [200, 35]] }]" x-label="Stat value" unit="%" :decimals="0" caption="The kink at 100 is the soft cap. The melee and ranged curves are identical, so they share one line." />
+
 Every curve has a **soft cap at 100**: past that, the slope halves. Stats keep paying off, but less, which keeps late levels from multiplying out of control without a hard wall the player can hit.
 
 These bonuses are added on top of base values from a player stats table (base HP, Defense, crit chance 5%, crit damage ×1.5). At the default Strength 10, Dexterity 10 and so on, that comes out to 150 HP, 7.5% crit chance and a +10% melee bonus.

@@ -26,6 +26,11 @@ Single player starts with all three pips, so the first fight opens with a roll a
 
 There's a 0.5 s minimum cooldown between rolls so the key can't be spammed, but pips, not cooldowns, are what limit you.
 
+<figure>
+  <img src="/blog/pseudo-dice-hud-01.jpg" alt="Gameplay view with the dice panel in the lower right showing the die type ATTACK, the next type CURSE, three pip bars and the ALL-IN gauge." loading="lazy">
+  <figcaption>The dice panel in play: the current type (ATTACK), the next one (CURSE), three pips and the All-in gauge.</figcaption>
+</figure>
+
 ## Why 2d6 and not one die
 
 With one d6, every face is 1 in 6. A roll of 1 is as likely as a 4, and the result swings wildly. With two dice the sum clusters around 7:
@@ -42,6 +47,10 @@ Two things fall out of the curve:
 
 - **The middle is reliable.** Seven in ten rolls land Normal or better. A player can plan around a roll without being able to count on one.
 - **Bonuses feel earned.** A +1 to the sum shifts a lot of probability across a grade boundary, because the boundaries sit on the steep part of the curve. A skill-tree node that adds +1 is a visible upgrade, not a rounding error.
+
+<WikiChart type="bar" title="Chance of each sum: 2d6 vs. the Advantage upgrade (3d6, keep the highest two)" :categories="['2','3','4','5','6','7','8','9','10','11','12']" :series="[{ name: '2d6', values: [2.8, 5.6, 8.3, 11.1, 13.9, 16.7, 13.9, 11.1, 8.3, 5.6, 2.8] }, { name: 'Advantage', values: [0.5, 1.4, 3.2, 5.6, 8.8, 12.5, 15.7, 16.7, 15.7, 12.5, 7.4] }]" unit="%" x-label="Sum" caption="Exact odds, worked out from all 36 (2d6) and 216 (3d6) outcomes." />
+
+<WikiChart type="bar" title="Chance of each grade" :categories="['Crit fail','Failure','Normal','Success','Crit success']" :series="[{ name: '2d6', values: [2.8, 25.0, 44.4, 25.0, 2.8] }, { name: 'Advantage', values: [0.5, 10.2, 37.0, 44.9, 7.4] }]" unit="%" caption="Advantage moves about 20 points of probability from Failure and Normal into Success, and makes a critical success more than twice as likely." />
 
 Results are keyed by **grade**, not by sum. The DataTable has one row per (type, grade) pair, so a sum of 9 and a sum of 11 give the same Success effect. That keeps the table small (15 rows plus doubles) and keeps each grade's identity clear.
 
@@ -108,6 +117,11 @@ A Curse roll needs a target: the locked-on enemy, or the soft target if you're n
 ## All-in
 
 All-in spends all three pips on **one** 2d6 roll, and that roll's grade applies to Attack, Curse *and* Guard at once. A Success is a Success three times over. A double gives all three double bonuses.
+
+<figure>
+  <img src="/blog/pseudo-dice-hud-02.jpg" alt="An All-in roll of 6 and 6: a centre banner reads ALL-IN 6 + 6, CRITICAL SUCCESS x DOUBLE, and the panel shows the two dice and the word guaranteed." loading="lazy">
+  <figcaption>An All-in that came up 6 + 6: critical success and a double, applied to Attack, Curse and Guard at once.</figcaption>
+</figure>
 
 It's a real all-in: a Critical failure applies all three penalties. That's what makes it a decision rather than a button you press whenever you have three pips. All-in is a skill-tree unlock, not something you start with.
 

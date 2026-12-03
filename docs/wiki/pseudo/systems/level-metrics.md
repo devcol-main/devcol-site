@@ -69,6 +69,8 @@ Shift does two things: a tap is a dash on release, a hold of 0.2 s or more is a 
 | Jump + air dash at the apex | Run 767, sprint 887 cm |
 | Double jump + air dash | Run 1031, sprint 1273 to 1285 cm |
 
+<WikiChart type="bar" title="Horizontal jump distance on flat ground" :categories="['Single','Double','Jump + air dash','Double + air dash']" :series="[{ name: 'Run', values: [366, 630, 767, 1031] }, { name: 'Sprint', values: [610, 1050, 887, 1279] }]" unit=" cm" :decimals="0" caption="Sprint values measured as a range are shown at the middle of the range (1040 to 1060 and 1273 to 1285)." />
+
 Jump height doesn't depend on how long you hold the button: the jump is a single fixed impulse (Jump Z Velocity 500, normal gravity). Air control is 0.6 and there's no lateral friction in the air, so sprint speed carries through the whole jump. The air control value has its own story in [Air Control 0.05](/blog/2026-10-16-pseudo-air-control).
 
 ### Edges and coyote time

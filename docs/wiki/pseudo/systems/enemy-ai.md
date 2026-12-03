@@ -122,6 +122,16 @@ Per stage, the plan is one required grunt, elite and boss, with optional extras.
 | Stage 3 (both) | Mixed | Squads | Melee front line, ranged back line, reusing earlier enemies |
 | | Boss | Heavy melee | Big swings and phases |
 
+<figure>
+  <img src="/blog/pseudo-training-map-02.jpg" alt="Inside the boss arena: the boss close to the camera with motion blur, its health bar at the top of the screen." loading="lazy">
+  <figcaption>Rampage in the test map: the fight starts inside the engage radius and the boss bar appears at the top.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-swingreach-01.jpg" alt="Swing 2 at Scale 1.5: the boss faces about 60 degrees to the left of the player and the hammer comes down on him" loading="lazy">
+  <figcaption>Swing 2 after the fix: the boss faces about 60 degrees left of the player because this clip brings the hammer down beside the body, and it lands on the player.</figcaption>
+</figure>
+
 The first grunt is Paragon's lane melee minion, which has two sets of attacks in its animation pack. Most Paragon heroes ship with 90 to 250 animations but no Physics Asset, so one has to be created when a hero is brought in as an enemy.
 
 ## Bosses: data phases plus a boss tree
