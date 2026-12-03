@@ -5,9 +5,10 @@
 import * as THREE from '../../vendor/three.module.min.js'
 import { R, heightOf, walkable, along, anyTangent } from './planet-terrain.js'
 import { white, reducedMotion } from '../modes/rocket-fx.js'
+import { clipSegment } from './planet-props.js'
 
 const WALK = 6.2, RUN = 10, BODY = 0.45
-const CAM_H = 6.0, CAM_D = 11.5, LOOK_Y = 2.0, LOOK_AHEAD = 3.4
+const CAM_H = 8.0, CAM_D = 14.5, LOOK_Y = 2.0, LOOK_AHEAD = 4.5
 const SLIDE = [0, 0.6, -0.6, 1.2, -1.2]
 const r4 = v => Math.round(v * 10000) / 10000
 
@@ -165,6 +166,7 @@ export function createPlanetWalk(G, env) {
     env.smoke.emit(at.x + dir.x * 0.9, at.y + dir.y * 0.9, at.z + dir.z * 0.9, dir.x * sp + rk.p.x * up, dir.y * sp + rk.p.y * up, dir.z * sp + rk.p.z * up, 1.5 + Math.random() * 0.9, 0.9 + Math.random() * 0.9)
   }
 
+  const walkHud = () => G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: false, updown: false })
   function beginLanding() {
     reduce = reducedMotion()
     ct = reduce ? 0 : -0.9
@@ -172,7 +174,8 @@ export function createPlanetWalk(G, env) {
     rk.lift = 60
     root.visible = false
     state = 'landing'
-    if (reduce) { rocketIdle(); root.visible = true; state = 'walk' }
+    G.ui.setHud({ mode: 'planet-walk', hint: 'Touching down...', exit: false, boost: false, updown: false })
+    if (reduce) { rocketIdle(); root.visible = true; state = 'walk'; walkHud() }
     else { setLift(60); rk.group.visible = false }
   }
   function beginDepart() {
@@ -184,7 +187,7 @@ export function createPlanetWalk(G, env) {
     departing = false
     root.visible = false
     G.ui.clearPrompt(); shown = null
-    G.ui.setHud({ mode: 'planet-walk', hint: '', exit: false, boost: false, updown: false })
+    G.ui.setHud({ mode: 'planet-walk', hint: 'Heading home...', exit: false, boost: false, updown: false })
   }
 
   function cinematic(dt) {
@@ -204,7 +207,7 @@ export function createPlanetWalk(G, env) {
       } else {
         rk.lift = 0; setLift(0)
         if (!burst) { burst = true; for (let i = 0; i < 14; i++) puff(true); rk.model.flame.visible = false }
-        if (t > D + 0.8) { state = 'walk'; root.visible = true; camK = 3; camBlend = 1.2; amt = 0 }
+        if (t > D + 0.8) { state = 'walk'; root.visible = true; camK = 3; camBlend = 1.2; amt = 0; walkHud() }
       }
     } else if (state === 'depart') {
       const t = ct * k, lt = Math.max(0, t - 0.7)
@@ -216,7 +219,6 @@ export function createPlanetWalk(G, env) {
       if (t > 1.6) white.level(Math.min(1, (t - 1.6) / 0.9))
       if (t >= 2.6 && !departing) { departing = true; flyHome() }
     }
-    env.smoke.update(dt)
   }
   async function flyHome() {
     const ret = (G.rocket && G.rocket.returnSpot) || { x: G.L.LAUNCH_PAD.x + 1.2, z: G.L.LAUNCH_PAD.z + 6.4, h: Math.PI }
@@ -234,26 +236,6 @@ export function createPlanetWalk(G, env) {
     zoom = Math.min(1.8, Math.max(0.6, zoom * (e.deltaY > 0 ? 1.08 : 0.93)))
   }, { passive: true })
 
-  // Pull the camera in when a building (a tall collider) stands between it and the walker's head.
-  function clip(from, to) {
-    const cs = env.cols
-    for (let i = 1; i <= 10; i++) {
-      const t = i / 10
-      const sx = from.x + (to.x - from.x) * t, sy = from.y + (to.y - from.y) * t, sz = from.z + (to.z - from.z) * t
-      for (let j = 0; j < cs.length; j++) {
-        const c = cs[j]
-        if (!c.top) continue
-        const dx = sx - c.x, dy = sy - c.y, dz = sz - c.z, h = dx * c.ux + dy * c.uy + dz * c.uz
-        if (h > c.top || h < -2) continue
-        const lat2 = dx * dx + dy * dy + dz * dz - h * h, m = c.r + 0.9
-        if (lat2 < m * m) {
-          const k = Math.max(0.2, (i - 1) / 10 - 0.04)
-          to.set(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k, from.z + (to.z - from.z) * k)
-          return
-        }
-      }
-    }
-  }
   const head = new V()
 
   function camera(cam, dt) {
@@ -269,7 +251,7 @@ export function createPlanetWalk(G, env) {
     } else {
       want.copy(W).addScaledVector(P, CAM_H * zoom).addScaledVector(F, -CAM_D * zoom)
       head.copy(W).addScaledVector(P, 1.6)
-      clip(head, want)
+      clipSegment(env.cols, head, want)
       lookW.copy(W).addScaledVector(P, LOOK_Y).addScaledVector(F, LOOK_AHEAD)
       upSm.lerp(P, camSnap ? 1 : Math.min(1, dt * 6))
       if (camBlend > 0) { camBlend -= dt; if (camBlend <= 0) camK = 9 }
@@ -291,7 +273,7 @@ export function createPlanetWalk(G, env) {
     frame,
     enter(o) {
       o = o || {}
-      G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: false, updown: false })
+      walkHud()
       G.save.flag('onPlanet', 1)
       shown = null
       saveT = flushT = 0
@@ -315,6 +297,7 @@ export function createPlanetWalk(G, env) {
     },
     update(dt) {
       if (state === 'idle') return
+      env.smoke.update(dt)
       if (state !== 'walk') { cinematic(dt); if (state !== 'walk') { prompts(false); syncRoot(dt); return } }
       const inp = G.input
       const ix = inp.move.x, iy = inp.move.y
@@ -366,5 +349,5 @@ export function createPlanetWalk(G, env) {
   }
   G.modes.register('planet-walk', ctrl)
 
-  return { ctrl, frame, clip, savePos, beginDepart, get state() { return state }, character: ch, rocketIdle }
+  return { ctrl, frame, place, savePos, beginDepart, get state() { return state }, character: ch, rocketIdle }
 }

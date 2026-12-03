@@ -21,7 +21,7 @@ function jetRush(g, c) {
   for (const x of [-2.9, 2.9]) add(g, K.box(0.9, 0.9, 0.12), K.glow('#8ff0d0', 0.6), x, Y0 + 1.6, 3.04).castShadow = false
   const top = Y0 + 6.2
   // jet: nose toward +z, climbing
-  const j = K.grp(g, 0, top + 0.55, 0.2)
+  const j = K.grp(g, 0, top + 0.95, 0.2, 0, 1.4)
   j.rotation.x = -0.16
   add(j, K.cyl(0.46, 0.34, 3.8, 10), cream, 0, 0, 0).rotation.x = Math.PI / 2
   add(j, K.cone(0.46, 1.5, 10), c, 0, 0, 2.65).rotation.x = Math.PI / 2
@@ -33,12 +33,12 @@ function jetRush(g, c) {
   }
   add(j, K.box(0.1, 1.1, 1.0), c, 0, 0.7, -1.6).rotation.x = 0.35
   add(j, K.ico(0.3), K.glow('#ffb347', 1.2), 0, 0, -2.0).castShadow = false
-  for (const x of [-1.2, 1.2]) add(g, K.cyl(0.12, 0.12, 0.7, 6), dark, x, top + 0.1, 0.2)
+  for (const x of [-1.2, 1.2]) add(g, K.cyl(0.12, 0.12, 0.9, 6), dark, x, top + 0.2, 0.2)
   // windsock
   add(g, K.cyl(0.07, 0.09, 3.4, 6), steel, 4.3, Y0 + 1.7, 2.2)
   const sock = add(g, K.cone(0.42, 1.6, 8), '#ff8a3d', 4.3 + 0.8, Y0 + 3.3, 2.2)
   sock.rotation.z = -Math.PI / 2 + 0.25
-  return { tagY: 10.4, colliders: [[0, 0, 4.3]], update(t) { j.position.y = top + 0.55 + Math.sin(t * 1.6) * 0.1; sock.rotation.z = -Math.PI / 2 + 0.25 + Math.sin(t * 2.3) * 0.12 } }
+  return { tagY: 11.2, colliders: [[0, 0, 4.3]], update(t) { j.position.y = top + 0.95 + Math.sin(t * 1.6) * 0.1; sock.rotation.z = -Math.PI / 2 + 0.25 + Math.sin(t * 2.3) * 0.12 } }
 }
 
 // ---- Melon Merge: fruit crate stand with a big melon ----
@@ -138,7 +138,7 @@ function pressPlane(g, c) {
   const pad = add(g, K.box(2.2, 0.2, 2.2), K.mat(c, { em: c, ei: 0.25 }), 0, Y0 + 0.32, 3.3)
   add(g, K.cone(0.6, 0.9, 4), cream, 0, Y0 + 0.5, 3.0).castShadow = false
   add(g, K.box(0.38, 0.1, 0.8), cream, 0, Y0 + 0.44, 3.65).castShadow = false
-  const pl = K.grp(g, 0, Y0 + 8.2, 0, 0, 1.2)
+  const pl = K.grp(g, 0, Y0 + 8.2, 0, 0.8, 1.2)
   const tilt = K.grp(pl, 0, 0, 0)
   tilt.rotation.x = -0.35
   add(tilt, K.cyl(0.5, 0.34, 3.2, 10), c, 0, 0, 0).rotation.x = Math.PI / 2

@@ -97,7 +97,6 @@ export function dressIsles(G, scene) {
   const lanes = {}
   const trees = [], pines = [], rocks = [], flowers = []
   const tickers = []
-  const debug = {}
   const stats = L.ENTRANCES.find(e => e.id === 'stats')
 
   L.SKY_ISLES.forEach((s, si) => {
@@ -195,7 +194,7 @@ export function dressIsles(G, scene) {
       const target = { x: obs.x + Math.sin(front) * 5, z: obs.z + Math.cos(front) * 5 }
       ;[[front + 1.62, 9.6, 'bars'], [front - 1.62, 9.6, 'line'], [front - 1.0, 14, 'cards']].forEach(([a, d, kind]) => {
         const x = obs.x + Math.sin(a) * d, z = obs.z + Math.cos(a) * d
-        if (!free(x, z, 2.2)) { debug[s.id + '-board-rejected'] = (debug[s.id + '-board-rejected'] || 0) + 1; return }
+        if (!free(x, z, 2.2)) return
         placed.push({ x, z, r: 2.2 })
         chartBoard(K, dec, x, z, Math.atan2(target.x - x, target.z - z), kind)
       })
@@ -205,7 +204,7 @@ export function dressIsles(G, scene) {
     if (!obs) {
       const away = lane.h + Math.PI
       const tryAt = (a0, d, rad) => {
-        for (const da of [0, 0.5, -0.5, 1, -1, 1.5, -1.5]) {
+        for (const da of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.6, -1.6, 2, -2]) {
           const a = a0 + da, x = Math.sin(a) * d, z = Math.cos(a) * d
           if (free(x, z, rad)) { placed.push({ x, z, r: rad }); return { x, z } }
         }
@@ -227,7 +226,7 @@ export function dressIsles(G, scene) {
         K.add(g, K.box(2.2, 0.14, 0.7), '#9a6a45', 0, 0.55, 0); K.add(g, K.box(2.2, 0.6, 0.1), '#9a6a45', 0, 0.95, -0.32)
         K.add(g, K.box(0.14, 0.55, 0.6), slateC, -0.95, 0.27, 0); K.add(g, K.box(0.14, 0.55, 0.6), slateC, 0.95, 0.27, 0)
       }
-      const sp = tryAt(away + 2.3, 10.5, 1.8)
+      const sp = tryAt(away + 2.3, 10.9, 1.4)
       if (sp) {
         const g = K.grp(dec, sp.x, 0, sp.z)
         K.add(g, K.cyl(0.1, 0.13, 3.4, 6), '#8a5a3c', 0, 1.7, 0)
@@ -237,7 +236,7 @@ export function dressIsles(G, scene) {
           const b = K.grp(g, 0, y, 0, Math.atan2(dx, dz))
           K.add(b, K.box(0.12, 0.62, 3.0), '#fff6e6', 0, 0, 1.55)
           K.add(b, K.box(0.12, 0.44, 0.44), '#fff6e6', 0, 0, 3.05).rotation.x = Math.PI / 4
-          ;[[-1, -Math.PI / 2, false], [1, Math.PI / 2, true]].forEach(([sd, ry, mir]) => {
+          ;[[-1, -Math.PI / 2, false], [1, Math.PI / 2, false]].forEach(([sd, ry, mir]) => {
             const p = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.56), new THREE.MeshBasicMaterial({ map: signTexture(THREE, name + '  ' + m + ' m', mir), toneMapped: false }))
             p.position.set(sd * 0.07, 0, 1.5); p.rotation.y = ry
             b.add(p)
@@ -279,7 +278,7 @@ export function dressIsles(G, scene) {
   })
 
   return {
-    lanes, debug,
+    lanes,
     buildObservatory: g => buildObservatory(K, g),
     // instanced decoration, built once all isles have been planned
     finish() {

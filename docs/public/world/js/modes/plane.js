@@ -141,10 +141,10 @@ export function install(G) {
   }
 
   // ---------------------------------------------------------------- flight limits
-  const BUMPS = [{ x: A.hangar.x, z: A.hangar.z, r: 14, top: 17 }, { x: L.LAUNCH_PAD.x, z: L.LAUNCH_PAD.z, r: 16, top: 36 }]
+  const BUMPS = [{ x: A.hangar.x, z: A.hangar.z, r: 14, top: 18 }, { x: L.LAUNCH_PAD.x, z: L.LAUNCH_PAD.z, r: 16, top: 36 }, { x: L.TUNNEL_HILL.x, z: L.TUNNEL_HILL.z, r: L.TUNNEL_HILL.r + 5, top: G.heightAt(L.TUNNEL_HILL.x, L.TUNNEL_HILL.z) + L.TUNNEL_HILL.h + 10 }]
   L.ENTRANCES.forEach(e => { if (e.kind === 'lighthouse') BUMPS.push({ x: e.x, z: e.z, r: 14, top: 36 }); else if (e.kind === 'library') BUMPS.push({ x: e.x, z: e.z, r: 12, top: 22 }) })
   const terrainFloor = (x, z) => {
-    let f = Math.max(L.FLIGHT.minAlt, Math.max(0, G.heightAt(x, z)) + 8)
+    let f = Math.max(L.FLIGHT.minAlt, Math.max(0, G.heightAt(x, z)) + 10)
     for (let i = 0; i < BUMPS.length; i++) { const b = BUMPS[i]; if (Math.hypot(x - b.x, z - b.z) < b.r && b.top > f) f = b.top }
     return f
   }
@@ -154,7 +154,7 @@ export function install(G) {
 
   function inCone(sp) {
     const dx = p.x - sp.zone.x, dz = p.z - sp.zone.z, h = Math.hypot(dx, dz), dy = p.y - sp.zone.y
-    return h < ZONE_R && dy > 4 && dy < 12 + h * 0.55
+    return h < ZONE_R && dy > 4 && dy < 20 + h * 0.55
   }
 
   // ---------------------------------------------------------------- take-off
@@ -228,12 +228,12 @@ export function install(G) {
     roll += (inp.move.x * MAX_ROLL - roll) * (1 - Math.exp(-4.5 * dt))
     let yawRate = -Math.sin(roll) * YAW_K
     // world edge: blend in a turn back toward the centre
-    const rr = Math.hypot(p.x, p.z), edge = L.WORLD_RADIUS - 70
+    const rr = Math.hypot(p.x, p.z), edge = L.WORLD_RADIUS - 90
     if (rr > edge) {
-      const k = clamp((rr - edge) / 70, 0, 1)
+      const k = clamp((rr - edge) / 60, 0, 1)
       const want = Math.atan2(-p.x, -p.z), d = angDiff(p.h, want)
       yawRate = yawRate * (1 - k) + clamp(d * 2.2, -1.1, 1.1) * k
-      if (G.time - lastEdge > 20 && rr > edge + 25) { lastEdge = G.time; G.ui.toast('Turning back: that is the edge of the map') }
+      if (G.time - lastEdge > 20 && rr > edge + 20) { lastEdge = G.time; G.ui.toast('Turning back: that is the edge of the map') }
     }
     p.h += yawRate * dt
     // pitch: input, eased away from the altitude limits
@@ -365,10 +365,29 @@ export function install(G) {
     })
   })
 
+  // ---------------------------------------------------------------- chase camera: behind and above, lagging in position and
+  // heading, tilting with the nose so a dive or climb stays in frame
+  const cs = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, init: false }
+  const _look = new THREE.Vector3()
+  function chaseCam(cam, dt) {
+    if (!cs.init) { cs.x = p.x; cs.y = p.y; cs.z = p.z; cs.yaw = p.h; cs.pitch = pitch; cs.init = true }
+    const k = 1 - Math.exp(-8 * dt)
+    cs.x += (p.x - cs.x) * k; cs.y += (p.y - cs.y) * k; cs.z += (p.z - cs.z) * k
+    cs.yaw += angDiff(cs.yaw, p.h) * (1 - Math.exp(-2.8 * dt))
+    cs.pitch += (pitch - cs.pitch) * (1 - Math.exp(-2.5 * dt))
+    const pc = cs.pitch * 0.7, cp = Math.cos(pc), fx = Math.sin(cs.yaw) * cp, fy = Math.sin(pc), fz = Math.cos(cs.yaw) * cp
+    let cx = cs.x - fx * 25, cy = cs.y - fy * 25 + 8, cz = cs.z - fz * 25
+    const g = Math.max(G.heightAt(cx, cz), 0) + 1.5
+    if (cy < g) cy = g
+    cam.position.set(cx, cy, cz)
+    cam.lookAt(_look.set(cs.x + fx * 20, cs.y + fy * 20 + 1, cs.z + fz * 20))
+  }
+
   // ---------------------------------------------------------------- mode controller
   const ctrl = {
-    camera: { kind: 'chase', dist: 23, height: 6.5, lookAhead: 16 },
+    camera: { kind: 'custom', update: chaseCam },
     enter(o) {
+      cs.init = false
       if (o && o.takeoff) { state = 'takeoff'; beginTakeoff() }
       hudEl.hidden = false
       lastNav = lastAlt = lastRg = ''
@@ -401,7 +420,11 @@ export function install(G) {
     isles.update(t)
     air.update(t)
     clouds.update(t)
-    for (let i = 0; i < spots.length; i++) spots[i].beacon.material.opacity = 0.85 + Math.sin(t * 1.6 + i) * 0.15
+    const cp = G.camera.position
+    for (let i = 0; i < spots.length; i++) { // fade the column out when the camera is close so it never blocks the view
+      const z = spots[i].zone
+      spots[i].beacon.material.opacity = clamp((Math.hypot(cp.x - z.x, cp.z - z.z) - 28) / 40, 0, 1) * (0.85 + Math.sin(t * 1.6 + i) * 0.15)
+    }
     // while flying, the shadow box sits halfway between the plane and the ground so both the plane and its shadow fit
     if (G.player.mode === 'plane' && G.player.scene === 'island' && G.sun) {
       const tx = snap2(p.x), tz = snap2(p.z), ty = snap2(Math.max(0, p.y * 0.5))
@@ -418,5 +441,5 @@ export function install(G) {
 
   showParked()
   placeFlyRing()
-  G.plane = { spots, debug: isles.debug, get state() { return state }, rings: got, begin: () => G.setMode('plane', { takeoff: true }), land: id => beginLanding(spots.find(s => s.id === id)) }
+  G.plane = { spots, get state() { return state }, rings: got, begin: () => G.setMode('plane', { takeoff: true }), land: id => beginLanding(spots.find(s => s.id === id)) }
 }

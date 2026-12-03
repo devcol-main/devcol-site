@@ -161,3 +161,24 @@ export function textMaterial(lines, w, h, o) {
   t.anisotropy = 4
   return new THREE.MeshBasicMaterial({ map: t, toneMapped: false })
 }
+
+// Pull `to` toward `from` when a tall collider (cols[i].top > 0: building, house, rocket) stands between them.
+// Colliders are { x, y, z, r, top, ux, uy, uz } with (ux, uy, uz) the unit up at the collider.
+export function clipSegment(cols, from, to) {
+  for (let i = 1; i <= 10; i++) {
+    const t = i / 10
+    const sx = from.x + (to.x - from.x) * t, sy = from.y + (to.y - from.y) * t, sz = from.z + (to.z - from.z) * t
+    for (let j = 0; j < cols.length; j++) {
+      const c = cols[j]
+      if (!c.top) continue
+      const dx = sx - c.x, dy = sy - c.y, dz = sz - c.z, h = dx * c.ux + dy * c.uy + dz * c.uz
+      if (h > c.top || h < -2) continue
+      const lat2 = dx * dx + dy * dy + dz * dz - h * h, m = c.r + 0.9
+      if (lat2 < m * m) {
+        const k = Math.max(0.2, (i - 1) / 10 - 0.04)
+        to.set(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k, from.z + (to.z - from.z) * k)
+        return
+      }
+    }
+  }
+}

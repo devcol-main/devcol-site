@@ -5,7 +5,7 @@ import { trackLayout, PLAT } from './train-layout.js'
 
 const CRUISE = 22, ACC = 5.5, DEC = 5 // m/s, m/s^2
 const DWELL = 6, DWELL_RIDER = 9, DWELL_HURRY = 2.5
-const HURRY_K = 1.6, BOOST_K = 1.3, WAIT_MAX = 30 // when someone waits longer than this, the train runs faster
+const HURRY_K = 1.5, BOOST_K = 1.3, WAIT_MAX = 30 // when someone waits longer than this, the train runs faster
 const SCALE = 1.1, RAIL_HALF = 0.9
 const CAR_OFF = [6.6, 2.2, -2.2, -6.6] // car centres relative to the train's middle point
 const ACCENTS = { village: '#e2574c', airfield: '#3fb5a0', launch: '#9b8cff', harbor: '#5aa9e6' }
@@ -242,11 +242,18 @@ export function install(G) {
   }
   function advance(st, dt, hurry, boosting, rider) {
     if (st.mode === 1) {
+      if (hurry && st.next !== waitAt && st.t > DWELL_HURRY) st.t = DWELL_HURRY
       st.t -= dt
       if (st.t <= 0) { st.mode = 0; st.next = (st.next + 1) % 4; st.v = 0.5 }
       return
     }
     const k = hurry ? HURRY_K : 1
+    if (hurry && st.next !== waitAt) { // nobody is waiting there: run through
+      st.v = Math.min(CRUISE * k, st.v + ACC * k * dt)
+      st.s = T.wrap(st.s + st.v * dt)
+      if (T.delta(stopS[st.next], st.s) <= 0) st.next = (st.next + 1) % 4
+      return
+    }
     const dd = T.delta(stopS[st.next], st.s)
     let tgt = Math.min(CRUISE * k * (boosting ? BOOST_K : 1), Math.sqrt(2 * DEC * k * 0.8 * Math.max(dd - 0.1, 0)))
     if (tgt < 1 && dd > 0.4) tgt = 1
@@ -278,6 +285,7 @@ export function install(G) {
   let pill = null
   try {
     pill = document.createElement('div')
+    pill.id = 'train-eta'
     pill.setAttribute('role', 'status')
     pill.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:96px;padding:6px 14px;background:rgba(255,255,255,.94);color:#1d2433;border-radius:999px;box-shadow:0 3px 12px rgba(29,36,51,.2);font:700 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;pointer-events:none;white-space:nowrap;z-index:2'
     pill.hidden = true
@@ -327,18 +335,30 @@ export function install(G) {
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3()
   let snapCam = true
   const H = T.hill
+  // while the train is inside the hill the camera waits at the exit mouth, so the train is seen coming out
+  const mArc = T.mouths.map(m => T.arcOfPoint(m.x, m.z))
+  const mIn = T.mouths.length === 2 ? (T.delta(mArc[1], mArc[0]) > 0 ? 0 : 1) : -1
   const camera = {
     kind: 'custom',
     update(cam, dt) {
       T.at(S.s, tmp)
-      const gy = G.heightAt(tmp.x, tmp.z), ox = Math.cos(tmp.h), oz = -Math.sin(tmp.h)
-      const wx = tmp.x - tmp.tx * 4 - ox * 10.5, wz = tmp.z - tmp.tz * 4 - oz * 10.5, wy = gy + 4.6
-      const lx = tmp.x + tmp.tx * 2, lz = tmp.z + tmp.tz * 2, ly = gy + 1.9
+      const gy = G.heightAt(tmp.x, tmp.z)
+      let wx, wy, wz, lx, ly, lz
+      const xm = mIn < 0 ? null : T.mouths[1 - mIn]
+      const ph = mIn < 0 ? -99 : T.delta(S.s, mArc[mIn]), pe = mIn < 0 ? 99 : T.delta(S.s, mArc[1 - mIn])
+      if (xm && ph > -5 && pe < 9) {
+        wx = xm.x + xm.ux * 15 - xm.uz * 7; wz = xm.z + xm.uz * 15 + xm.ux * 7; wy = G.heightAt(xm.x, xm.z) + 3.4
+        lx = xm.x + xm.ux * 1; lz = xm.z + xm.uz * 1; ly = G.heightAt(xm.x, xm.z) + 2.2
+      } else {
+        const ox = Math.cos(tmp.h), oz = -Math.sin(tmp.h)
+        wx = tmp.x - tmp.tx * 4 - ox * 10.5; wz = tmp.z - tmp.tz * 4 - oz * 10.5; wy = gy + 4.6
+        lx = tmp.x + tmp.tx * 2; lz = tmp.z + tmp.tz * 2; ly = gy + 1.9
+      }
       const k = snapCam ? 1 : 1 - Math.exp(-4.5 * dt)
       snapCam = false
       camPos.x += (wx - camPos.x) * k; camPos.y += (wy - camPos.y) * k; camPos.z += (wz - camPos.z) * k
       camLook.x += (lx - camLook.x) * k; camLook.y += (ly - camLook.y) * k; camLook.z += (lz - camLook.z) * k
-      let dx = camPos.x - H.x, dz = camPos.z - H.z
+      const dx = camPos.x - H.x, dz = camPos.z - H.z
       const r = Math.hypot(dx, dz), lim = H.r + 2.5
       if (r < lim) { const f = lim / (r || 1); camPos.x = H.x + (r ? dx : 1) * f; camPos.z = H.z + (r ? dz : 0) * f }
       cam.position.copy(camPos)

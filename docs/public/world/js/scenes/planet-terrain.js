@@ -88,7 +88,7 @@ export function worldPos(p, lift, out) {
 }
 
 // ---- mesh ----
-const GRASS = new THREE.Color('#7fd45a'), HILL = new THREE.Color('#58bd52'), SAND = new THREE.Color('#f2d58a'), DEEP = new THREE.Color('#2a78b8'), SHALLOW = new THREE.Color('#d9d79a')
+const GRASS = new THREE.Color('#7fd45a'), HILL = new THREE.Color('#58bd52'), SAND = new THREE.Color('#f2d58a'), DEEP = new THREE.Color('#2f86c4'), SHALLOW = new THREE.Color('#e4dea0')
 const tmpC = new THREE.Color()
 
 export function buildTerrain(detail) {
@@ -107,7 +107,7 @@ export function buildTerrain(detail) {
   for (let i = 0; i < n; i += 3) {
     const h = (rr[i] + rr[i + 1] + rr[i + 2]) / 3
     const k = Math.sin(i * 12.9898 + 78.233) * 43758.5453, j = (k - Math.floor(k)) - 0.5
-    if (h < 0.22) {
+    if (h < 0.12) {
       if (h < WADE) tmpC.copy(SHALLOW).lerp(DEEP, Math.min(1, (WADE - h) / 0.9))
       else tmpC.copy(SAND)
     } else if (h > 1.15) tmpC.copy(HILL)

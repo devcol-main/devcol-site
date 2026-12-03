@@ -14,15 +14,16 @@ export function install(G) {
   const total = L.FUEL_CELLS.length
 
   // ---------------------------------------------------------------- fuel cells
-  const beamMat = K.mat(CELL_COLOR, { em: CELL_COLOR, ei: 0.6, opacity: 0.16 })
+  const beamMat = K.mat(CELL_COLOR, { em: CELL_COLOR, ei: 0.6, opacity: 0.2 })
   const cells = L.FUEL_CELLS.map(f => {
     const gy = f.y !== undefined ? f.y : G.heightAt(f.x, f.z)
     const root = K.grp(scene, f.x, gy, f.z)
     const can = buildCanister()
-    can.position.y = 1.5
+    can.position.y = 1.7
+    can.scale.setScalar(1.35)
     root.add(can)
     K.add(root, K.cyl(0.55, 0.8, 0.22, 10), '#46587a', 0, 0.11, 0)
-    const beam = K.add(root, K.cyl(0.42, 0.42, 7, 8), beamMat, 0, 3.7, 0)
+    const beam = K.add(root, K.cyl(0.55, 0.55, 8, 8), beamMat, 0, 4.2, 0)
     beam.castShadow = false; beam.receiveShadow = false
     const c = { id: f.id, root, can, gy, pop: -1, gone: G.save.fuel(f.id), ring: null }
     c.ring = G.interact.add({ id: 'fuel-' + f.id, x: f.x, z: f.z, y: f.y, r: 2.5, ring: CELL_COLOR, enabled: () => !c.gone && c.pop < 0, onEnter: () => collect(c) })
@@ -86,11 +87,11 @@ export function install(G) {
         c.pop += dt
         const k = 1 - c.pop / 0.4
         if (k <= 0) { c.gone = true; c.pop = -1; c.root.visible = false; continue }
-        c.can.scale.setScalar(k); c.can.position.y = 1.5 + (1 - k) * 2.4; c.can.rotation.y += dt * 14
+        c.can.scale.setScalar(1.35 * k); c.can.position.y = 1.7 + (1 - k) * 2.4; c.can.rotation.y += dt * 14
         continue
       }
       c.can.rotation.y = t * 1.6 + i
-      c.can.position.y = 1.5 + Math.sin(t * 2 + i * 2) * 0.16
+      c.can.position.y = 1.7 + Math.sin(t * 2 + i * 2) * 0.16
     }
   })
 
@@ -127,7 +128,7 @@ export function install(G) {
       reduce = reducedMotion(); ts = reduce ? 0.5 : 1
       tag.set({ scene: 'none' })
       G.ui.clearPrompt()
-      G.ui.setHud({ mode: 'rocket', hint: '', exit: false, boost: false, updown: false })
+      G.ui.setHud({ mode: 'rocket', hint: 'Liftoff!', exit: false, boost: false, updown: false })
     },
     exit() { running = false; reset() },
     update(dt) {
@@ -177,5 +178,5 @@ export function install(G) {
     G.setMode('rocket', {})
   }
 
-  G.rocket = { launch, returnSpot: ret, reset }
+  G.rocket = { launch, returnSpot: ret, reset, time: () => t }
 }

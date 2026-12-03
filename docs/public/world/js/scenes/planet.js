@@ -4,7 +4,7 @@
 // through planet-terrain.js, so nothing uses latitude/longitude after the first conversion to a direction.
 import * as THREE from '../../vendor/three.module.min.js'
 import * as T from './planet-terrain.js'
-import { orientedInstances, surfaceGroup, sphereRing, buildClouds, buildStars } from './planet-props.js'
+import { orientedInstances, surfaceGroup, sphereRing, buildClouds, buildStars, clipSegment } from './planet-props.js'
 import { BUILDERS, buildSignpost, buildPortal } from './planet-buildings.js'
 import { createPlanetWalk } from './planet-walk.js'
 import { buildRocket } from '../modes/rocket-model.js'
@@ -19,6 +19,9 @@ export function install(G) {
   const islandSun = G.sun
   const rnd = K.rng(2024)
   const rot = (v, axis, a) => v.clone().applyAxisAngle(axis, a)
+  const BS = 0.8 // buildings are authored ~7 m wide; this brings them to a good size on a 26 m planet
+  const RING_D = 5.4 // ring centre distance in front of a building
+  const wp0 = p => T.worldPos(p, 0)
 
   // ---------------------------------------------------------------- where things go
   T.clearSites()
@@ -38,26 +41,49 @@ export function install(G) {
   const C = new V()
   games.forEach(g => C.add(g.p))
   C.normalize()
+  // Arrival heading: face the arcade, but never put the follow camera inside a building.
   const F0 = T.tangentToward(S0, C)
-  const F0base = F0.clone()
-  const rocketP = T.along(S0, F0.clone().negate(), 6.4)
-  const signP = T.along(S0, rot(F0, S0, 1.0), 5.6)
-
+  {
+    const base = F0.clone(), w = wp0(S0), head = w.clone().addScaledVector(S0, 1.6)
+    const probe = games.map(g => { const c = wp0(g.p); return { x: c.x, y: c.y, z: c.z, r: 4.2, top: 8, ux: g.p.x, uy: g.p.y, uz: g.p.z } })
+    let best = base, bs = -1e9
+    for (let k = -12; k <= 12; k++) {
+      const a = (k * Math.PI) / 12, f = rot(base, S0, a)
+      const want = w.clone().addScaledVector(S0, 8).addScaledVector(f, -14.5), full = want.distanceTo(head)
+      clipSegment(probe, head, want)
+      const score = (want.distanceTo(head) / full) * 6 - Math.abs(a) * 1.5
+      if (score > bs) { bs = score; best = f }
+    }
+    F0.copy(best)
+  }
+  // rocket and signpost: beside the arrival point, clear of every building
+  const clearOf = (p, d) => games.every(g => g.p.distanceTo(p) * R > d) && EP.distanceTo(p) * R > d - 3
+  function pickSide(angles, dist, minClear) {
+    let fallback = null
+    for (const a of angles) for (const dd of [dist, dist + 2, dist + 4, dist - 1.5]) {
+      const p = T.along(S0, rot(F0, S0, a), dd)
+      if (!fallback) fallback = p
+      if (clearOf(p, minClear) && T.rawHeight(p.x, p.y, p.z) > 0.3) return p
+    }
+    return fallback
+  }
+  const rocketP = pickSide([1.0, 1.35, 0.7, 1.8, 2.3], 10, 11) // left of the arrival heading
+  const signP = pickSide([-1.1, -1.5, -0.7, -2.0], 6.4, 8.5) // right
   const avoid = [] // { p, r } circles (metres) that scenery keeps out of
   const keep = (p, r) => avoid.push({ p, r })
   T.addSite(S0, 3.6, 4); keep(S0, 4.6)
-  T.addSite(rocketP, 4.6, 4); keep(rocketP, 6.4)
+  T.addSite(rocketP, 4.4, 4); keep(rocketP, 6.2)
   T.addSite(signP, 2.0, 3); keep(signP, 3.2)
   games.forEach(g => {
     g.front = T.tangentToward(g.p, S0)
-    g.ringP = T.along(g.p, g.front, 6.6)
-    T.addSite(g.p, 5.4, 4); T.addSite(g.ringP, 3.4, 3.5)
-    keep(g.p, 7.4); keep(g.ringP, 4.4)
+    g.ringP = T.along(g.p, g.front, RING_D)
+    T.addSite(g.p, 4.6, 4); T.addSite(g.ringP, 3.4, 3.5)
+    keep(g.p, 6.4); keep(g.ringP, 4.4)
   })
   const portalFront = T.tangentToward(EP, S0)
-  const portalRingP = T.along(EP, portalFront, 4.4)
-  T.addSite(EP, 4.6, 4); T.addSite(portalRingP, 3.4, 3.5)
-  keep(EP, 6.0); keep(portalRingP, 4.4)
+  const portalRingP = T.along(EP, portalFront, 4.0)
+  T.addSite(EP, 4.0, 4); T.addSite(portalRingP, 3.4, 3.5)
+  keep(EP, 5.4); keep(portalRingP, 4.4)
 
   // ---------------------------------------------------------------- ground and sea
   scene.add(T.buildTerrain(touchy ? 18 : 22))
@@ -103,22 +129,22 @@ export function install(G) {
     else location.href = to
   }
   games.forEach(g => {
-    const grp = surfaceGroup(scene, g.p, T.headingTo(g.p, g.front))
+    const grp = surfaceGroup(scene, g.p, T.headingTo(g.p, g.front), BS)
     const res = BUILDERS[g.def.id](grp, g.def.color)
     grp.updateMatrixWorld(true)
-    res.colliders.forEach(c => addCol(grp.localToWorld(new V(c[0], 0, c[1])), c[2], res.tagY - 1.5))
+    res.colliders.forEach(c => addCol(grp.localToWorld(new V(c[0], 0, c[1])), c[2] * BS, (res.tagY - 1.5) * BS))
     if (res.update) anim.push(res.update)
     tag('pl-' + g.def.id, grp.localToWorld(new V(0, res.tagY, 0)), g.def.name, g.def.sub)
-    addSpot('game-' + g.def.id, g.ringP, 2.6, g.def.color, 'Play ' + g.def.name, g.def.sub, () => go(g.def.to))
+    addSpot('game-' + g.def.id, g.ringP, 2.5, g.def.color, 'Play ' + g.def.name, g.def.sub, () => go(g.def.to))
   })
 
   // ---------------------------------------------------------------- return portal
   {
-    const grp = surfaceGroup(scene, EP, T.headingTo(EP, portalFront))
+    const grp = surfaceGroup(scene, EP, T.headingTo(EP, portalFront), 0.85)
     const res = buildPortal()
     grp.add(res.group)
     grp.updateMatrixWorld(true)
-    res.colliders.forEach(c => addCol(grp.localToWorld(new V(c[0], 0, c[1])), c[2], 6))
+    res.colliders.forEach(c => addCol(grp.localToWorld(new V(c[0], 0, c[1])), c[2] * 0.85, 5))
     anim.push(res.update)
     tag('pl-exit', grp.localToWorld(new V(0, res.tagY, 0)), 'Back to the island', 'Return portal')
     const ent = L.ENTRANCES.find(e => e.id === 'arcade') || { x: 50, z: 43 }
@@ -133,7 +159,7 @@ export function install(G) {
 
   // ---------------------------------------------------------------- signpost near the spawn
   {
-    const grp = surfaceGroup(scene, signP, 0)
+    const grp = surfaceGroup(scene, signP, 0, 0.8)
     const entries = games.map(g => ({ name: g.def.name, sub: g.def.sub, color: g.def.color, angle: T.headingTo(signP, T.tangentToward(signP, g.p)) }))
     grp.add(buildSignpost(entries))
     addCol(wp(signP, 0), 0.4)
@@ -239,20 +265,6 @@ export function install(G) {
     }
   }
 
-  // Arrival heading: face the arcade, but never put the follow camera inside a building.
-  {
-    const w = wp(S0, 0), head = w.clone().addScaledVector(S0, 1.6)
-    let best = F0base, bs = -1e9
-    for (let k = -12; k <= 12; k++) {
-      const a = (k * Math.PI) / 12, f = rot(F0base, S0, a)
-      const want = w.clone().addScaledVector(S0, 6).addScaledVector(f, -11.5), full = want.distanceTo(head)
-      walk.clip(head, want)
-      const score = (want.distanceTo(head) / full) * 6 - Math.abs(a) * 1.5
-      if (score > bs) { bs = score; best = f }
-    }
-    F0.copy(best)
-  }
-
   // ---------------------------------------------------------------- sky, stars, moon, clouds
   const skyGeo = new THREE.SphereGeometry(850, 24, 14), sp = skyGeo.attributes.position, sc = []
   const horizon = new THREE.Color('#d9f0ff'), top = new THREE.Color('#3b8fe0'), tmpC = new THREE.Color()
@@ -353,5 +365,5 @@ export function install(G) {
       G.switchScene('planet', { resume: true })
     })
   }
-  G.planet = { walker: walk, spots, S0, F0 }
+  G.planet = { walker: walk, spots, S0, F0, games: games.map(g => ({ id: g.def.id, p: g.p, ringP: g.ringP })), exitP: EP, rocketP, rocketLift: () => rk.lift }
 }
