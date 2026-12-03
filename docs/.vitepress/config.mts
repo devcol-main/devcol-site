@@ -10,7 +10,8 @@ type SidebarItem = { text: string; link?: string; collapsed?: boolean; items?: S
 
 // DevLog sidebar, built from blog/index.md (the `## Project` lists) and each post's frontmatter:
 // `category:` picks the group ("Debugging / Networking" nests one level), `sidebar:` the label
-// (else `track:`, else the title). Posts run oldest first inside a group.
+// (else `track:`, else the title). Posts run oldest first inside a group. Project groups and their
+// categories start collapsed; VitePress opens the one holding the current page.
 const CATEGORY_ORDER = ['DevLogs', 'Planning & Setup', 'MetaHuman on Paragon', 'Debugging', 'Chat & Networking', 'Character & GAS']
 const BLOG_DIR = resolve('docs/blog')
 const unquote = (v = '') => v.trim().replace(/^(["'])(.*)\1$/, '$2')
@@ -46,8 +47,8 @@ function blogSidebar(): SidebarItem[] {
       child.items!.push(item)
     }
     items.push(...loose)
-    for (const [text, list] of [...cats].sort((x, y) => rank(x[0]) - rank(y[0]))) items.push({ text, collapsed: false, items: list })
-    groups.push({ text: proj.name, items })
+    for (const [text, list] of [...cats].sort((x, y) => rank(x[0]) - rank(y[0]))) items.push({ text, collapsed: true, items: list })
+    groups.push({ text: proj.name, collapsed: true, items })
   }
   return groups
 }
@@ -115,6 +116,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Unreal Engine',
+      collapsed: true,
       items: [
         { text: 'Designing Item Classes Around an Interface', link: '/study/interface-based-item-class-design' },
         { text: 'Picking Up Items on Collision', link: '/study/collision-based-item-pickup' },
@@ -130,6 +132,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Git',
+      collapsed: true,
       items: [
         { text: 'Managing Unreal Engine Projects with Git LFS', link: '/study/git-lfs-for-unreal-engine-projects' },
         { text: 'Embedding GIFs and Images in a GitHub README', link: '/study/github-readme-gifs-and-images' },
@@ -145,11 +148,12 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'PSEUDO Wiki',
+      collapsed: true,
       items: [
         { text: 'Overview', link: '/wiki/pseudo/' },
         {
           text: 'Systems',
-          collapsed: false,
+          collapsed: true,
           items: [
             { text: 'All Systems', link: '/wiki/pseudo/systems/' },
             { text: 'Dice', link: '/wiki/pseudo/systems/dice' },
@@ -169,7 +173,7 @@ const sidebar: Record<string, SidebarItem[]> = {
         },
         {
           text: 'Lore',
-          collapsed: false,
+          collapsed: true,
           items: [
             { text: 'All Lore', link: '/wiki/pseudo/lore/' },
             { text: 'World and Tone', link: '/wiki/pseudo/lore/world-and-tone' },
@@ -234,6 +238,7 @@ const nav = pruneNav([
           { text: 'PSEUDO', link: '/blog/pseudo' },
           { text: 'Tumble Teams', link: '/blog/tumble-teams' },
           { text: 'Arcade Web', link: '/blog/arcade-web' },
+          { text: 'Unity Games', link: '/blog/#unity-games' },
           { text: 'Building devcol.net', link: '/blog/#building-devcol-net' },
         ],
       },

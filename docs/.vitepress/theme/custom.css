@@ -843,7 +843,9 @@ body::after {
 }
 /* Portrait game clips: show the whole phone-shaped frame instead of cropping it. */
 .project-card .thumb.contain video {
-  width: auto;
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: contain;
 }

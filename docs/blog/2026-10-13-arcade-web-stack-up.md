@@ -4,6 +4,7 @@ description: "How the first Arcade Web game went from a single-file browser mock
 date: 2026-10-15
 workedOn: 2026-10-13
 track: "Stack Up in eight steps"
+category: "Stack Up"
 outline: deep
 tags: [TypeScript, Canvas 2D, AI Agents]
 image: /blog/stack-up-cover.jpg

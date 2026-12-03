@@ -12,6 +12,8 @@ The games, with rules, scoring, and a playable frame, are on the project pages:
 
 - [Stack Up](/projects/stack-up): one button, stack the blocks, whatever overhangs gets cut off
 - [Bug Squash](/projects/bug-squash): whack-a-mole in a retro terminal
+- [Melon Merge](/projects/melon-merge): drop fruit, merge two of a kind, grow a watermelon
+- [Jet Rush](/projects/jet-rush): an endless flying runner through a box city
 
 The [Arcade Web project page](/projects/arcade-web) covers how the repositories, the shared leaderboard format, and the player profile fit together. This page collects the development notes.
 
@@ -26,6 +28,8 @@ The rules of each game sit in a plain TypeScript core with a seeded random gener
 1. [Building Stack Up in Small Steps with a Three-Agent Loop](./2026-10-13-arcade-web-stack-up)
 2. [Bug Squash: Rebuilding a Neon Copy as a Retro Terminal](./2026-10-14-arcade-web-bug-squash-terminal-redesign)
 3. [Moving Each Arcade Web Game into Its Own Repository](./2026-10-15-arcade-web-one-repo-per-game)
+4. [Melon Merge Update: A Shake That Actually Loosens the Pile, Special Fruit and a Paused Game-Over Timer](./2026-12-03-arcade-web-melon-merge-shake-special-fruit)
+5. [Jet Rush: Making an Endless Runner Faster Without Making It Impossible](./2026-12-03-arcade-web-jet-rush-difficulty-by-distance)
 
 ## What's next
 

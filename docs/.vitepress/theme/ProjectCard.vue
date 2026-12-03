@@ -27,9 +27,8 @@ function initials(title: string) {
   <a :href="item.href" class="project-card spot has-ticks">
     <span class="ticks" aria-hidden="true"></span>
     <div class="thumb" :class="{ contain: item.fit === 'contain' }">
-      <img v-if="item.img" :src="item.img" :alt="`${item.title} screenshot`" loading="lazy" />
       <video
-        v-else-if="item.video"
+        v-if="item.video"
         ref="video"
         :src="item.start ? `${item.video}#t=${item.start}` : item.video"
         :poster="item.poster"
@@ -39,6 +38,7 @@ function initials(title: string) {
         playsinline
         preload="metadata"
       ></video>
+      <img v-else-if="item.img" :src="item.img" :alt="`${item.title} screenshot`" loading="lazy" />
       <div v-else class="thumb-fallback">{{ initials(item.title) }}</div>
       <span v-if="item.badge" class="badge">{{ item.badge }}</span>
     </div>

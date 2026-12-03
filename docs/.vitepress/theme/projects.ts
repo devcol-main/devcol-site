@@ -90,11 +90,24 @@ export const groups: Group[] = [
     title: 'Unity',
     items: [
       {
+        title: 'Toy Claw',
+        href: '/projects/toy-claw',
+        blurb: 'A 3D claw machine with real physics, five modes, daily missions and a 15-toy collection.',
+        tags: ['Unity', 'WebGL', 'URP'],
+        img: '/projects/toy-claw-card.jpg',
+        video: '/projects/toy-claw-1.mp4',
+        poster: '/projects/toy-claw-1-poster.jpg',
+        fit: 'contain',
+        badge: 'Play in browser',
+      },
+      {
         title: 'Bukang Run',
         href: '/projects/bukang-run',
         blurb: 'A three-lane swimming runner about the shark that spent 34 days in a Busan harbor canal.',
         tags: ['Unity 6', 'WebGL', 'Android'],
         img: '/projects/bukang-run-gameplay.png',
+        video: '/projects/bukang-run-1.mp4',
+        poster: '/projects/bukang-run-1-poster.jpg',
         fit: 'contain',
         badge: 'Play in browser',
       },
@@ -104,6 +117,9 @@ export const groups: Group[] = [
         blurb: 'Released on Google Play, playable in the browser.',
         tags: ['Unity', 'Google Play'],
         img: '/projects/press-plane-1.png',
+        video: '/projects/press-plane-1.mp4',
+        poster: '/projects/press-plane-1-poster.jpg',
+        fit: 'contain',
         badge: 'Released',
       },
       {
@@ -112,16 +128,10 @@ export const groups: Group[] = [
         blurb: 'Released on Google Play, playable in the browser.',
         tags: ['Unity', 'Google Play'],
         img: '/projects/rock-paper-scissors-advance-icon.png',
+        video: '/projects/rock-paper-scissors-advance-1.mp4',
+        poster: '/projects/rock-paper-scissors-advance-1-poster.jpg',
         fit: 'contain',
         badge: 'Released',
-      },
-      {
-        title: 'Toy Claw',
-        href: '/projects/toy-claw',
-        blurb: 'A 3D claw machine with real physics, five modes, daily missions and a 15-toy collection.',
-        tags: ['Unity', 'WebGL', 'URP'],
-        img: '/projects/toy-claw-card.jpg',
-        badge: 'Play in browser',
       },
     ],
   },
@@ -143,6 +153,8 @@ export const groups: Group[] = [
         blurb: 'An endless flying runner through a box city. Steer, climb and boost through the gaps and the rings.',
         tags: ['TypeScript', 'Canvas 2D', 'WebAudio'],
         img: '/projects/jet-rush-1.jpg',
+        video: '/projects/jet-rush-1.mp4',
+        poster: '/projects/jet-rush-1-poster.jpg',
         badge: 'Play in browser',
       },
       {
@@ -151,6 +163,8 @@ export const groups: Group[] = [
         blurb: 'A fruit merging puzzle with hand-rolled physics. Merge two of a kind and grow a watermelon before the crate overflows.',
         tags: ['TypeScript', 'Canvas 2D', 'WebAudio'],
         img: '/projects/melon-merge-1.jpg',
+        video: '/projects/melon-merge-1.mp4',
+        poster: '/projects/melon-merge-1-poster.jpg',
         fit: 'contain',
         badge: 'Play in browser',
       },
@@ -216,19 +230,23 @@ const byHref = new Map(groups.flatMap((g) => g.items).map((it) => [it.href, it])
 
 // Shown on the home page, in this order.
 export const featured: Item[] = [
+  '/projects/toy-claw',
+  '/projects/bukang-run',
+  '/projects/jet-rush',
+  '/projects/melon-merge',
   '/projects/stack-up',
   '/projects/bug-squash',
-  '/projects/building-an-unreal-engine-5-fps-in-5-days',
-  '/projects/game-loop-ui-redesign',
   '/projects/press-plane',
   '/projects/rock-paper-scissors-advance',
+  '/projects/building-an-unreal-engine-5-fps-in-5-days',
+  '/projects/game-loop-ui-redesign',
   '/projects/pawn-class-3d-character',
   '/projects/team8-text-console-rpg',
 ].map((href) => byHref.get(href)!)
 
 // The stacked cards under "Projects" on the home page, in this order. Four cards; the sticky stack gets
 // heavy past that.
-export const stack: Item[] = ['/projects/stack-up', '/projects/bug-squash', '/projects/pawn-class-3d-character', '/projects/game-loop-ui-redesign'].map((href) => byHref.get(href)!)
+export const stack: Item[] = ['/projects/toy-claw', '/projects/bukang-run', '/projects/jet-rush', '/projects/melon-merge'].map((href) => byHref.get(href)!)
 
 // Every project for the "All" tab of the Featured slider: the featured ones first, then the rest in groups order.
 export const allProjects: Item[] = [...featured, ...groups.flatMap((g) => g.items).filter((it) => !featured.includes(it))]

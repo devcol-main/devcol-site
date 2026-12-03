@@ -1,7 +1,7 @@
 ---
 title: DevLog
 layout: page
-description: Progress notes, debugging write-ups, and build logs from PSEUDO, Tumble Teams, the Arcade Web games, and this site.
+description: Progress notes, debugging write-ups, and build logs from PSEUDO, Tumble Teams, the Arcade Web and Unity games, and this site.
 ---
 
 <BlogIndex />
@@ -141,9 +141,18 @@ An Unreal Engine 5 multiplayer game.
 
 Small browser games built with TypeScript, Canvas 2D, and WebAudio, playable on this site.
 
+- 2026-12-03: [Jet Rush: Making an Endless Runner Faster Without Making It Impossible](./2026-12-03-arcade-web-jet-rush-difficulty-by-distance)
+- 2026-12-03: [Melon Merge Update: A Shake That Actually Loosens the Pile, Special Fruit and a Paused Game-Over Timer](./2026-12-03-arcade-web-melon-merge-shake-special-fruit)
 - 2026-10-15: [Moving Each Arcade Web Game into Its Own Repository](./2026-10-15-arcade-web-one-repo-per-game)
 - 2026-10-15: [Bug Squash: Rebuilding a Neon Copy as a Retro Terminal](./2026-10-14-arcade-web-bug-squash-terminal-redesign)
 - 2026-10-15: [Building Stack Up in Small Steps with a Three-Agent Loop](./2026-10-13-arcade-web-stack-up)
+
+## Unity Games
+
+Small Unity 6 games with web builds that run on this site: Bukang Run and Toy Claw.
+
+- 2026-12-03: [Bukang Run in Three Builds: Oxygen-Free Diving, a Faster Ramp and a See-Through Unity Water Plane](./2026-12-03-bukang-run-three-builds)
+- 2026-12-03: [Toy Claw: From a Two-Button Arcade Claw to Free Four-Way Control in Unity](./2026-12-03-toy-claw-two-buttons-to-free-claw)
 
 ## Building devcol.net
 

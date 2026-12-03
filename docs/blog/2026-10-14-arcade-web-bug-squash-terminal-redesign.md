@@ -4,6 +4,7 @@ description: "The second Arcade Web game worked on the first pass but looked and
 date: 2026-10-15
 workedOn: 2026-10-14
 track: "Bug Squash terminal redesign"
+category: "Bug Squash"
 outline: deep
 tags: [TypeScript, Game Design, WebAudio]
 image: /blog/bug-squash-cover.jpg
