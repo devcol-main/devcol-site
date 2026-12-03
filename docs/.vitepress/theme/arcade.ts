@@ -6,6 +6,15 @@ import type { Item } from './projects'
 // tie keeps this order. Popular sorts by plays from the public analytics summary.
 export const games: Item[] = [
   {
+    title: 'Toy Claw',
+    date: '2026-12-03',
+    href: '/arcade/toy-claw',
+    blurb: 'A 3D claw machine with real physics. Move the claw over the pile, press GRAB and carry a toy to the chute.',
+    tags: ['Touch or keyboard', 'Mobile', 'Desktop'],
+    img: '/projects/toy-claw-card.jpg',
+    badge: 'Play now',
+  },
+  {
     title: 'Bukang Run',
     date: '2026-11-19',
     href: '/arcade/bukang-run',
