@@ -264,3 +264,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).
 - 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).
 - 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).
+
+## Media backfill done
+
