@@ -97,7 +97,7 @@ There is no Gameplay Ability class per enemy. A single class, `UPseudoGameplayAb
 
 One implementation detail: because every attack shares one ability class, the attack's identity is a dynamic tag on the granted ability spec, and activating by tag doesn't match dynamic spec tags. The controller keeps a map from attack tag to spec handle and activates by handle instead.
 
-Attack wind-ups also fire a telegraph cue: a red signal for attacks you can't block, purple for attacks you can only dodge. That ties into the player's [Defense](/wiki/pseudo/systems/defense) options.
+Attack wind-ups also fire a telegraph cue: a short flash just before the hit, blue for Strong attacks, orange for attacks only a dodge or a perfect parry answers, red for attacks you can only dodge ([build log](/blog/2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash)). That ties into the player's [Defense](/wiki/pseudo/systems/defense) options.
 
 ## Network
 

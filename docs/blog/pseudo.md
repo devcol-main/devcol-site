@@ -220,6 +220,9 @@ Each group is folded; open the one you want.
 - [Parkour, Part 4: Vaulting Thin Walls in UE5 Multiplayer: a Vault That Runs Only When the Mantle Finds No Floor, a Landing Search Behind the Wall and a Server Re-Scan](./2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback)
 - [Shots That Pass Through Walls When the Gun Pokes Through Them in UE5: a Capsule-to-Muzzle Line Trace for Bullets and a Sphere Sweep Start for Projectiles](./2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep)
 - [Per-Map Rules in UE5 With One Data Asset: Stage Data Found by the Game Mode, an Attribute Block as a Gameplay Effect With an Ongoing Tag Requirement, and One Save Switch](./2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement)
+- [Turning a Marketplace Environment Into a Playable Boss Level in UE5: Collision Per Instance, Flood-Fill Boundary Walls, a Sphere Trigger and Dynamic NavMesh for a Rising Arena Floor](./2026-12-05-pseudo-boss-arena-blockout-rising-floor-dynamic-navmesh)
+- [An Enemy Attack Telegraph in UE5 GAS That Tells the Player Which Defense Works: a Gameplay Cue That Follows the Attack Montage, a Flash That Ends on the Hit Frame, and an Enum Rename With EnumRedirects](./2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash)
+- [Effects Only on a Perfect Combo Input in UE5 Multiplayer: a COND_SkipOwner Flag on the Ability System Component Read by Anim Notifies, Not a Predicted Gameplay Cue, and a Timing Hint From Montage_GetPosition](./2026-12-05-pseudo-perfect-input-effects-replicated-flag-anim-notify)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

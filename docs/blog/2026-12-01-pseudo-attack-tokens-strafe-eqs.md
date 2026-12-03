@@ -33,6 +33,11 @@ This builds on the enemy roles from [Ranged, Artillery and Flying Enemies in UE5
 - Ranged enemies pick a firing spot with a clear line, also by EQS.
 - Flying enemies use tokens but keep their own air movement, with no nav-mesh query.
 
+<figure>
+  <img src="/blog/pseudo-attack-tokens-03.jpg" alt="Six melee minions around one player in the test map; the token pool decides which of them may attack." loading="lazy">
+  <figcaption>Six melee minions around one player in the test map; the token pool decides which of them may attack.</figcaption>
+</figure>
+
 ## Where the pool lives
 
 The pool is a component on the player pawn. It only counts. The rules about when to take and when to give back live in the AI controller, next to the enemy's other decisions, and the State Tree only says when each step runs.
@@ -134,6 +139,11 @@ Two things the first version got wrong:
 
 Strafing enemies walk at 0.6 times their speed and pick a new spot every 2 seconds. Each enemy's band is in its data: melee 450 ± 150 cm, ranged 800 ± 200 cm (outside its keep distance of 500), siege 1100 ± 200 cm. So melee enemies wait out of reach.
 
+<figure>
+  <img src="/blog/pseudo-attack-tokens-01.jpg" alt="The strafe query in the EQS editor: points on a circle around the target, scored by distance to the target, to other enemies and to the enemy itself, with a visibility trace." loading="lazy">
+  <figcaption>The strafe query in the EQS editor: points on a circle around the target, scored by distance to the target, to other enemies and to the enemy itself, with a visibility trace.</figcaption>
+</figure>
+
 ### Detour Crowd, set per enemy
 
 Waiting enemies use Detour Crowd avoidance with separation. Flyers are out of the crowd, since they are not on the nav mesh. The boss is an obstacle only: it keeps the plain path following it had before, so it could not regress, and the others steer around it. I had a separate crowd problem with a large enemy earlier, written up in [A Large UE5 Enemy That Twitches While Strafing](./2026-11-20-pseudo-detour-crowd-max-agent-radius-jitter).
@@ -141,6 +151,11 @@ Waiting enemies use Detour Crowd avoidance with separation. Flyers are out of th
 ## A firing spot the shooter walks all the way to
 
 Ranged enemies run a second query for a spot with a clear line to the target. The first version stopped walking as soon as the line was clear. The shooter ended up 7 cm past the corner of the cover, and the first of 10 bolts hit the cover. Now the walk to the spot is finished, and the query's line test uses a 30 cm sphere instead of a line, so the bolt's own size fits through. After that, 9 of 9 bolts hit, on both a host and a client target.
+
+<figure>
+  <img src="/blog/pseudo-attack-tokens-02.jpg" alt="The firing-spot query: a donut around the target, kept away from other enemies, with a 30 cm sphere trace to the target and a path check from the shooter." loading="lazy">
+  <figcaption>The firing-spot query: a donut around the target, kept away from other enemies, with a 30 cm sphere trace to the target and a path check from the shooter.</figcaption>
+</figure>
 
 ## How I tested it
 

@@ -209,15 +209,25 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-302 Opening Stage Data.md -> 2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-03); ISS-008 and ISS-252 still open; issue records from ISS-303 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-03) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-303 Opening Level Blockout.md -> 2026-12-05-pseudo-boss-arena-blockout-rising-floor-dynamic-navmesh
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-305 Opening Visual Pass.md -> skipped: chore (look pass on the opening level: blood floor, decals, corpses)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-309 Opening Feedback.md -> skipped: chore (follow-up route and look fixes on the opening level)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-311 Buff Hit Bodies And Lock-On Marker.md -> skipped: chore (physics asset bodies and a lock-on marker socket, small follow-up)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-313 Rampage Size And Big Rock.md -> skipped: chore (tuning-only boss size and rock pass)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-314 Attack Type Indicator.md -> 2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-319 Rampage Melee Contact.md -> skipped: chore (follow-up fix to the boss resize; the whiff topic is covered by 2026-11-15-pseudo-boss-swing-whiffs-reach)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-320 Attack Type Names.md -> 2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash (folded: enum value rename)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-321 Attack Hint Flash.md -> 2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash (redesign of the same feature, written as one post)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-322 Ult Gun Rear Flames.md -> skipped: chore (look-only, later replaced by a vent glow)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-323 Perfect Combo Lightning and Hint.md -> 2026-12-05-pseudo-perfect-input-effects-replicated-flag-anim-notify
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-04); ISS-008 and ISS-252 still open; issue records from ISS-324 on left for later runs (three-per-day limit)
+- TumbleTeams: commits df86fec..e9e584d (2026-11-18 .. 2026-12-03: layout audit tool, map script polish, docs translation, review lows) -> skipped: routine fixes, no new feature or system; last handled commit is now e9e584d
 
 ## Wiki follow-ups
 
 
 ## Screenshots wanted
 
-- 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: before / after hands at the contact frame for the 1 m and 2 m mantle. Already captured (`Documents/Design/Images/Traversal/mantle_low_100_before.png`, `mantle_low_100_after.png`, `mantle_high_200_before.png`, `mantle_high_200_after.png`), Git LFS, not downloadable from this run.
-- 2026-12-01-pseudo-attack-tokens-strafe-eqs: the two EQS queries in the EQS editor and a six-enemy fight with three attacking (`Documents/Issues/Images/ISS-249/eqs_strafe.png`, `eqs_firing_spot.png`, `melee_fight.png`, Git LFS).
-- 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: the brute and the flyer, the siege minion, and the artillery landing ring (`Documents/Issues/Images/ISS-248/brute_and_flyer.png`, `siege_minion.png`, Git LFS; no ring capture exists).
 - 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: the arc and area preview, the Gravity black hole and a Glitch / Aegis field sphere. Already captured (`Documents/Issues/Images/ISS-225/arc_area_preview.png`, `ISS-232/gravity_2.png`, `glitch_sphere.png`, `aegis_sphere.png`), Git LFS, not downloadable from this run.
 - 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: the Burn / Slow / Poison overlays on an enemy at gameplay distance (`Documents/Issues/Images/ISS-233/burn_far.png`, `slow.png`, `poison.png`, Git LFS).
 - 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`, Git LFS; debug spheres cover the crosshair there, a clean capture would be better).
@@ -264,6 +274,10 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).
 - 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).
 - 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).
+- 2026-12-04: linked today's posts in and corrected the wiki from ISS-314 / ISS-320 / ISS-321: /wiki/pseudo/systems/defense (Reading enemy attacks: four kinds Basic / Strong / Special / Ultra with blue / orange / red flashes, was three kinds with old names; link), /wiki/pseudo/systems/enemy-ai (telegraph colours were red / purple, now the short blue / orange / red flash; link), /wiki/pseudo/systems/combo-and-cancels (Perfect inputs -> perfect input effects build log), 2026-11-17-pseudo-server-judged-parry-dodge (Related line), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> perfect input effects build log).
 
 ## Media backfill done
 
+- 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: 4 stills (one vs two warp windows at 1 m and 2 m)
+- 2026-12-01-pseudo-attack-tokens-strafe-eqs: 3 stills (strafe and firing-spot EQS queries, six-minion fight)
+- 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: 1 still (brute and flyer); siege_minion.png left out (a readable sign names an unreleased boss), no landing ring capture exists

@@ -34,6 +34,11 @@ The enemies are Paragon assets: a lane ranged minion, a lane siege minion, and t
 | Flying | Flies without the nav mesh: holds its height, circles the target, stops to shoot, needs line of sight |
 | Brute elite | Data only: punches, a combo, an unblockable uppercut and a big area smash |
 
+<figure>
+  <img src="/blog/pseudo-enemy-roles-01.jpg" alt="The brute elite in front of the player, with the flyer circling high above the arena." loading="lazy">
+  <figcaption>The brute elite in front of the player, with the flyer circling high above the arena.</figcaption>
+</figure>
+
 Attack tokens, strafing and EQS positions were kept out of this step on purpose. They came next and are in [Attack Tokens in UE5](./2026-12-01-pseudo-attack-tokens-strafe-eqs). Perception was also left out: the new enemies use the simpler radius rule (engage within 1500 to 2400 cm), which the bosses already use and which is well tested.
 
 The constraint I set myself was that the base State Tree is shared by every enemy, and bosses link part of it into their own trees. So none of the four roles adds a state. Each new behavior is a function on the AI controller, called from a task that already exists, and switched on by a field in the enemy's data asset. The brute is the proof of that rule: it needed no code at all, only a data asset with its attack list.

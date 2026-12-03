@@ -82,6 +82,8 @@ Each attack animation has a short *perfect window* marked on its timeline. A pre
 
 Luck widens the window, by up to a set number of seconds before and after it. Attack speed shrinks it, because a faster montage covers the same window in less real time, so there is a real-time minimum of about 80 ms. A buffered press (see below) never counts as perfect: perfect means you pressed on the beat, not early.
 
+The sword's lightning plays only on the attack that follows a perfect press, and the attacker's arm glows just before each window opens. How both are built for multiplayer is in [the perfect input effects build log](/blog/2026-12-05-pseudo-perfect-input-effects-replicated-flag-anim-notify).
+
 ## The input buffer
 
 If you press attack slightly before the next window opens, the game shouldn't drop it. PSEUDO keeps a short buffer of blocked inputs and retries them when they become valid.
