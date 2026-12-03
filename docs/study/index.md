@@ -6,6 +6,37 @@ title: Study
 
 Notes from learning Unreal Engine, C++, and the tools around them. Most of these started as something that wasn't obvious the first time I ran into it.
 
+## How the notes connect
+
+Most notes come in chains: each one builds on the one before it. Start at the left of a row.
+
+<FlowLanes
+  title="Reading paths"
+  :lanes="[
+  { label: 'PSEUDO: setting up GAS', steps: [
+      { title: 'ASC on the PlayerState', sub: 'Where ability state lives', link: '/study/ability-system-component-on-the-player-state' },
+      { title: 'Pawn Data and Input Tags', sub: 'One class, two roles', link: '/study/pawn-data-and-input-tags' },
+      { title: 'Linked Anim Layers', sub: 'Animations per weapon mode', link: '/study/linked-anim-layers-for-weapon-modes' },
+    ] },
+  { label: 'PSEUDO: data', steps: [
+      { title: 'Spreadsheets vs Data Assets', sub: 'Numbers in CSV, structure in assets', link: '/study/csv-datatables-vs-data-assets' },
+      { title: 'Hard vs Soft References', sub: 'What a data asset loads', link: '/study/hard-vs-soft-references-for-data-assets' },
+    ] },
+  { label: 'A coin-collecting game in UE5 C++', steps: [
+      { title: 'Item Interface', sub: 'The class design', link: '/study/interface-based-item-class-design' },
+      { title: 'Pickup on Collision', sub: 'Overlap events', link: '/study/collision-based-item-pickup' },
+      { title: 'Item Spawning', sub: 'Weighted spawn table', link: '/study/item-spawning-and-level-data-management' },
+      { title: 'Game Loop', sub: 'Levels and timer', link: '/study/game-loop-and-flow-control' },
+      { title: 'Health and Score', sub: 'Damage and score', link: '/study/character-health-and-score-management' },
+    ] },
+  { label: 'Git', steps: [
+      { title: 'Git LFS for Unreal', sub: 'Large binary assets', link: '/study/git-lfs-for-unreal-engine-projects' },
+      { title: 'README GIFs and Images', sub: 'Media in a README', link: '/study/github-readme-gifs-and-images' },
+    ] },
+  ]"
+  caption="Each note has a diagram of the mechanism it explains, or example images for the README note."
+/>
+
 ## Unreal Engine
 
 - [Designing Item Classes Around an Interface](/study/interface-based-item-class-design): a C++ interface for pickups, and why I kept it small.

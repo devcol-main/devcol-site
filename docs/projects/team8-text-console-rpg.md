@@ -25,6 +25,24 @@ The game opens on a title menu. Starting a new game asks for a name, creates the
 
 Winning a fight gives experience and 10 to 20 gold, and each monster has a 30 percent chance to drop its item. Every 100 experience is a level, up to level 10. A level raises max health by 20 times the new level and attack by 5 times the new level, and refills health. At level 10 the next fight is the boss, and beating it ends the game with the credits.
 
+<FlowLanes
+  title="One run"
+  :lanes="[
+  { steps: [
+      { title: 'Title menu' },
+      { title: 'New game', sub: 'Name the player. A Health Potion and an Attack Boost go in the inventory.' },
+      { title: 'Explore' },
+      { title: 'Battle', tone: 'accent' },
+      { title: 'Win: shop offer', sub: 'Enter goes in, Esc skips. Then back to exploring.' },
+    ] },
+  { steps: [
+      { title: 'Battle' },
+      { title: 'Loss', sub: 'The run ends.', tone: 'warn' },
+    ] },
+  ]"
+  caption="GameManager::Run() is a small state machine over these states."
+/>
+
 ## Combat
 
 Combat is turn based, and each turn starts when the player presses Enter. There are two random parts:

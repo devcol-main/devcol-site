@@ -11,6 +11,11 @@ Press Plane is an endless sky-run arcade game in the style of Flappy Bird. You h
 
 ![Press Plane gameplay screenshot](/projects/press-plane-1.png)
 
+<figure class="clip">
+  <video src="/projects/press-plane-1.mp4" poster="/projects/press-plane-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Press Plane in the web build on this site."></video>
+  <figcaption>Press Plane in the web build on this site.</figcaption>
+</figure>
+
 ## Controls
 
 There's one input. Hold (touch, or click with a mouse) to climb. Release to descend. That's all, so a run can start and end in seconds, which is why it works well in short sessions on a phone.

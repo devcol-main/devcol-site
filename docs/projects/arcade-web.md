@@ -10,7 +10,7 @@ outline: deep
 
 Arcade Web is a set of small games that run right here on devcol.net. Each one is a short arcade game you can finish in a minute or two, on a phone or a desktop, with nothing to install.
 
-They're built without a game engine or a framework. Rendering is Canvas 2D, every sound is synthesized with WebAudio, and each build ships its own font and assets with no CDN, which keeps a whole game between roughly 120 and 170 KB.
+They're built without a game engine or a framework. Rendering is Canvas 2D, every sound is synthesized with WebAudio, and each build ships its own font and assets with no CDN, which keeps a whole game between roughly 165 and 270 KB. Each game opens with a five-second DevCol logo intro, once per browser tab, that a tap or key press skips.
 
 ## The games
 
@@ -22,6 +22,25 @@ They're built without a game engine or a framework. Rendering is Canvas 2D, ever
 | **Jet Rush** | An endless flying runner through a sun-bleached box city. Steer, climb and boost through the gaps, and fly through rings. | [Play Jet Rush](/arcade/jet-rush) |
 
 ![Stack Up gameplay: a neon tower with a PERFECT combo popup](/projects/stack-up-gameplay.png){width=240} ![Bug Squash gameplay: beetles and a gear in a green terminal grid](/projects/bug-squash-gameplay.png){width=240} ![Melon Merge gameplay: fruit piled in a wooden crate](/projects/melon-merge-gameplay.jpg){width=240}
+
+<div class="clip-grid">
+<figure class="clip">
+  <video src="/projects/jet-rush-1.mp4" poster="/projects/jet-rush-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Jet Rush gameplay"></video>
+  <figcaption><a href="/projects/jet-rush">Jet Rush</a></figcaption>
+</figure>
+<figure class="clip">
+  <video src="/projects/melon-merge-1.mp4" poster="/projects/melon-merge-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Melon Merge gameplay"></video>
+  <figcaption><a href="/projects/melon-merge">Melon Merge</a></figcaption>
+</figure>
+<figure class="clip">
+  <video src="/projects/bug-squash-1.mp4" poster="/projects/bug-squash-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bug Squash gameplay"></video>
+  <figcaption><a href="/projects/bug-squash">Bug Squash</a></figcaption>
+</figure>
+<figure class="clip">
+  <video src="/projects/stack-up-1.mp4" poster="/projects/stack-up-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stack Up gameplay"></video>
+  <figcaption><a href="/projects/stack-up">Stack Up</a></figcaption>
+</figure>
+</div>
 
 ## One look per game
 
@@ -45,6 +64,19 @@ Because all the games are served from the same domain, they can read that shared
 ## Getting a game onto the site
 
 The site is static, so a game is just files. Each game repository builds to a `dist` folder with relative paths, checks the bundle against a 300 KB limit, and a script copies it into the site under `/games/<name>/`. The project page then embeds it in a frame and links to the same file for full-screen play. There is no server and no extra hosting.
+
+<FlowLanes
+  title="From a game repository to a page on this site"
+  :lanes="[
+  { steps: [
+      { title: 'Game repository', sub: 'One per game.' },
+      { title: 'Build to dist', sub: 'Relative paths, checked against a 300 KB limit.' },
+      { title: 'Copy script', sub: 'Into /games/<name>/ on the site.' },
+      { title: 'Project page', sub: 'Embeds the game in a frame and links to full-screen play.', tone: 'accent' },
+    ] },
+  ]"
+  caption="No server and no extra hosting: a game is just static files."
+/>
 
 ## How it's built
 

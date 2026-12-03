@@ -15,7 +15,7 @@ Read `automation/autopost/ledger.md`. Anything listed there is done.
 Before writing, decide what the posts are. The site was refused by AdSense for "low value content", so a post a reader outside the project can use is worth more than several that only record what happened.
 - **Group first (debugging notes and TumbleTeams).** If two or more unhandled notes are about the same system or the same root cause (for example several distortion bugs, or several bugs in one component), write ONE post that covers them together and list every note in the ledger with the same slug. Also check the existing posts: if a new note is a small follow-up to a post that is already published, add a dated "Update" section to that post instead of writing a new one (ledger: `-> updated <slug>`). Issue records follow their own folding rule in step 2 and are not merged beyond it.
 - **Value gate (every source, issue records included).** Ask: would a UE5 developer who has never heard of this game learn something they can apply? If the honest answer is no (a typo-level fix, a project-only asset mix-up, a note under about 300 words with no general cause), do not post it. Ledger: `-> skipped: no general lesson`. Do not pad a thin note to reach a length.
-- **Nothing new from the sources?** Then do the maintenance work in section 4b instead. Only if that has nothing to do either, change nothing and finish by printing `NOTHING NEW`.
+- **Nothing new from the sources?** Then do the maintenance work in section 4b instead (the media backfill there counts). Only if that has nothing to do either, change nothing and finish by printing `NOTHING NEW`.
 
 Per run: three issue posts per project, plus every new resolved debugging note, plus everything new from other projects. Only issue posts are counted. If the run is getting long (more than about eight posts in total), stop writing, leave the rest out of the ledger, and the next run picks it up.
 
@@ -48,7 +48,7 @@ Shape (the site must not read as one template filled in many times):
 - A "ruled out" table only when there were at least three real hypotheses. Otherwise write it as prose.
 - Length follows the note: 500 to 1,800 words. Do not pad a small bug.
 - Title: say the problem in plain words and include the exact thing someone would search for: the API, class, console variable or error text from the note, plus "UE5" or the engine version when it fits (e.g. "`WaitInputRelease` never fires in UE 5.8: a guard that never let go").
-- Real images: if the source note references screenshots or clips that exist in the source repo, copy the still images into `docs/public/blog/` (new names, `pseudo-<short>-NN.jpg|png`) and use them with a caption that says what to look at. Never invent, generate or reuse an unrelated image. If the post would clearly be better with a screenshot that does not exist (a visual bug, a before/after), add a line under "## Screenshots wanted" at the end of the ledger: the post slug and what to capture.
+- Real screenshots and clips: see section 2b. Every post that has real captures in the source repo uses them.
 - External references: when the bug turns on an engine feature, link the official documentation page for it (1 to 3 links, inline where the feature is first explained). Only use a URL you opened and confirmed in this run. If you cannot confirm one, leave the link out.
 
 Written for a reader outside the project:
@@ -64,7 +64,7 @@ Rules:
 - Leave out internal issue numbers, branch names, local machine paths, secrets, hostnames, people other than the developer, and unreleased dates or deadlines.
 - Never mention AI tools, agents, Claude, automation runs, "away"/"overnight" runs, or how the code or notes were produced. This is a hard rule from the TumbleTeams repo and applies to both games. The site-wide disclosure lives on `/about` (DevLog posts are drafted with AI assistance from the developer's notes); never write anything in a post that contradicts it, such as claiming the text was written by hand.
 - File name: `docs/blog/<note date>-pseudo-<slug>.md` or `docs/blog/<date>-tumble-teams-<slug>.md`.
-- Front matter: `title`, `description`, `date` (same day as `publishAt`: the day the post goes live), `workedOn` (the note's date; the byline shows it as "Work from ..."), `publishAt`, `track` (short label), `category`, `sidebar`, `image` (the cover from step 2b), `outline: deep`, `tags`.
+- Front matter: `title`, `description`, `date` (same day as `publishAt`: the day the post goes live), `workedOn` (the note's date; the byline shows it as "Work from ..."), `publishAt`, `track` (short label), `category`, `sidebar`, `image` (the cover from step 2b or 2c), `outline: deep`, `tags`.
 - `category` places the post in the DevLog sidebar. Use exactly one of these values (a new value creates a new sidebar group, so only add one when none fits):
   - PSEUDO debugging notes: `"Debugging / Input & GAS"`, `"Debugging / Animation & Cloth"`, `"Debugging / Networking"`, `"Debugging / VFX & Rendering"`, `"Debugging / Movement & Combat"`. Pick the area of the root cause, not of the symptom.
   - PSEUDO issue posts (build logs): `"Build Logs"`, or the feature's own group when it is a series (e.g. `"Pet Drone"`).
@@ -87,8 +87,45 @@ Limits that win over anything the skill says:
 - All rules in section 2 still apply after the pass (no AI/automation mentions, no internal numbers or paths).
 - Re-read the result against the source note once: if a claim was dropped or changed, restore it.
 
-## 2b. Cover image
-Every post gets a cover so it shows a picture on the home page and the DevLog index.
+## 2b. Real screenshots and clips
+Readers and AdSense reviewers want to see the game, not only text. Real captures come first; the text cover in 2c is only the fallback.
+
+Where they are (PSEUDO; the same layout applies to any project that has it):
+- The note's own image folder: `Documents/Issues/Images/ISS-NNN/` for an issue record, `Documents/Debugging/Images/<ISS-NNN or DBG-NNN>/` for a debugging note, and paths the note links to (often `Documents/Design/Images/...`). List them with `git -C <src> ls-tree -r --name-only origin/main -- <folder>`.
+- Stills are `.png`/`.jpg`, clips are `.mp4`/`.mov`/`.gif`. All of them are in Git LFS, so `git show` only gives a pointer. Download with `node scripts/lfs-get.mjs <src clone> <tmp dir> <path>...` (or `--dir <folder>`). Never run `git lfs pull` or `git checkout` on the source clone: it hangs on the blobless clone.
+- Use the scratchpad or `/tmp` for the downloads, never the site repo.
+
+Pick and check:
+- Use only captures from the note's own folder or that the note links to. Never invent, generate, or reuse an image from another note.
+- Open every still (and the poster frame of every clip) and look at it before using it. Leave it out if it shows a local path, a user name, an issue / PR number or branch name as readable text, an unreleased plan, or debug text that hides what the caption talks about. A capture with a small internal label in a corner is fine if the label is not readable at the size shown; otherwise leave it out (do not edit pixels).
+- 1 to 6 captures per post, the ones that show what the text explains (before / after, the debug view, the finished feature). Skip near-duplicates.
+- Prefer a clip for motion (animation, movement, camera, VFX timing), a still for UI, debug views and before / after.
+
+Prepare (writes to `docs/public/blog/`):
+- Still: `scripts/media.sh still <downloaded file> pseudo-<short>-NN` -> `pseudo-<short>-NN.jpg` (at most 1600 px wide).
+- Clip: `scripts/media.sh clip <downloaded file> pseudo-<short>-vNN [start] [length]` -> `.mp4` (no sound, at most 1280 px, at most 10 s) and `-poster.jpg`. A GIF goes through the same command; never put a GIF on the site. If the script says it is over 3 MB, cut a shorter part (`start` / `length` in seconds).
+- Names must be new (check `docs/public/blog/`), and never contain the issue number. Do not commit the original files.
+- If `ffmpeg` is missing, run `apt-get install -y ffmpeg` once. If downloads or ffmpeg still fail, write the post without captures, add it to "## Screenshots wanted" with the capture paths, and say so in the final summary. Never block a post on this.
+
+In the post, right after the paragraph that explains what the capture shows. The caption says what to look at, in one sentence:
+```html
+<figure>
+  <img src="/blog/pseudo-<short>-01.jpg" alt="<caption>" loading="lazy">
+  <figcaption><caption></figcaption>
+</figure>
+
+<figure class="clip">
+  <video src="/blog/pseudo-<short>-v01.mp4" poster="/blog/pseudo-<short>-v01-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="<caption>"></video>
+  <figcaption><caption></figcaption>
+</figure>
+```
+
+Cover when there are real captures: use the best still (or a clip's poster) as the cover instead of running 2c: `scripts/media.sh still <file> pseudo-<short>-c` (no `-dark` version is needed), set `image: /blog/pseudo-<short>-c.jpg`, and put that capture as the first figure after the opening paragraph, with its caption.
+
+If no capture exists and the post would clearly be better with one (a visual bug, a before / after, a movement or animation), add a line under "## Screenshots wanted" at the end of the ledger: the post slug and what to capture. Do not add a line for a capture that exists; use it.
+
+## 2c. Cover image (fallback when there is no real capture)
+Every post gets a cover so it shows a picture on the home page and the DevLog index. If section 2b gave the post a real capture as its cover, skip this section.
 - Name: `pseudo-<short>-c` or `tt-<short>-c`, where `<short>` is one or two words from the slug (`pseudo-physics-asset-c`). Check `docs/public/blog/` first; the name must be new.
 - Run: `node scripts/cover.mjs <name> --label "PSEUDO · DEBUGGING" --title "<line 1>|<line 2>" --caption "<one sentence>"`. For TumbleTeams use `--label "TUMBLE TEAMS · DEVLOG"`. It writes `docs/public/blog/<name>.jpg` and `<name>-dark.jpg`.
 - Title: the cause or the fix in 2 short lines (at most about 12 characters each, 3 lines only if unavoidable). The last line is drawn in the accent color, so put the key term there. Use words or code identifiers that appear in the post, e.g. `Tick|= false`, `No Physics|Asset`, `Stale|Bones`. No invented numbers.
@@ -109,7 +146,7 @@ Run `npm run schedule` to see the queue. Today is in Asia/Seoul time. Give each 
 ## 4. Wire them in
 For every new post:
 - `docs/blog/index.md`: add `- YYYY-MM-DD: [Title](./slug)` under the right `## PSEUDO` or `## Tumble Teams` heading, newest first (date = the post's `date`, i.e. its `publishAt` day).
-- `docs/blog/pseudo.md` "Reading order" (debugging notes, chronological; issue posts go under a "Build logs" sub-list there, create it on first use) or `docs/blog/tumble-teams.md` reading order.
+- `docs/blog/pseudo.md` "Reading order" (debugging notes, chronological; issue posts go under the "Build logs" group there) or `docs/blog/tumble-teams.md` reading order. Each group there is a folded `::: details <Group name>` block closed by `:::`; add the link inside the right block and keep a new group in the same form.
 - The DevLog sidebar is generated from `docs/blog/index.md` and each post's `category` / `sidebar` front matter. Do not edit `docs/.vitepress/config.mts` for new posts.
 Then append one line per handled source to the "Handled after the cut-off" list in `automation/autopost/ledger.md`, skipped sources included, with the reason.
 
@@ -120,6 +157,12 @@ The site also has to show that it is looked after, not only appended to. Do at m
 3. **Hub pages.** In `docs/blog/pseudo.md` and `docs/blog/tumble-teams.md`, keep the reading order grouped by topic (animation, networking, GAS, rendering, ...) with a one-line description per post instead of one long chronological list. Move at most one group per run.
 4. **Old posts** (only on a run with no new post). Pick the oldest PSEUDO debugging post that has not been revised (check the maintenance log), and bring it up to the "written for a reader outside the project" rules in section 2: a search-worded title and description, a first paragraph with the answer, a section the reader can apply. Keep the file name and URL, keep every fact, add nothing that is not in the post or its source note. Or, if two old posts cover the same root cause, say so in both and cross-link them. One post per run.
 Do not create new pages in this section, and never change `publishAt`, `date` or `workedOn` of an existing post.
+
+**Media backfill (every run, on top of the one item above).** Up to 3 existing PSEUDO posts per run get the real captures they are missing, following section 2b:
+- First the lines under "## Screenshots wanted" in the ledger that name captures which exist (oldest first). Remove each line you finish. Leave a line whose captures do not exist.
+- When none of those are left: published PSEUDO posts whose body has no image or clip other than the cover, oldest first. Find the source note(s) through the ledger line(s) with the post's slug, and look in their image folders. If there is nothing usable, add `- <slug>: no captures` under "## Media backfill done" in the ledger so later runs skip it.
+- Add figures only. Keep every sentence, heading, date and the URL. If a real still is better than the text cover, you may replace `image:` and the cover figure with it (2b "Cover when there are real captures"); leave the old cover files in place.
+- Record each post under "## Media backfill done" in the ledger (`- <slug>: 3 stills, 1 clip`).
 
 ## 5. Check and commit
 - Run `npm run docs:build`. It must pass. Fix your own pages until it does; never edit unrelated files to make it pass.

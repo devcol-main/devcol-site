@@ -54,6 +54,23 @@ A few things about the shape:
 
 Each game mode names a default: the hub game mode picks `DA_Pawn_MC`, the stage game mode picks `DA_Pawn_SC`. A shared base game mode handles spawning the right `PawnClass` and handing the data to the pawn. Adding an arena mode later is one more subclass with one more default, not a new character.
 
+<FlowLanes
+  title="One class, two roles: the game mode picks the data"
+  :lanes="[
+  { label: 'Hub', steps: [
+      { title: 'Hub game mode' },
+      { title: 'DA_Pawn_MC', code: true },
+      { title: 'APseudoPlayerCharacter', sub: 'AS_Hub, IMC_Default + IMC_Hub, unarmed layer' },
+    ] },
+  { label: 'Stages', steps: [
+      { title: 'Stage game mode' },
+      { title: 'DA_Pawn_SC', code: true },
+      { title: 'APseudoPlayerCharacter', sub: 'AS_Combat, IMC_Default + IMC_Combat, melee weapon layer', tone: 'accent' },
+    ] },
+  ]"
+  caption="The same C++ class in both rows. Everything that differs is in the pawn data asset."
+/>
+
 ## Input through gameplay tags
 
 The second half is input. In a plain Enhanced Input setup, the character binds each Input Action to a function: `IA_Jump` calls `Jump()`. That's direct, and it doesn't survive contact with an ability system, because what a key does now depends on which abilities are granted.
@@ -70,6 +87,25 @@ The two lists are handled differently:
 
 - **Native actions** (move, look) bind to C++ handlers on the character. They run every frame and have nothing to do with abilities, so there's no reason to route them through GAS.
 - **Ability actions** call two functions on the project's ASC subclass: `AbilityInputTagPressed(Tag)` and `AbilityInputTagReleased(Tag)`. These are my own functions, not engine API. They look through the granted abilities for ones whose dynamic tags contain that input tag and activate them (or forward the press to an ability that's already running).
+
+<FlowLanes
+  title="What a key press goes through"
+  :lanes="[
+  { label: 'Ability action', steps: [
+      { title: 'Key press' },
+      { title: 'Mapping context', sub: 'Key to Input Action, from the pawn data.' },
+      { title: 'Input config', sub: 'Input Action to an input tag.' },
+      { title: 'InputTag.Ability.Q', code: true },
+      { title: 'ASC', sub: 'Activates granted abilities that carry the tag. Not granted means nothing happens.', tone: 'accent' },
+    ] },
+  { label: 'Native action', steps: [
+      { title: 'Stick or mouse' },
+      { title: 'IA_Move', code: true },
+      { title: 'InputTag.Move', code: true },
+      { title: 'C++ handler on the character', sub: 'Runs every frame, no ability system involved.' },
+    ] },
+  ]"
+/>
 
 The character's binding code never mentions a specific ability. It binds "this action sends this tag", and the ASC decides what the tag means right now.
 

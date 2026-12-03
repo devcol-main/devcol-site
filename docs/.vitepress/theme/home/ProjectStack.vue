@@ -19,7 +19,7 @@ const short = (tag: string) => tag.replace('Unreal Engine 5', 'UE5')
         <div>
           <p class="sec-label">Selected work</p>
           <h2 id="work-title" class="h2 rv-title">Projects</h2>
-          <p class="lede">Earlier builds, released games, and team projects.</p>
+          <p class="lede">The newest games, each playable in the browser.</p>
         </div>
         <a class="arrow-link" href="/projects/">All projects <Arrow kind="right" /></a>
       </div>

@@ -55,6 +55,37 @@ The multiplayer mode is a **dice arena**, a Hyper TPS match where every round, a
 
 I'm leaving the story's turns out of this page on purpose.
 
+## In the build so far
+
+Screenshots from the current build, each taken while one of the systems below was being built. Each links to the page that explains it.
+
+<div class="shot-grid">
+<figure>
+  <img src="/blog/pseudo-dice-hud-02.jpg" alt="An All-in roll of 6 and 6: a centre banner reads ALL-IN 6 + 6, CRITICAL SUCCESS x DOUBLE." loading="lazy">
+  <figcaption>An All-in roll: 6 + 6, critical success and a double. <a href="/wiki/pseudo/systems/dice">More</a></figcaption>
+</figure>
+<figure>
+  <img src="/blog/pseudo-glitch-time-01.jpg" alt="The game in Glitch Time: green tinted screen with scanlines and an afterimage of the player." loading="lazy">
+  <figcaption>Glitch Time, the slow motion after a perfect dodge. <a href="/wiki/pseudo/systems/defense">More</a></figcaption>
+</figure>
+<figure>
+  <img src="/blog/pseudo-scan-02.jpg" alt="The scan wave: the floor and walls in a teal halftone, enemies in a pale outlined look." loading="lazy">
+  <figcaption>The pet drone's scan wave, which outlines enemies. <a href="./2026-11-25-pseudo-pet-drone-scan-custom-stencil-post-process">More</a></figcaption>
+</figure>
+<figure>
+  <img src="/blog/pseudo-training-map-02.jpg" alt="Inside the boss arena: the boss close to the camera, its health bar at the top of the screen." loading="lazy">
+  <figcaption>Rampage, the Stage 1 boss, in the combat test map. <a href="/wiki/pseudo/systems/rampage">More</a></figcaption>
+</figure>
+<figure>
+  <img src="/blog/pseudo-level-metrics-1.png" alt="Overview of the gym map in the Unreal editor: gap lanes, a staircase of height blocks, steps and ramps." loading="lazy">
+  <figcaption>The gym map used to measure jump and movement numbers. <a href="/wiki/pseudo/systems/level-metrics">More</a></figcaption>
+</figure>
+<figure>
+  <img src="/blog/pseudo-dice-hud-01.jpg" alt="Gameplay view with the dice panel in the lower right: die type ATTACK, next type CURSE, three pips and the ALL-IN gauge." loading="lazy">
+  <figcaption>The dice panel: current type, next type, pips and the All-in gauge. <a href="/wiki/pseudo/systems/dice">More</a></figcaption>
+</figure>
+</div>
+
 ## Design rules I'm holding myself to
 
 - **One default camera.** Switching weapons doesn't switch the camera. A special camera can take over for a specific mechanic and then hands back to the default.
@@ -77,12 +108,15 @@ The full write-up is the framework doc in the repository. The decisions that sha
 
 ## Reading order
 
-**DevLogs**
+Each group is folded; open the one you want.
+
+::: details DevLogs
 
 - [Git Setup for a UE5 Project Before the First Push](./2026-10-11-pseudo-git-setup)
 - [Planning a First Steam Release Backwards: Fees, Waiting Periods and Fixed Dates](./2026-10-22-pseudo-steam-release-backwards)
+:::
 
-**Debugging notes**
+::: details Debugging notes
 
 - [Why WASD Did Nothing: A Player Controller with Tick Turned Off](./2026-10-13-pseudo-player-controller-tick-blocks-input)
 - [Air Control 0.05: Why My Character Couldn't Change Direction After a Jump](./2026-10-16-pseudo-air-control)
@@ -125,8 +159,9 @@ The full write-up is the framework doc in the repository. The decisions that sha
 - [Gameplay Cues Never Reach PIE Clients When Fired From Editor Python: FEditorScriptExecutionGuard Makes Every RPC Local in UE5](./2026-11-23-pseudo-editor-python-rpcs-run-locally)
 - [A Dead Player Gets Up After Pressing Attack in UE5 GAS: State.Dead Missing From ActivationBlockedTags, and Two Other Ways a Death Montage Breaks](./2026-11-23-pseudo-dead-player-ability-replaces-death-montage)
 - [A Flying ACharacter Bobs at the Water Surface in UE5: bCanSwim Defaults to True and PhysicsVolumeChanged Switches It to MOVE_Swimming](./2026-11-23-pseudo-flying-character-bcanswim-water-bob)
+:::
 
-**Build logs**
+::: details Build logs
 
 - [Building a UE5 Melee Combo With One Gameplay Ability: A Combo Graph, Montage Sections and a Predicted Advance](./2026-11-14-pseudo-melee-combo-graph-build)
 - [Melee Hit Detection in UE5 With GAS Target Data: Blade Sweeps, Physics Asset Bones and Server Validation](./2026-11-14-pseudo-melee-hit-detection-build)
@@ -167,14 +202,34 @@ The full write-up is the framework doc in the repository. The decisions that sha
 - [Stopping a Chaos Cloth Coat From Folding Over in UE5: Capping Max Distance by Depth, Measuring the Hem Angle, and the Iteration Count That Undid It](./2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth)
 - [Ranked Passive Skills in UE5 GAS: One Replicated Attribute per Bonus and a Per-Rank SetByCaller Magnitude](./2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes)
 - [Sword Slash Marks and Bullet Decals in UE5: Passing the Look Through the Gameplay Effect Context and Projecting Decals on the Visible Mesh](./2026-11-27-pseudo-hit-marks-gameplay-cue-decals)
+- [Lock-On That Only Picks What the Camera Shows in UE5: ProjectWorldLocationToScreen, a Screen Ellipse, a Camera Sight Trace and a Tolerant Server Check](./2026-11-29-pseudo-lock-on-screen-space-targeting)
+- [Hard Landings and Knockback in UE5: One Fall Threshold From the Apex, Camera Shakes as Data, and Ending a Hit React When the Root Motion Push Ends](./2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement)
+- [Weapon Stances and Shots Fired by Anim Notifies in UE5 GAS: an Upper-Body Hold Pose, Paid Rounds the Server Counts, and a Bullet Index NetSerialize Dropped](./2026-11-29-pseudo-ranged-stances-anim-notify-shots)
+- [A Thrown Grenade in UE5 GAS Multiplayer: a Server-Spawned Projectile, One Throw Function for Preview and Server, an Airburst by Lifting the Arc, and Exclusive Skill Upgrades](./2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst)
+- [Burn, Slow and Poison Status Effects in UE5 GAS: a Stack Limit That Refreshes the Timer, a Stronger Slow That Has to Replace the Running One, and Looks Driven by Replicated Tags](./2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
+- [Hit Feedback in UE5 Multiplayer: Which Machine Plays the Flash, Rumble, Sound and Hit Marker, a Marker Confirmed From PostGameplayEffectExecute, and a Recoil Kick That Leaves Aim Alone](./2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker)
+- [Ranged, Artillery and Flying Enemies in UE5: Backing Away on the Nav Mesh, a Lobbed Shell With SuggestProjectileVelocity_CustomArc, and a Flyer That Uses RequestDirectMove Instead of Navigation](./2026-12-01-pseudo-enemy-roles-ranged-artillery-flying)
+- [Attack Tokens in UE5: Limiting How Many Enemies Attack at Once, With One Return Point, EQS Strafe Spots and Detour Crowd](./2026-12-01-pseudo-attack-tokens-strafe-eqs)
+- [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer With Motion Warping, a Server Re-Check, Grab Assist and Two Warp Windows to Put the Hands on the Ledge](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check)
+- [Parkour, Part 2: A Predicted Ladder in UE5 Multiplayer With a MOVE_Custom Rail Mode, Exits Sent as Target Data, a Simulated-Proxy Fix in PhysCustom and Walk-In Grabs](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail)
+- [Parkour, Part 3: A Slope Slide in UE5 Multiplayer With No Ability and No RPC: a Custom Movement Mode Started Inside PhysWalking, IsMovingOnGround and a Floor Check That Caused Corrections](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc)
+- [Ending a UE5 GAS Dash When the Move Ends, Not When the Montage Does: bStopWhenAbilityEnds, a Stop That Came Back as OnInterrupted, and FlushServerMoves](./2026-12-02-pseudo-dash-ends-at-root-motion-finish)
+- [A UE5 Camera Shake for Hits Taken That Feels Like Weight, Not Jitter: a One-Push Kick Pattern, One Shake Channel, and a Push Measured From the Player, Not the Camera](./2026-12-03-pseudo-hit-taken-camera-shake-kick-direction)
+- [UE5 Over-the-Shoulder Camera Next to a Wall: Why the Spring Arm Collapses the Shoulder Offset, a Shift to the Open Side, and a Dither Fade With Custom Primitive Data](./2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)
+- [Crates and Pillars That Fade Instead of Pulling the Camera In: One Role per Object, LineTraceComponent on Camera-Ignored Props, and the Aim Trace That Hit a Faded Pillar in UE5](./2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)
+- [Parkour, Part 4: Vaulting Thin Walls in UE5 Multiplayer: a Vault That Runs Only When the Mantle Finds No Floor, a Landing Search Behind the Wall and a Server Re-Scan](./2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback)
+- [Shots That Pass Through Walls When the Gun Pokes Through Them in UE5: a Capsule-to-Muzzle Line Trace for Bullets and a Sphere Sweep Start for Projectiles](./2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep)
+- [Per-Map Rules in UE5 With One Data Asset: Stage Data Found by the Game Mode, an Attribute Block as a Gameplay Effect With an Ongoing Tag Requirement, and One Save Switch](./2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement)
+:::
 
-**Putting a MetaHuman Face on a Paragon Body** (a five-part debugging series)
+::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)
 
 - [Putting a MetaHuman Face on a Paragon Body, Part 1: Four Setup Blockers Before Assemble](./2026-10-14-pseudo-metahuman-paragon-1-setup)
 - [Putting a MetaHuman Face on a Paragon Body, Part 2: Making the Face Follow a Head It Wasn't Built For](./2026-10-14-pseudo-metahuman-paragon-2-face-attach)
 - [Putting a MetaHuman Face on a Paragon Body, Part 3: Removing a Head Without Losing the Shirt](./2026-10-14-pseudo-metahuman-paragon-3-headless-mesh)
 - [Putting a MetaHuman Face on a Paragon Body, Part 4: Grooms That Scatter and Hair That Vanishes at Mid Range](./2026-10-15-pseudo-metahuman-paragon-4-grooms)
 - [Putting a MetaHuman Face on a Paragon Body, Part 5: The Coat Stops Flapping and the Braids Won't Calm Down](./2026-10-15-pseudo-metahuman-paragon-5-cloth-and-hair)
+:::
 
 ## Where it stands
 

@@ -74,6 +74,18 @@ I bind with `AddDynamic` because calling `OnComponentBeginOverlap()` directly ta
 
 The collision preset decides what triggers the overlap. `OverlapAllDynamic` fires overlap events against moving actors only, which fits "is the player nearby" with no physical push-back. Unreal has other presets for cases that need a real block (`BlockAll`, `NoCollision`, `Pawn`, `Custom`). The player capsule needs a matching `Pawn` preset and a `"Player"` actor tag, and `OtherActor->ActorHasTag("Player")` checks that tag before an overlap counts as a pickup.
 
+<FlowLanes
+  title="From walking into an item to its effect"
+  :lanes="[
+  { steps: [
+      { title: 'Player capsule enters the sphere', sub: 'USphereComponent, OverlapAllDynamic' },
+      { title: 'OnComponentBeginOverlap', sub: 'Bound with AddDynamic', code: true },
+      { title: 'OnItemOverlap()', sub: 'Only reacts to actors tagged Player', code: true },
+      { title: 'ActivateItem()', sub: 'Coin: points. Heal: HP. Mine: a timer, then Explode().', tone: 'accent', code: true },
+    ] },
+  ]"
+/>
+
 ## When the overlap never fires
 
 Overlap events are easy to set up wrong, and the log says nothing when they don't fire. Three things to check, in this order:

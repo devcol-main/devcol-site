@@ -1,7 +1,7 @@
 ---
 title: DevLog
 layout: page
-description: Progress notes, debugging write-ups, and build logs from PSEUDO, Tumble Teams, the Arcade Web games, and this site.
+description: Progress notes, debugging write-ups, and build logs from PSEUDO, Tumble Teams, the Arcade Web and Unity games, and this site.
 ---
 
 <BlogIndex />
@@ -15,6 +15,24 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-04: [Parkour, Part 4: Vaulting Thin Walls in UE5 Multiplayer: a Vault That Runs Only When the Mantle Finds No Floor, a Landing Search Behind the Wall and a Server Re-Scan](./2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback)
+- 2026-12-04: [Shots That Pass Through Walls When the Gun Pokes Through Them in UE5: a Capsule-to-Muzzle Line Trace for Bullets and a Sphere Sweep Start for Projectiles](./2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep)
+- 2026-12-04: [Per-Map Rules in UE5 With One Data Asset: Stage Data Found by the Game Mode, an Attribute Block as a Gameplay Effect With an Ongoing Tag Requirement, and One Save Switch](./2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement)
+- 2026-12-03: [Crates and Pillars That Fade Instead of Pulling the Camera In: One Role per Object, LineTraceComponent on Camera-Ignored Props, and the Aim Trace That Hit a Faded Pillar in UE5](./2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)
+- 2026-12-03: [UE5 Over-the-Shoulder Camera Next to a Wall: Why the Spring Arm Collapses the Shoulder Offset, a Shift to the Open Side, and a Dither Fade With Custom Primitive Data](./2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)
+- 2026-12-03: [A UE5 Camera Shake for Hits Taken That Feels Like Weight, Not Jitter: a One-Push Kick Pattern, One Shake Channel, and a Push Measured From the Player, Not the Camera](./2026-12-03-pseudo-hit-taken-camera-shake-kick-direction)
+- 2026-12-02: [Ending a UE5 GAS Dash When the Move Ends, Not When the Montage Does: bStopWhenAbilityEnds, a Stop That Came Back as OnInterrupted, and FlushServerMoves](./2026-12-02-pseudo-dash-ends-at-root-motion-finish)
+- 2026-12-02: [Parkour, Part 3: A Slope Slide in UE5 Multiplayer With No Ability and No RPC: a Custom Movement Mode Started Inside PhysWalking, IsMovingOnGround and a Floor Check That Caused Corrections](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc)
+- 2026-12-02: [Parkour, Part 2: A Predicted Ladder in UE5 Multiplayer With a MOVE_Custom Rail Mode, Exits Sent as Target Data, a Simulated-Proxy Fix in PhysCustom and Walk-In Grabs](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail)
+- 2026-12-01: [Parkour, Part 1: A Predicted Mantle in UE5 Multiplayer With Motion Warping, a Server Re-Check, Grab Assist and Two Warp Windows to Put the Hands on the Ledge](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check)
+- 2026-12-01: [Attack Tokens in UE5: Limiting How Many Enemies Attack at Once, With One Return Point, EQS Strafe Spots and Detour Crowd](./2026-12-01-pseudo-attack-tokens-strafe-eqs)
+- 2026-12-01: [Ranged, Artillery and Flying Enemies in UE5: Backing Away on the Nav Mesh, a Lobbed Shell With SuggestProjectileVelocity_CustomArc, and a Flyer That Uses RequestDirectMove Instead of Navigation](./2026-12-01-pseudo-enemy-roles-ranged-artillery-flying)
+- 2026-11-30: [Hit Feedback in UE5 Multiplayer: Which Machine Plays the Flash, Rumble, Sound and Hit Marker, a Marker Confirmed From PostGameplayEffectExecute, and a Recoil Kick That Leaves Aim Alone](./2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker)
+- 2026-11-30: [Burn, Slow and Poison Status Effects in UE5 GAS: a Stack Limit That Refreshes the Timer, a Stronger Slow That Has to Replace the Running One, and Looks Driven by Replicated Tags](./2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
+- 2026-11-30: [A Thrown Grenade in UE5 GAS Multiplayer: a Server-Spawned Projectile, One Throw Function for Preview and Server, an Airburst by Lifting the Arc, and Exclusive Skill Upgrades](./2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst)
+- 2026-11-29: [Weapon Stances and Shots Fired by Anim Notifies in UE5 GAS: an Upper-Body Hold Pose, Paid Rounds the Server Counts, and a Bullet Index NetSerialize Dropped](./2026-11-29-pseudo-ranged-stances-anim-notify-shots)
+- 2026-11-29: [Hard Landings and Knockback in UE5: One Fall Threshold From the Apex, Camera Shakes as Data, and Ending a Hit React When the Root Motion Push Ends](./2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement)
+- 2026-11-29: [Lock-On That Only Picks What the Camera Shows in UE5: ProjectWorldLocationToScreen, a Screen Ellipse, a Camera Sight Trace and a Tolerant Server Check](./2026-11-29-pseudo-lock-on-screen-space-targeting)
 - 2026-11-27: [Sword Slash Marks and Bullet Decals in UE5: Passing the Look Through the Gameplay Effect Context and Projecting Decals on the Visible Mesh](./2026-11-27-pseudo-hit-marks-gameplay-cue-decals)
 - 2026-11-27: [Ranked Passive Skills in UE5 GAS: One Replicated Attribute per Bonus and a Per-Rank SetByCaller Magnitude](./2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes)
 - 2026-11-27: [Stopping a Chaos Cloth Coat From Folding Over in UE5: Capping Max Distance by Depth, Measuring the Hem Angle, and the Iteration Count That Undid It](./2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth)
@@ -123,9 +141,18 @@ An Unreal Engine 5 multiplayer game.
 
 Small browser games built with TypeScript, Canvas 2D, and WebAudio, playable on this site.
 
+- 2026-12-03: [Jet Rush: Making an Endless Runner Faster Without Making It Impossible](./2026-12-03-arcade-web-jet-rush-difficulty-by-distance)
+- 2026-12-03: [Melon Merge Update: A Shake That Actually Loosens the Pile, Special Fruit and a Paused Game-Over Timer](./2026-12-03-arcade-web-melon-merge-shake-special-fruit)
 - 2026-10-15: [Moving Each Arcade Web Game into Its Own Repository](./2026-10-15-arcade-web-one-repo-per-game)
 - 2026-10-15: [Bug Squash: Rebuilding a Neon Copy as a Retro Terminal](./2026-10-14-arcade-web-bug-squash-terminal-redesign)
 - 2026-10-15: [Building Stack Up in Small Steps with a Three-Agent Loop](./2026-10-13-arcade-web-stack-up)
+
+## Unity Games
+
+Small Unity 6 games with web builds that run on this site: Bukang Run and Toy Claw.
+
+- 2026-12-03: [Bukang Run in Three Builds: Oxygen-Free Diving, a Faster Ramp and a See-Through Unity Water Plane](./2026-12-03-bukang-run-three-builds)
+- 2026-12-03: [Toy Claw: From a Two-Button Arcade Claw to Free Four-Way Control in Unity](./2026-12-03-toy-claw-two-buttons-to-free-claw)
 
 ## Building devcol.net
 

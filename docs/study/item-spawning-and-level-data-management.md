@@ -27,6 +27,18 @@ FVector ASpawnVolume::GetRandomPointInVolume() const
 }
 ```
 
+<FlowLanes
+  title="Spawning one item"
+  :lanes="[
+  { steps: [
+      { title: 'GetRandomItem()', sub: 'Weighted pick from the data table row', code: true },
+      { title: 'GetRandomPointInVolume()', sub: 'Random point inside the box', code: true },
+      { title: 'SpawnActor()', sub: 'AdjustIfPossibleButAlwaysSpawn', code: true },
+      { title: 'Item in the level', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 `SpawnItem()` then calls `GetWorld()->SpawnActor<AActor>()` at that point. I dropped one `BP_SpawnVolume` into each of the three levels and scaled it to fit.
 
 ## When a random point is a bad point
@@ -80,6 +92,8 @@ for (const FItemSpawnRow* Row : AllRows)
 // then roll FMath::FRandRange(0.f, TotalChance) once, and walk the
 // rows accumulating chance until the roll falls inside a row's slice
 ```
+
+<WikiChart type="timeline" title="One roll against the running total" :rows="[{ label: 'Row 1', start: 0, end: 50, series: 0 }, { label: 'Row 2', start: 50, end: 80, series: 1 }, { label: 'Row 3', start: 80, end: 100, series: 2 }]" :row-series="['Row 1: chance 50', 'Row 2: chance 30', 'Row 3: chance 20']" :domain="[0, 100]" :marker="{ x: 62, label: 'Roll 62' }" :decimals="0" caption="The example below: chances 50, 30 and 20. Each row owns a slice of the total, and a roll of 62 lands in row 2's slice." />
 
 This needs only one random number no matter how many items are in the table, and the weights don't have to add up to 100. A total of 450 works the same way, because everything is relative to `TotalChance`. The cost is that the running total has to be recalculated whenever an item is added or removed.
 

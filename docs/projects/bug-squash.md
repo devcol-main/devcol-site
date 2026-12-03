@@ -12,6 +12,11 @@ Bug Squash is whack-a-mole where the moles are bugs. They pop up in the cells of
 
 <GameFrame slug="bug-squash" title="Bug Squash, a retro-terminal whack-a-bug game" hint="Click the game once to use the keyboard." />
 
+<figure class="clip">
+  <video src="/projects/bug-squash-1.mp4" poster="/projects/bug-squash-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A run of Bug Squash, recorded in the browser build on this site."></video>
+  <figcaption>A run of Bug Squash, recorded in the browser build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 | Input | Action |
@@ -55,6 +60,8 @@ Difficulty follows play time, and time spent paused doesn't count.
 | Share of features | 10% | +0.3 points every second | 30% (about 67 s in) |
 | Targets on screen at once | 2 | 3 from 30 s, 4 on the 4x4 board, 5 from 90 s | |
 
+<WikiChart type="line" title="How fast the board gets, by play time" :series="[{ name: 'Time between spawns', points: [[0, 1.0], [5, 0.927], [10, 0.86], [15, 0.797], [20, 0.739], [25, 0.685], [30, 0.635], [35, 0.589], [40, 0.546], [45, 0.507], [50, 0.47], [55, 0.436], [60, 0.404], [65, 0.374], [70, 0.35], [75, 0.35], [80, 0.35], [85, 0.35], [90, 0.35]] }, { name: 'Time a bug stays up', points: [[0, 1.4], [5, 1.34], [10, 1.28], [15, 1.22], [20, 1.16], [25, 1.1], [30, 1.04], [35, 0.98], [40, 0.92], [45, 0.86], [50, 0.8], [55, 0.74], [60, 0.68], [65, 0.62], [70, 0.6], [75, 0.6], [80, 0.6], [85, 0.6], [90, 0.6]] }]" x-label="Play time (s)" unit=" s" :decimals="2" caption="Both curves flatten out at about 67 to 69 seconds, which is where the game stops getting harder." />
+
 Golden bugs start showing up at 15 seconds and hard bugs at 20. So the first minute is a warm-up, and somewhere past the 70-second mark every curve has hit its limit and the game stops getting harder.
 
 A few things are there to keep it fair. Taps during the board expansion are ignored instead of counted as mistakes. The first frame after you come back to the tab can't cost you a life. After game over, input is locked for 0.6 seconds so a last panicked tap doesn't skip the results screen.
@@ -77,6 +84,6 @@ Bugs and features differ in shape as well as color. A bug is a beetle silhouette
 
 All the sound is generated in the browser. The soundtrack is an 8-bar chiptune loop at 150 BPM with a pulse-wave lead, a triangle bass, and noise drums, scheduled ahead of time so it stays on the beat when frames drop. Squashing a bug plays a mechanical-keyboard click plus a blip that rises with your combo.
 
-The rules sit in a core that takes taps and elapsed time and returns a list of events: caught, missed, feature tapped, board expanded, game over. Rendering, audio, and the HUD all react to that list. Randomness is seeded, so the same seed and the same inputs give the same game, and the project has 487 automated tests over the rules, the difficulty curve, input mapping, layout, and audio scheduling. The production build is about 164 KB, font and logo included.
+The rules sit in a core that takes taps and elapsed time and returns a list of events: caught, missed, feature tapped, board expanded, game over. Rendering, audio, and the HUD all react to that list. Randomness is seeded, so the same seed and the same inputs give the same game, and the project has 487 automated tests over the rules, the difficulty curve, input mapping, layout, and audio scheduling. The production build is about 208 KB, font, logo and a short DevCol logo intro video included.
 
 Bug Squash is part of [Arcade Web](/projects/arcade-web), together with [Stack Up](/projects/stack-up), [Melon Merge](/projects/melon-merge) and [Jet Rush](/projects/jet-rush). The code is under the Apache 2.0 license, and JetBrains Mono is bundled under the SIL Open Font License.

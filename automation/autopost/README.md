@@ -7,7 +7,9 @@ claude.ai 클라우드 예약 작업 **"devcol autopost"**가 매일 08:45(KST)�
 - 새 노트를 영어 DevLog 글로 써서 `publishAt` 큐(이슈 글은 프로젝트당 하루 3개, 디버깅 글과 다른 프로젝트 글은 개수 제한 없이 다음 날 공개)에 넣고, `docs:build` 통과 후 main에 push한다.
 - 사이트 공개는 기존 GitHub Actions 일일 빌드가 날짜에 맞춰 처리한다.
 - 글을 쓴 뒤 문체 다듬기 1회: 영어 글은 `humanizer`, 한글 글은 `humanize-korean`(im-not-ai) 스킬을 본문 언어로 자동 선택한다(`prompt.md` 2a). 두 스킬은 `.claude/skills/`에 프로젝트 단위로 설치돼 있다.
-- 글마다 커버 이미지(라이트/다크 jpg)를 `scripts/cover.mjs`로 만들어 넣는다(Playwright 필요, 실패하면 이미지 없이 올리고 요약에 적는다).
+- **실제 스크린샷·영상 우선 (2026-12-03)**: 노트의 이미지 폴더(`Documents/Issues/Images/ISS-NNN/` 등, Git LFS)에서 `scripts/lfs-get.mjs`로 필요한 파일만 받아 `scripts/media.sh`로 변환해 넣는다. 스틸은 jpg(최대 1600px), 영상·GIF는 소리 없는 MP4(최대 1280px, 10초, 3MB). 공개하면 안 되는 텍스트(경로·이슈 번호 등)가 보이는 캡처는 뺀다(`prompt.md` 2b).
+- 실제 캡처가 있으면 그중 하나를 커버로 쓰고, 없을 때만 `scripts/cover.mjs`로 텍스트 커버(라이트/다크 jpg)를 만든다(Playwright 필요, 실패하면 이미지 없이 올리고 요약에 적는다).
+- **기존 글 백필**: 매 실행마다 사진 없는 옛 PSEUDO 글 최대 3개에 원본 캡처를 채운다. `ledger.md`의 "Screenshots wanted"(캡처가 이미 있는 줄) 먼저, 그다음 오래된 글 순. 처리 기록은 "Media backfill done".
 - 새 글이 생기면 휴대폰 푸시 알림, 새 노트가 없으면 조용히 끝난다.
 
 | 파일 | 역할 |

@@ -11,6 +11,11 @@ outline: deep
 
 Rock Paper Scissors - Advance is a fast mobile arcade game built on the old hand game everyone knows. It tests your reflexes and your head across three modes. It's made for portrait phones and runs in short rounds.
 
+<figure class="clip">
+  <video src="/projects/rock-paper-scissors-advance-1.mp4" poster="/projects/rock-paper-scissors-advance-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rock Paper Scissors - Advance in the web build on this site."></video>
+  <figcaption>Rock Paper Scissors - Advance in the web build on this site.</figcaption>
+</figure>
+
 ## The three modes
 
 **Regular Mode** is the classic game. You and the AI choose at the same moment on a count of three. If the timer runs out before you choose, you lose. The rules are the ones you already know: Rock beats Scissors, Scissors beats Paper, Paper beats Rock.
@@ -85,6 +90,8 @@ elapsedTime += (Time.deltaTime + currentGameSpeed);   // inside SpeedingCountDow
 | 0 | 0.050 | 1.2 seconds |
 | 15 | 0.075 | 0.9 seconds |
 | 31 | 0.100 | 0.75 seconds |
+
+<WikiChart type="line" title="Real time for the 3-2-1 countdown, by wins in a row" :series="[{ name: 'Countdown', points: [[0, 1.2], [2, 1.2], [2, 1.132], [5, 1.132], [5, 1.071], [8, 1.071], [8, 1.017], [10, 1.017], [10, 0.968], [15, 0.968], [15, 0.923], [19, 0.923], [19, 0.882], [22, 0.882], [22, 0.845], [25, 0.845], [25, 0.811], [28, 0.811], [28, 0.779], [31, 0.779], [31, 0.75], [33, 0.75]] }]" x-label="Wins in a row" unit=" s" :decimals="2" :y-max="1.4" caption="Each step is one level-up: +0.005 to the speed value, at 30 frames per second. Worked out from the script's defaults." />
 
 These are worked out from the default values in the script, not timed in the running game. The speed values are serialized fields, so the scene can override them. A loss calls `ResetGameSpeed()`, which puts the speed back to the starting value for the next run.
 

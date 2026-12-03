@@ -10,7 +10,8 @@ type SidebarItem = { text: string; link?: string; collapsed?: boolean; items?: S
 
 // DevLog sidebar, built from blog/index.md (the `## Project` lists) and each post's frontmatter:
 // `category:` picks the group ("Debugging / Networking" nests one level), `sidebar:` the label
-// (else `track:`, else the title). Posts run oldest first inside a group.
+// (else `track:`, else the title). Posts run oldest first inside a group. Project groups and their
+// categories start collapsed; VitePress opens the one holding the current page.
 const CATEGORY_ORDER = ['DevLogs', 'Planning & Setup', 'MetaHuman on Paragon', 'Debugging', 'Chat & Networking', 'Character & GAS']
 const BLOG_DIR = resolve('docs/blog')
 const unquote = (v = '') => v.trim().replace(/^(["'])(.*)\1$/, '$2')
@@ -46,8 +47,8 @@ function blogSidebar(): SidebarItem[] {
       child.items!.push(item)
     }
     items.push(...loose)
-    for (const [text, list] of [...cats].sort((x, y) => rank(x[0]) - rank(y[0]))) items.push({ text, collapsed: false, items: list })
-    groups.push({ text: proj.name, items })
+    for (const [text, list] of [...cats].sort((x, y) => rank(x[0]) - rank(y[0]))) items.push({ text, collapsed: true, items: list })
+    groups.push({ text: proj.name, collapsed: true, items })
   }
   return groups
 }
@@ -63,6 +64,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Unreal Engine',
+      collapsed: true,
       items: [
         { text: 'LuckySeven: A Three-Stage UE5 Team Project', link: '/projects/luckyseven-ue5-team-project' },
         { text: 'Game Loop & UI Redesign', link: '/projects/game-loop-ui-redesign' },
@@ -73,19 +75,24 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'C++',
+      collapsed: true,
       items: [
         { text: 'TEAM8-Text-Console-RPG', link: '/projects/team8-text-console-rpg' },
       ],
     },
     {
       text: 'Unity',
+      collapsed: true,
       items: [
+        { text: 'Bukang Run', link: '/projects/bukang-run' },
         { text: 'Press Plane', link: '/projects/press-plane' },
         { text: 'Rock Paper Scissors - Advance', link: '/projects/rock-paper-scissors-advance' },
+        { text: 'Toy Claw', link: '/projects/toy-claw' },
       ],
     },
     {
       text: 'Arcade Web',
+      collapsed: true,
       items: [
         { text: 'Overview', link: '/projects/arcade-web' },
         { text: 'Jet Rush', link: '/projects/jet-rush' },
@@ -96,6 +103,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Tools (AI-Assisted)',
+      collapsed: true,
       items: [
         { text: 'iCUE Scheduler', link: '/projects/icue-scheduler' },
         { text: 'Brightness Scheduler', link: '/projects/brightness-scheduler' },
@@ -113,6 +121,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Unreal Engine',
+      collapsed: true,
       items: [
         { text: 'Designing Item Classes Around an Interface', link: '/study/interface-based-item-class-design' },
         { text: 'Picking Up Items on Collision', link: '/study/collision-based-item-pickup' },
@@ -128,6 +137,7 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'Git',
+      collapsed: true,
       items: [
         { text: 'Managing Unreal Engine Projects with Git LFS', link: '/study/git-lfs-for-unreal-engine-projects' },
         { text: 'Embedding GIFs and Images in a GitHub README', link: '/study/github-readme-gifs-and-images' },
@@ -143,11 +153,12 @@ const sidebar: Record<string, SidebarItem[]> = {
     },
     {
       text: 'PSEUDO Wiki',
+      collapsed: true,
       items: [
         { text: 'Overview', link: '/wiki/pseudo/' },
         {
           text: 'Systems',
-          collapsed: false,
+          collapsed: true,
           items: [
             { text: 'All Systems', link: '/wiki/pseudo/systems/' },
             { text: 'Dice', link: '/wiki/pseudo/systems/dice' },
@@ -166,13 +177,13 @@ const sidebar: Record<string, SidebarItem[]> = {
           ],
         },
         {
-          text: 'Lore',
-          collapsed: false,
+          text: 'World',
+          collapsed: true,
           items: [
-            { text: 'All Lore', link: '/wiki/pseudo/lore/' },
-            { text: 'World and Tone', link: '/wiki/pseudo/lore/world-and-tone' },
-            { text: 'Butterfly Signals', link: '/wiki/pseudo/lore/butterfly-signals' },
-            { text: 'Symbols and Motifs', link: '/wiki/pseudo/lore/symbols-and-motifs' },
+            { text: 'All World Pages', link: '/wiki/pseudo/world/' },
+            { text: 'World and Tone', link: '/wiki/pseudo/world/world-and-tone' },
+            { text: 'Butterfly Signals', link: '/wiki/pseudo/world/butterfly-signals' },
+            { text: 'Symbols and Motifs', link: '/wiki/pseudo/world/symbols-and-motifs' },
           ],
         },
       ],
@@ -232,6 +243,7 @@ const nav = pruneNav([
           { text: 'PSEUDO', link: '/blog/pseudo' },
           { text: 'Tumble Teams', link: '/blog/tumble-teams' },
           { text: 'Arcade Web', link: '/blog/arcade-web' },
+          { text: 'Unity Games', link: '/blog/#unity-games' },
           { text: 'Building devcol.net', link: '/blog/#building-devcol-net' },
         ],
       },
@@ -260,7 +272,7 @@ const nav = pruneNav([
         items: [
           { text: 'Overview', link: '/wiki/pseudo/' },
           { text: 'Systems', link: '/wiki/pseudo/systems/' },
-          { text: 'Lore', link: '/wiki/pseudo/lore/' },
+          { text: 'World', link: '/wiki/pseudo/world/' },
         ],
       },
     ],
@@ -270,6 +282,8 @@ const nav = pruneNav([
     activeMatch: '^/arcade/',
     items: [
       { text: 'All Games', link: '/arcade/' },
+      { text: 'Toy Claw', link: '/arcade/toy-claw' },
+      { text: 'Bukang Run', link: '/arcade/bukang-run' },
       { text: 'Jet Rush', link: '/arcade/jet-rush' },
       { text: 'Melon Merge', link: '/arcade/melon-merge' },
       { text: 'Bug Squash', link: '/arcade/bug-squash' },

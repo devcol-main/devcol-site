@@ -16,6 +16,18 @@ The rules were three levels of 30 seconds each, moving on as soon as every coin 
 3. A level ends one of two ways: every spawned coin is collected, or the timer runs out. Both call `EndLevel()`.
 4. `EndLevel()` increments the level index. If it's below `MaxLevels`, the next level starts. Otherwise `OnGameOver()` runs.
 
+<FlowLanes
+  title="The level loop"
+  :lanes="[
+  { steps: [
+      { title: 'StartLevel()', sub: 'Reset counters, spawn 40 items, start a 30 s timer', code: true },
+      { title: 'OnCoinCollected()', sub: 'Collected count +1', code: true },
+      { title: 'EndLevel()', sub: 'Every coin collected, or the timer ran out', code: true },
+      { title: 'Next level or game over', sub: 'Level index +1. Below MaxLevels starts the next one; otherwise OnGameOver().', tone: 'accent' },
+    ] },
+  ]"
+/>
+
 ## GameMode vs. GameState
 
 GameMode holds server-only rules such as win and lose conditions, team assignment, and player spawning. Clients can't reach it, so it's the wrong place for anything a client also needs, like remaining time or the current score.
@@ -92,6 +104,21 @@ The level timer needs the same care on the way out. When the last coin ends a le
 ## What reloading a level does
 
 `UGameplayStatics::OpenLevel()` unloads the current world and loads the new map from scratch, so `GameState` is recreated and runs `BeginPlay()` again. Anything it was holding resets. That's fine for per-level data like coin counts and the timer, but it's a problem for things that should last across levels, such as the total score over all three stages. `GameInstance` survives level changes for the whole play session, so that data belongs there.
+
+<FlowLanes
+  title="Where each value lives, and how long it lasts"
+  :lanes="[
+  { label: 'GameMode', steps: [
+      { title: 'Server only', sub: 'Rules: win and lose conditions, spawning. Clients can\'t reach it.' },
+    ] },
+  { label: 'GameState', steps: [
+      { title: 'Server and clients', sub: 'Timer, score, coin counters. Recreated by OpenLevel.', tone: 'accent' },
+    ] },
+  { label: 'GameInstance', steps: [
+      { title: 'Survives OpenLevel', sub: 'Values that must last across levels, like a total score.' },
+    ] },
+  ]"
+/>
 
 Using it takes a small `UGameInstance` subclass that holds the values to keep, chosen under Project Settings, Maps & Modes. From any actor, the current instance comes from the world and gets cast to the subclass. The class name here is a placeholder:
 

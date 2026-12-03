@@ -56,7 +56,7 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US'
       <p class="eyebrow">DevLog</p>
       <h1>Progress notes, bug hunts, and what each one taught me.</h1>
       <p class="lede">
-        Write-ups from building PSEUDO, Tumble Teams, the Arcade Web games, and this site. {{ blog.total }} posts so far, newest first within each project.
+        Write-ups from building PSEUDO, Tumble Teams, the Arcade Web and Unity games, and this site. {{ blog.total }} posts so far, newest first within each project.
       </p>
     </header>
 

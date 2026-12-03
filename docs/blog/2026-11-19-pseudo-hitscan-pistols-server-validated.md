@@ -93,3 +93,5 @@ The aim view itself has to start within 500 cm of the shooter and point within 3
 ## Left open after this build
 
 The fire animation looked shaky. The clips were a big full upper-body recoil played at 2.67x and restarted every shot. I softened the blends (0.08 in, 0.10 out) and prepared a fallback with the real primary-fire clip and a `RoundsPerPress` setting (2 rounds per tap in testing), to compare in play. Muzzle flash and tracer use the Paragon Twinblast particle effects for now. There are no gun sounds yet, only hooks on each ammo type. The pistols are still part of the character's body mesh, so the per-ammo tint is a placeholder. Ammo and stances changed again later; [Switch Ammo, Press Fire, Nothing Happens](./2026-11-04-pseudo-ammo-switch-lost-presses) picks up from there.
+
+Related: a shot traced from the muzzle could start behind a wall when the character was pressed against one. The check that closes that gap, for bullets, grenades and enemy projectiles, is in [Shots That Pass Through Walls When the Gun Pokes Through Them](./2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep).

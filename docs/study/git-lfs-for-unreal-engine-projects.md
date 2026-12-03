@@ -13,6 +13,26 @@ Unreal projects are full of files that Git handles badly: `.uasset`, `.umap`, `.
 
 Instead of storing a large file, LFS puts a small text pointer in Git, with a hash and a size. The real file goes to separate LFS storage and is fetched when needed. When you commit, the file is swapped for a pointer. When you push, the file itself goes to LFS storage rather than the Git server. When you clone, the pointers come down first, and then only the large files needed for the checked-out version.
 
+<FlowLanes
+  title="What Git stores and what LFS stores"
+  :lanes="[
+  { label: 'Commit', steps: [
+      { title: 'git add Level1.umap', code: true },
+      { title: 'Clean filter', sub: 'The file is swapped for a pointer.' },
+      { title: 'Git history', sub: 'A three-line pointer: version, sha256, size.', tone: 'accent' },
+    ] },
+  { label: 'Push', steps: [
+      { title: 'git push', code: true },
+      { title: 'LFS storage', sub: 'The real file goes here, once per version.' },
+    ] },
+  { label: 'Checkout', steps: [
+      { title: 'git checkout / clone', code: true },
+      { title: 'Smudge filter', sub: 'Downloads the real file for each pointer.' },
+      { title: 'Working tree', sub: 'Real assets. Skip the download with GIT_LFS_SKIP_SMUDGE=1.' },
+    ] },
+  ]"
+/>
+
 One limit to know about: GitHub's free plan gives LFS 10 GiB of storage and 10 GiB of bandwidth per month. Past either one, LFS uploads and downloads stop until the next billing cycle. Cloning still works, but you get pointers instead of the actual assets.
 
 ## What a pointer file looks like

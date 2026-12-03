@@ -196,6 +196,24 @@ public:
 
 A coin, a heal, and a mine do three different things inside `ActivateItem()`, yet all of them are called the same way through the same interface function. Adding a fourth item later doesn't touch the existing ones.
 
+<FlowLanes
+  title="The item classes"
+  :lanes="[
+  { arrow: '▸', steps: [
+      { title: 'IItemInterface', sub: 'The contract: four functions.', tone: 'accent', code: true },
+      { title: 'ABaseItem', sub: 'Empty defaults, ItemType, DestroyItem()', code: true },
+      { title: 'ACoinItem', sub: 'PointValue', code: true },
+      { title: 'ABigCoinItem / ASmallCoinItem', sub: '50 and 10 points', code: true },
+    ] },
+  { arrow: '▸', steps: [
+      { title: 'ABaseItem', code: true },
+      { title: 'AHealingItem', sub: 'HealAmount', code: true },
+      { title: 'AMineItem', sub: 'ExplosionDelay, ExplosionRadius, ExplosionDamage', code: true },
+    ] },
+  ]"
+  caption="Callers only check Implements<UItemInterface>() and call ActivateItem(). A new item type changes none of the existing classes."
+/>
+
 ## Adding a new item type
 
 1. Derive from `ABaseItem`, or from `ACoinItem` if the item gives points.

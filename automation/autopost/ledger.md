@@ -84,6 +84,49 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/ISS-144 Hit Marks.md -> 2026-11-27-pseudo-hit-marks-gameplay-cue-decals
 - PSEUDO: Documents/Issues/ISS-155 Overnight Follow-up Fixes.md -> skipped: chore (batch follow-up fixes; its coat section is used in 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth and its hit-mark section in 2026-11-27-pseudo-hit-marks-gameplay-cue-decals)
 - PSEUDO: Documents/Issues/ISS-157 Coat Shards.md -> skipped: covered by 2026-11-01-pseudo-coat-shards-anim-drive
+- PSEUDO: Documents/Issues/ISS-158 Lock-On Screen Targeting.md -> 2026-11-29-pseudo-lock-on-screen-space-targeting
+- PSEUDO: Documents/Issues/ISS-167 Slash Mark Element Color.md -> skipped: chore (look-only follow-up to the hit marks: element colors for the slash decal)
+- PSEUDO: Documents/Issues/ISS-168 Animation Fixes Feet Dash.md -> skipped: covered by 2026-11-02-pseudo-idle-foot-sink-dash-leg-drag (DBG-025); guard pose part was reverted
+- PSEUDO: Documents/Issues/ISS-173 Landing Feel and Camera Shakes.md -> 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement
+- PSEUDO: Documents/Issues/ISS-175 Knockback.md -> 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement (folded)
+- PSEUDO: Documents/Issues/ISS-183 Twinblast FX.md -> skipped: chore (FX asset wiring and notify placement; its muzzle socket finding is mentioned in 2026-11-29-pseudo-ranged-stances-anim-notify-shots)
+- PSEUDO: Documents/Issues/ISS-184 Ranged Stances.md -> 2026-11-29-pseudo-ranged-stances-anim-notify-shots
+- PSEUDO: Documents/Issues/ISS-190 Scan Soft Look.md -> skipped: chore (look-only scan tuning)
+- PSEUDO: Documents/Issues/ISS-192 Kwang FX.md -> skipped: chore (FX asset wiring and notify placement)
+- PSEUDO: Documents/Issues/ISS-194 Theme Color.md -> skipped: chore (look-only: glow colors follow the selected ammo)
+- PSEUDO: Documents/Issues/ISS-195 Drone Glow and Flashlight Key.md -> skipped: chore (look and a key binding)
+- PSEUDO: Documents/Issues/ISS-196 Enemy Overhead Bar Combat Only.md -> skipped: no general lesson (300-word visibility rule for the enemy bar)
+- PSEUDO: Documents/Issues/ISS-198 Shirt Slot Split.md -> skipped: chore (asset: mesh copy with split material slots)
+- PSEUDO: Documents/Issues/ISS-200 Stowed Draw Input.md -> skipped: covered by 2026-11-03-pseudo-pistols-wont-fire-after-swap (answers DBG-026; draw-only rule is on /wiki/pseudo/systems/controls)
+- PSEUDO: Documents/Issues/ISS-202 Polish Batch.md -> skipped: chore (polish batch)
+- PSEUDO: Documents/Issues/ISS-203 Greatsword Glow.md -> skipped: chore (look-only: material copy and glow color)
+- PSEUDO: Documents/Issues/ISS-204 Ammo Switch Blend.md -> skipped: covered by 2026-11-04-pseudo-ammo-switch-gun-dip
+- PSEUDO: Documents/Issues/ISS-205 PIE Unlock Default.md -> skipped: chore (cheat / PIE default)
+- PSEUDO: Documents/Issues/ISS-206 Dash Afterimage Weapons.md -> skipped: chore (look fix for the dash afterimage)
+- PSEUDO: Documents/Issues/ISS-207 Split Mesh Colors.md -> skipped: chore (fix of copied material function links; possible debugging-style post later: re-pointed MaterialFunctionCall nodes lost 178 input links)
+- PSEUDO: Documents/Issues/ISS-208 Kwang Twinblast SFX.md -> skipped: chore (asset copy and notify placement)
+- PSEUDO: Documents/Issues/ISS-209 Kwang Ult Particles.md -> skipped: chore (asset import)
+- PSEUDO: Documents/Issues/ISS-219 Run 2026-11-04 Feedback Batch.md -> skipped: chore (feedback batch; knockback legs part is DBG-029)
+- PSEUDO: Documents/Issues/ISS-225 Vortex Grenade.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst
+- PSEUDO: Documents/Issues/ISS-229 Vortex Grenade Fixes and Trails.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (folded: pull, Cluster, Glitch Field, sky throw; trail part is look-only)
+- PSEUDO: Documents/Issues/ISS-231 Ranged Trails Beam Dry Fire.md -> skipped: chore (look-only trails, beam and dry-fire sound)
+- PSEUDO: Documents/Issues/ISS-232 Grenade Rework.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (later rework of the same feature, written as one post)
+- PSEUDO: Documents/Issues/ISS-233 Status Effects and Debuff VFX.md -> 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh
+- PSEUDO: Documents/Issues/ISS-234 Melee Trails and Hit Streak.md -> skipped: chore (look-only melee trails)
+- PSEUDO: Documents/Issues/ISS-240 Combat VFX Feedback.md -> 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst (folded: airburst by lifting the arc; Poison cap 5 used in 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh; rest is look feedback)
+- PSEUDO: Documents/Issues/ISS-242 Forward Dash Pose.md -> skipped: covered by 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash
+- PSEUDO: Documents/Issues/ISS-243 Laser Muzzle On The Client.md -> skipped: covered by 2026-11-05-pseudo-remote-shot-stale-muzzle
+- PSEUDO: Documents/Issues/ISS-244 Poison And Slow Particles.md -> skipped: chore (look-only follow-up; mentioned briefly in 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh)
+- PSEUDO: Documents/Issues/ISS-245 Trail Restyle And Distortion.md -> skipped: chore (look-only trail restyle; its distortion bugs are 2026-11-05-pseudo-distortion-effects-draw-nothing and 2026-11-05-pseudo-dash-distortion-cuts-body)
+- PSEUDO: Documents/Issues/ISS-246 Hit Feedback Signals.md -> 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker
+- PSEUDO: Documents/Issues/ISS-247 Gravity Looks.md -> skipped: chore (look-only: second Gravity black hole look and a Niagara color fix)
+- PSEUDO: Documents/Issues/ISS-248 Enemy Roles.md -> 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying
+- PSEUDO: Documents/Issues/ISS-249 Attack Tokens Strafe EQS.md -> 2026-12-01-pseudo-attack-tokens-strafe-eqs
+- PSEUDO: Documents/Issues/ISS-250 Parkour Base And Mantle.md -> 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check
+- PSEUDO: Documents/Issues/ISS-251 Parkour Ladder.md -> 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail
+- PSEUDO: Documents/Issues/ISS-255 Parkour Slope Slide.md -> 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc
+- PSEUDO: Documents/Issues/ISS-256 Traversal Point Markers.md -> skipped: chore (look-only world marker and scan outline colour for ladders / poles)
+- PSEUDO: Documents/Issues/ISS-260 Dash Recovery And Side Roll.md -> 2026-12-02-pseudo-dash-ends-at-root-motion-finish
 
 ## Handled after the cut-off
 
@@ -138,12 +181,49 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-25) -> nothing to post
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-26); ISS-008 still open
 - TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-26) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-28); ISS-008 still open
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-28) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-29); ISS-008 still open
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-29) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-11-30); ISS-008 still open
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-11-30) -> nothing to post
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-01); ISS-008 still open; ISS-252 still open (#252 / #253 hang jumps, bar, pole turn), left for a later run
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-01) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-267 Dash Booster FX.md -> skipped: chore (look-only VFX pass; the dash body cut is covered by 2026-11-05-pseudo-dash-distortion-cuts-body)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-268 Vortex Grenade Looks And Overload Knockback.md -> skipped: chore (mostly a look pass on the grenade preview; the blast knockback is a small extension of the existing knockback reaction)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-269 Bullet Holes Shotgun Sparks Drone Aim.md -> skipped: chore (look-only: bullet-hole decals, muzzle sparks, drone aim point)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-270 Status Looks On Skeletal Mesh.md -> skipped: chore (look-only status VFX; the Burn crash is covered by 2026-11-05-pseudo-burn-status-recursion-crash)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-271 Melee Distortion Pair And Motion Blur Trail.md -> skipped: chore (look-only trail pass; the body cut is covered by 2026-11-05-pseudo-sword-distortion-cuts-body-front)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-277 Poison Drips And Puddle.md -> skipped: chore (look-only poison VFX and old asset deletion)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-278 Test Combat Layout.md -> skipped: chore (test map layout)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-283 Status Look Missing When Already Running.md -> skipped: covered by 2026-11-07-pseudo-status-look-missing-on-client
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-284 Camera Shake Feel And Hit Direction.md -> 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-285 Camera Next To Walls.md -> 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-286 Dither Fade For Marked Objects.md -> 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-02); ISS-008 and ISS-252 still open; issue records from ISS-292 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-02) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-292 Parkour Vault.md -> 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-293 Muzzle Through Walls.md -> 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-297 Grenade Area Preview Look And Hide On Throw.md -> skipped: chore (look pass on the grenade area ring, plus hiding the aim visuals during a throw)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-300 Projectile Start Next To Walls.md -> 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep (redesign of the projectile part of ISS-293)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-302 Opening Stage Data.md -> 2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-03); ISS-008 and ISS-252 still open; issue records from ISS-303 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after df86fec (checked 2026-12-03) -> nothing to post
 
 ## Wiki follow-ups
 
 
 ## Screenshots wanted
 
+- 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: before / after hands at the contact frame for the 1 m and 2 m mantle. Already captured (`Documents/Design/Images/Traversal/mantle_low_100_before.png`, `mantle_low_100_after.png`, `mantle_high_200_before.png`, `mantle_high_200_after.png`), Git LFS, not downloadable from this run.
+- 2026-12-01-pseudo-attack-tokens-strafe-eqs: the two EQS queries in the EQS editor and a six-enemy fight with three attacking (`Documents/Issues/Images/ISS-249/eqs_strafe.png`, `eqs_firing_spot.png`, `melee_fight.png`, Git LFS).
+- 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: the brute and the flyer, the siege minion, and the artillery landing ring (`Documents/Issues/Images/ISS-248/brute_and_flyer.png`, `siege_minion.png`, Git LFS; no ring capture exists).
+- 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: the arc and area preview, the Gravity black hole and a Glitch / Aegis field sphere. Already captured (`Documents/Issues/Images/ISS-225/arc_area_preview.png`, `ISS-232/gravity_2.png`, `glitch_sphere.png`, `aegis_sphere.png`), Git LFS, not downloadable from this run.
+- 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: the Burn / Slow / Poison overlays on an enemy at gameplay distance (`Documents/Issues/Images/ISS-233/burn_far.png`, `slow.png`, `poison.png`, Git LFS).
+- 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`, Git LFS; debug spheres cover the crosshair there, a clean capture would be better).
+- 2026-11-29-pseudo-lock-on-screen-space-targeting: the `pseudo.Debug.LockOn 1` view (ellipse, green / red / grey markers, TARGET line). Already captured (`Documents/Debugging/Images/ISS-158/debug_candidates.png`, `debug_occluded.png`, `debug_out_of_view.png`, `debug_target.png`), Git LFS, not downloadable from this run.
+- 2026-11-29-pseudo-ranged-stances-anim-notify-shots: the heavy gun stance hold and the basic ammo regen bar under the crosshair (`Documents/Debugging/Images/ISS-184/11_basic_ammo_bar.png`, Git LFS).
+- 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement: the fall warning (danger pose with the vignette) just before a 1200 cm landing.
 - 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth: before / after side strafe of the coat. Already captured in the PSEUDO repo (`Documents/Debugging/Images/ISS-141/before_strafe_1.png`, `after_strafe_1.png`, `ISS-155/before_turn_iter4_subdiv2.png`, `after_turn.png`) but stored in Git LFS, which this run could not download.
 - 2026-11-27-pseudo-hit-marks-gameplay-cue-decals: the slash decal on an enemy and the per-ammo wall decals. Already captured (`Documents/Debugging/Images/ISS-144/slash.png`, `shots_v2.png`, `ISS-155/slash_minion_testred.png`, `slash_dummy_testred.png`), Git LFS, not downloadable from this run.
 - 2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes: the Common tree with the four Glitch nodes, and the damage breakdown line during the release buff.
@@ -154,6 +234,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-23-pseudo-puzzle-gimmick-signal-system: `pseudo.Debug.Gimmicks 1` view of the sequence puzzle (numbered links) and the dice display.
 - 2026-11-22-pseudo-hit-direction-indicator-camera-pitch: the hit edge at the bottom for a back hit with the camera pitched down and the attacker below (after the fix).
 - 2026-11-22-pseudo-combat-ui-overhead-boss-bars: the boss bar at the top and an elite overhead bar in the same frame.
+- 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail: side view of the hands on the rungs mid-climb and the top exit (no capture exists).
+- 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: mid-slide on the 20 degree slope, own camera and the other player's view. Already captured (`Documents/Design/Images/Traversal/slide_20_own_camera.png`, `slide_20_other_view.png`, `slide_20_host_side.png`, `slide_20_other_side.png`), Git LFS, not downloaded in this run.
+- 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade: wall on the right with the camera on the left shoulder, back to the wall with the dither fade, and the client seeing the faded host fully drawn. Already captured (`Documents/Design/Images/Camera/ISS-285_1_wall_right_shift_left.png`, `ISS-285_3_back_to_wall_dither_fade.png`, `ISS-285_5_client_sees_faded_host.png`), Git LFS, not downloadable from this run.
+- 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. Already captured (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`), Git LFS, not downloadable from this run.
+- 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: a short clip of a heavy hit from the side (camera pushed away from the attacker); no capture exists.
+
+- 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback: the vault frozen mid-move from the own camera and from the other player's view. Already captured (`Documents/Design/Images/Traversal/vault_100_own_camera.png`, `vault_100_other_view.png`), Git LFS, not downloadable from this run.
+- 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 
 ## Maintenance log
 
@@ -170,3 +258,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-24: linked today's posts in: 2026-11-24-pseudo-pet-drone-follow-statetree (Next line to parts 2 and 3), /wiki/pseudo/systems/defense (slow motion section -> Glitch Time build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the Glitch Time build log).
 - 2026-11-25: linked today's posts in and corrected the wiki from ISS-134 / ISS-139: /wiki/pseudo/systems/defense (backward perfect dodge judged from the dash start, special ammo +1; link), /wiki/pseudo/systems/weapons (special ammo is refilled +1 up to its cap, emptied special stays selected, dry fire), /wiki/pseudo/systems/combo-and-cancels (light / heavy split is built; status line; link), /wiki/pseudo/systems/controls (RMB / triangle heavy combo and stowed draw attack), /wiki/pseudo/systems/damage-formula (link to the training dummy post), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> light / heavy build log).
 - 2026-11-26: linked today's posts in: /wiki/pseudo/systems/defense (slow motion section -> ranked skill nodes build log), /wiki/pseudo/systems/skill-tree (Learning a node -> ranked skill nodes build log), 2026-11-01-pseudo-coat-shards-anim-drive (Related line to the Max Distance cap build log).
+- 2026-11-28: linked today's posts in and corrected the wiki from ISS-173: /wiki/pseudo/systems/level-metrics (landing recovery now on every damaging landing from 500 cm, was 1000 cm; drop table row; double jump restarts the drop; link), /wiki/pseudo/systems/controls (Lock-on -> screen-space lock-on build log), /wiki/pseudo/systems/weapons (Ranged mode -> ranged stances build log), 2026-11-01-pseudo-lock-on-click-on-press (Related line).
+- 2026-11-29: linked today's posts in and corrected the wiki from ISS-233 / ISS-240: /wiki/pseudo/systems/elements (Poison is 3 damage per stack per second, was 2; new Burn and Slow subsection with a link; Status line lists Burn and Slow), /wiki/pseudo/systems/weapons (Ranged mode -> grenade build log), 2026-11-16-pseudo-time-dilation-lock-on-hitstop (Related line to the hit feedback build log).
+- 2026-11-30: linked today's posts in and corrected the wiki from ISS-249: /wiki/pseudo/systems/enemy-ai (attack struct field is `TokenCost`, 3 tokens per player, EQS strafe; links to the tokens and enemy roles build logs), /wiki/pseudo/systems/level-metrics (Limits -> mantle build log), 2026-11-15-pseudo-enemy-ai-statetree-core (Related line).
+- 2026-12-01: linked today's posts in: /wiki/pseudo/systems/level-metrics (Slopes -> slope slide and ladder build logs), /wiki/pseudo/systems/defense (dash paragraph -> dash recovery build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line to parts 2 and 3), 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash (Related line).
+- 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).
+- 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).
+
+## Media backfill done
+

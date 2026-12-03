@@ -12,6 +12,11 @@ Stack Up is a one-button tower stacking game. A block slides back and forth acro
 
 <GameFrame slug="stack-up" title="Stack Up, a one-button tower stacking game" hint="Click the game once, then Space works too." />
 
+<figure class="clip">
+  <video src="/projects/stack-up-1.mp4" poster="/projects/stack-up-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Stack Up run in the browser build on this site."></video>
+  <figcaption>A Stack Up run in the browser build on this site.</figcaption>
+</figure>
+
 ## How to play
 
 <figure class="theme-img">
@@ -260,7 +265,7 @@ Blocks change width all the time, so the sprite is drawn in three slices, like a
   <figcaption>The timer only wakes up the scheduler. The notes themselves are timed by the audio clock.</figcaption>
 </figure>
 
-Every sound is synthesized with WebAudio oscillators and noise, including the background music, which is a step sequencer in A minor pentatonic at 108 BPM. That's a big part of why the whole build is 124 KB.
+Every sound is synthesized with WebAudio oscillators and noise, including the background music, which is a step sequencer in A minor pentatonic at 108 BPM. That's a big part of why the whole build, including a short DevCol logo intro video, is about 166 KB.
 
 Music cannot be driven from `requestAnimationFrame`: frames stop when the tab is hidden and stutter when the page is busy. Instead a timer wakes up every 80 ms and books every note that falls within the next 0.3 seconds on the audio clock, which keeps perfect time even if the timer itself is late:
 

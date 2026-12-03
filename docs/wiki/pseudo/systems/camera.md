@@ -22,6 +22,8 @@ The camera sits on a spring arm with a base `TargetArmLength` of 400 cm. Each st
 | Sprint | 10 | +40 | 10 | 85 | stronger | Pulled back with the widest FOV, which sells speed |
 | Lock-on | 60 | +40 | 40 | 75 | base | Combat values, a little higher, blended in 0.3 s |
 
+<WikiChart type="bar" title="Field of view per camera mode" :categories="['Idle','Combat','Sprint','Lock-on']" :series="[{ name: 'FOV', values: [65, 75, 85, 75] }]" unit="°" :decimals="0" />
+
 A few notes on those numbers:
 
 - **Y = +40 puts the camera over the right shoulder.** I started at -40 (left shoulder) and switched on the first day of tuning. With the camera on the right, the character sits on the left of the screen and the space ahead and to the right, where most of the action is, stays open.
@@ -69,9 +71,11 @@ A spring arm already shortens itself when something blocks the line between char
 
 These collision settings live on the spring arm, not in each camera mode. A wall is a wall in every state.
 
+When a wall blocks the camera's shoulder while the other side is open, the camera moves to the open side instead of collapsing toward the character ([how the shoulder shift was built](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)). Props marked as fade objects ignore the camera and dither out when they get between the camera and the player ([fade objects build log](/blog/2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)).
+
 ### When the camera is inside the character
 
-When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second.
+When the camera gets close to the character's capsule (backed into a corner, or pushed against the floor while aiming up), the local character dither-fades for its owner so the screen doesn't fill with the inside of a coat. Other players still see it. The fade starts at 70 cm between the camera and the capsule, is complete at 30 cm, and changes at most 4 per second, so a full fade takes a quarter of a second. The fade is a masked dither driven by custom primitive data; [the shoulder shift build log](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade) shows how it works.
 
 ## Character rotation
 
