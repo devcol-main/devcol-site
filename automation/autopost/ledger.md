@@ -222,16 +222,19 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-323 Perfect Combo Lightning and Hint.md -> 2026-12-05-pseudo-perfect-input-effects-replicated-flag-anim-notify
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-04); ISS-008 and ISS-252 still open; issue records from ISS-324 on left for later runs (three-per-day limit)
 - TumbleTeams: commits df86fec..e9e584d (2026-11-18 .. 2026-12-03: layout audit tool, map script polish, docs translation, review lows) -> skipped: routine fixes, no new feature or system; last handled commit is now e9e584d
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-324 Grenade Aim Coat.md -> skipped: covered by 2026-11-15-pseudo-grenade-aim-coat-shoulder (pointer to DBG-038)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-325 Combat Camera Techniques.md -> 2026-12-06-pseudo-combat-camera-pulses-local-no-stuck-values
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-326 Quick Slot Potion.md -> 2026-12-06-pseudo-quick-slot-potion-server-refusal-gas
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-327 Sprint Feel.md -> 2026-12-06-pseudo-sprint-feel-speed-scaled-fov-edge-blur
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-05); ISS-008 and ISS-252 still open; issue records from ISS-328 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-05) -> nothing to post
 
 ## Wiki follow-ups
 
 
 ## Screenshots wanted
 
-- 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: the arc and area preview, the Gravity black hole and a Glitch / Aegis field sphere. Already captured (`Documents/Issues/Images/ISS-225/arc_area_preview.png`, `ISS-232/gravity_2.png`, `glitch_sphere.png`, `aegis_sphere.png`), Git LFS, not downloadable from this run.
-- 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: the Burn / Slow / Poison overlays on an enemy at gameplay distance (`Documents/Issues/Images/ISS-233/burn_far.png`, `slow.png`, `poison.png`, Git LFS).
-- 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`, Git LFS; debug spheres cover the crosshair there, a clean capture would be better).
-- 2026-11-29-pseudo-lock-on-screen-space-targeting: the `pseudo.Debug.LockOn 1` view (ellipse, green / red / grey markers, TARGET line). Already captured (`Documents/Debugging/Images/ISS-158/debug_candidates.png`, `debug_occluded.png`, `debug_out_of_view.png`, `debug_target.png`), Git LFS, not downloadable from this run.
+- 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`; checked 2026-12-05: debug spheres cover the crosshair in both, not usable, a clean capture is needed).
 - 2026-11-29-pseudo-ranged-stances-anim-notify-shots: the heavy gun stance hold and the basic ammo regen bar under the crosshair (`Documents/Debugging/Images/ISS-184/11_basic_ammo_bar.png`, Git LFS).
 - 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement: the fall warning (danger pose with the vignette) just before a 1200 cm landing.
 - 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth: before / after side strafe of the coat. Already captured in the PSEUDO repo (`Documents/Debugging/Images/ISS-141/before_strafe_1.png`, `after_strafe_1.png`, `ISS-155/before_turn_iter4_subdiv2.png`, `after_turn.png`) but stored in Git LFS, which this run could not download.
@@ -275,9 +278,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-02: linked today's posts in: /wiki/pseudo/systems/camera (Staying off walls -> shoulder shift and fade objects build logs; character fade paragraph -> shoulder shift build log), 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker (Related line to the hit-taken camera kick build log).
 - 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).
 - 2026-12-04: linked today's posts in and corrected the wiki from ISS-314 / ISS-320 / ISS-321: /wiki/pseudo/systems/defense (Reading enemy attacks: four kinds Basic / Strong / Special / Ultra with blue / orange / red flashes, was three kinds with old names; link), /wiki/pseudo/systems/enemy-ai (telegraph colours were red / purple, now the short blue / orange / red flash; link), /wiki/pseudo/systems/combo-and-cancels (Perfect inputs -> perfect input effects build log), 2026-11-17-pseudo-server-judged-parry-dodge (Related line), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> perfect input effects build log).
+- 2026-12-05: linked today's posts in and corrected the wiki from ISS-326 / ISS-327: /wiki/pseudo/systems/camera (sprint FOV is 65 plus up to 8 deg by speed, was a fixed 85; chart updated; links to the sprint feel and combat camera pulses build logs), /wiki/pseudo/systems/controls (potion is quick slot 1 on key 1 / D-pad up, was Q with a hold menu that was never built; D-pad down opens the inventory; link), 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction (Related line), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related line).
 
 ## Media backfill done
 
 - 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: 4 stills (one vs two warp windows at 1 m and 2 m)
 - 2026-12-01-pseudo-attack-tokens-strafe-eqs: 3 stills (strafe and firing-spot EQS queries, six-minion fight)
 - 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: 1 still (brute and flyer); siege_minion.png left out (a readable sign names an unreleased boss), no landing ring capture exists
+- 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: 3 stills (Gravity black hole, Aegis and Glitch fields); arc_area_preview.png left out (a readable machine name above the other player)
+- 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: 3 stills (Burn, Slow, Poison overlays)
+- 2026-11-29-pseudo-lock-on-screen-space-targeting: 2 stills (debug view before and after locking on)

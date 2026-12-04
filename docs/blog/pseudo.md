@@ -223,6 +223,9 @@ Each group is folded; open the one you want.
 - [Turning a Marketplace Environment Into a Playable Boss Level in UE5: Collision Per Instance, Flood-Fill Boundary Walls, a Sphere Trigger and Dynamic NavMesh for a Rising Arena Floor](./2026-12-05-pseudo-boss-arena-blockout-rising-floor-dynamic-navmesh)
 - [An Enemy Attack Telegraph in UE5 GAS That Tells the Player Which Defense Works: a Gameplay Cue That Follows the Attack Montage, a Flash That Ends on the Hit Frame, and an Enum Rename With EnumRedirects](./2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash)
 - [Effects Only on a Perfect Combo Input in UE5 Multiplayer: a COND_SkipOwner Flag on the Ability System Component Read by Anim Notifies, Not a Predicted Gameplay Cue, and a Timing Hint From Montage_GetPosition](./2026-12-05-pseudo-perfect-input-effects-replicated-flag-anim-notify)
+- [Combat Camera Effects in UE5 Multiplayer Without Stuck Values: Attack Punch, Perfect-Moment Zoom, Heavy-Hit Roll, Finisher Angle and Boss Pull-Back as Local Pulses Rebuilt Every Frame in the Player Camera Manager](./2026-12-06-pseudo-combat-camera-pulses-local-no-stuck-values)
+- [A Healing Potion on a Quick Slot in UE5 GAS Multiplayer: One Use-Blocker Function for Full Health and Empty Stacks, a Server Re-Check Against Double Presses, and Starting Items That a Loaded Save Does Not Refill](./2026-12-06-pseudo-quick-slot-potion-server-refusal-gas)
+- [A Sprint That Feels Fast in UE5 Without Motion Blur Settings: Speed-Scaled FOV, Edge Blur and Speed Lines in One Post Process Material, Local to the Player and Eased on Real Time](./2026-12-06-pseudo-sprint-feel-speed-scaled-fov-edge-blur)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

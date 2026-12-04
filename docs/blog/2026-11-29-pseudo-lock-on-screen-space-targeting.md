@@ -127,6 +127,16 @@ Console variable `pseudo.Debug.LockOn 1` draws, for the local player only:
 
 The screen part hooks `AHUD::OnHUDPostRender`, a static engine delegate, and draws only for the HUD whose owner is this pawn's local controller. That avoided adding a HUD class or touching the game mode. The world part (rings, camera-to-target line) is drawn in the tick of the locally controlled pawn's component. With a listen server and a client in two editor windows, each window showed only its own player's view.
 
+<figure>
+  <img src="/blog/pseudo-lockon-screen-01.jpg" alt="The debug view with nothing locked: the cyan ellipse, two green candidates with distance and score, and a red box for an enemy hidden behind the wall." loading="lazy">
+  <figcaption>The debug view with nothing locked: the cyan ellipse, two green candidates with distance and score, and a red box for an enemy hidden behind the wall.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-lockon-screen-02.jpg" alt="After locking on: the TARGET box with its line from the screen centre, and a grey box for an enemy 45 m away, outside the lock area." loading="lazy">
+  <figcaption>After locking on: the TARGET box with its line from the screen centre, and a grey box for an enemy 45 m away, outside the lock area.</figcaption>
+</figure>
+
 ## What the tests showed
 
 On the combat test map, with a listen server and one client, real key and mouse input, and frozen enemies:

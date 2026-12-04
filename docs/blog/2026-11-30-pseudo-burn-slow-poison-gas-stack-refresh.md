@@ -82,6 +82,21 @@ I chose that because the tags already replicate, and the look then needs no RPC 
 
 The main look is a material overlay on the whole body, one shared overlay material tinted per element. I made my own instead of using the debuff effect that came with an asset pack, because that effect has its color baked in with no color parameter, so it could not show three elements. When an enemy has two statuses, the overlay shows the newest one, and when that one ends it goes back to the other.
 
+<figure>
+  <img src="/blog/pseudo-status-stack-01.jpg" alt="Burn at gameplay distance: the whole enemy body takes the orange overlay." loading="lazy">
+  <figcaption>Burn at gameplay distance: the whole enemy body takes the orange overlay.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-status-stack-02.jpg" alt="Slow: the same overlay material tinted blue." loading="lazy">
+  <figcaption>Slow: the same overlay material tinted blue.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-status-stack-03.jpg" alt="Poison: the same overlay material tinted green." loading="lazy">
+  <figcaption>Poison: the same overlay material tinted green.</figcaption>
+</figure>
+
 The particle part took longer. The first version ran an aura effect at the pelvis for the whole status, and it could not be seen in any screenshot, tinted or not; for a while only the overlay showed the status. The next round replaced it with per-status Niagara systems that spawn from the bones and take the element color through a user parameter. Burn read well after that. Poison and Slow needed one more pass to be readable on a bright floor.
 
 In the test, the look showed and hid on both machines, and on death the component hid it once with nothing left behind. Hits still dealt normal damage and a dead enemy got no status.

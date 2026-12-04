@@ -19,16 +19,16 @@ The camera sits on a spring arm with a base `TargetArmLength` of 400 cm. Each st
 |---|---|---|---|---|---|---|
 | Idle / explore | 120 | +40 | 10 | 65 | base | Close (about 280 cm from the character), character on the left third of the screen |
 | Combat | 60 | +40 | 30 | 75 | base | Farther back and higher, so the enemies around you stay in frame |
-| Sprint | 10 | +40 | 10 | 85 | stronger | Pulled back with the widest FOV, which sells speed |
+| Sprint | 10 | +40 | 10 | 65, up to 73 with speed | stronger | Pulled back; the FOV widens with actual speed |
 | Lock-on | 60 | +40 | 40 | 75 | base | Combat values, a little higher, blended in 0.3 s |
 
-<WikiChart type="bar" title="Field of view per camera mode" :categories="['Idle','Combat','Sprint','Lock-on']" :series="[{ name: 'FOV', values: [65, 75, 85, 75] }]" unit="°" :decimals="0" />
+<WikiChart type="bar" title="Field of view per camera mode" :categories="['Idle','Combat','Sprint','Lock-on']" :series="[{ name: 'FOV', values: [65, 75, 73, 75] }]" unit="°" :decimals="0" />
 
 A few notes on those numbers:
 
 - **Y = +40 puts the camera over the right shoulder.** I started at -40 (left shoulder) and switched on the first day of tuning. With the camera on the right, the character sits on the left of the screen and the space ahead and to the right, where most of the action is, stays open.
 - **Idle is close on purpose.** Exploring is where you look at the character and the world. Combat is where you look at enemies, so the arm effectively gets longer and the FOV goes up by 10 degrees.
-- **Sprint gets the most FOV and the most lag.** A wider FOV makes the world stream past faster at the edges, and more lag lets the character pull slightly ahead of the camera. Both make 600 cm/s feel faster than it is. The cost is edge distortion, which is acceptable while you're running in a straight line and not while you're fighting.
+- **Sprint gets the most lag, and a FOV that follows speed.** More lag lets the character pull slightly ahead of the camera. The sprint mode itself uses FOV 65; on top of it the FOV widens by up to 8 degrees, and a light blur at the screen edges and faint speed lines appear, all scaled by how fast the player is actually moving and only on that player's screen. Holding sprint while standing still changes nothing. An earlier version used a fixed FOV of 85 as soon as the sprint started. [How the speed-scaled sprint feel was built](/blog/2026-12-06-pseudo-sprint-feel-speed-scaled-fov-edge-blur).
 - **Aim is not decided yet.** Ranged combat will want a tighter over-the-shoulder view for the pistols. Its values will be tuned when that mode is in.
 
 ## Camera lag and FOV, briefly
@@ -72,6 +72,8 @@ A spring arm already shortens itself when something blocks the line between char
 These collision settings live on the spring arm, not in each camera mode. A wall is a wall in every state.
 
 When a wall blocks the camera's shoulder while the other side is open, the camera moves to the open side instead of collapsing toward the character ([how the shoulder shift was built](/blog/2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade)). Props marked as fade objects ignore the camera and dither out when they get between the camera and the player ([fade objects build log](/blog/2026-12-03-pseudo-camera-fade-objects-custom-primitive-data)).
+
+In combat, short local camera pulses (a push on your own melee hit, a zoom on perfect moments, a roll on heavy hits, a side angle on finishers, a pull-back for large boss attacks) are added on top of the active mode every frame and switched off in staged views such as the 2D section: [combat camera pulses build log](/blog/2026-12-06-pseudo-combat-camera-pulses-local-no-stuck-values).
 
 ### When the camera is inside the character
 
