@@ -239,7 +239,7 @@ function boot() {
   // ---- first visit ----
   if (G.save.firstVisit && !G.save.flag('hint')) {
     setTimeout(() => {
-      G.ui.hint(G.input.touch ? 'Drag on the left side to move; push the stick past its ring to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.' : 'Walk to a glowing ring and press E to enter. Map and Menu are top right.', () => G.save.flag('hint', 1))
+      G.ui.hint(G.input.touch ? 'Drag on the left side to move, drag on the right to look. Hold Sprint to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.' : 'Walk to a glowing ring and press E to enter. Map and Menu are top right.', () => G.save.flag('hint', 1))
       setTimeout(() => { G.ui.hideHint(); G.save.flag('hint', 1) }, 16000)
     }, 1200)
   }

@@ -67,14 +67,14 @@ const KO = {
   'Not found yet. Touch its crystal in the world first.': '아직 못 찾았어요. 먼저 월드에서 크리스털에 닿으세요.',
   'Leave your vehicle first': '먼저 탈것에서 내리세요', 'Arcade Planet: coming soon': '아케이드 행성: 준비 중', 'Coming soon': '준비 중',
   'Walk to a glowing ring and press E to enter. Map and Menu are top right.': '빛나는 원으로 걸어가 E를 누르면 들어갈 수 있어요. 지도와 메뉴는 오른쪽 위에 있어요.',
-  'Drag on the left side to move; push the stick past its ring to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.': '왼쪽을 드래그해 움직이고, 스틱을 원 밖까지 밀면 달립니다. 빛나는 원에 들어가 버튼을 누르면 들어갈 수 있어요. 지도와 메뉴는 오른쪽 위에 있어요.',
+  'Drag on the left side to move, drag on the right to look. Hold Sprint to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.': '왼쪽을 드래그해 움직이고, 오른쪽을 드래그해 둘러봅니다. 질주 버튼을 누르고 있으면 달려요. 빛나는 원에 들어가 버튼을 누르면 들어갈 수 있어요. 지도와 메뉴는 오른쪽 위에 있어요.',
   'Demo mode: everything is unlocked. Nothing is saved.': '데모 모드: 모두 해금됐고, 아무것도 저장되지 않아요.',
   // map
   'Top-down map of the island with its roads, rail, docks and sky isles': '도로, 철도, 부두, 하늘 섬이 표시된 섬 지도',
   // menu
   'Rank': '계급', 'Unlocks': '해금', 'Controls': '조작', 'Site': '사이트', 'Continue code': '이어하기 코드', 'Language': '언어',
   'Move: WASD or arrows. Run: Shift. Use: E, Enter or Space. Leave vehicle: Q. Map: M.': '이동: WASD 또는 방향키. 달리기: Shift. 사용: E, Enter, Space. 내리기: Q. 지도: M.',
-  'Phone: drag on the left side to move; the further you push, the faster you go, and past the ring you run. Buttons on the right appear when they do something.': '휴대폰: 왼쪽을 드래그해 움직입니다. 멀리 밀수록 빨라지고, 원 밖까지 밀면 달립니다. 오른쪽 버튼은 쓸 수 있을 때만 나타납니다.',
+  'Phone: drag on the left side to move; the further you push, the faster you go. Hold Sprint to run, drag on the right to look. Buttons on the right appear when they do something.': '휴대폰: 왼쪽을 드래그해 움직입니다. 멀리 밀수록 빨라지고, 질주 버튼을 누르고 있으면 달려요. 오른쪽을 드래그하면 둘러볼 수 있어요. 오른쪽 버튼은 쓸 수 있을 때만 나타납니다.',
   'Your progress is saved in this browser. Use a code to carry it to another device.': '진행 상황은 이 브라우저에 저장돼요. 다른 기기로 옮기려면 코드를 쓰세요.',
   'Copy': '복사', 'Use code': '코드 적용', 'Code copied.': '코드를 복사했어요.', 'Select the code and copy it.': '코드를 선택해 복사하세요.',
   'Progress restored.': '진행 상황을 불러왔어요.', 'That code is not valid.': '올바른 코드가 아니에요.',

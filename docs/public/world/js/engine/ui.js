@@ -277,7 +277,7 @@ export function createUI(G, root) {
       h('h3', null, t('Unlocks')), unlockList,
       h('h3', null, t('Controls')),
       h('p', { class: 'small' }, t('Move: WASD or arrows. Run: Shift. Use: E, Enter or Space. Leave vehicle: Q. Map: M.')),
-      h('p', { class: 'small' }, t('Phone: drag on the left side to move; the further you push, the faster you go, and past the ring you run. Buttons on the right appear when they do something.')),
+      h('p', { class: 'small' }, t('Phone: drag on the left side to move; the further you push, the faster you go. Hold Sprint to run, drag on the right to look. Buttons on the right appear when they do something.')),
       h('h3', null, t('Site')), links,
       ...saveBlock,
       h('p', { class: 'copy' }, '© devcol. All rights reserved.'),
