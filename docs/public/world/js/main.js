@@ -75,6 +75,7 @@ import { createSave } from './engine/save.js'
 import { createInput } from './engine/input.js'
 import { createCamera } from './engine/camera.js'
 import { createUI } from './engine/ui.js'
+import { pickLang, createT } from './engine/i18n.js'
 import { createInteract } from './engine/interact.js'
 import { install as island } from './world/island.js'
 import { install as waypoints } from './world/waypoints.js'
@@ -129,6 +130,9 @@ function boot() {
   G.scene = G.scenes.island
   window.__world = G
 
+  G.lang = pickLang()
+  G.t = createT(G.lang)
+  document.documentElement.lang = G.lang
   G.save = createSave(G)
   G.input = createInput(G, canvas)
   G.camRig = createCamera(G)
@@ -235,9 +239,14 @@ function boot() {
   // ---- first visit ----
   if (G.save.firstVisit && !G.save.flag('hint')) {
     setTimeout(() => {
-      G.ui.hint(G.input.touch ? 'Walk to a glowing ring and tap the button to enter. Map and Menu are top right.' : 'Walk to a glowing ring and press E to enter. Map and Menu are top right.', () => G.save.flag('hint', 1))
+      G.ui.hint(G.input.touch ? 'Drag on the left side to move; push the stick past its ring to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.' : 'Walk to a glowing ring and press E to enter. Map and Menu are top right.', () => G.save.flag('hint', 1))
       setTimeout(() => { G.ui.hideHint(); G.save.flag('hint', 1) }, 16000)
     }, 1200)
+  }
+
+  if (G.save.demo) {
+    document.body.classList.add('demo')
+    setTimeout(() => G.ui.toast('Demo mode: everything is unlocked. Nothing is saved.', 'unlock'), 900)
   }
 
   let last = performance.now(), posT = 0, first = true

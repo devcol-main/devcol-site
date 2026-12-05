@@ -299,7 +299,7 @@ export function install(G) {
   function showPill(t) {
     if (!pill || t === pillText) return
     pillText = t
-    pill.textContent = t
+    pill.textContent = G.t(t)
     pill.hidden = !t
     if (t) pill.style.bottom = document.body.classList.contains('touch') ? '176px' : '96px'
   }

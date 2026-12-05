@@ -69,7 +69,7 @@ export function install(G) {
       root.visible = true
       if (o && o.x !== undefined) place(o.x, o.z, o.h, o.y)
       else place(p.x, p.z, p.h)
-      G.ui.setHud({ mode: 'walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: false, updown: false })
+      G.ui.setHud({ mode: 'walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: 'Run', updown: false })
     },
     exit() { root.visible = false },
     update(dt) {
@@ -80,7 +80,7 @@ export function install(G) {
       const mag = Math.min(1, Math.hypot(ix, iy))
       const l = Math.hypot(dx, dz)
       if (l > 1e-4) { dx /= l; dz /= l }
-      const sp = mag * (inp.boost ? RUN : WALK)
+      const sp = mag * (WALK + (RUN - WALK) * inp.sprint)
       const k = 1 - Math.exp(-12 * dt)
       vx += (dx * sp - vx) * k; vz += (dz * sp - vz) * k
       const speed = Math.hypot(vx, vz)

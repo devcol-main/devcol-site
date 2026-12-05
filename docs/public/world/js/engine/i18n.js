@@ -1,0 +1,137 @@
+// Interface language. English is the source text everywhere; t() maps it to Korean at the UI layer, so modules keep
+// writing plain English. Exact strings come from KO, sentences with numbers or names from PATTERNS.
+// The choice is a preference, not progress: stored under its own key, or taken from ?lang=ko|en for one visit.
+const KEY = 'devcol-world-lang'
+export const LANGS = [{ id: 'en', name: 'English' }, { id: 'ko', name: '한국어' }]
+
+export function pickLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang')
+    if (q === 'ko' || q === 'en') return q
+  } catch (e) { /* ignore */ }
+  try { const v = localStorage.getItem(KEY); if (v === 'ko' || v === 'en') return v } catch (e) { /* ignore */ }
+  return 'en'
+}
+
+export function storeLang(id) {
+  try { localStorage.setItem(KEY, id) } catch (e) { /* ignore */ }
+}
+
+const KO = {
+  // places, entrances, waypoints
+  'Plaza': '광장', 'Harbor': '항구', 'Airfield': '비행장', 'Launch Pad': '발사대', 'Launch': '발사장', 'Village': '마을',
+  'Study Isle': '스터디 섬', 'Lighthouse Isle': '등대 섬', 'Sky Isle': '하늘 섬', 'Cloud Rest Stop': '구름 쉼터',
+  'Arcade Planet': '아케이드 행성', 'Airstrip': '활주로', 'Garage': '차고', 'Lake': '호수',
+  'Harbor Dock': '항구 부두', 'Study Isle Dock': '스터디 섬 부두', 'Lighthouse Dock': '등대 부두',
+  'Arcade': '아케이드', 'Projects': '프로젝트', 'Study Notes': '스터디 노트', 'About': '소개', 'Site Stats': '사이트 통계',
+  'UE5 action RPG wiki': 'UE5 액션 RPG 위키', 'Step in to visit Arcade Planet': '들어가면 아케이드 행성으로 이동',
+  'Build notes': '개발 일지', 'Portfolio': '포트폴리오', 'Feedback and votes': '피드백과 투표',
+  'Study Isle library': '스터디 섬 도서관', 'Sky Isle observatory': '하늘 섬 천문대',
+  'Waypoint': '웨이포인트', 'Touch to unlock': '닿으면 해금', 'Train station': '기차역', 'Train is here': '기차 도착',
+  'Observatory and landing pad': '천문대와 착륙장', 'Rest stop and landing pad': '쉼터와 착륙장',
+  'Rocket': '로켓', 'Ready for launch': '발사 준비 완료',
+  // arcade game subtitles (game titles stay as they are)
+  'Endless flying runner': '끝없는 비행 러너', 'Drop and merge fruit': '과일을 떨어뜨려 합치기', 'Whack-a-mole in a terminal': '터미널 두더지 잡기',
+  'One-button tower': '버튼 하나로 탑 쌓기', 'Hold to climb': '누르고 있으면 상승', '3D claw machine': '3D 인형뽑기', 'Advance': '어드밴스',
+  // unlocks and ranks
+  'Car': '자동차', 'Train pass': '기차 탑승권', 'Boat': '배', 'Pilot licence': '조종 면허',
+  'Walk to the Garage': '차고까지 걸어가기', 'Reach any station': '아무 기차역에나 도착하기', 'Reach the Harbor Dock': '항구 부두에 도착하기',
+  'Stand at all five village entrances, then go to the Airstrip': '마을 입구 다섯 곳을 모두 들른 뒤 활주로로 가기',
+  'Collect the three fuel cells (Study Isle, Lighthouse Isle, Sky Isle)': '연료 셀 세 개 모으기 (스터디 섬, 등대 섬, 하늘 섬)',
+  'Visitor': '방문자', 'Driver': '운전자', 'Passenger': '승객', 'Sailor': '선원', 'Pilot': '조종사', 'Astronaut': '우주비행사',
+  // modes, buttons, HUD
+  'On foot': '도보', 'Train': '기차', 'Plane': '비행기',
+  'Map': '지도', 'Menu': '메뉴', 'Use': '사용', 'Exit': '나가기', 'Boost': '가속', 'Run': '달리기', 'Up': '상승', 'Down': '하강',
+  'Faster': '빨리', 'Get out': '내리기', 'Got it': '확인', 'Close': '닫기', 'Leave vehicle': '탈것에서 내리기', 'Climb': '상승', 'Descend': '하강',
+  'WASD / arrows move · Shift run · E use · M map': 'WASD / 방향키 이동 · Shift 달리기 · E 사용 · M 지도',
+  'WASD / arrows drive · Shift boost · Q get out': 'WASD / 방향키 운전 · Shift 가속 · Q 내리기',
+  'WASD / arrows sail · Shift boost · E dock when near a pier': 'WASD / 방향키 항해 · Shift 가속 · 부두 근처에서 E 정박',
+  'A / D or arrows bank · Up arrow or stick up climbs, Down dives · R / F climb or descend · Shift boost': 'A / D 또는 방향키 선회 · 위 방향키나 스틱 위로 상승, 아래로 하강 · R / F 상승·하강 · Shift 가속',
+  'Touching down...': '착륙 중...', 'Heading home...': '돌아가는 중...', 'Liftoff!': '발사!',
+  // prompts
+  'Set sail': '출항하기', 'Take the boat out to sea': '배를 타고 바다로', 'Tie up and step onto the pier': '배를 묶고 부두에 내리기',
+  'Board the train': '기차 타기', 'The train waits a few seconds': '기차가 잠시 정차합니다',
+  'Fly': '비행하기', 'Automatic approach': '자동 접근', 'Stand here to collect it': '여기 서면 받을 수 있어요',
+  'Drive the car': '자동차 운전하기', 'Steer with WASD, Q to get out': 'WASD로 조종, Q로 내리기', 'Your car is parked here': '자동차가 여기 주차되어 있어요',
+  'Launch to Arcade Planet': '아케이드 행성으로 발사', 'Blast off to the arcade': '아케이드로 출발',
+  'Back to the island': '섬으로 돌아가기', 'Return to the Plaza by the Arcade': '아케이드 옆 광장으로 돌아갑니다',
+  'Fly back to the island': '섬으로 날아가기', 'Take the rocket to the launch pad': '로켓을 타고 발사대로',
+  // toasts
+  'Your boat is here.': '배가 여기 있어요.', 'Sail to a pier and press E to dock.': '부두로 가서 E를 눌러 정박하세요.',
+  'Open sea ahead. Heading back.': '먼바다입니다. 돌아갑니다.', 'Shallow water. Steer away.': '얕은 물입니다. 방향을 바꾸세요.',
+  'Get off at the next stop': '다음 역에서 내리세요', 'Ring course complete': '링 코스 완주',
+  'Turning back: that is the edge of the map': '지도 끝이라 돌아갑니다',
+  'Not found yet. Touch its crystal in the world first.': '아직 못 찾았어요. 먼저 월드에서 크리스털에 닿으세요.',
+  'Leave your vehicle first': '먼저 탈것에서 내리세요', 'Arcade Planet: coming soon': '아케이드 행성: 준비 중', 'Coming soon': '준비 중',
+  'Walk to a glowing ring and press E to enter. Map and Menu are top right.': '빛나는 원으로 걸어가 E를 누르면 들어갈 수 있어요. 지도와 메뉴는 오른쪽 위에 있어요.',
+  'Drag on the left side to move; push the stick past its ring to run. Walk into a glowing ring and tap the button to enter. Map and Menu are top right.': '왼쪽을 드래그해 움직이고, 스틱을 원 밖까지 밀면 달립니다. 빛나는 원에 들어가 버튼을 누르면 들어갈 수 있어요. 지도와 메뉴는 오른쪽 위에 있어요.',
+  'Demo mode: everything is unlocked. Nothing is saved.': '데모 모드: 모두 해금됐고, 아무것도 저장되지 않아요.',
+  // map
+  'Top-down map of the island with its roads, rail, docks and sky isles': '도로, 철도, 부두, 하늘 섬이 표시된 섬 지도',
+  // menu
+  'Rank': '계급', 'Unlocks': '해금', 'Controls': '조작', 'Site': '사이트', 'Continue code': '이어하기 코드', 'Language': '언어',
+  'Move: WASD or arrows. Run: Shift. Use: E, Enter or Space. Leave vehicle: Q. Map: M.': '이동: WASD 또는 방향키. 달리기: Shift. 사용: E, Enter, Space. 내리기: Q. 지도: M.',
+  'Phone: drag on the left side to move; the further you push, the faster you go, and past the ring you run. Buttons on the right appear when they do something.': '휴대폰: 왼쪽을 드래그해 움직입니다. 멀리 밀수록 빨라지고, 원 밖까지 밀면 달립니다. 오른쪽 버튼은 쓸 수 있을 때만 나타납니다.',
+  'Your progress is saved in this browser. Use a code to carry it to another device.': '진행 상황은 이 브라우저에 저장돼요. 다른 기기로 옮기려면 코드를 쓰세요.',
+  'Copy': '복사', 'Use code': '코드 적용', 'Code copied.': '코드를 복사했어요.', 'Select the code and copy it.': '코드를 선택해 복사하세요.',
+  'Progress restored.': '진행 상황을 불러왔어요.', 'That code is not valid.': '올바른 코드가 아니에요.',
+  'Enter a continue code': '이어하기 코드 입력', 'Erase all progress and start over?': '진행 상황을 모두 지우고 처음부터 할까요?',
+  'Yes, reset': '네, 초기화', 'Cancel': '취소', 'Reset progress': '진행 상황 초기화',
+  'Demo mode': '데모 모드', 'Everything is unlocked for this visit and nothing is saved. Your own progress in this browser is untouched.': '이번 방문 동안 모두 해금되고 아무것도 저장되지 않아요. 이 브라우저의 원래 진행 상황은 그대로예요.',
+  'Leave demo': '데모 끝내기', 'Copy demo link': '데모 링크 복사', 'Link copied.': '링크를 복사했어요.',
+  'Starting demo...': '데모를 시작합니다...', 'Changing language...': '언어를 바꾸는 중...',
+  'Home': '홈', 'PSEUDO Wiki': 'PSEUDO 위키', 'Study': '스터디',
+}
+
+const list = (s, t) => s.split(', ').map(t).join(', ')
+const PATTERNS = [
+  [/^Enter (.+)$/, (m, t) => `${t(m[1])} 들어가기`],
+  [/^Visited (.+) \((\d+) of (\d+) village places\)$/, (m, t) => `${t(m[1])} 방문 (마을 ${m[2]}/${m[3]}곳)`],
+  [/^Waypoint (\d+) found: (.+)$/, (m, t) => `웨이포인트 ${m[1]} 발견: ${t(m[2])}`],
+  [/^Waypoint (\d+), (.+?)(, locked)?$/, (m, t) => `웨이포인트 ${m[1]}, ${t(m[2])}${m[3] ? ', 잠김' : ''}`],
+  [/^(\d+) of (\d+) waypoints found\. .*$/, m => `웨이포인트 ${m[2]}개 중 ${m[1]}개 발견. 월드에서 보라색 크리스털에 닿으면 해금되고, 여기서 골라 순간이동할 수 있어요. 순간이동은 걸을 때만 됩니다. 빨간 화살표가 나예요.`],
+  [/^(.+) \((\d+) m\)$/, (m, t) => `${t(m[1])} (${m[2]} m)`],
+  [/^Dock at (.+)$/, (m, t) => `${t(m[1])}에 정박하기`],
+  [/^Your boat is at (.+)\. Call it here\?$/, (m, t) => `배가 ${t(m[1])}에 있어요. 여기로 부를까요?`],
+  [/^Next stop: (.+) · hold Shift to go faster$/, (m, t) => `다음 역: ${t(m[1])} · Shift를 누르면 더 빨라요`],
+  [/^Next stop: (.+)$/, (m, t) => `다음 역: ${t(m[1])}`],
+  [/^At (.+) · E or Q to get off$/, (m, t) => `${t(m[1])} 도착 · E 또는 Q로 내리기`],
+  [/^At (.+) · leaving soon$/, (m, t) => `${t(m[1])} · 곧 출발`],
+  [/^Get off at (.+)$/, (m, t) => `${t(m[1])}에서 내리기`],
+  [/^Train arrives in (\d+) s$/, m => `기차 도착까지 ${m[1]}초`],
+  [/^Ring (\d+) \/ (\d+)$/, m => `링 ${m[1]} / ${m[2]}`],
+  [/^Landed at (.+)$/, (m, t) => `${t(m[1])} 착륙`],
+  [/^Pilot licence: visit (\d+) more village entrances?$/, m => `조종 면허: 마을 입구 ${m[1]}곳 더 방문`],
+  [/^Still to visit: (.+)$/, (m, t) => `남은 곳: ${list(m[1], t)}`],
+  [/^Take off from (.+)$/, (m, t) => `${t(m[1])}에서 이륙`],
+  [/^Land at (.+)$/, (m, t) => `${t(m[1])}에 착륙`],
+  [/^Fuel cells? (\d+) \/ (\d+)$/, m => `연료 셀 ${m[1]} / ${m[2]}`],
+  [/^Rocket needs (\d+) fuel cells \((\d+) \/ (\d+)\)$/, m => `로켓에 연료 셀 ${m[1]}개 필요 (${m[2]} / ${m[3]})`],
+  [/^Missing: (.+)$/, (m, t) => `남은 연료 셀: ${list(m[1], t)}`],
+  [/^Find the other fuel cells first: (.+)$/, (m, t) => `남은 연료 셀부터 찾으세요: ${list(m[1], t)}`],
+  [/^Unlocked: (.+) \(rank (.+)\)$/, (m, t) => `해금: ${t(m[1])} (계급 ${t(m[2])})`],
+  [/^Rank: (.+)$/, (m, t) => `계급: ${t(m[1])}`],
+  [/^Play (.+)$/, m => `${m[1]} 플레이`],
+  [/^Alt (\d+) m · (\d+) m\/s$/, m => `고도 ${m[1]} m · ${m[2]} m/s`],
+  [/^Places visited (\d+)\/(\d+) · Waypoints (\d+)\/(\d+) · Fuel cells (\d+)\/(\d+)$/, m => `방문한 곳 ${m[1]}/${m[2]} · 웨이포인트 ${m[3]}/${m[4]} · 연료 셀 ${m[5]}/${m[6]}`],
+  [/^(.+) (\d+) m$/, (m, t) => `${t(m[1])} ${m[2]} m`],
+]
+
+export function createT(lang) {
+  if (lang !== 'ko') return s => s
+  const cache = new Map()
+  const t = s => {
+    if (typeof s !== 'string' || !s) return s
+    const hit = cache.get(s)
+    if (hit !== undefined) return hit
+    let out = KO[s]
+    if (out === undefined) {
+      out = s
+      for (const [re, fn] of PATTERNS) { const m = s.match(re); if (m) { out = fn(m, t); break } }
+    }
+    if (cache.size > 500) cache.clear() // HUD numbers change every frame; keep the cache bounded
+    cache.set(s, out)
+    return out
+  }
+  return t
+}

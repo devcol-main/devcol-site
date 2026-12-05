@@ -166,7 +166,7 @@ export function createPlanetWalk(G, env) {
     env.smoke.emit(at.x + dir.x * 0.9, at.y + dir.y * 0.9, at.z + dir.z * 0.9, dir.x * sp + rk.p.x * up, dir.y * sp + rk.p.y * up, dir.z * sp + rk.p.z * up, 1.5 + Math.random() * 0.9, 0.9 + Math.random() * 0.9)
   }
 
-  const walkHud = () => G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: false, updown: false })
+  const walkHud = () => G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: 'Run', updown: false })
   function beginLanding() {
     reduce = reducedMotion()
     ct = reduce ? 0 : -0.9
@@ -302,7 +302,7 @@ export function createPlanetWalk(G, env) {
       const inp = G.input
       const ix = inp.move.x, iy = inp.move.y
       const mag = Math.min(1, Math.hypot(ix, iy))
-      const sp = mag * (inp.boost ? RUN : WALK)
+      const sp = mag * (WALK + (RUN - WALK) * inp.sprint)
       const l = Math.hypot(ix, iy)
       const tx = l > 1e-4 ? ix / l : 0, ty = l > 1e-4 ? iy / l : 0
       const k = 1 - Math.exp(-12 * dt)

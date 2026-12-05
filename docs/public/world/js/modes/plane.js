@@ -132,12 +132,12 @@ export function install(G) {
     const rel = Math.atan2(dx * -Math.cos(p.h) + dz * Math.sin(p.h), dx * Math.sin(p.h) + dz * Math.cos(p.h))
     elArrow.style.transform = 'rotate(' + (rel * 57.3).toFixed(0) + 'deg)'
     const nav = best.name + ' ' + Math.round(bd) + ' m'
-    if (nav !== lastNav) { elNt.textContent = nav; lastNav = nav }
+    if (nav !== lastNav) { elNt.textContent = G.t(nav); lastNav = nav }
     elNav.classList.toggle('ok', state === 'fly' && inCone(best))
     const alt = 'Alt ' + Math.round(p.y) + ' m · ' + Math.round(speed) + ' m/s'
-    if (alt !== lastAlt) { elAlt.textContent = alt; lastAlt = alt }
+    if (alt !== lastAlt) { elAlt.textContent = G.t(alt); lastAlt = alt }
     const rg = 'Ring ' + gotN + ' / ' + got.length
-    if (rg !== lastRg) { elRg.textContent = rg; lastRg = rg }
+    if (rg !== lastRg) { elRg.textContent = G.t(rg); lastRg = rg }
   }
 
   // ---------------------------------------------------------------- flight limits

@@ -1,6 +1,8 @@
 // Keyboard + touch input. Edge flags (action, exit, map) are true for exactly one frame; call poll() at frame start.
-const STICK_MAX = 56 // px of finger travel for full speed
-const STICK_DEAD = 0.14
+// Stick zones, as a fraction of the ring radius: speed ramps from the dead zone up to WALK_AT, then the run
+// ramps in from RUN_FROM and is full at RUN_AT (a little past the ring), so pushing harder always goes faster.
+const STICK_MAX = 56 // ring radius in px
+const STICK_DEAD = 0.12, WALK_AT = 0.8, RUN_FROM = 0.86, RUN_AT = 1.15, KNOB_MAX = 1.18
 
 export function createInput(G, canvas) {
   const keys = new Set()
@@ -10,6 +12,7 @@ export function createInput(G, canvas) {
 
   const input = {
     move: { x: 0, y: 0 }, // x: right +, y: forward/up +
+    sprint: 0, // 0..1: how far the touch stick is pushed into the run zone (or 1 while a run key/button is held)
     action: false, exit: false, map: false,
     boost: false, up: false, down: false,
     blocked: false, // set by the UI while a panel is open
@@ -62,18 +65,25 @@ export function createInput(G, canvas) {
     if (e.pointerId !== stick.id) return
     let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy
     const len = Math.hypot(dx, dy)
-    if (len > STICK_MAX) { dx *= STICK_MAX / len; dy *= STICK_MAX / len }
-    const m = Math.min(1, len / STICK_MAX)
-    stick.x = len > 0 ? (dx / Math.max(len, 1e-6)) * m : 0
-    stick.y = len > 0 ? (-dy / Math.max(len, 1e-6)) * m : 0
+    // a thumb that keeps going past the ring drags the ring along, so it never runs out of travel
+    const far = STICK_MAX * RUN_AT * 1.25
+    if (len > far) { const k = (len - far) / len; stick.ox += dx * k; stick.oy += dy * k; dx -= dx * k; dy -= dy * k }
+    const r = Math.min(RUN_AT, Math.hypot(dx, dy) / STICK_MAX)
+    const l = Math.max(Math.hypot(dx, dy), 1e-6)
+    stick.x = (dx / l) * r
+    stick.y = (-dy / l) * r
     const el = stickEl()
-    if (el) el.firstElementChild.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`
+    if (el) {
+      const kl = Math.min(l, STICK_MAX * KNOB_MAX)
+      el.style.left = stick.ox + 'px'; el.style.top = stick.oy + 'px'
+      el.firstElementChild.style.transform = `translate(calc(-50% + ${(dx / l) * kl}px), calc(-50% + ${(dy / l) * kl}px))`
+    }
   })
   const endStick = e => {
     if (e.pointerId !== stick.id) return
     stick.id = -1; stick.x = stick.y = 0
     const el = stickEl()
-    if (el) el.classList.remove('on')
+    if (el) el.classList.remove('on', 'run')
   }
   canvas.addEventListener('pointerup', endStick)
   canvas.addEventListener('pointercancel', endStick)
@@ -85,18 +95,30 @@ export function createInput(G, canvas) {
       input.move.x = input.move.y = 0
       input.action = input.exit = false
       input.boost = input.up = input.down = false
+      input.sprint = 0
       return
     }
     let x = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0)
     let y = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0)
     const l = Math.hypot(x, y)
     if (l > 1) { x /= l; y /= l }
+    let run = 0
     if (stick.id >= 0) {
-      const m = Math.hypot(stick.x, stick.y)
-      if (m > STICK_DEAD) { const k = (m - STICK_DEAD) / (1 - STICK_DEAD) / m; x = stick.x * k; y = stick.y * k }
+      const r = Math.hypot(stick.x, stick.y)
+      if (r > STICK_DEAD) {
+        const m = Math.min(1, (r - STICK_DEAD) / (WALK_AT - STICK_DEAD))
+        x = stick.x / r * m; y = stick.y / r * m
+        run = Math.max(0, Math.min(1, (r - RUN_FROM) / (RUN_AT - RUN_FROM)))
+      }
+      const el = stickEl()
+      if (el) el.classList.toggle('run', run > 0.5 && G.player.mode !== 'plane')
     }
     input.move.x = x; input.move.y = y
-    input.boost = keys.has('ShiftLeft') || keys.has('ShiftRight') || touchHeld.boost
+    const held = keys.has('ShiftLeft') || keys.has('ShiftRight') || touchHeld.boost
+    // the plane's stick is bank and pitch, so pushing it hard must not open the throttle
+    if (G.player.mode === 'plane') run = 0
+    input.sprint = held ? 1 : run
+    input.boost = held || run > 0.5
     input.up = keys.has('KeyR') || touchHeld.up
     input.down = keys.has('KeyF') || touchHeld.down
   }

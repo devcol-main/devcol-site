@@ -35,7 +35,7 @@ function el(tag, attrs, ...kids) {
 }
 
 export function install(G) {
-  if (!ACCOUNT_ENABLED) return
+  if (!ACCOUNT_ENABLED || G.save.demo) return // a demo session must never sync its all-unlocked state
 
   // ---- token (localStorage, memory fallback) ----
   let token = ''

@@ -86,7 +86,7 @@ export function install(G) {
   const canvas = document.createElement('canvas')
   canvas.width = cw; canvas.height = ch
   canvas.setAttribute('role', 'img')
-  canvas.setAttribute('aria-label', 'Top-down map of the island with its roads, rail, docks and sky isles')
+  canvas.setAttribute('aria-label', G.t('Top-down map of the island with its roads, rail, docks and sky isles'))
   const stage = document.createElement('div')
   stage.className = 'map-stage'
   stage.append(canvas)
@@ -100,7 +100,7 @@ export function install(G) {
     b.className = 'wpb'
     b.innerHTML = '<span class="n"></span><span class="nm"></span>'
     b.querySelector('.n').textContent = w.n
-    b.querySelector('.nm').textContent = w.name
+    b.querySelector('.nm').textContent = G.t(w.name)
     if (w.x !== undefined) { b.style.left = ((w.x - BX0) / (BX1 - BX0)) * 100 + '%'; b.style.top = ((w.z - BZ0) / (BZ1 - BZ0)) * 100 + '%' } else b.classList.add('corner')
     b.addEventListener('click', () => teleport(w.id))
     stage.append(b)
@@ -143,17 +143,17 @@ export function install(G) {
     L.SKY_ISLES.forEach(s => {
       c.fillStyle = 'rgba(255,255,255,0.4)'; c.beginPath(); c.arc(px(s.x), pz(s.z), s.r * MAP_S, 0, 6.3); c.fill()
       c.setLineDash([8, 6]); c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke(); c.setLineDash([])
-      c.fillStyle = '#3b4a68'; c.fillText(s.name + ' (' + s.y + ' m)', px(s.x), pz(s.z) + s.r * MAP_S + 16)
+      c.fillStyle = '#3b4a68'; c.fillText(G.t(s.name + ' (' + s.y + ' m)'), px(s.x), pz(s.z) + s.r * MAP_S + 16)
     })
     // places
     c.font = '700 13px system-ui, sans-serif'
     const places = [['Garage', L.GARAGE.x - 4, L.GARAGE.z + 22], ['Airstrip', L.AIRSTRIP.x, L.AIRSTRIP.z + L.AIRSTRIP.len / 2 + 14], ['Launch Pad', L.LAUNCH_PAD.x, L.LAUNCH_PAD.z - 14], ['Harbor', 150, 22], ['Lake', L.LAKE.x, L.LAKE.z + 4]]
-    places.forEach(q => { c.fillStyle = '#3b4a68'; c.fillText(q[0], px(q[1]), pz(q[2])) })
+    places.forEach(q => { c.fillStyle = '#3b4a68'; c.fillText(G.t(q[0]), px(q[1]), pz(q[2])) })
     L.ENTRANCES.forEach(e => {
       const done = G.save.visited(e.id)
       c.fillStyle = done ? '#2a9d5c' : '#ffffff'; c.strokeStyle = '#1d2433'; c.lineWidth = 2
       c.beginPath(); c.arc(px(e.x), pz(e.z), 6, 0, 6.3); c.fill(); c.stroke()
-      c.fillStyle = '#1d2433'; c.fillText(e.name, px(e.x), pz(e.z) - 11)
+      c.fillStyle = '#1d2433'; c.fillText(G.t(e.name), px(e.x), pz(e.z) - 11)
     })
     // player
     const P = G.player
@@ -166,8 +166,8 @@ export function install(G) {
   panel.onOpen = () => {
     draw()
     let n = 0
-    L.WAYPOINTS.forEach(w => { const on = has(w.id); if (on) n++; buttons[w.id].classList.toggle('locked', !on); buttons[w.id].setAttribute('aria-label', 'Waypoint ' + w.n + ', ' + w.name + (on ? ', teleport' : ', not found yet')) })
-    note.textContent = n + ' of ' + L.WAYPOINTS.length + ' waypoints found. Touch a purple crystal in the world to unlock it, then pick it here to teleport. You can only teleport on foot. The red arrow is you.'
+    L.WAYPOINTS.forEach(w => { const on = has(w.id); if (on) n++; buttons[w.id].classList.toggle('locked', !on); buttons[w.id].setAttribute('aria-label', G.t('Waypoint ' + w.n + ', ' + w.name + (on ? '' : ', locked'))) })
+    note.textContent = G.t(n + ' of ' + L.WAYPOINTS.length + ' waypoints found. Touch a purple crystal in the world to unlock it, then pick it here to teleport. You can only teleport on foot. The red arrow is you.')
   }
   G.ui.openMap = () => panel.open()
 }

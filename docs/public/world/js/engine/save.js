@@ -4,12 +4,29 @@ import * as L from '../layout.js'
 const KEY = 'devcol-world-v1'
 const ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ' // Crockford base32
 const POS_EVERY = 5 // seconds between position writes
+// Demo code: typed into "Use code" or passed as ?code=DevCol. Everything is unlocked for this page load only and
+// nothing is written to storage, so a visitor's real progress is untouched and the demo never carries over.
+export const DEMO_CODE = 'devcol'
+export const isDemoCode = str => String(str || '').trim().toLowerCase() === DEMO_CODE
+export function demoUrl(on) {
+  const u = new URL(location.href)
+  if (on) u.searchParams.set('code', 'DevCol'); else u.searchParams.delete('code')
+  u.hash = ''
+  return u.toString()
+}
 
 export function createSave(G) {
   const blank = () => ({ v: 1, wp: {}, un: {}, ent: {}, fuel: {}, rings: 0, pos: null, veh: {}, flags: {} })
   let fresh = true
   let d = blank()
-  try {
+  let demo = false
+  try { demo = isDemoCode(new URLSearchParams(location.search).get('code')) } catch (e) { /* ignore */ }
+  if (demo) {
+    L.WAYPOINTS.forEach(w => { d.wp[w.id] = 1 })
+    L.UNLOCKS.forEach(u => { d.un[u.id] = 1 })
+    L.ENTRANCES.forEach(e => { d.ent[e.id] = 1 })
+    L.FUEL_CELLS.forEach(f => { d.fuel[f.id] = 1 })
+  } else try {
     const s = localStorage.getItem(KEY)
     if (s) {
       const o = JSON.parse(s)
@@ -22,6 +39,7 @@ export function createSave(G) {
   function write() {
     lastWrite = G.time || 0
     posDirty = false
+    if (demo) return
     try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) { /* ignore */ }
   }
 
@@ -45,6 +63,7 @@ export function createSave(G) {
 
   const save = {
     get data() { return d },
+    get demo() { return demo },
     get firstVisit() { return fresh },
     waypoint: id => !!d.wp[id],
     setWaypoint(id) { if (d.wp[id]) return false; d.wp[id] = 1; write(); return true },
@@ -81,6 +100,7 @@ export function createSave(G) {
     tick(time) { if (posDirty && time - lastWrite >= POS_EVERY) write() },
     flush() { write() },
     reset() {
+      if (demo) return
       d = blank()
       try { localStorage.removeItem(KEY) } catch (e) { /* ignore */ }
     },

@@ -160,7 +160,7 @@ export function install(G) {
   // ---------------------------------------------------------------- signpost near the spawn
   {
     const grp = surfaceGroup(scene, signP, 0, 0.8)
-    const entries = games.map(g => ({ name: g.def.name, sub: g.def.sub, color: g.def.color, angle: T.headingTo(signP, T.tangentToward(signP, g.p)) }))
+    const entries = games.map(g => ({ name: g.def.name, sub: G.t(g.def.sub), color: g.def.color, angle: T.headingTo(signP, T.tangentToward(signP, g.p)) }))
     grp.add(buildSignpost(entries))
     addCol(wp(signP, 0), 0.4)
   }
