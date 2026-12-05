@@ -44,6 +44,8 @@ const KO = {
   'Map': '지도', 'Menu': '메뉴', 'Use': '사용', 'Exit': '나가기', 'Boost': '가속', 'Run': '달리기', 'Up': '상승', 'Down': '하강',
   'Faster': '빨리', 'Get out': '내리기', 'Got it': '확인', 'Close': '닫기', 'Leave vehicle': '탈것에서 내리기', 'Climb': '상승', 'Descend': '하강',
   'WASD / arrows move · Shift run · E use · M map': 'WASD / 방향키 이동 · Shift 달리기 · E 사용 · M 지도',
+  'WASD / arrows move · Shift sprint · Space jump · E use · M map': 'WASD / 방향키 이동 · Shift 전력 질주 · Space 점프 · E 사용 · M 지도',
+  'Sprint': '질주', 'Jump': '점프', 'Slow': '감속', 'Slow down': '감속',
   'WASD / arrows drive · Shift boost · Q get out': 'WASD / 방향키 운전 · Shift 가속 · Q 내리기',
   'WASD / arrows sail · Shift boost · E dock when near a pier': 'WASD / 방향키 항해 · Shift 가속 · 부두 근처에서 E 정박',
   'A / D or arrows bank · Up arrow or stick up climbs, Down dives · R / F climb or descend · Shift boost': 'A / D 또는 방향키 선회 · 위 방향키나 스틱 위로 상승, 아래로 하강 · R / F 상승·하강 · Shift 가속',

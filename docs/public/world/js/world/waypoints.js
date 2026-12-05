@@ -204,7 +204,7 @@ export function install(G) {
       c.beginPath(); c.moveTo(0, 0); c.lineTo(-8, -15); c.arc(0, -20, 9, Math.PI * 0.82, Math.PI * 0.18, false); c.closePath(); c.fill(); c.stroke()
       c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -20, 3.2, 0, 6.3); c.fill(); c.restore()
     }
-    if (document.activeElement === canvas) {
+    if (document.activeElement === canvas && canvas.matches(':focus-visible')) {
       c.strokeStyle = '#1d2433'; c.lineWidth = 2.5; c.beginPath()
       c.moveTo(px(cur.x) - 12, pz(cur.z)); c.lineTo(px(cur.x) + 12, pz(cur.z)); c.moveTo(px(cur.x), pz(cur.z) - 12); c.lineTo(px(cur.x), pz(cur.z) + 12); c.stroke()
     }
@@ -244,15 +244,15 @@ function createMarker(G, scene) {
   // beacon: two soft open cylinders with a vertical alpha gradient (fog off so it shows from far away)
   const gc = document.createElement('canvas'); gc.width = 4; gc.height = 64
   const g2 = gc.getContext('2d'), gr = g2.createLinearGradient(0, 64, 0, 0)
-  gr.addColorStop(0, 'rgba(255,170,90,0.95)'); gr.addColorStop(0.6, 'rgba(255,190,120,0.35)'); gr.addColorStop(1, 'rgba(255,220,170,0)')
+  gr.addColorStop(0, 'rgba(255,110,40,0.95)'); gr.addColorStop(0.6, 'rgba(255,130,60,0.6)'); gr.addColorStop(1, 'rgba(255,170,100,0)')
   g2.fillStyle = gr; g2.fillRect(0, 0, 4, 64)
   const tex = new THREE_.CanvasTexture(gc)
-  const bm = o => new THREE_.MeshBasicMaterial({ map: tex, transparent: true, opacity: o, depthWrite: false, fog: false, side: THREE_.DoubleSide, blending: THREE_.AdditiveBlending, toneMapped: false })
+  const bm = o => new THREE_.MeshBasicMaterial({ map: tex, transparent: true, opacity: o, depthWrite: false, fog: false, side: THREE_.DoubleSide, toneMapped: false })
   const root = new THREE_.Group()
   root.visible = false
   scene.add(root)
   const H = 320
-  const wide = new THREE_.Mesh(new THREE_.CylinderGeometry(3.2, 3.2, H, 20, 1, true), bm(0.45)); wide.position.y = H / 2
+  const wide = new THREE_.Mesh(new THREE_.CylinderGeometry(3.2, 3.2, H, 20, 1, true), bm(0.5)); wide.position.y = H / 2
   const core = new THREE_.Mesh(new THREE_.CylinderGeometry(0.7, 0.7, H, 12, 1, true), bm(0.9)); core.position.y = H / 2
   wide.renderOrder = core.renderOrder = 5
   const pin = new THREE_.Group()
