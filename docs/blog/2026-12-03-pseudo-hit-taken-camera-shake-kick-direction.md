@@ -123,3 +123,5 @@ What the tests cannot say is how it feels; that is a judgment made by playing. T
 3. Route every shake the player takes through one function that compares strengths and skips the weaker one, and let the same shake restart only when it is mostly spent.
 4. For a directional push, take the vector from the player to the source, drop Z, then rotate it into camera space.
 5. Check what your "origin" really is. In GAS, an effect context with a hit result has the trace start as its origin.
+
+Related: the camera moves for the player's own attacks (attack punch, perfect-moment zoom, heavy-hit roll), and how they give way to this kick, are in [Combat Camera Effects in UE5 Multiplayer Without Stuck Values](./2026-12-06-pseudo-combat-camera-pulses-local-no-stuck-values).

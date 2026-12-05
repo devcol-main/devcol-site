@@ -127,3 +127,5 @@ I tested in PIE on a listen server with one client, with the client as the defen
 - An enemy far from the host still hit normally. That only worked after the fix in [Hits That Only Landed When the Host Was Watching](./2026-10-20-pseudo-offscreen-enemy-hits), because the server had stopped refreshing bones of meshes it wasn't rendering.
 
 Left for later at this point: the perfect rewards were only events (dice charge, slow motion and the counter came with the dice and lock-on work, see [the time dilation post](./2026-11-16-pseudo-time-dilation-lock-on-hitstop)), the guard pose was a held frame of an attack clip and the dash used borrowed evade clips, and enemy attacks did not yet show whether they could be parried.
+
+Related: how enemy attacks now show which of these answers works, with a coloured flash that ends on the hit frame, is in [the attack telegraph build log](./2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash).

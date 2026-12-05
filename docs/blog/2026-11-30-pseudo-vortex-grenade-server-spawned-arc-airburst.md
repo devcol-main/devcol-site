@@ -103,6 +103,16 @@ What each one does at the moment of impact:
 
 Gravity started out as "Singularity" in the first build: a 1.5 s pull at 450 cm/s, then a normal explosion. Cluster and Glitch Field came in the next round of changes, and a rework then renamed Singularity, gave it the rising black hole and changed the Glitch numbers. The table shows where they ended up.
 
+<figure>
+  <img src="/blog/pseudo-vortex-grenade-01.jpg" alt="Gravity: the black hole risen above the aimed point, with enemies under it." loading="lazy">
+  <figcaption>Gravity: the black hole risen above the aimed point, with enemies under it.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-vortex-grenade-02.jpg" alt="Aegis Field: a blue dome left where the grenade exploded; anyone who walks in gets the barrier and the speed boost." loading="lazy">
+  <figcaption>Aegis Field: a blue dome left where the grenade exploded; anyone who walks in gets the barrier and the speed boost.</figcaption>
+</figure>
+
 ## Pulling enemies without fighting their movement
 
 The first pull moved enemies toward the center at a fixed 450 cm/s. Two things went wrong: the speed fought the AI's own movement, and enemies blocked each other. Now the pull catches each enemy once: it stops its movement, disables the movement component, and turns off pawn collision on its capsule. The speed is chosen so everyone arrives by a set share of the pull time, however far away they started:
@@ -149,6 +159,11 @@ Because the landing points are known in advance, the preview shows an outer ring
 The Glitch Field slows movement and attacks of whatever is inside by setting `CustomTimeDilation` on those actors. `CustomTimeDilation` is never replicated, and the game already has a subsystem built around that fact. So the replicated field actor sets it on every machine itself, every tick. Setting it each tick also means a second overlapping field keeps the slow alive when the first one ends. The Stop status still wins over it. The [time dilation post](./2026-11-16-pseudo-time-dilation-lock-on-hitstop) has the background on how the game mixes world and actor time.
 
 A 10 % slow cannot be seen, so slowed enemies got a stuttering overlay and particles.
+
+<figure>
+  <img src="/blog/pseudo-vortex-grenade-03.jpg" alt="Glitch Field: the pink dome marks the area where everything inside is slowed." loading="lazy">
+  <figcaption>Glitch Field: the pink dome marks the area where everything inside is slowed.</figcaption>
+</figure>
 
 ## What the tests showed, and what is still open
 

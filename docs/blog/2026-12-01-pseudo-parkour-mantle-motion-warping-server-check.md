@@ -88,6 +88,26 @@ Results at the contact frame, measured on the client's copy of the character. Th
 
 With two windows the high clip's hands land in the same place at every height, including the reach runs at 240 to 360 cm. Since the numbers were within 5 cm, I did not add hand IK. At 50 cm the right hand still stays 15 cm above the top, because the floor stops the root from going lower.
 
+<figure>
+  <img src="/blog/pseudo-mantle-warp-01.jpg" alt="The 1 m ledge with one warp window, at the contact frame: the right hand is still short of the top." loading="lazy">
+  <figcaption>The 1 m ledge with one warp window, at the contact frame: the right hand is still short of the top.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-mantle-warp-02.jpg" alt="The same frame with two warp windows: the right hand is planted on the ledge." loading="lazy">
+  <figcaption>The same frame with two warp windows: the right hand is planted on the ledge.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-mantle-warp-03.jpg" alt="The 2 m ledge with one warp window, at the contact frame: both hands are off the edge." loading="lazy">
+  <figcaption>The 2 m ledge with one warp window, at the contact frame: both hands are off the edge.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-mantle-warp-04.jpg" alt="The 2 m ledge with two warp windows: both hands are on the top at the contact frame." loading="lazy">
+  <figcaption>The 2 m ledge with two warp windows: both hands are on the top at the contact frame.</figcaption>
+</figure>
+
 ## Foot IK and the rest of the checks
 
 The `DisableFootIK` curve read 3.00 during every mantle, the feet ended 0.0 to -0.3 cm from the floor, and the largest pelvis-to-foot distance was 107.1 cm in every case, so the legs never stretched. What is not fixed: mid-move, the low clip's foot passes through the top of higher ledges (36 to 39 cm under the top at 130 cm). That is a look problem with the placeholder clip.

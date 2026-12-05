@@ -31,8 +31,8 @@ Gamepad names below are PlayStation, with Xbox in brackets.
 | Dice type | G | G | G |
 | Lock-on / switch target / release (hold) | Mouse wheel click | **Hold wheel click: ammo wheel**, no lock-on | — |
 | Ammo type | — | Mouse wheel up / down (also E and the ammo wheel) | — |
-| Potion (hold = consumable menu) | Q | Q | Q |
-| Quick slots | 1–4 | 1–4 | 1–4 |
+| Quick slot 1: healing potion ([build log](/blog/2026-12-06-pseudo-quick-slot-potion-server-refusal-gas)) | 1 | 1 | 1 |
+| Quick slots 2–4 (empty for now) | 2–4 | 2–4 | 2–4 |
 | Menu (equipment, skill tree) | Esc | Esc | Esc |
 
 ## Gamepad
@@ -52,8 +52,8 @@ Gamepad names below are PlayStation, with Xbox in brackets.
 | Dice type | D-pad left / right | D-pad left / right | D-pad left / right |
 | Lock-on / switch (press), release (hold) | R3 | **Hold R3: ammo wheel**, no lock-on | — |
 | Ammo type | — | Touchpad, also L1 and the ammo wheel | — |
-| Potion (hold = consumable menu) | D-pad up | D-pad up | D-pad up |
-| Other item | D-pad down | D-pad down | D-pad down |
+| Quick slot 1: healing potion | D-pad up | D-pad up | D-pad up |
+| Inventory | D-pad down | D-pad down | D-pad down |
 | Menu | Options | Options | Options |
 
 A gamepad has fewer buttons than a keyboard, so two things are folded together. L2 interacts when something interactable is in focus and in range, and swaps weapons otherwise. Pickups are blocked while a hostile is nearby, so you don't grab a potion off the floor when you meant to swap mid-fight. How interaction is focused on the client and re-checked on the server is in [Server-Checked Interaction and Listen-Server Travel in UE5](/blog/2026-11-19-pseudo-interact-portal-server-travel).
