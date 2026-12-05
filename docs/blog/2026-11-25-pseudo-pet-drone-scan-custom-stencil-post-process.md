@@ -135,3 +135,5 @@ On a listen server with one client:
 - Decide the blendable location first. Before tonemapping: auto exposure reacts to your changes. After tonemapping: you are past TSR, so expect jitter, and every scene texture needs its own UV. "Scene Color After DOF" plus holding auto exposure was the combination that worked here.
 - Translucent VFX in the "After DOF" pass draw on top of an "after DOF" post process; switch them to "Before DOF" if they must be covered.
 - Never rebuild a Material Parameter Collection from a script; append to it.
+
+Next: [Part 4, the drone's voice chirps](./2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue).

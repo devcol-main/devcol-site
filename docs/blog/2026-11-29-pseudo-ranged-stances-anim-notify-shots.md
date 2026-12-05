@@ -105,6 +105,16 @@ On a listen server with one client, with injected input:
 
 Two feedback rounds followed. The laser got a charge effect that plays on the shooter's machine right away and on the others through a replicated "charging ammo" value. Basic ammo got a regen bar under the crosshair, read from the existing regen effect's start time and period on the server clock with nothing new replicated. The heavy machine gun and laser now halve movement speed through a server gameplay effect and block sprinting; both machines know the selected ammo, so the sprint check agrees on both.
 
+<figure>
+  <img src="/blog/pseudo-ranged-stances-01.jpg" alt="Basic ammo at 3 of 6: the regen bar sits just under the crosshair and fills toward the next round." loading="lazy">
+  <figcaption>Basic ammo at 3 of 6: the regen bar sits just under the crosshair and fills toward the next round.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-ranged-stances-02.jpg" alt="With the heavy machine gun selected, the big gun is out in its stance and the regen bar is hidden." loading="lazy">
+  <figcaption>With the heavy machine gun selected, the big gun is out in its stance and the regen bar is hidden.</figcaption>
+</figure>
+
 Still open: one bug report (empty basic ammo, swap to the greatsword, wait, swap back, no shot) did not reproduce in two runs, and probably comes from the greatsword auto-stowing during the wait. The look of the charge ring, the big gun's hold pose while running, and the laser end clip used as a fire clip were left for a visual pass.
 
 ## Using the same pattern for your weapons

@@ -81,6 +81,11 @@ The rod was attached to the hit bone so it moved with the body. A test moved the
 
 In play it looked wrong. On the mannequin training dummy the line hung in the air beside the body, and on the Paragon minions and the big Rampage enemy there was no line at all. The log showed marks being spawned on every enemy, so the problem was where they were placed.
 
+<figure>
+  <img src="/blog/pseudo-hit-marks-01.jpg" alt="The first version: thin slash rods sticking out around the mannequin dummy instead of lying on its surface." loading="lazy">
+  <figcaption>The first version: thin slash rods sticking out around the mannequin dummy instead of lying on its surface.</figcaption>
+</figure>
+
 A sweep hits the **physics asset** bodies, so `ImpactPoint` is on the surface of a capsule or box, not on the rendered mesh. The mannequin dummy's bodies are bigger than its mesh, so the rod sat outside it. The Paragon characters' bodies sit inside their meshes, so the rod was hidden inside the character.
 
 The fix was to make the slash a **deferred decal**, attached to the hit bone and projected onto whatever visible surface is inside its box:
@@ -100,6 +105,11 @@ The box depth decides how far from the impact point the decal can reach a surfac
 This is the same "decals slide on skinned meshes" problem from above, and it is acceptable here: the decal is attached to a bone, so it follows that part of the body, and it only lives 1.5 s.
 
 With the decal, the lines showed on the minions' forearm armour and across a helmet, on Rampage, and on the dummy's chest with nothing floating.
+
+<figure>
+  <img src="/blog/pseudo-hit-marks-02.jpg" alt="The decal version on a minion, coloured red for the test: lines on the forearm armour and across the helmet." loading="lazy">
+  <figcaption>The decal version on a minion, coloured red for the test: lines on the forearm armour and across the helmet.</figcaption>
+</figure>
 
 The same feedback asked to remove the glowing dot that bullets left on enemies. An ammo type with no enemy mark effect now leaves nothing on enemies. The fields, and the wall and floor decals, stayed.
 

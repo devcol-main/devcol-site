@@ -90,6 +90,16 @@ A Python script drove the host on a listen server with one client, with enemies 
 
 Anything above 90 means the hem was flung above its pivot. After the cap the coat stayed within about 6 degrees of the pinned version. The remaining 57-degree maximum while moving isn't cloth at all: it is one front-flap particle that is skinned to the thigh and follows the stride, and the pinned copy shows the same value. The dash peak comes from the lunge pose in the same way.
 
+<figure>
+  <img src="/blog/pseudo-cloth-cap-01.jpg" alt="Before the cap, side strafe on the host: the coat hem is flung out sideways during the zig-zag." loading="lazy">
+  <figcaption>Before the cap, side strafe on the host: the coat hem is flung out sideways during the zig-zag.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-cloth-cap-02.jpg" alt="After the cap, same strafe: the coat hangs and follows the legs." loading="lazy">
+  <figcaption>After the cap, same strafe: the coat hangs and follows the legs.</figcaption>
+</figure>
+
 Cloth isn't replicated; every machine simulates every visible coat itself from the settings in the mesh asset. The client's copy of the host's pawn measured 57.3 / 27.5 while strafing right, against 56.9 / 26.9 on the host.
 
 ## The coat stopped flapping and tore into shards
@@ -111,6 +121,16 @@ I found it by changing one thing at a time in the same scene: a fixed side camer
 The fix was data only. I copied the Paragon Max Distance map back (one more helper in the library: same LOD and vertex count required, copies the sim map and the paint mask, then `ApplyParameterMasks`) and capped it again at **0.77** instead of 0.5, so the coat may swing about 45 degrees and moves again. The solver went back to Iteration 2 / Subdivision 1. Self collision went off: on this low-resolution sim mesh the flaps overlap, and self collision only made them fight. With that, the hem average stayed between 26 and 28 degrees while strafing and running.
 
 The probe missed the shards because it measures the hem, and the fold was in the middle of the coat. Screenshots at the direction change are the check for that.
+
+<figure>
+  <img src="/blog/pseudo-cloth-cap-03.jpg" alt="At the turn with Iteration 4 / Subdivision 2: the coat folds into itself around the legs." loading="lazy">
+  <figcaption>At the turn with Iteration 4 / Subdivision 2: the coat folds into itself around the legs.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-cloth-cap-04.jpg" alt="Same turn with Iteration 2 / Subdivision 1: the coat flares out cleanly." loading="lazy">
+  <figcaption>Same turn with Iteration 2 / Subdivision 1: the coat flares out cleanly.</figcaption>
+</figure>
 
 One more cause turned up after this, and it is in its own post: the anim drive that was also part of the copied config held the coat folded from the moment of a fresh spawn, which mesh-swap tests never reproduced. See [A Coat That Shattered Only After a Fresh Spawn](./2026-11-01-pseudo-coat-shards-anim-drive). For the separate case where the thigh showed in front of the coat even with the simulation off, see [The Coat Wasn't Clipping, the Idle Was](./2026-11-01-pseudo-coat-through-thigh-relaxed-idle).
 

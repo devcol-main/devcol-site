@@ -226,6 +226,9 @@ Each group is folded; open the one you want.
 - [Combat Camera Effects in UE5 Multiplayer Without Stuck Values: Attack Punch, Perfect-Moment Zoom, Heavy-Hit Roll, Finisher Angle and Boss Pull-Back as Local Pulses Rebuilt Every Frame in the Player Camera Manager](./2026-12-06-pseudo-combat-camera-pulses-local-no-stuck-values)
 - [A Healing Potion on a Quick Slot in UE5 GAS Multiplayer: One Use-Blocker Function for Full Health and Empty Stacks, a Server Re-Check Against Double Presses, and Starting Items That a Loaded Save Does Not Refill](./2026-12-06-pseudo-quick-slot-potion-server-refusal-gas)
 - [A Sprint That Feels Fast in UE5 Without Motion Blur Settings: Speed-Scaled FOV, Edge Blur and Speed Lines in One Post Process Material, Local to the Player and Eased on Real Time](./2026-12-06-pseudo-sprint-feel-speed-scaled-fov-edge-blur)
+- [Pet Drone, Part 4: Companion Voice Chirps in UE5 Multiplayer Without New Replication, Mood Lists in a Data Asset, Replicated Tags and Health Read Locally, and One Gameplay Cue for the Server-Only Kill Event](./2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue)
+- [Killed Enemies That Stay Dead in a UE5 Save: Stable Enemy IDs Without ActorGuid, Kill XP Carried Over a Checkpoint Retry, and the SaveGame Version Field That Was Never Written Because It Equalled Its Default](./2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default)
+- [Seamless Travel With a Loading Screen in UE 5.8: Why the PlayerState Is New Anyway, a Slate Overlay That Survives the World Change, and Server-Decided Level Streaming Volumes for a Listen Server](./2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)
