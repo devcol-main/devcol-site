@@ -119,11 +119,11 @@ export function install(G) {
   clearBtn.textContent = G.t('Clear marker')
   clearBtn.addEventListener('click', () => { mk.clear(); draw() })
   actions.append(clearBtn)
-  note.after(actions)
+  stage.after(actions)
   const note2 = document.createElement('p')
   note2.className = 'map-note'
   note2.textContent = G.t('Click or tap the map to place a marker. Keyboard: focus the map, move the cross with the arrow keys (Shift = bigger steps), press Enter to place.')
-  actions.after(note2)
+  note.after(note2)
   canvas.tabIndex = 0
   canvas.setAttribute('aria-label', G.t('Top-down map of the island with its roads, rail, docks and sky isles') + '. ' + G.t('Press Enter to place a marker at the cross.'))
   const cur = { x: (BX0 + BX1) / 2, z: (BZ0 + BZ1) / 2 }

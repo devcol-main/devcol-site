@@ -306,7 +306,7 @@ export function install(G) {
     pill.hidden = !t
     if (!t) return
     const touch = document.body.classList.contains('touch'), s = pill.style
-    if (kind === 2) { s.bottom = 'auto'; s.top = touch ? '118px' : '84px' } else { s.top = 'auto'; s.bottom = touch ? '176px' : '96px' }
+    if (kind === 2) { s.bottom = 'auto'; s.top = touch ? '124px' : '108px' } else { s.top = 'auto'; s.bottom = touch ? '176px' : '96px' }
     s.background = kind ? '#e2574c' : 'rgba(255,255,255,.94)'; s.color = kind ? '#fff' : '#1d2433'
     s.font = (kind ? '800 22px' : '700 13px') + ' system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
     s.padding = kind ? '8px 22px' : '6px 14px'
@@ -471,6 +471,7 @@ export function install(G) {
 
     if (!inIsland) return
     let near = 99
+    if (riding && S.mode === 1) near = 0 // stopped at a station: see through its roof
     if (G.player.mode === 'walk') for (let i = 0; i < T.stations.length; i++) near = Math.min(near, Math.hypot(G.player.x - T.stations[i].x, G.player.z - T.stations[i].z))
     const ro = near < 8 ? 0.22 : near > 13 ? 1 : 0.22 + ((near - 8) / 5) * 0.78
     for (let i = 0; i < roofMats.length; i++) roofMats[i].opacity += (ro - roofMats[i].opacity) * (1 - Math.exp(-8 * dt))

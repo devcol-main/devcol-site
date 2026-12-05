@@ -300,18 +300,20 @@ export function install(G) {
     const dist = Math.hypot(rx, rz) || 1
     const turn = -(rx * hx + rz * hz) / dist // cos of the angle between the heading and the direction to the entry point
     const keys = [null]
+    const tbx = p.x - tx, tbz = p.z - tz, back = -(tbx * fx + tbz * fz), tlat = Math.abs(tbx * -fz + tbz * fx)
+    const direct = back > 30 && tlat < back * 0.55 && -(tbx * hx + tbz * hz) / (Math.hypot(tbx, tbz) || 1) > 0.8 // already lined up behind the target
     const near = dist < 22 && along < 6
-    if (!near && (along > -12 || turn < 0.55)) {
+    if (direct) { /* straight in from the current heading, no entry point */ } else if (!near && (along > -12 || turn < 0.55)) {
       const side = lat === 0 ? (hx * fz - hz * fx > 0 ? 1 : -1) : (lat > 0 ? 1 : -1)
       const sx = ex - fx * 26 + -fz * side * 42, sz = ez - fz * 26 + fx * side * 42
       keys.push({ x: sx, y: (p.y + ey) * 0.5, z: sz, tx: 0, ty: 0, tz: 0, s: 1 })
     }
-    keys.push({ x: ex, y: ey, z: ez, tx: fx * rin * 0.8, ty: 0, tz: fz * rin * 0.8 })
+    if (!direct) keys.push({ x: ex, y: ey, z: ez, tx: fx * rin * 0.8, ty: 0, tz: fz * rin * 0.8 })
     // start key last so its tangent can use the chord to the next key; tangent magnitude is kept modest to avoid overshoot
-    const nx = keys[1].x, nz = keys[1].z, ny = keys[1].y
+    const nx = direct ? tx : keys[1].x, nz = direct ? tz : keys[1].z, ny = direct ? ey : keys[1].y
     const ch = Math.hypot(nx - p.x, ny - p.y, nz - p.z)
     keys[0] = { x: p.x, y: p.y, z: p.z, tx: hx * cp * ch * 0.7, ty: Math.sin(pitch) * ch * 0.35, tz: hz * cp * ch * 0.7 }
-    if (keys.length === 3) { // waypoint tangent: along the chord from the start to the entry point, perpendicular blend
+    if (!direct && keys.length === 3) { // waypoint tangent: along the chord from the start to the entry point, perpendicular blend
       const w = keys[1], e = keys[2]
       const dx = e.x - keys[0].x, dz = e.z - keys[0].z, l = Math.hypot(dx, dz) || 1
       const m = Math.hypot(e.x - w.x, e.z - w.z) * 0.9

@@ -158,12 +158,13 @@ export function install(G) {
     S.drift += ((wantDrift && av > 5 ? 1 : 0) - S.drift) * (1 - Math.exp(-(wantDrift ? 7 : 4) * dt))
     const dir = S.v >= 0 ? 1 : -1
     // turn rate: none when stopped, full by 3 m/s, falling off a little toward top speed, quicker in a drift
-    const rate = TURN * clamp(av / 3, 0, 1) * (1 - 0.4 * clamp(av / ROAD_MAX, 0, 1)) * (1 + 0.55 * S.drift)
+    const slip0 = Math.abs(angDiff(S.h, S.vh))
+    const rate = TURN * clamp(av / 3, 0, 1) * (1 - 0.4 * clamp(av / ROAD_MAX, 0, 1)) * (1 + 0.35 * S.drift) * clamp(1.9 - slip0 * 1.6, 0.25, 1)
     const dh = -sx * rate * dir * dt
     S.h += dh
     if (tv > S.v) S.v = Math.min(tv, S.v + ACC * dt)
     else S.v = Math.max(tv, S.v - (S.v > 0 ? dec : ACC * 0.7) * dt)
-    const slip = Math.abs(angDiff(S.h, S.vh))
+    const slip = slip0
     if (S.drift > 0.02) S.v -= S.v * (0.1 + 0.3 * Math.min(1, slip)) * S.drift * dt
     S.vh += angDiff(S.h, S.vh) * (1 - Math.exp(-(13 - 11.6 * S.drift) * dt))
     const px = S.x, pz = S.z
