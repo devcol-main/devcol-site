@@ -12,6 +12,10 @@ export function createCamera(G) {
   let chaseYaw = 0
   let snapNext = true
   let zoom = 1
+  // User orbit on top of the mode's camera. Follow cameras keep it (the controls are screen-relative, so walking
+  // stays intuitive from any angle); chase cameras swing back behind the vehicle once the drag stops.
+  const orbit = { yaw: 0, pitch: 0, idle: 99 }
+  const LOOK_YAW = 0.006, LOOK_PITCH = 0.004
 
   addEventListener('wheel', e => {
     if (G.ui && G.ui.modalOpen) return
@@ -23,11 +27,17 @@ export function createCamera(G) {
   const rig = {
     cam,
     snap() { snapNext = true },
+    orbit,
+    // Azimuth of the follow camera around the player, including the user's orbit. Screen-relative controls use it.
+    viewYaw() { const c = G.modes.current && G.modes.current.camera; return (c && c.kind === 'follow' ? c.yaw : 0) + orbit.yaw },
+    resetOrbit() { orbit.yaw = 0; orbit.pitch = 0 },
     resize(w, h) { cam.aspect = w / h; cam.updateProjectionMatrix() },
     update(dt) {
       const p = G.player
       const ctrl = G.modes.current
       const c = (ctrl && ctrl.camera) || { kind: 'follow', yaw: 0, pitch: 0.5, dist: 10, lookY: 1.4 }
+      const lk = G.input.look
+      if (lk.x || lk.y) { orbit.yaw -= lk.x * LOOK_YAW; orbit.pitch += lk.y * LOOK_PITCH; orbit.idle = 0 } else if (!lk.active) orbit.idle += dt
       if (c.kind === 'custom') { c.update(cam, dt); snapNext = false; return }
       const k = snapNext ? 1 : 1 - Math.exp(-9 * dt)
       focus.x += (p.x - focus.x) * k
@@ -35,13 +45,19 @@ export function createCamera(G) {
       focus.z += (p.z - focus.z) * k
       if (c.kind === 'chase') {
         chaseYaw = snapNext ? p.h : lerpAngle(chaseYaw, p.h, 1 - Math.exp(-3 * dt))
-        const sx = Math.sin(chaseYaw), sz = Math.cos(chaseYaw)
-        want.set(focus.x - sx * c.dist * zoom, focus.y + c.height, focus.z - sz * c.dist * zoom)
+        if (orbit.idle > 1.5) { const k = 1 - Math.exp(-2.5 * dt); orbit.yaw = lerpAngle(orbit.yaw, 0, k); orbit.pitch += (0 - orbit.pitch) * k }
+        orbit.pitch = Math.max(-0.5, Math.min(0.9, orbit.pitch))
+        const yaw = chaseYaw + orbit.yaw, ht = c.height * (1 + orbit.pitch * 1.6)
+        const sx = Math.sin(yaw), sz = Math.cos(yaw)
+        want.set(focus.x - sx * c.dist * zoom, focus.y + Math.max(0.8, ht), focus.z - sz * c.dist * zoom)
         look.set(focus.x + sx * c.lookAhead, focus.y + 1, focus.z + sz * c.lookAhead)
       } else {
         const d = c.dist * zoom * (cam.aspect < 1 ? 1.45 : 1) // portrait phones see too little width otherwise
-        const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch)
-        want.set(focus.x + Math.sin(c.yaw) * d * cp, focus.y + c.lookY + sp * d, focus.z + Math.cos(c.yaw) * d * cp)
+        // pitch limits: never under the ground plane, never straight down
+        orbit.pitch = Math.max(0.12 - c.pitch, Math.min(1.35 - c.pitch, orbit.pitch))
+        const pitch = c.pitch + orbit.pitch, yaw = c.yaw + orbit.yaw
+        const cp = Math.cos(pitch), sp = Math.sin(pitch)
+        want.set(focus.x + Math.sin(yaw) * d * cp, focus.y + c.lookY + sp * d, focus.z + Math.cos(yaw) * d * cp)
         look.set(focus.x, focus.y + c.lookY, focus.z)
       }
       if (G.player.scene === 'island') {

@@ -1,25 +1,33 @@
-// Keyboard + touch input. Edge flags (action, exit, map) are true for exactly one frame; call poll() at frame start.
-// Stick zones, as a fraction of the ring radius: speed ramps from the dead zone up to WALK_AT, then the run
-// ramps in from RUN_FROM and is full at RUN_AT (a little past the ring), so pushing harder always goes faster.
+// Keyboard, mouse and touch input. Edge flags (action, exit, map, jump) are true for exactly one frame; call poll() at
+// frame start. `look` is the camera drag for this frame in px (mouse drag anywhere, or a thumb on the right of a phone).
+//
+// Keys: WASD/arrows move · E/Enter use · Space jump (on foot) or drift (car), held = `space` · Shift sprint/boost ·
+// Ctrl or X slow (plane throttle down) · Q leave vehicle · R/F climb/descend · M map.
+// Touch: floating stick on the left (speed grows with distance, full at the ring), drag on the right to look,
+// buttons for use / exit / sprint / jump / slow / up / down appear when the current mode uses them.
 const STICK_MAX = 56 // ring radius in px
-const STICK_DEAD = 0.12, WALK_AT = 0.8, RUN_FROM = 0.86, RUN_AT = 1.15, KNOB_MAX = 1.18
+const STICK_DEAD = 0.12, KNOB_MAX = 1.0
 
 export function createInput(G, canvas) {
   const keys = new Set()
-  let pAction = false, pExit = false, pMap = false
-  const touchHeld = { boost: false, up: false, down: false }
+  let pAction = false, pExit = false, pMap = false, pJump = false
+  const touchHeld = { boost: false, up: false, down: false, space: false, slow: false }
   const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 }
+  const lookPtr = { id: -1, x: 0, y: 0, mouse: false }
+  let lookX = 0, lookY = 0
 
   const input = {
     move: { x: 0, y: 0 }, // x: right +, y: forward/up +
-    sprint: 0, // 0..1: how far the touch stick is pushed into the run zone (or 1 while a run key/button is held)
-    action: false, exit: false, map: false,
-    boost: false, up: false, down: false,
+    sprint: 0, // 1 while Shift or the Sprint button is held
+    look: { x: 0, y: 0, active: false }, // drag px this frame; active while a drag is in progress
+    action: false, exit: false, map: false, jump: false,
+    boost: false, up: false, down: false, space: false, slow: false,
     blocked: false, // set by the UI while a panel is open
     touch: false,
     pressAction() { pAction = true },
     pressExit() { pExit = true },
-    hold(name, v) { touchHeld[name] = v },
+    pressJump() { pJump = true },
+    hold(name, v) { touchHeld[name] = v; if (name === 'space' && v) pJump = true },
   }
 
   function enableTouch() {
@@ -29,47 +37,75 @@ export function createInput(G, canvas) {
   }
   if (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) enableTouch()
 
-  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'Enter', 'ShiftLeft', 'ShiftRight'])
+  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'KeyX', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight'])
+  const CTRL = new Set(['ControlLeft', 'ControlRight'])
 
   addEventListener('keydown', e => {
     const t = e.target
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
-    if (e.ctrlKey || e.metaKey || e.altKey) return
     const c = e.code
+    // Ctrl itself is a game key (throttle down); other keys pressed with Ctrl/Meta/Alt stay browser shortcuts.
+    if (!CTRL.has(c) && (e.metaKey || e.altKey)) return
     if (!GAME_KEYS.has(c)) return
+    if (e.ctrlKey && !CTRL.has(c) && !keys.has('ControlLeft') && !keys.has('ControlRight')) return
     const onControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A')
     if ((c === 'Enter' || c === 'Space') && onControl) return // let the focused control handle it
     e.preventDefault()
     if (e.repeat) return
     keys.add(c)
-    if (c === 'KeyE' || c === 'Enter' || c === 'Space') pAction = true
+    if (c === 'KeyE' || c === 'Enter') pAction = true
+    else if (c === 'Space') pJump = true
     else if (c === 'KeyQ') pExit = true
     else if (c === 'KeyM') pMap = true
   })
   addEventListener('keyup', e => { keys.delete(e.code) })
-  addEventListener('blur', () => { keys.clear(); stick.id = -1; stick.x = stick.y = 0 })
+  const releaseAll = () => {
+    keys.clear(); stick.id = -1; stick.x = stick.y = 0; lookPtr.id = -1; input.look.active = false
+    for (const k in touchHeld) touchHeld[k] = false
+  }
+  addEventListener('blur', releaseAll)
 
-  // Floating stick: appears where the left thumb lands.
+  // Floating stick (left thumb) and look drag (right thumb or mouse).
   const stickEl = () => document.getElementById('stick')
   canvas.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse') return
+    if (input.blocked) return
+    if (e.pointerType === 'mouse') {
+      if (e.button !== 0 && e.button !== 2) return
+      lookPtr.id = e.pointerId; lookPtr.x = e.clientX; lookPtr.y = e.clientY; lookPtr.mouse = true
+      input.look.active = true
+      try { canvas.setPointerCapture(e.pointerId) } catch (err) { /* ignore */ }
+      return
+    }
     enableTouch()
-    if (stick.id >= 0 || e.clientX > innerWidth * 0.62 || input.blocked) return
+    if (e.clientX > innerWidth * 0.45) {
+      if (lookPtr.id >= 0) return
+      lookPtr.id = e.pointerId; lookPtr.x = e.clientX; lookPtr.y = e.clientY; lookPtr.mouse = false
+      input.look.active = true
+      try { canvas.setPointerCapture(e.pointerId) } catch (err) { /* ignore */ }
+      return
+    }
+    if (stick.id >= 0) return
     stick.id = e.pointerId
     stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0
     try { canvas.setPointerCapture(e.pointerId) } catch (err) { /* ignore */ }
     const el = stickEl()
     if (el) { el.style.left = stick.ox + 'px'; el.style.top = stick.oy + 'px'; el.classList.add('on'); el.firstElementChild.style.transform = 'translate(-50%,-50%)' }
   })
+  canvas.addEventListener('contextmenu', e => e.preventDefault())
   canvas.addEventListener('pointermove', e => {
+    if (e.pointerId === lookPtr.id) {
+      lookX += e.clientX - lookPtr.x; lookY += e.clientY - lookPtr.y
+      lookPtr.x = e.clientX; lookPtr.y = e.clientY
+      return
+    }
     if (e.pointerId !== stick.id) return
     let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy
     const len = Math.hypot(dx, dy)
     // a thumb that keeps going past the ring drags the ring along, so it never runs out of travel
-    const far = STICK_MAX * RUN_AT * 1.25
+    const far = STICK_MAX * 1.4
     if (len > far) { const k = (len - far) / len; stick.ox += dx * k; stick.oy += dy * k; dx -= dx * k; dy -= dy * k }
-    const r = Math.min(RUN_AT, Math.hypot(dx, dy) / STICK_MAX)
     const l = Math.max(Math.hypot(dx, dy), 1e-6)
+    const r = Math.min(1, l / STICK_MAX)
     stick.x = (dx / l) * r
     stick.y = (-dy / l) * r
     const el = stickEl()
@@ -79,46 +115,45 @@ export function createInput(G, canvas) {
       el.firstElementChild.style.transform = `translate(calc(-50% + ${(dx / l) * kl}px), calc(-50% + ${(dy / l) * kl}px))`
     }
   })
-  const endStick = e => {
+  const endPtr = e => {
+    if (e.pointerId === lookPtr.id) { lookPtr.id = -1; input.look.active = false; return }
     if (e.pointerId !== stick.id) return
     stick.id = -1; stick.x = stick.y = 0
     const el = stickEl()
     if (el) el.classList.remove('on', 'run')
   }
-  canvas.addEventListener('pointerup', endStick)
-  canvas.addEventListener('pointercancel', endStick)
+  canvas.addEventListener('pointerup', endPtr)
+  canvas.addEventListener('pointercancel', endPtr)
 
   input.poll = function poll() {
-    input.action = pAction; input.exit = pExit; input.map = pMap
-    pAction = pExit = pMap = false
+    input.action = pAction; input.exit = pExit; input.map = pMap; input.jump = pJump
+    pAction = pExit = pMap = pJump = false
+    input.look.x = lookX; input.look.y = lookY
+    lookX = lookY = 0
     if (input.blocked) {
       input.move.x = input.move.y = 0
-      input.action = input.exit = false
-      input.boost = input.up = input.down = false
+      input.action = input.exit = input.jump = false
+      input.boost = input.up = input.down = input.space = input.slow = false
       input.sprint = 0
+      input.look.x = input.look.y = 0
       return
     }
     let x = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0)
     let y = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0)
     const l = Math.hypot(x, y)
     if (l > 1) { x /= l; y /= l }
-    let run = 0
     if (stick.id >= 0) {
       const r = Math.hypot(stick.x, stick.y)
-      if (r > STICK_DEAD) {
-        const m = Math.min(1, (r - STICK_DEAD) / (WALK_AT - STICK_DEAD))
-        x = stick.x / r * m; y = stick.y / r * m
-        run = Math.max(0, Math.min(1, (r - RUN_FROM) / (RUN_AT - RUN_FROM)))
-      }
-      const el = stickEl()
-      if (el) el.classList.toggle('run', run > 0.5 && G.player.mode !== 'plane')
+      if (r > STICK_DEAD) { const m = Math.min(1, (r - STICK_DEAD) / (1 - STICK_DEAD)); x = stick.x / r * m; y = stick.y / r * m }
     }
     input.move.x = x; input.move.y = y
     const held = keys.has('ShiftLeft') || keys.has('ShiftRight') || touchHeld.boost
-    // the plane's stick is bank and pitch, so pushing it hard must not open the throttle
-    if (G.player.mode === 'plane') run = 0
-    input.sprint = held ? 1 : run
-    input.boost = held || run > 0.5
+    input.boost = held
+    input.sprint = held ? 1 : 0
+    const el = stickEl()
+    if (el && stick.id >= 0) el.classList.toggle('run', held)
+    input.space = keys.has('Space') || touchHeld.space
+    input.slow = keys.has('ControlLeft') || keys.has('ControlRight') || keys.has('KeyX') || touchHeld.slow
     input.up = keys.has('KeyR') || touchHeld.up
     input.down = keys.has('KeyF') || touchHeld.down
   }

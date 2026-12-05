@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js'
 
 const WALK = 6.2, RUN = 10, ANKLE = 0.25, BODY_R = 0.45
+const JUMP_V = 7.2, GRAVITY = 22 // about a 1.2 m hop, 0.65 s in the air
 
 export function install(G) {
   const K = G.kit, p = G.player
@@ -11,6 +12,9 @@ export function install(G) {
   root.visible = false
   G.scenes.island.add(root)
   let vx = 0, vz = 0, phase = 0, amt = 0
+  // The hop is drawn as an offset above the feet; G.player.y stays on the ground so rings, platforms and the camera
+  // keep working unchanged.
+  let jy = 0, vy = 0
 
   const blocked = (x, z) => G.heightAt(x, z) < G.waterAt(x, z) - ANKLE
   const onPlatform = () => p.y > 6
@@ -58,7 +62,7 @@ export function install(G) {
     p.x = x; p.z = z
     if (h !== undefined) p.h = h
     p.y = G.groundAt(x, z, p.y)
-    vx = vz = 0
+    vx = vz = 0; jy = vy = 0
     root.position.set(p.x, p.y, p.z)
     root.rotation.y = p.h
   }
@@ -69,11 +73,11 @@ export function install(G) {
       root.visible = true
       if (o && o.x !== undefined) place(o.x, o.z, o.h, o.y)
       else place(p.x, p.z, p.h)
-      G.ui.setHud({ mode: 'walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: 'Run', updown: false })
+      G.ui.setHud({ mode: 'walk', hint: 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
     },
     exit() { root.visible = false },
     update(dt) {
-      const inp = G.input, cy = ctrl.camera.yaw
+      const inp = G.input, cy = G.camRig.viewYaw()
       const ix = inp.move.x, iy = inp.move.y
       const fx = -Math.sin(cy), fz = -Math.cos(cy), rx = Math.cos(cy), rz = -Math.sin(cy)
       let dx = fx * iy + rx * ix, dz = fz * iy + rz * ix
@@ -104,10 +108,16 @@ export function install(G) {
         p.x = nx; p.z = nz
       }
       p.y += (G.groundAt(p.x, p.z, p.y) - p.y) * (1 - Math.exp(-20 * dt))
-      phase += speed * dt * 1.7
-      amt += ((Math.min(1, speed / 5)) - amt) * (1 - Math.exp(-10 * dt))
+      if (inp.jump && jy === 0) vy = JUMP_V
+      if (vy !== 0 || jy > 0) {
+        vy -= GRAVITY * dt; jy += vy * dt
+        if (jy <= 0) { jy = 0; vy = 0 }
+      }
+      const air = jy > 0
+      if (!air) phase += speed * dt * 1.7
+      amt += ((air ? 0.35 : Math.min(1, speed / 5)) - amt) * (1 - Math.exp(-10 * dt))
       ch.pose(phase, amt)
-      root.position.set(p.x, p.y, p.z)
+      root.position.set(p.x, p.y + jy, p.z)
       root.rotation.y = p.h
     },
   }

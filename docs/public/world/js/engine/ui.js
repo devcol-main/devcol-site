@@ -60,9 +60,11 @@ export function createUI(G, root) {
   const tAction = tapBtn('t-action', 'Use', () => G.input.pressAction(), 'Use')
   const tExit = tapBtn('t-exit', 'Exit', () => G.input.pressExit(), 'Leave vehicle')
   const tBoost = holdBtn('t-boost', 'Boost', 'boost', 'Boost')
+  const tJump = holdBtn('t-jump', 'Jump', 'space', 'Jump')
+  const tSlow = holdBtn('t-slow', 'Slow', 'slow', 'Slow down')
   const tUp = holdBtn('t-up', 'Up', 'up', 'Climb')
   const tDown = holdBtn('t-down', 'Down', 'down', 'Descend')
-  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tExit, tAction)
+  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tJump, tSlow, tExit, tAction)
 
   root.append(brand, labelBox, hud, hintCard, touchBox, promptEl, toastBox, h('div', { id: 'topbtns' }, btnMap, btnMenu), panelBox, fadeEl)
 
@@ -88,13 +90,15 @@ export function createUI(G, root) {
       setTimeout(() => el.classList.add('out'), 3200)
       setTimeout(() => el.remove(), 3700)
     },
-    // { mode, hint, exit: 'Get out' | false, boost: 'Boost' | false, updown: bool }; hint text is the keyboard help.
+    // { mode, hint, exit: 'Get out' | false, boost: 'Boost' | false, jump: 'Jump' | 'Drift' | false, slow: bool,
+    //   updown: bool }; hint text is the keyboard help. Omitted jump/slow hide those buttons.
     setHud(o) {
       if (o.mode !== undefined || o.hint !== undefined) {
         hud.replaceChildren(h('b', null, t(MODE_NAMES[o.mode] || o.mode || '')), ...(o.hint ? [h('span', null, t(o.hint))] : []))
       }
       const flag = (name, v) => document.body.classList.toggle(name, !!v)
-      flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown)
+      flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown); flag('show-jump', o.jump); flag('show-slow', o.slow)
+      if (o.jump) tJump.textContent = t(typeof o.jump === 'string' ? o.jump : 'Jump')
       if (o.exit) tExit.textContent = t(typeof o.exit === 'string' ? o.exit : 'Exit')
       if (o.boost) tBoost.textContent = t(typeof o.boost === 'string' ? o.boost : 'Boost')
     },

@@ -96,6 +96,8 @@ export function createPlanetWalk(G, env) {
   }
 
   const Xv = new V()
+  // hop height above the surface, drawn only (the player position stays on the ground)
+  let jy = 0, vy = 0
   function syncRoot(dt) {
     const target = R + heightOf(P.x, P.y, P.z)
     rp += (target - rp) * (dt > 0 ? 1 - Math.exp(-20 * dt) : 1)
@@ -103,7 +105,7 @@ export function createPlanetWalk(G, env) {
     Hd.set(F.x * Math.cos(hAng) + Rt.x * Math.sin(hAng), F.y * Math.cos(hAng) + Rt.y * Math.sin(hAng), F.z * Math.cos(hAng) + Rt.z * Math.sin(hAng))
     Xv.crossVectors(P, Hd)
     root.quaternion.setFromRotationMatrix(mat.makeBasis(Xv, P, Hd))
-    root.position.copy(W)
+    root.position.copy(W).addScaledVector(P, jy)
     p.x = W.x; p.y = W.y; p.z = W.z
     p.h = Math.atan2(Hd.x, Hd.z)
   }
@@ -166,7 +168,7 @@ export function createPlanetWalk(G, env) {
     env.smoke.emit(at.x + dir.x * 0.9, at.y + dir.y * 0.9, at.z + dir.z * 0.9, dir.x * sp + rk.p.x * up, dir.y * sp + rk.p.y * up, dir.z * sp + rk.p.z * up, 1.5 + Math.random() * 0.9, 0.9 + Math.random() * 0.9)
   }
 
-  const walkHud = () => G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift run · E use · M map', exit: false, boost: 'Run', updown: false })
+  const walkHud = () => G.ui.setHud({ mode: 'planet-walk', hint: 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
   function beginLanding() {
     reduce = reducedMotion()
     ct = reduce ? 0 : -0.9
@@ -300,6 +302,8 @@ export function createPlanetWalk(G, env) {
       env.smoke.update(dt)
       if (state !== 'walk') { cinematic(dt); if (state !== 'walk') { prompts(false); syncRoot(dt); return } }
       const inp = G.input
+      // camera look: turning the view turns the movement frame with it (controls stay camera-relative)
+      if (inp.look.x) { F.applyAxisAngle(P, -inp.look.x * 0.006); orthoF(); hAng += inp.look.x * 0.006 }
       const ix = inp.move.x, iy = inp.move.y
       const mag = Math.min(1, Math.hypot(ix, iy))
       const sp = mag * (WALK + (RUN - WALK) * inp.sprint)
@@ -335,6 +339,8 @@ export function createPlanetWalk(G, env) {
         if (C.distanceToSquared(P) > 1e-10 && walkable(C.x, C.y, C.z)) commit()
         else if (!walkable(P.x, P.y, P.z)) rescue()
       }
+      if (inp.jump && jy === 0) vy = 7.2
+      if (vy !== 0 || jy > 0) { vy -= 22 * dt; jy += vy * dt; if (jy <= 0) { jy = 0; vy = 0 } }
       Rt.crossVectors(F, P).normalize()
       syncRoot(dt)
       const sEff = moved / Math.max(dt, 1e-4)

@@ -196,7 +196,7 @@ export function install(G) {
       if (inp.exit && t - exitToast > 4) { exitToast = t; G.ui.toast('Sail to a pier and press E to dock.') }
 
       // desired heading from the screen-relative stick
-      const cy = ctrl.camera.yaw
+      const cy = G.camRig.viewYaw()
       const ix = inp.move.x, iy = inp.move.y
       let dx = -Math.sin(cy) * iy + Math.cos(cy) * ix, dz = -Math.cos(cy) * iy - Math.sin(cy) * ix
       let mag = Math.min(1, Math.hypot(ix, iy))
