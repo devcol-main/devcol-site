@@ -90,6 +90,14 @@ export function createSave(G) {
       posDirty = true
       return d.pos
     },
+    // The personal map marker. marker() -> {x,z} or null; marker({x,z}) sets it; marker(null) clears it. Writes immediately (never in demo).
+    marker(val) {
+      if (val === undefined) return d.marker || null
+      if (val === null) delete d.marker
+      else d.marker = { x: +val.x, z: +val.z }
+      write()
+      return d.marker || null
+    },
     flag(name, val) {
       if (val === undefined) return !!d.flags[name]
       d.flags[name] = val ? 1 : 0

@@ -185,3 +185,5 @@ body.demo #brand::after { content: 'DEMO'; margin-left: 8px; padding: 2px 7px; b
 body.show-jump #t-jump { display: block; }
 #t-slow { right: calc(106px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); }
 body.show-slow #t-slow { display: block; }
+#t-summon { right: calc(106px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); }
+body.show-summon #t-summon { display: block; }

@@ -81,6 +81,11 @@ const KO = {
   'Leave demo': '데모 끝내기', 'Copy demo link': '데모 링크 복사', 'Link copied.': '링크를 복사했어요.',
   'Starting demo...': '데모를 시작합니다...', 'Changing language...': '언어를 바꾸는 중...',
   'Home': '홈', 'PSEUDO Wiki': 'PSEUDO 위키', 'Study': '스터디',
+  'Drag to look around': '드래그해서 둘러보세요',
+  'Throttle': '스로틀',
+  'W / S nose down / up · A / D bank · Shift faster · X or Ctrl slower · drag mouse to steer · R / F climb / descend': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 가속 · X 또는 Ctrl 감속 · 마우스 드래그로 조종 · R / F 상승·하강',
+  'W/S drive · A/D steer · Space drift · Shift boost · Q get out': 'W/S 가속·후진 · A/D 핸들 · Space 드리프트 · Shift 부스트 · Q 내리기',
+  'Drift': '드리프트', 'Car is here': '자동차가 왔어요', 'No room for the car here': '여기에는 자동차를 놓을 자리가 없어요', 'Call the car': '자동차 부르기'
 }
 
 const list = (s, t) => s.split(', ').map(t).join(', ')
@@ -114,7 +119,9 @@ const PATTERNS = [
   [/^Play (.+)$/, m => `${m[1]} 플레이`],
   [/^Alt (\d+) m · (\d+) m\/s$/, m => `고도 ${m[1]} m · ${m[2]} m/s`],
   [/^Places visited (\d+)\/(\d+) · Waypoints (\d+)\/(\d+) · Fuel cells (\d+)\/(\d+)$/, m => `방문한 곳 ${m[1]}/${m[2]} · 웨이포인트 ${m[3]}/${m[4]} · 연료 셀 ${m[5]}/${m[6]}`],
-  [/^(.+) (\d+) m$/, (m, t) => `${t(m[1])} ${m[2]} m`],
+  [/^(.+) (\d+) m$/, (m, t) => `${t(m[1])} ${m[2]} m`],  [/^Departing in (\d+)$/, m => `출발까지 ${m[1]}초`],
+  [/^Riding to (.+) · drag to look around · hold Shift to go faster$/, (m, t) => `${t(m[1])}행 · 드래그로 둘러보기 · Shift를 누르면 더 빨라요`],
+  [/^Riding to (.+) · drag to look around$/, (m, t) => `${t(m[1])}행 · 드래그로 둘러보기`],
 ]
 
 export function createT(lang) {
@@ -135,3 +142,11 @@ export function createT(lang) {
   }
   return t
 }
+
+// Personal map marker (world/waypoints.js)
+Object.assign(KO, {
+  'Marker': '마커', 'Marker reached': '마커에 도착했어요', 'Clear marker': '마커 지우기',
+  'Click or tap the map to place a marker. Keyboard: focus the map, move the cross with the arrow keys (Shift = bigger steps), press Enter to place.': '지도를 클릭하거나 탭하면 마커를 놓을 수 있어요. 키보드: 지도에 포커스를 두고 방향키로 십자를 옮기세요 (Shift = 큰 보폭). Enter로 놓습니다.',
+  'Press Enter to place a marker at the cross.': 'Enter를 누르면 십자 위치에 마커를 놓습니다.',
+})
+PATTERNS.unshift([/^Marker · (\d+) m$/, m => `마커 · ${m[1]} m`])

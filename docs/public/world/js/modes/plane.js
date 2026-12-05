@@ -13,7 +13,9 @@ const MAX_ROLL = 0.85, YAW_K = 1.1, MAX_PITCH = 0.55
 const TO_SPEED = 30, LIFT_SPEED = 23
 const RING_HIT = 7.8
 const ZONE_R = 95
-const HINT = 'A / D or arrows bank · Up arrow or stick up climbs, Down dives · R / F climb or descend · Shift boost'
+const HINT = 'W / S nose down / up · A / D bank · Shift faster · X or Ctrl slower · drag mouse to steer · R / F climb / descend'
+const THR_START = (CRUISE - MIN_SPEED) / (BOOST - MIN_SPEED), THR_RATE = 0.3 // throttle 0..1 maps MIN_SPEED..BOOST; per second while held
+const LOOK_K = 0.012, LOOK_BANK = 0.6 // mouse / thumb drag: px to pitch stick, and how much of a full bank a drag can ask for
 const TAU = Math.PI * 2
 
 const angDiff = (a, b) => ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI
@@ -51,6 +53,7 @@ export function install(G) {
   let cur = spots[0] // spot the plane is parked at
   let px = cur.park.x, pz = cur.park.z, ph = cur.park.h
   let pitch = 0, roll = 0, speed = 0
+  let thr = THR_START, dragP = 0, dragB = 0 // throttle level; drag "stick" deflection (pitch up +, bank right +)
   let collider = null
   const pt = { x: 0, y: 0, z: 0, tx: 0, ty: 0, tz: 1 }
 
@@ -115,16 +118,18 @@ export function install(G) {
   const st = document.createElement('style')
   st.textContent = '#flight{position:absolute;left:calc(14px + var(--safe-l,0px));top:calc(58px + var(--safe-t,0px));z-index:2;display:flex;flex-direction:column;gap:6px;pointer-events:none;font:700 13px var(--font,system-ui)}' +
     '#flight[hidden]{display:none}#flight>div{display:flex;align-items:center;gap:8px;width:max-content;padding:5px 11px;background:rgba(255,255,255,.92);border-radius:999px;box-shadow:var(--shadow);color:var(--ink,#1d2433)}' +
+    '#flight .thr i{display:block;width:64px;height:8px;border-radius:4px;background:#d9dfea;overflow:hidden}#flight .thr b{display:block;height:100%;width:0;background:#2a9d5c;border-radius:4px}' +
     '#flight small{font-weight:600;color:var(--muted,#5a6478)}#flight .arrow{width:22px;height:22px;flex:none;transition:transform .1s linear}' +
     '#flight .nav.ok{background:#e6f7ec;outline:2px solid #2a9d5c}#flight .nav.ok::after{content:"in range";font-size:11px;color:#2a9d5c}'
   document.head.appendChild(st)
   const hudEl = document.createElement('div')
   hudEl.id = 'flight'; hudEl.hidden = true
-  hudEl.innerHTML = '<div class="nav"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 20 12 15 4 20Z" fill="#d2463f"/></svg><span class="nt"></span></div><div class="alt"></div><div class="rg"></div>'
+  hudEl.innerHTML = '<div class="nav"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 20 12 15 4 20Z" fill="#d2463f"/></svg><span class="nt"></span></div><div class="alt"></div><div class="thr"><span class="tl"></span><i><b></b></i><span class="tp"></span></div><div class="rg"></div>'
   const uiRoot = document.getElementById('ui')
   uiRoot.appendChild(hudEl)
   const elArrow = hudEl.querySelector('.arrow'), elNt = hudEl.querySelector('.nt'), elNav = hudEl.querySelector('.nav'), elAlt = hudEl.querySelector('.alt'), elRg = hudEl.querySelector('.rg')
-  let hudT = 0, lastNav = '', lastAlt = '', lastRg = ''
+  const elThrBar = hudEl.querySelector('.thr b'), elThrPct = hudEl.querySelector('.tp'), elThrLbl = hudEl.querySelector('.tl')
+  let hudT = 0, lastNav = '', lastAlt = '', lastRg = '', lastThr = -1
   function updateHud() {
     let best = null, bd = 1e9
     for (let i = 0; i < spots.length; i++) { const z = spots[i].zone, d = Math.hypot(z.x - p.x, z.z - p.z); if (d < bd) { bd = d; best = spots[i] } }
@@ -136,6 +141,8 @@ export function install(G) {
     elNav.classList.toggle('ok', state === 'fly' && inCone(best))
     const alt = 'Alt ' + Math.round(p.y) + ' m · ' + Math.round(speed) + ' m/s'
     if (alt !== lastAlt) { elAlt.textContent = G.t(alt); lastAlt = alt }
+    const tp = Math.round(thr * 100)
+    if (tp !== lastThr) { lastThr = tp; elThrBar.style.width = tp + '%'; elThrPct.textContent = tp + '%'; elThrLbl.textContent = G.t('Throttle') }
     const rg = 'Ring ' + gotN + ' / ' + got.length
     if (rg !== lastRg) { elRg.textContent = G.t(rg); lastRg = rg }
   }
@@ -224,8 +231,13 @@ export function install(G) {
   }
   function updateFly(dt) {
     const inp = G.input
-    const iy = clamp(inp.move.y + (inp.up ? 1 : 0) - (inp.down ? 1 : 0), -1, 1)
-    roll += (inp.move.x * MAX_ROLL - roll) * (1 - Math.exp(-4.5 * dt))
+    // drag acts like a virtual stick: deflection follows the drag, springs back to centre on release
+    if (inp.look.active) { dragP = clamp(dragP + inp.look.y * LOOK_K, -1, 1); dragB = clamp(dragB + inp.look.x * LOOK_K, -1, 1) } else { const k = Math.exp(-3 * dt); dragP *= k; dragB *= k }
+    // W / stick up = nose down, S / stick down = nose up; dragging up = nose down; R / F climb or descend directly
+    const iy = clamp(-inp.move.y + dragP + (inp.up ? 1 : 0) - (inp.down ? 1 : 0), -1, 1)
+    const ix = clamp(inp.move.x + dragB * LOOK_BANK, -1, 1)
+    thr = clamp(thr + ((inp.boost ? 1 : 0) - (inp.slow ? 1 : 0)) * THR_RATE * dt, 0, 1)
+    roll += (ix * MAX_ROLL - roll) * (1 - Math.exp(-4.5 * dt))
     let yawRate = -Math.sin(roll) * YAW_K
     // world edge: blend in a turn back toward the centre
     const rr = Math.hypot(p.x, p.z), edge = L.WORLD_RADIUS - 90
@@ -243,7 +255,7 @@ export function install(G) {
     if (p.y < fl + 10) pT = Math.max(pT, clamp((fl + 10 - p.y) * 0.06, 0, 0.5))
     if (p.y > L.FLIGHT.maxAlt - 20) pT = Math.min(pT, (L.FLIGHT.maxAlt - p.y) * 0.04)
     pitch += (pT - pitch) * (1 - Math.exp(-3 * dt))
-    const vT = (inp.boost ? BOOST : CRUISE) - pitch * 12
+    const vT = MIN_SPEED + (BOOST - MIN_SPEED) * thr - pitch * 12
     speed += (Math.max(MIN_SPEED, vT) - speed) * (1 - Math.exp(-1.3 * dt))
     const cp = Math.cos(pitch)
     prevX = p.x; prevY = p.y; prevZ = p.z
@@ -277,26 +289,52 @@ export function install(G) {
 
   // ---------------------------------------------------------------- landing
   let ld = null
+  // Entry keys for a scripted approach that must end flying along (fx, fz) through (tx, tz). The plane first reaches an entry
+  // point `rin` m behind the target on the final line. If it is ahead of that point, or would have to turn sharply, a wide
+  // waypoint on its own side of the line is added so the path arcs in instead of swinging back through the target.
+  function approachKeys(tx, tz, fx, fz, rin, ey) {
+    const cp = Math.cos(pitch), hx = Math.sin(p.h), hz = Math.cos(p.h)
+    const ex = tx - fx * rin, ez = tz - fz * rin
+    const rx = p.x - ex, rz = p.z - ez
+    const along = rx * fx + rz * fz, lat = rx * -fz + rz * fx
+    const dist = Math.hypot(rx, rz) || 1
+    const turn = -(rx * hx + rz * hz) / dist // cos of the angle between the heading and the direction to the entry point
+    const keys = [null]
+    const near = dist < 22 && along < 6
+    if (!near && (along > -12 || turn < 0.55)) {
+      const side = lat === 0 ? (hx * fz - hz * fx > 0 ? 1 : -1) : (lat > 0 ? 1 : -1)
+      const sx = ex - fx * 26 + -fz * side * 42, sz = ez - fz * 26 + fx * side * 42
+      keys.push({ x: sx, y: (p.y + ey) * 0.5, z: sz, tx: 0, ty: 0, tz: 0, s: 1 })
+    }
+    keys.push({ x: ex, y: ey, z: ez, tx: fx * rin * 0.8, ty: 0, tz: fz * rin * 0.8 })
+    // start key last so its tangent can use the chord to the next key; tangent magnitude is kept modest to avoid overshoot
+    const nx = keys[1].x, nz = keys[1].z, ny = keys[1].y
+    const ch = Math.hypot(nx - p.x, ny - p.y, nz - p.z)
+    keys[0] = { x: p.x, y: p.y, z: p.z, tx: hx * cp * ch * 0.7, ty: Math.sin(pitch) * ch * 0.35, tz: hz * cp * ch * 0.7 }
+    if (keys.length === 3) { // waypoint tangent: along the chord from the start to the entry point, perpendicular blend
+      const w = keys[1], e = keys[2]
+      const dx = e.x - keys[0].x, dz = e.z - keys[0].z, l = Math.hypot(dx, dz) || 1
+      const m = Math.hypot(e.x - w.x, e.z - w.z) * 0.9
+      w.tx = dx / l * m; w.tz = dz / l * m
+    }
+    return keys
+  }
   function beginLanding(sp) {
     const cy = sp.gy + CG
-    const cp = Math.cos(pitch), tx = Math.sin(p.h) * cp, ty = Math.sin(pitch), tz = Math.cos(p.h) * cp
     const park = sp.park
+    const ey = cy + clamp((p.y - cy) * 0.5, 5, 9)
     let keys
     if (sp.platform) {
-      const d = Math.hypot(park.x - p.x, park.z - p.z, cy - p.y)
       const fx = Math.sin(park.h), fz = Math.cos(park.h)
-      keys = [{ x: p.x, y: p.y, z: p.z, tx: tx * d * 0.9, ty: ty * d * 0.9, tz: tz * d * 0.9 }, { x: park.x, y: cy, z: park.z, tx: fx * clamp(d * 0.5, 16, 40), ty: 0, tz: fz * clamp(d * 0.5, 16, 40) }]
+      keys = approachKeys(park.x, park.z, fx, fz, 46, ey)
+      keys.push({ x: park.x, y: cy, z: park.z, tx: fx * 22, ty: 0, tz: fz * 22 })
     } else {
       const tz0 = A.z + A.len / 2 - 6 // touch down near the south end, roll north, taxi east onto the pad
-      const d = Math.hypot(A.x - p.x, tz0 - p.z, cy - p.y)
-      keys = [
-        { x: p.x, y: p.y, z: p.z, tx: tx * d * 0.9, ty: ty * d * 0.9, tz: tz * d * 0.9 },
-        { x: A.x, y: cy, z: tz0, tx: 0, ty: 0, tz: -clamp(d * 0.5, 18, 40) },
-        { x: park.x, y: cy, z: park.z, tx: 0, ty: 0, tz: -10 },
-      ]
+      keys = approachKeys(A.x, tz0, 0, -1, 70, ey)
+      keys.push({ x: A.x, y: cy, z: tz0, tx: 0, ty: 0, tz: -30 }, { x: park.x, y: cy, z: park.z, tx: 0, ty: 0, tz: -10 })
     }
     const path = makePath(keys)
-    ld = { sp, path, t: 0, T: clamp(path.length / 17, 3.2, 5.2), lastH: p.h }
+    ld = { sp, path, t: 0, T: clamp(2 * path.length / Math.max(speed, 20), 3.2, 9), lastH: p.h }
     state = 'landing'
     G.ui.clearPrompt()
   }
@@ -388,10 +426,10 @@ export function install(G) {
     camera: { kind: 'custom', update: chaseCam },
     enter(o) {
       cs.init = false
-      if (o && o.takeoff) { state = 'takeoff'; beginTakeoff() }
+      if (o && o.takeoff) { state = 'takeoff'; beginTakeoff(); thr = THR_START; dragP = dragB = 0 }
       hudEl.hidden = false
-      lastNav = lastAlt = lastRg = ''
-      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Boost', updown: true })
+      lastNav = lastAlt = lastRg = ''; lastThr = -1
+      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Boost', slow: true, updown: true })
       setPose()
     },
     exit() {

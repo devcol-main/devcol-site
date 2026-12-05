@@ -196,7 +196,8 @@ const sidebar: Record<string, SidebarItem[]> = {
 // pages that don't exist and groups left empty.
 const pageExists = (link: string) => {
   const r = link.replace(/^\//, '').replace(/[?#].*$/, '')
-  return r === '' || r.endsWith('/') ? existsSync(resolve('docs', r, 'index.md')) : existsSync(resolve('docs', `${r}.md`))
+  if (r === '' || r.endsWith('/')) return existsSync(resolve('docs', r, 'index.md')) || existsSync(resolve('docs/public', r, 'index.html'))
+  return existsSync(resolve('docs', `${r}.md`))
 }
 const prune = (items: SidebarItem[] = []): SidebarItem[] =>
   items
@@ -207,13 +208,15 @@ for (const key of Object.keys(sidebar)) sidebar[key] = prune(sidebar[key])
 
 // Top nav. Every main tab opens a dropdown; the first entry goes to the section's index page.
 // Links to pages that don't exist yet (scheduled) are dropped, and so are sections left empty.
-type NavItem = { text: string; link?: string; activeMatch?: string; items?: NavItem[] }
+type NavItem = { text: string; link?: string; activeMatch?: string; target?: string; items?: NavItem[] }
 const pruneNav = (items: NavItem[]): NavItem[] =>
   items
     .filter((it) => !it.link || pageExists(it.link))
     .map((it) => (it.items ? { ...it, items: pruneNav(it.items) } : it))
     .filter((it) => it.link || (it.items && it.items.length > 0))
 const nav = pruneNav([
+  // a static page in docs/public, so target _self makes it a full page load instead of a router miss
+  { text: 'World', link: '/world/', activeMatch: '^/world/', target: '_self' },
   {
     text: 'Projects',
     activeMatch: '^/projects/',

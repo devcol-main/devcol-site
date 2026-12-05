@@ -61,10 +61,11 @@ export function createUI(G, root) {
   const tExit = tapBtn('t-exit', 'Exit', () => G.input.pressExit(), 'Leave vehicle')
   const tBoost = holdBtn('t-boost', 'Boost', 'boost', 'Boost')
   const tJump = holdBtn('t-jump', 'Jump', 'space', 'Jump')
+  const tSummon = tapBtn('t-summon', 'Car', () => G.input.pressSummon(), 'Call the car')
   const tSlow = holdBtn('t-slow', 'Slow', 'slow', 'Slow down')
   const tUp = holdBtn('t-up', 'Up', 'up', 'Climb')
   const tDown = holdBtn('t-down', 'Down', 'down', 'Descend')
-  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tJump, tSlow, tExit, tAction)
+  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tJump, tSlow, tSummon, tExit, tAction)
 
   root.append(brand, labelBox, hud, hintCard, touchBox, promptEl, toastBox, h('div', { id: 'topbtns' }, btnMap, btnMenu), panelBox, fadeEl)
 

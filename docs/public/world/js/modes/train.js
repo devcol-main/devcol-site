@@ -282,6 +282,8 @@ export function install(G) {
     if (S.mode === 1) return S.t > 0.8
     return S.v < 3.5 && T.delta(stopS[k], S.s) < 14
   }
+  const DEPART_SHOW = 4 // the countdown covers the last 4 s of a stop
+  let dn = 0, dnShown = 0, dnTag = -1 // seconds left before the train leaves (0: not counting down), station whose name tag shows it
   const canAlight = () => riding && S.mode === 1 && S.next !== skip && S.t > 0.3
 
   // ---- waiting hint ----
@@ -295,13 +297,19 @@ export function install(G) {
     const ui = document.getElementById('ui')
     if (ui) ui.appendChild(pill)
   } catch (e) { pill = null }
-  let pillText = ''
-  function showPill(t) {
-    if (!pill || t === pillText) return
-    pillText = t
+  let pillText = '', pillKind = 0 // kind 1: departure countdown on foot (big, red, above the prompt); 2: same while riding (top)
+  function showPill(t, kind) {
+    kind = kind || 0
+    if (!pill || (t === pillText && kind === pillKind)) return
+    pillText = t; pillKind = kind
     pill.textContent = G.t(t)
     pill.hidden = !t
-    if (t) pill.style.bottom = document.body.classList.contains('touch') ? '176px' : '96px'
+    if (!t) return
+    const touch = document.body.classList.contains('touch'), s = pill.style
+    if (kind === 2) { s.bottom = 'auto'; s.top = touch ? '118px' : '84px' } else { s.top = 'auto'; s.bottom = touch ? '176px' : '96px' }
+    s.background = kind ? '#e2574c' : 'rgba(255,255,255,.94)'; s.color = kind ? '#fff' : '#1d2433'
+    s.font = (kind ? '800 22px' : '700 13px') + ' system-ui,-apple-system,"Segoe UI",Arial,sans-serif'
+    s.padding = kind ? '8px 22px' : '6px 14px'
   }
   const hidePill = () => showPill('')
   let etaT = 0
@@ -323,7 +331,7 @@ export function install(G) {
   function hud() {
     const nm = stations[S.next].name
     let key, hint
-    if (canAlight()) { key = 'a' + S.next; hint = 'At ' + nm + ' · E or Q to get off' } else if (S.mode === 1) { key = 'w' + S.next; hint = 'At ' + nm + ' · leaving soon' } else { key = 'n' + S.next; hint = 'Next stop: ' + nm + ' · hold Shift to go faster' }
+    if (canAlight()) { key = 'a' + S.next; hint = 'At ' + nm + ' · E or Q to get off' } else if (S.mode === 1) { key = 'w' + S.next; hint = 'At ' + nm + ' · leaving soon' } else { key = 'n' + S.next; hint = 'Riding to ' + nm + ' · drag to look around' + (document.body.classList.contains('touch') ? '' : ' · hold Shift to go faster') }
     if (key === hudKey) return
     hudKey = key
     G.ui.setHud({ mode: 'train', hint, exit: false, boost: 'Faster', updown: false })
@@ -331,7 +339,7 @@ export function install(G) {
   const alightRing = G.interact.add({
     id: 'train-alight', x: 0, z: 0, r: 80, ring: false, modes: ['train'],
     label: () => (canAlight() ? 'Get off at ' + stations[S.next].name : null),
-    hint: () => 'The train waits a few seconds', onUse: alight,
+    hint: () => (dn > 0 ? 'Departing in ' + dn : 'The train waits a few seconds'), onUse: alight,
   })
 
   // camera: beside the train, inside the loop, a little behind; kept out of the tunnel hill
@@ -342,6 +350,15 @@ export function install(G) {
   const mArc = T.mouths.map(m => T.arcOfPoint(m.x, m.z))
   const mIn = T.mouths.length === 2 ? (T.delta(mArc[1], mArc[0]) > 0 ? 0 : 1) : -1
   let wasTun = false, camSide = 1 // +1: inside the loop, -1: outside
+  // Rider's view control: G.input.look orbits the camera around the train (the rig accumulates it into G.camRig.orbit),
+  // the wheel zooms, and after IDLE_BACK seconds without input the view eases back to the automatic one.
+  const IDLE_BACK = 3
+  let zoom = 1, wheelT = 99, toldLook = false
+  addEventListener('wheel', e => {
+    if (!riding || (G.ui && G.ui.modalOpen)) return
+    zoom = Math.min(2.2, Math.max(0.5, zoom * (e.deltaY > 0 ? 1.08 : 0.93))); wheelT = 0
+  }, { passive: true })
+  const wrapPi = a => ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI
   const blockedAt = (x, z) => {
     const cs = G.colliders
     for (let i = 0; i < cs.length; i++) { const c = cs[i], m = c.r + 3; if (Math.abs(x - c.x) < m && Math.abs(z - c.z) < m && Math.hypot(x - c.x, z - c.z) < m) return true }
@@ -358,19 +375,37 @@ export function install(G) {
       const inTun = !!xm && ph > -5 && pe < 9
       if (inTun && !wasTun) snapCam = true // hard cut: a smooth swing would pass through the hill
       wasTun = inTun
+      const orb = G.camRig.orbit
+      wheelT += dt
+      orb.pitch = Math.max(-0.6, Math.min(1, orb.pitch))
+      if (orb.idle > IDLE_BACK && !G.input.look.active) { // ease back to the automatic view
+        const e = 1 - Math.exp(-2.4 * dt)
+        orb.yaw = wrapPi(orb.yaw); orb.yaw -= orb.yaw * e; orb.pitch -= orb.pitch * e
+        if (Math.abs(orb.yaw) < 0.002) orb.yaw = 0
+        if (Math.abs(orb.pitch) < 0.002) orb.pitch = 0
+        if (wheelT > IDLE_BACK) { zoom += (1 - zoom) * e; if (Math.abs(zoom - 1) < 0.003) zoom = 1 }
+      }
+      const manual = Math.abs(orb.yaw) > 0.03 || Math.abs(orb.pitch) > 0.03 || Math.abs(zoom - 1) > 0.03
       if (inTun) {
         wx = xm.x + xm.ux * 15 - xm.uz * 7; wz = xm.z + xm.uz * 15 + xm.ux * 7; wy = G.heightAt(xm.x, xm.z) + 3.4
         lx = xm.x + xm.ux * 1; lz = xm.z + xm.uz * 1; ly = G.heightAt(xm.x, xm.z) + 2.2
       } else {
         const ox = Math.cos(tmp.h), oz = -Math.sin(tmp.h)
         wx = tmp.x - tmp.tx * 4 - ox * 10.5 * camSide; wz = tmp.z - tmp.tz * 4 - oz * 10.5 * camSide; wy = gy + 4.6
-        if (blockedAt(wx, wz)) { // a building or tree stands where the camera wants to be: try the other side of the track
+        if (!manual && blockedAt(wx, wz)) { // a building or tree stands where the camera wants to be: try the other side of the track
           const ax = tmp.x - tmp.tx * 4 + ox * 10.5 * camSide, az = tmp.z - tmp.tz * 4 + oz * 10.5 * camSide
           if (!blockedAt(ax, az)) { camSide = -camSide; wx = ax; wz = az; snapCam = true }
         }
         lx = tmp.x + tmp.tx * 2; lz = tmp.z + tmp.tz * 2; ly = gy + 1.9
+        if (manual) { // orbit the automatic camera position around the look point; the tunnel cut above never gets here
+          const rx = wx - lx, rz = wz - lz, ry = wy - ly, dh = Math.hypot(rx, rz), d = Math.hypot(dh, ry) * zoom
+          const az = Math.atan2(rx, rz) + orb.yaw, el = Math.max(0.05, Math.min(1.3, Math.atan2(ry, dh) + orb.pitch)), ce = Math.cos(el)
+          wx = lx + Math.sin(az) * ce * d; wz = lz + Math.cos(az) * ce * d; wy = ly + Math.sin(el) * d
+          const g = Math.max(G.heightAt(wx, wz), 0) + 1.2
+          if (wy < g) wy = g
+        }
       }
-      const k = snapCam ? 1 : 1 - Math.exp(-4.5 * dt)
+      const k = snapCam ? 1 : 1 - Math.exp(-(orb.idle < 0.4 ? 14 : 4.5) * dt)
       snapCam = false
       camPos.x += (wx - camPos.x) * k; camPos.y += (wy - camPos.y) * k; camPos.z += (wz - camPos.z) * k
       camLook.x += (lx - camLook.x) * k; camLook.y += (ly - camLook.y) * k; camLook.z += (lz - camLook.z) * k
@@ -386,13 +421,15 @@ export function install(G) {
     enter() {
       riding = true
       snapCam = true; camSide = 1
+      G.camRig.resetOrbit(); G.camRig.orbit.idle = 99; zoom = 1; wheelT = 99
+      if (!toldLook && document.body.classList.contains('touch')) { toldLook = true; G.ui.toast('Drag to look around') }
       T.at(S.s, tmp)
       camPos.set(tmp.x - tmp.tx * 4 - Math.cos(tmp.h) * 10.5, G.heightAt(tmp.x, tmp.z) + 4.6, tmp.z - tmp.tz * 4 + Math.sin(tmp.h) * 10.5)
       camLook.set(tmp.x, G.heightAt(tmp.x, tmp.z) + 1.9, tmp.z)
       hudKey = ''
       hud()
     },
-    exit() { riding = false; skip = -1 },
+    exit() { riding = false; skip = -1; G.camRig.resetOrbit() },
     update() {
       if (G.input.exit) { if (canAlight()) alight(); else G.ui.toast('Get off at the next stop') }
     },
@@ -406,6 +443,12 @@ export function install(G) {
     boost = riding && G.input.boost
     const hurry = hurryLatch && waitAt >= 0 && !riding
     advance(S, dt, hurry, boost, riding)
+    dn = S.mode === 1 && S.t <= DEPART_SHOW ? Math.max(1, Math.ceil(S.t)) : 0
+    if (dn !== dnShown || (dn && S.next !== dnTag) || (!dn && dnTag >= 0)) { // the station name tag carries the countdown for everyone
+      if (dnTag >= 0 && (!dn || dnTag !== S.next)) stations[dnTag].tag.set({ sub: 'Train station' })
+      if (dn) stations[S.next].tag.set({ sub: 'Departing in ' + dn })
+      dnTag = dn ? S.next : -1; dnShown = dn
+    }
     if (hurryLatch && waitAt < 0) hurryLatch = false
 
     // waiting hint and the "call" behaviour
@@ -415,10 +458,16 @@ export function install(G) {
         etaT = 0.25
         if (!hurryLatch && eta(waitAt, false) > WAIT_MAX) hurryLatch = true
         const e = eta(waitAt, hurryLatch)
-        showPill(e <= 0 ? '' : 'Train arrives in ' + Math.ceil(e) + ' s')
-        stations[waitAt].tag.set({ sub: e <= 0 ? 'Train is here' : 'Train arrives in ' + Math.ceil(e) + ' s' })
+        if (e > 0) {
+          showPill('Train arrives in ' + Math.ceil(e) + ' s')
+          stations[waitAt].tag.set({ sub: 'Train arrives in ' + Math.ceil(e) + ' s' })
+        } else if (!dn) { showPill(''); stations[waitAt].tag.set({ sub: 'Train is here' }) }
       }
-    } else if (pillText) hidePill()
+    } else if (pillText && !riding) hidePill()
+    // departure countdown: a big pill for riders (top) and for the walker waiting on this platform
+    if (dn && riding) showPill('Departing in ' + dn, 2)
+    else if (dn && waitAt === S.next && !riding && inIsland && G.player.mode === 'walk') showPill('Departing in ' + dn, 1)
+    else if (pillKind) hidePill()
 
     if (!inIsland) return
     let near = 99

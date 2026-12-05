@@ -10,7 +10,7 @@ const STICK_DEAD = 0.12, KNOB_MAX = 1.0
 
 export function createInput(G, canvas) {
   const keys = new Set()
-  let pAction = false, pExit = false, pMap = false, pJump = false
+  let pAction = false, pExit = false, pMap = false, pJump = false, pSummon = false
   const touchHeld = { boost: false, up: false, down: false, space: false, slow: false }
   const stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 }
   const lookPtr = { id: -1, x: 0, y: 0, mouse: false }
@@ -20,13 +20,14 @@ export function createInput(G, canvas) {
     move: { x: 0, y: 0 }, // x: right +, y: forward/up +
     sprint: 0, // 1 while Shift or the Sprint button is held
     look: { x: 0, y: 0, active: false }, // drag px this frame; active while a drag is in progress
-    action: false, exit: false, map: false, jump: false,
+    action: false, exit: false, map: false, jump: false, summon: false, // summon: C or the touch Car button (edge)
     boost: false, up: false, down: false, space: false, slow: false,
     blocked: false, // set by the UI while a panel is open
     touch: false,
     pressAction() { pAction = true },
     pressExit() { pExit = true },
     pressJump() { pJump = true },
+    pressSummon() { pSummon = true },
     hold(name, v) { touchHeld[name] = v; if (name === 'space' && v) pJump = true },
   }
 
@@ -37,7 +38,7 @@ export function createInput(G, canvas) {
   }
   if (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) enableTouch()
 
-  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'KeyX', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight'])
+  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'KeyX', 'KeyC', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight'])
   const CTRL = new Set(['ControlLeft', 'ControlRight'])
 
   addEventListener('keydown', e => {
@@ -57,6 +58,7 @@ export function createInput(G, canvas) {
     else if (c === 'Space') pJump = true
     else if (c === 'KeyQ') pExit = true
     else if (c === 'KeyM') pMap = true
+    else if (c === 'KeyC') pSummon = true
   })
   addEventListener('keyup', e => { keys.delete(e.code) })
   const releaseAll = () => {
@@ -126,13 +128,13 @@ export function createInput(G, canvas) {
   canvas.addEventListener('pointercancel', endPtr)
 
   input.poll = function poll() {
-    input.action = pAction; input.exit = pExit; input.map = pMap; input.jump = pJump
-    pAction = pExit = pMap = pJump = false
+    input.action = pAction; input.exit = pExit; input.map = pMap; input.jump = pJump; input.summon = pSummon
+    pAction = pExit = pMap = pJump = pSummon = false
     input.look.x = lookX; input.look.y = lookY
     lookX = lookY = 0
     if (input.blocked) {
       input.move.x = input.move.y = 0
-      input.action = input.exit = input.jump = false
+      input.action = input.exit = input.jump = input.summon = false
       input.boost = input.up = input.down = input.space = input.slow = false
       input.sprint = 0
       input.look.x = input.look.y = 0

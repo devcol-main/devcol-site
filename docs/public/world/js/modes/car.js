@@ -1,11 +1,13 @@
-// Car: a small open roadster parked in front of the Garage. Drive it with the same screen-relative stick as the walker,
-// but with acceleration, a limited turn rate and a road/off-road speed difference. Soft: nothing can be damaged.
+// Car: a small open roadster parked in front of the Garage. Car-relative controls: W/S throttle and brake/reverse along its
+// facing, A/D steer, Space drift, Shift boost; chase camera. Road/off-road speed difference. Soft: nothing can be damaged.
+// In walk mode, C (or the touch Car button) summons the parked car to a free spot beside the walker.
 // The car stays on dry land, slides along G.colliders and the train platforms, and is nudged off the rail strip.
 import * as THREE from '../../vendor/three.module.min.js'
 import { trackLayout, railSdf, PLAT } from './train-layout.js'
 
 const ROAD_MAX = 18.5, OFF_MAX = 10.5, BOOST_K = 1.4 // m/s: about 3x the walker's 6.2 on a road
-const ACC = 13, BRAKE = 22, TURN = 2.7, CAR_R = 1.4, WHEEL_R = 0.46, SCALE = 0.92
+const REV_MAX = 6.5, COAST = 9
+const ACC = 13, BRAKE = 22, TURN = 2.4, CAR_R = 1.4, WHEEL_R = 0.46, SCALE = 0.92
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v)
 const angDiff = (a, b) => ((a - b + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI
@@ -128,7 +130,7 @@ export function install(G) {
 
   const car = buildCar(K)
   G.scenes.island.add(car.root)
-  const S = { x: 0, z: 0, y: 0, h: 0, v: 0, steer: 0, roll: 0, pitch: 0, spin: 0, bounce: 0, road: 0, dh: 0 }
+  const S = { x: 0, z: 0, y: 0, h: 0, vh: 0, v: 0, drift: 0, steer: 0, roll: 0, pitch: 0, spin: 0, bounce: 0, road: 0 }
   let driving = false, exiting = false, ring = null
 
   function sync() {
@@ -143,24 +145,30 @@ export function install(G) {
     }
   }
   function place(x, z, h) {
-    S.x = x; S.z = z; S.h = h; S.v = 0; S.y = G.heightAt(x, z); S.steer = S.roll = S.pitch = S.bounce = 0
+    S.x = x; S.z = z; S.h = h; S.vh = h; S.v = 0; S.drift = 0; S.y = G.heightAt(x, z); S.steer = S.roll = S.pitch = S.bounce = 0
     sync()
   }
 
-  // Physics common to driving and to a car that is just settling after the driver left. `tv`: target speed, `th`: target heading or null.
-  function step(dt, tv, th, allowBoost) {
-    let dh = 0
-    if (th !== null) {
-      const err = angDiff(th, S.h)
-      const rate = TURN * clamp(0.3 + Math.abs(S.v) / 5, 0.3, 1)
-      dh = clamp(err, -rate * dt, rate * dt)
-      S.h += dh
-    }
+  // Physics common to driving and to a car that is just settling after the driver left.
+  // tv: target speed along the car (negative = reverse), sx: steering input (+ = right), wantDrift: Space held, dec: braking rate.
+  // The car has a heading (S.h) and a travel direction (S.vh). Grip pulls the travel direction toward the heading; a drift
+  // drops that grip so the heading swings ahead of the path and the path catches up when Space is released.
+  function step(dt, tv, sx, wantDrift, dec) {
+    const av = Math.abs(S.v)
+    S.drift += ((wantDrift && av > 5 ? 1 : 0) - S.drift) * (1 - Math.exp(-(wantDrift ? 7 : 4) * dt))
+    const dir = S.v >= 0 ? 1 : -1
+    // turn rate: none when stopped, full by 3 m/s, falling off a little toward top speed, quicker in a drift
+    const rate = TURN * clamp(av / 3, 0, 1) * (1 - 0.4 * clamp(av / ROAD_MAX, 0, 1)) * (1 + 0.55 * S.drift)
+    const dh = -sx * rate * dir * dt
+    S.h += dh
     if (tv > S.v) S.v = Math.min(tv, S.v + ACC * dt)
-    else S.v = Math.max(tv, S.v - BRAKE * dt)
+    else S.v = Math.max(tv, S.v - (S.v > 0 ? dec : ACC * 0.7) * dt)
+    const slip = Math.abs(angDiff(S.h, S.vh))
+    if (S.drift > 0.02) S.v -= S.v * (0.1 + 0.3 * Math.min(1, slip)) * S.drift * dt
+    S.vh += angDiff(S.h, S.vh) * (1 - Math.exp(-(13 - 11.6 * S.drift) * dt))
     const px = S.x, pz = S.z
-    let nx = S.x + Math.sin(S.h) * S.v * dt, nz = S.z + Math.cos(S.h) * S.v * dt
-    if (S.v > 0.01) {
+    let nx = S.x + Math.sin(S.vh) * S.v * dt, nz = S.z + Math.cos(S.vh) * S.v * dt
+    if (Math.abs(S.v) > 0.01) {
       if (!okAt(nx, nz, S.h)) {
         if (okAt(nx, S.z, S.h)) nz = S.z
         else if (okAt(S.x, nz, S.h)) nx = S.x
@@ -168,7 +176,7 @@ export function install(G) {
       }
       slide(nx, nz)
       if (okAt(out[0], out[1], S.h)) { nx = out[0]; nz = out[1] } else { nx = px; nz = pz }
-      const moved = Math.hypot(nx - px, nz - pz), want = S.v * dt
+      const moved = Math.hypot(nx - px, nz - pz), want = Math.abs(S.v) * dt
       if (want > 1e-4 && moved < want * 0.6) S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt)
       S.x = nx; S.z = nz
     }
@@ -188,13 +196,51 @@ export function install(G) {
     const fx = Math.sin(S.h), fz = Math.cos(S.h)
     const yf = G.heightAt(S.x + fx * 1.6, S.z + fz * 1.6), yb = G.heightAt(S.x - fx * 1.6, S.z - fz * 1.6)
     S.pitch += (Math.atan2(yb - yf, 3.2) + clamp((tv - S.v) * -0.004, -0.05, 0.05) - S.pitch) * k
-    const turn = dt > 0 ? dh / dt : 0
-    S.roll += (clamp(turn * S.v * 0.0055, -0.1, 0.1) - S.roll) * k
-    S.steer += (clamp(turn * 0.16, -0.42, 0.42) - S.steer) * (1 - Math.exp(-12 * dt))
+    const turn = dt > 0 ? dh / dt : 0, lim = 0.1 + 0.14 * S.drift
+    S.roll += (clamp(turn * S.v * 0.0055 * (1 + 1.3 * S.drift), -lim, lim) - S.roll) * k
+    // front wheels follow the input; in a drift they also point toward the path (counter-steer)
+    const wheel = clamp(-sx * 0.42 + clamp(angDiff(S.vh, S.h), -0.5, 0.5) * S.drift, -0.55, 0.55)
+    S.steer += (wheel - S.steer) * (1 - Math.exp(-12 * dt))
     S.spin += (S.v * dt) / WHEEL_R
-    S.bounce = Math.sin(G.time * 22) * 0.012 * clamp(S.v / ROAD_MAX, 0, 1)
+    S.bounce = Math.sin(G.time * 22) * 0.012 * clamp(av / ROAD_MAX, 0, 1)
     sync()
   }
+
+  // ---- tyre marks: a small pool of flat quads, reused round-robin ----
+  const MARKS = 48
+  const markGeo = new THREE.PlaneGeometry(0.34, 0.9)
+  markGeo.rotateX(-Math.PI / 2)
+  const marks = []
+  for (let i = 0; i < MARKS; i++) {
+    const m = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: '#3a3027', transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))
+    m.visible = false; m.rotation.order = 'YXZ'; m.renderOrder = 2
+    G.scenes.island.add(m)
+    marks.push({ m, life: 0 })
+  }
+  let markI = 0, markT = 0
+  function dropMarks(dt) {
+    markT -= dt
+    if (markT > 0) return
+    markT = 0.07
+    const sn = Math.sin(S.h), cs = Math.cos(S.h)
+    for (let side = -1; side <= 1; side += 2) {
+      const lx = side * 0.95 * SCALE, lz = -1.3 * SCALE
+      const x = S.x + lx * cs + lz * sn, z = S.z - lx * sn + lz * cs
+      const mk = marks[markI]; markI = (markI + 1) % MARKS
+      mk.m.position.set(x, G.heightAt(x, z) + 0.07, z)
+      mk.m.rotation.y = S.vh
+      mk.m.visible = true; mk.life = 1
+    }
+  }
+  G.addUpdater(dt => {
+    for (let i = 0; i < MARKS; i++) {
+      const mk = marks[i]
+      if (mk.life <= 0) continue
+      mk.life -= dt / 4
+      if (mk.life <= 0) { mk.m.visible = false; continue }
+      mk.m.material.opacity = 0.5 * Math.min(1, mk.life * 2)
+    }
+  })
 
   // ---- parking: save the spot and put a Drive ring there ----
   function setRing() {
@@ -226,21 +272,89 @@ export function install(G) {
     })
   }
 
+
+  // ---- summon: in walk mode, C (or the touch Car button) brings the parked car to a free spot beside the walker ----
+  const OFFS = [90, -90, 60, -60, 120, -120, 30, -30, 150, -150, 0, 180].map(d => d * Math.PI / 180)
+  const RADII = [4.5, 5.5, 4, 6, 7, 8, 9.5]
+  const nearPier = (x, z, m) => {
+    for (let i = 0; i < L.DOCKS.length; i++) {
+      const d = L.DOCKS[i], ux = Math.sin(d.h), uz = Math.cos(d.h), dx = x - d.x, dz = z - d.z
+      const al = dx * ux + dz * uz, la = dx * uz - dz * ux
+      if (al > -m && al < d.len + m && Math.abs(la) < 2.4 + m) return true
+    }
+    return false
+  }
+  const nearPlat = (x, z, m) => {
+    for (let i = 0; i < T.stations.length; i++) {
+      const st = T.stations[i], dx = x - st.x, dz = z - st.z
+      if (Math.abs(dx) > 14 || Math.abs(dz) > 14) continue
+      if (Math.abs(dx * st.tx + dz * st.tz) < PLAT.half + m && Math.abs(dx * st.ox + dz * st.oz) < PLAT.hw + m) return true
+    }
+    return false
+  }
+  const clearOf = (x, z, r) => {
+    const cs = G.colliders
+    for (let i = 0; i < cs.length; i++) { const c = cs[i]; if (Math.hypot(x - c.x, z - c.z) < c.r + r) return false }
+    return true
+  }
+  const spotOk = (x, z, h) => {
+    if (!okAt(x, z, h) || Math.abs(railSdf(x, z)) < 3.4 || nearPier(x, z, 3.5) || nearPlat(x, z, 3.5)) return false
+    const sx = Math.sin(h) * 1.6, sz = Math.cos(h) * 1.6
+    return clearOf(x, z, CAR_R + 0.4) && clearOf(x + sx, z + sz, 1.3) && clearOf(x - sx, z - sz, 1.3)
+  }
+  function findSpot(px, pz, ph) {
+    for (let r = 0; r < RADII.length; r++) for (let a = 0; a < OFFS.length; a++) {
+      const ang = ph + OFFS[a], x = px + Math.sin(ang) * RADII[r], z = pz + Math.cos(ang) * RADII[r]
+      for (let k = 0; k < 2; k++) {
+        const h = ph + k * Math.PI / 2
+        if (spotOk(x, z, h)) { found.x = x; found.z = z; found.h = h; return found }
+      }
+    }
+    return null
+  }
+  const found = { x: 0, z: 0, h: 0 }
+  let popT = 0, btn = false
+  function summon() {
+    if (!G.has('car') || driving || p.mode !== 'walk' || p.scene !== 'island') return
+    if (p.y > 3 || nearPier(p.x, p.z, 0.5) || nearPlat(p.x, p.z, 0.5)) { G.ui.toast('No room for the car here'); return }
+    const f = findSpot(p.x, p.z, p.h)
+    if (!f) { G.ui.toast('No room for the car here'); return }
+    place(f.x, f.z, f.h)
+    popT = 0.4; car.root.scale.setScalar(SCALE * 0.15)
+    unsettled = false
+    park()
+    G.ui.toast('Car is here')
+  }
+  function summonTick(dt) {
+    const want = G.input.touch && G.has('car') && !driving && p.mode === 'walk' && p.scene === 'island'
+    if (want !== btn) { btn = want; document.body.classList.toggle('show-summon', want) }
+    if (popT > 0) {
+      popT = Math.max(0, popT - dt)
+      const k = 1 - popT / 0.4, e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2)
+      car.root.scale.setScalar(SCALE * clamp(e, 0.15, 1.1))
+    }
+    if (G.input.summon) summon()
+  }
+
   // a parked car that is not being driven may still be rolling or sitting on the rails: let it settle
   let unsettled = false
   G.addUpdater(dt => {
+    summonTick(dt)
     if (driving || G.player.scene !== 'island') return
-    if (Math.abs(S.v) > 0.05 || Math.abs(railSdf(S.x, S.z)) < 2.69) { step(dt, 0, null); unsettled = true } else if (unsettled) { unsettled = false; park() }
+    if (Math.abs(S.v) > 0.05 || Math.abs(railSdf(S.x, S.z)) < 2.69) { step(dt, 0, 0, false, BRAKE); unsettled = true } else if (unsettled) { unsettled = false; park() }
   })
 
+  const BASE = { dist: 9.5, height: 4.3 }
   const ctrl = {
-    camera: { kind: 'follow', yaw: 0, pitch: 0.58, dist: 19, lookY: 2.2 },
+    camera: { kind: 'chase', dist: BASE.dist, height: BASE.height, lookAhead: 5 },
     enter() {
       driving = true; exiting = false
       if (ring) { ring.remove(); ring = null }
       car.driver.group.visible = true
       p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
-      G.ui.setHud({ mode: 'car', hint: 'WASD / arrows drive · Shift boost · Q get out', exit: 'Get out', boost: 'Boost', updown: false })
+      S.vh = S.h
+      G.camRig.resetOrbit()
+      G.ui.setHud({ mode: 'car', hint: 'W/S drive · A/D steer · Space drift · Shift boost · Q get out', exit: 'Get out', boost: 'Boost', jump: 'Drift', updown: false })
     },
     exit() {
       driving = false
@@ -249,23 +363,28 @@ export function install(G) {
     update(dt) {
       const inp = G.input
       if (inp.exit && !exiting) exiting = true
-      let tv = 0, th = null
-      const ix = inp.move.x, iy = inp.move.y, mag = Math.min(1, Math.hypot(ix, iy))
-      if (!exiting && mag > 0.08) {
-        const cy = ctrl.camera.yaw
-        const dx = -Math.sin(cy) * iy + Math.cos(cy) * ix, dz = -Math.cos(cy) * iy - Math.sin(cy) * ix
-        th = Math.atan2(dx, dz)
-        const err = Math.abs(angDiff(th, S.h))
-        const target = S.road
-        const cap = (OFF_MAX + (ROAD_MAX - OFF_MAX) * target) * (inp.boost ? BOOST_K : 1)
-        tv = cap * mag * (err > 2 ? 0.3 : 0.45 + 0.55 * Math.max(0, Math.cos(err)))
-      }
+      let tv = 0, sx = 0, dec = COAST
+      if (!exiting) {
+        // keyboard diagonals arrive normalised (0.71), so scale up a little to keep W+D at full throttle
+        const thr = clamp(inp.move.y * 1.39, -1, 1)
+        sx = clamp(inp.move.x * 1.39, -1, 1)
+        if (Math.abs(sx) < 0.06) sx = 0
+        const cap = (OFF_MAX + (ROAD_MAX - OFF_MAX) * S.road) * (inp.boost ? BOOST_K : 1) * (1 - 0.08 * S.drift)
+        if (thr > 0.08) tv = cap * thr
+        else if (thr < -0.08) { tv = -REV_MAX * -thr; dec = BRAKE }
+      } else dec = BRAKE
       // surface: smooth between road and grass so the speed change is not a jolt
       const onRoad = roadDist(S.x, S.z) < 0.5 ? 1 : 0
       S.road += (onRoad - S.road) * (1 - Math.exp(-3 * dt))
-      step(dt, tv, th)
+      step(dt, tv, sx, !exiting && inp.space, dec)
+      if (S.drift > 0.5 && Math.abs(S.v) > 4) dropMarks(dt)
       p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
-      ctrl.camera.dist += (19 + clamp(Math.abs(S.v), 0, 26) * 0.35 - ctrl.camera.dist) * (1 - Math.exp(-2 * dt))
+      // camera: a little further back when fast, and on portrait phones where the width is tight
+      const cam = ctrl.camera, port = G.camera.aspect < 1 ? 1 : 0
+      const wd = BASE.dist * (1 + 0.28 * port) + clamp(Math.abs(S.v), 0, 26) * 0.12
+      const wh = BASE.height * (1 + 0.2 * port)
+      const ck = 1 - Math.exp(-2 * dt)
+      cam.dist += (wd - cam.dist) * ck; cam.height += (wh - cam.height) * ck
       if (exiting && Math.abs(S.v) < 0.8) {
         S.v = 0
         const s = Math.sin(S.h), c = Math.cos(S.h)

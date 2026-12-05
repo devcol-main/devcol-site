@@ -15,6 +15,7 @@ import Marquee from './Marquee.vue'
 import ProjectStack from './ProjectStack.vue'
 import ReelSection from './ReelSection.vue'
 import TumbleTeamsTrack from './TumbleTeamsTrack.vue'
+import WorldTeaser from './WorldTeaser.vue'
 import { prefersReducedMotion } from './gsap'
 import { initHomeMotion } from './motion'
 
@@ -73,6 +74,7 @@ onBeforeUnmount(() => {
     <Marquee />
     <FeatureCards :projects="projectCount" :posts="blog.total" :notes="notes.length" :devlog-blurb="devlogBlurb" />
     <TumbleTeamsTrack :project="project" :project-link="projectLink" :blurb="projectBlurb" :tags="nowBuildingTags" :posts="projectPosts" :range="range(projectPosts)" />
+    <WorldTeaser />
     <ReelSection />
     <LatestDevlog :posts="blog.posts" :projects="blog.projects" :notes="notes" />
     <ProjectStack />
