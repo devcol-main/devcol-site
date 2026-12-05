@@ -73,7 +73,7 @@ export function install(G) {
       root.visible = true
       if (o && o.x !== undefined) place(o.x, o.z, o.h, o.y)
       else place(p.x, p.z, p.h)
-      G.ui.setHud({ mode: 'walk', hint: 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
+      G.ui.setHud({ mode: 'walk', hint: G.has('car') ? 'WASD / arrows move · Shift sprint · Space jump · E use · C call car · M map' : 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
     },
     exit() { root.visible = false },
     update(dt) {

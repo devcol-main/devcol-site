@@ -80,7 +80,7 @@ export function createUI(G, root) {
       promptEl.hidden = false
       // English verbs lead the label ("Enter PSEUDO"); Korean ones end it ("PSEUDO 들어가기")
       const words = label.split(' ')
-      tAction.textContent = G.lang === 'ko' ? words[words.length - 1].slice(0, 5) : words[0].slice(0, 7)
+      tAction.textContent = G.lang === 'ko' ? words[words.length - 1].slice(0, 5) : (words[0].length <= 3 && words[1] && (words[0] + ' ' + words[1]).length <= 7 ? words[0] + ' ' + words[1] : words[0].slice(0, 7))
       document.body.classList.add('has-prompt')
     },
     clearPrompt() { promptEl.hidden = true; document.body.classList.remove('has-prompt') },
