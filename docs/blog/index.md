@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-08: [A One-Use Teleport Portal in UE5 Multiplayer: ClientSetCameraFade Instead of a New RPC, TeleportTo Plus ClientSetRotation, Real-Time Phases That Slow Motion Cannot Stretch, and a Replicated Close](./2026-12-08-pseudo-one-way-portal-teleport-camera-fade)
+- 2026-12-08: [One Post Process Look for Every Map in UE5: Camera PostProcessSettings Win Over Volumes, Map Volumes Keep Only Exposure and Grading, and Histogram Exposure Bands of Target ± 1.5 EV](./2026-12-08-pseudo-post-process-house-look-camera-owns)
+- 2026-12-08: [A Black Hole Pull That Reads as Suction in UE5 Multiplayer: an Eased Spiral on the Server, a Body Stretch on Every Machine, and Custom Primitive Data Driving World Position Offset](./2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch)
 - 2026-12-07: [Seamless Travel With a Loading Screen in UE 5.8: Why the PlayerState Is New Anyway, a Slate Overlay That Survives the World Change, and Server-Decided Level Streaming Volumes for a Listen Server](./2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming)
 - 2026-12-07: [Killed Enemies That Stay Dead in a UE5 Save: Stable Enemy IDs Without ActorGuid, Kill XP Carried Over a Checkpoint Retry, and the SaveGame Version Field That Was Never Written Because It Equalled Its Default](./2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default)
 - 2026-12-07: [Pet Drone, Part 4: Companion Voice Chirps in UE5 Multiplayer Without New Replication, Mood Lists in a Data Asset, Replicated Tags and Health Read Locally, and One Gameplay Cue for the Server-Only Kill Event](./2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue)

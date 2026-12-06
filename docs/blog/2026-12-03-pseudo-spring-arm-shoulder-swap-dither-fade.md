@@ -86,6 +86,11 @@ In three corners with no room on either side, held for 3 to 4 seconds each, the 
 
 Special camera modes (the 2D side-scroll section and the QTE camera) switch the shift off: while any override mode is active, the shift eases back to zero and stays there.
 
+<figure>
+  <img src="/blog/pseudo-shoulder-swap-01.jpg" alt="A wall on the right blocks the normal shoulder, so the camera has moved over the left shoulder into open space." loading="lazy">
+  <figcaption>A wall on the right blocks the normal shoulder, so the camera has moved over the left shoulder into open space.</figcaption>
+</figure>
+
 ## A dither fade instead of a hard hide
 
 The other half was the character pop. Instead of hiding the mesh when the camera is close, the local character now fades:
@@ -94,6 +99,11 @@ The other half was the character pop. Instead of hiding the mesh when the camera
 - the value changes at most 4 per real second, so a full fade takes 0.25 s.
 
 A later fix narrowed that band to 70 / 30 cm, after aiming up started fading the body; that story is in [A Raised Arm Tears the Coat, Aiming Up Fades the Body](./2026-11-15-pseudo-grenade-aim-coat-shoulder).
+
+<figure>
+  <img src="/blog/pseudo-shoulder-swap-02.jpg" alt="Back to the wall with the camera pushed in: the local character is drawn with a dither pattern instead of popping out." loading="lazy">
+  <figcaption>Back to the wall with the camera pushed in: the local character is drawn with a dither pattern instead of popping out.</figcaption>
+</figure>
 
 ### The material side
 
@@ -116,6 +126,11 @@ if (NewFade != CurrentFade)
 	PseudoDitherFade::SetFadeWithChildren(Mesh, CurrentFade);
 }
 ```
+
+<figure>
+  <img src="/blog/pseudo-shoulder-swap-03.jpg" alt="The client's view of the host at the same moment: fully drawn, because the fade value exists only on the host's own machine." loading="lazy">
+  <figcaption>The client's view of the host at the same moment: fully drawn, because the fade value exists only on the host's own machine.</figcaption>
+</figure>
 
 Three translucent face materials (eyelashes, tear line, eye occlusion) cannot use a masked dither. For those, at fade 0.99 and above the old owner-no-see hide is still set as a safety net, so nothing floats in the air at full fade.
 

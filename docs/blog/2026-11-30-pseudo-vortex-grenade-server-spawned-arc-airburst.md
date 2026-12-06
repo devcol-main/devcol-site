@@ -180,3 +180,5 @@ On a listen server with one client: upgrades raised the radius to 475 and damage
 - **For bomblets, choose the landing point and solve for velocity,** so you can show where they will land.
 - **When you pull characters, disable their movement and pawn collision,** and restore both on release.
 - **Apply `CustomTimeDilation` from a replicated actor on every machine,** every tick.
+
+Related: the Gravity pull was later reworked so caught enemies ease in on a spiral and stretch toward the hole: [black hole suction build log](./2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch).
