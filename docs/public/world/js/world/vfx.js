@@ -87,7 +87,7 @@ export function install(G) {
   }
 
   // ---------------------------------------------------------------- boat: light spray + foam, wind streaks off the sail
-  const bFx = track(fx.points(scene, 240, { maxPx: 90 }))
+  const bFx = track(fx.points(scene, 520, { maxPx: 90 }))
   let bLx = p.x, bLz = p.z, bT = 0, bS = 0, bW = 0
   // wind heads: each flows down-wind from the trailing edge of the mainsail, leaving a short trail of tiny soft points
   const NH = 7
@@ -129,12 +129,12 @@ export function install(G) {
         }
         hage[i] += dt
         hacc[i] += dt
-        while (hacc[i] >= 0.032 && hage[i] < hlife[i]) {
-          hacc[i] -= 0.032
-          const a = hage[i], u = a / hlife[i], wig = Math.sin(a * 5 + hph[i]) * 0.5 * a
+        while (hacc[i] >= 0.011 && hage[i] < hlife[i]) {
+          hacc[i] -= 0.011
+          const a = Math.max(0, hage[i] - hacc[i]), u = a / hlife[i], wig = Math.sin(a * 5 + hph[i]) * 0.5 * a
           const px = hx[i] + hdx[i] * a + r0 * (hside[i] * 1.1 * a + wig), pz = hz[i] + hdz[i] * a + r1 * (hside[i] * 1.1 * a + wig)
           const py = hy[i] - 0.5 * a - 0.35 * a * a
-          bFx.emit(px, py, pz, 0, 0, 0, 0.5, 0.3 * (1 - u * 0.6), 0.07, 0.55 * hk[i] * (1 - u), WHITE, 0, 0)
+          bFx.emit(px, py, pz, 0, 0, 0, 0.45, 0.28 * (1 - u * 0.6), 0.06, 0.45 * hk[i] * (1 - u), WHITE, 0, 0)
         }
       }
     }
@@ -210,7 +210,7 @@ export function install(G) {
   const ring = (x, z, big, delay) => lakeD.spawn(x, G.waterAt(x, z) + 0.05, z, 0, 0.25, 0.25, big, big, 2.6 + big * 0.3, 0.55, 0, WHITE, delay)
 
   // fish: one small orange fish that arcs out of the water
-  const fish = new THREE.Group()
+  const fish = new THREE.Group(); fish.scale.setScalar(1.7)
   const fBody = K.add(fish, K.ico(0.22, 0), '#ff8f3a', 0, 0, 0); fBody.scale.set(0.55, 0.62, 1.5); fBody.castShadow = false
   const fTail = K.add(fish, K.cone(0.16, 0.3, 3), '#ff6a3a', 0, 0, -0.38); fTail.rotation.x = Math.PI / 2; fTail.scale.set(0.25, 1, 1); fTail.castShadow = false
   fish.rotation.order = 'YXZ'; fish.visible = false
@@ -218,7 +218,7 @@ export function install(G) {
   const fs = { t: 9, x: 0, z: 0, dx: 0, dz: 0, yaw: 0, next: 3 }
   function splash(x, z, n) {
     const y = G.waterAt(x, z) + 0.1
-    ring(x, z, 1.5, 0); ring(x, z, 2.3, 0.2)
+    ring(x, z, 2.2, 0); ring(x, z, 3.4, 0.2)
     for (let k = 0; k < n; k++) {
       const a = rnd() * 6.283, s = 0.5 + rnd() * 0.8
       lakeDrops.emit(x + Math.cos(a) * 0.15, y, z + Math.sin(a) * 0.15, Math.cos(a) * s, 2.2 + rnd() * 1.4, Math.sin(a) * s, 0.6 + rnd() * 0.2, 0.13, 0.06, 0.85, WATERW, -9, 0)
@@ -229,7 +229,7 @@ export function install(G) {
   const pads = [], flowers = []
   {
     const r = K.rng(31)
-    const clusters = [1.15, 1.7, 2.3, 0.55, 2.85, 0.1]
+    const clusters = [1.15, 1.45, 1.7, 2.0, 2.3, 0.55, 2.85, 0.1]
     for (let c = 0; c < clusters.length; c++) {
       const a = clusters[c]
       let q = 1.3
@@ -239,15 +239,15 @@ export function install(G) {
         const aa = a + (r() - 0.5) * 0.2, qq = q - 0.05 - r() * 0.13
         const x = LK.x + Math.cos(aa) * LK.rx * qq, z = LK.z + Math.sin(aa) * LK.rz * qq
         if (G.heightAt(x, z) > 0.1 || G.waterAt(x, z) <= 0) continue
-        pads.push({ x, z, s: 0.55 + r() * 0.4, yaw: r() * 6.28, ph: r() * 6.28, c: ['#5fbf5a', '#74cf61', '#4fae58'][k % 3] })
-        if (flowers.length < 5 && r() < 0.5) flowers.push({ i: pads.length - 1, c: ['#ff9ec7', '#fff4fb', '#ffd0e6', '#ffe27a'][flowers.length % 4], dx: (r() - 0.5) * 0.2, dz: (r() - 0.5) * 0.2 })
+        pads.push({ x, z, s: 0.8 + r() * 0.5, yaw: r() * 6.28, ph: r() * 6.28, c: ['#5fbf5a', '#74cf61', '#4fae58'][k % 3] })
+        if (flowers.length < 6 && r() < 0.5) flowers.push({ i: pads.length - 1, c: ['#ff9ec7', '#fff4fb', '#ffd0e6', '#ffe27a'][flowers.length % 4], dx: (r() - 0.5) * 0.2, dz: (r() - 0.5) * 0.2 })
       }
     }
   }
   const padGeo = new THREE.CircleGeometry(0.5, 9, 0.55, Math.PI * 2 - 0.7); padGeo.rotateX(-Math.PI / 2)
   const padMesh = new THREE.InstancedMesh(padGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, flatShading: true, side: THREE.DoubleSide }), Math.max(1, pads.length))
   padMesh.frustumCulled = false; padMesh.castShadow = false; padMesh.receiveShadow = false; padMesh.visible = false
-  const flGeo = new THREE.CylinderGeometry(0.17, 0.05, 0.17, 6)
+  const flGeo = new THREE.CylinderGeometry(0.24, 0.07, 0.22, 6)
   const flMesh = new THREE.InstancedMesh(flGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, flatShading: true }), Math.max(1, flowers.length))
   flMesh.frustumCulled = false; flMesh.castShadow = false; flMesh.receiveShadow = false; flMesh.visible = false
   pads.forEach((q, i) => padMesh.setColorAt(i, col.set(q.c)))
@@ -265,14 +265,14 @@ export function install(G) {
       const t = G.time
       rT -= dt; gT -= dt; fs.next -= dt
       if (rT <= 0) {
-        rT = 0.6 + rnd() * 0.9
-        const s = pickSpot(42); const big = 2.4 + rnd() * 1.4
+        rT = 1.3 + rnd() * 1.6
+        const s = pickSpot(42); const big = 3.4 + rnd() * 2
         ring(s.x, s.z, big, 0); ring(s.x, s.z, big * 0.65, 0.35)
       }
       if (gT <= 0) {
-        gT = 1.3 + rnd() * 1.5
+        gT = 1.6 + rnd() * 1.8
         const s = pickSpot(40)
-        lakeD.spawn(s.x, G.waterAt(s.x, s.z) + 0.05, s.z, (rnd() - 0.5) * 0.4, 1.5, 0.14, 2.2, 0.1, 3.4, 0.4, 1, WHITE)
+        lakeD.spawn(s.x, G.waterAt(s.x, s.z) + 0.05, s.z, (rnd() - 0.5) * 0.4, 2.4, 0.2, 3.2, 0.14, 3.6, 0.55, 1, WHITE)
       }
       if (fs.next <= 0 && fs.t >= 1) {
         fs.next = 5 + rnd() * 5
@@ -297,7 +297,7 @@ export function install(G) {
       padMesh.instanceMatrix.needsUpdate = true
       for (let i = 0; i < flowers.length; i++) {
         const f = flowers[i], q = pads[f.i]
-        flMesh.setMatrixAt(i, m4.compose(v3.set(q.x + f.dx, padY(q.x, q.z) + 0.1 + Math.sin(t * 1.1 + q.ph) * 0.012, q.z + f.dz), q4.identity(), s3.set(1, 1, 1)))
+        flMesh.setMatrixAt(i, m4.compose(v3.set(q.x + f.dx, padY(q.x, q.z) + 0.13 + Math.sin(t * 1.1 + q.ph) * 0.012, q.z + f.dz), q4.identity(), s3.set(1, 1, 1)))
       }
       flMesh.instanceMatrix.needsUpdate = true
     } else fish.visible = false
@@ -334,5 +334,5 @@ export function install(G) {
     fx.tick()
     for (let i = 0; i < order.length; i++) order[i](dt)
   })
-  G.fx = { light: fx.light, pools: all, steps, extra: { bf, padMesh, flMesh, fish } }
+  G.fx = { light: fx.light, pools: all, steps, extra: { bf, padMesh, flMesh, fish, fs } }
 }

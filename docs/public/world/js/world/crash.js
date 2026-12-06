@@ -119,7 +119,7 @@ export function install(G) {
         const fx = Math.sin(S.h), fz = Math.cos(S.h)
         if (G.heightAt(S.x + fx * 3.2, S.z + fz * 3.2) - G.heightAt(S.x, S.z) > 2.3) G.crash('car')
       }
-    } else if (p.mode === 'plane' && G.plane && G.plane.state === 'fly' && modeT > 4) {
+    } else if (p.mode === 'plane' && G.plane && G.plane.state === 'fly' && modeT > 3) {
       const vy = dt > 0 ? (p.y - prevY) / dt : 0
       const gnd = Math.max(G.heightAt(p.x, p.z), G.waterAt(p.x, p.z))
       let hit = p.y - gnd < 18.5 && vy < -7 // a steep dive into the safety floor the plane keeps 17+ m above terrain and sea
