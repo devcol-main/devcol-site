@@ -122,7 +122,7 @@ export function install(G) {
     } else if (p.mode === 'plane' && G.plane && G.plane.state === 'fly' && modeT > 4) {
       const vy = dt > 0 ? (p.y - prevY) / dt : 0
       const gnd = Math.max(G.heightAt(p.x, p.z), G.waterAt(p.x, p.z))
-      let hit = p.y - gnd < 6.2 && vy < -4 // diving into the floor the plane keeps above the terrain and the sea
+      let hit = p.y - gnd < 18.5 && vy < -7 // a steep dive into the safety floor the plane keeps 17+ m above terrain and sea
       for (let i = 0; !hit && i < BUMPS.length; i++) {
         const b = BUMPS[i]
         if (p.y < b.top - 5 && Math.hypot(p.x - b.x, p.z - b.z) < b.r * 0.5) hit = true // tower or hangar
