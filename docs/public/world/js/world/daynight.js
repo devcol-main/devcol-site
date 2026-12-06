@@ -49,6 +49,7 @@ export function install(G) {
     vx[i] = hx / hl; vz[i] = hz / hl
   }
   const cloudMat = K.mat('#ffffff', { em: '#ffffff', ei: 0.55, flat: false })
+  const cloudMat2 = K.mat('#ffffff', { em: '#ffffff', ei: 0.32 }) // K.cloud() puffs on the isles
   const lampMat = K.glow('#ffe9a8', 1.0)
   const winMat0 = K.mat('#8fd3ff')
 
@@ -173,6 +174,7 @@ export function install(G) {
     const fog = scene.fog
     fog.color.copy(cur.fog); fog.near = cur.fn; fog.far = cur.ff
     cloudMat.color.copy(cur.cc); cloudMat.emissive.copy(cur.cc); cloudMat.emissiveIntensity = cur.ce
+    cloudMat2.color.copy(cur.cc); cloudMat2.emissive.copy(cur.cc); cloudMat2.emissiveIntensity = cur.ce * 0.58
     // night dressing
     const n = cur.n
     lampMat.emissiveIntensity = 1 + n * 1.6
