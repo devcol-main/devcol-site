@@ -203,3 +203,10 @@ Object.assign(KO, {
   'The lake in the middle has a few ducks. Okay, no ducks yet.': '가운데 호수에는 오리가 몇 마리 있어요. 아, 아직은 없네요.',
 })
 PATTERNS.unshift([/^Talk to (.+)$/, (m, t) => `${t(m[1])}에게 말 걸기`])
+
+// Crash, God mode (world/crash.js, ui.js)
+Object.assign(KO, {
+  'Crashed! Back to the Plaza.': '충돌! 광장으로 돌아갑니다.',
+  'God mode': '신 모드',
+  'God mode is on. Switch it off under Settings.': '신 모드가 켜졌어요. 설정에서 끌 수 있어요.',
+})

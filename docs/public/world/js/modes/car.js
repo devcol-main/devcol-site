@@ -178,7 +178,7 @@ export function install(G) {
       slide(nx, nz)
       if (okAt(out[0], out[1], S.h)) { nx = out[0]; nz = out[1] } else { nx = px; nz = pz }
       const moved = Math.hypot(nx - px, nz - pz), want = Math.abs(S.v) * dt
-      if (want > 1e-4 && moved < want * 0.6) S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt)
+      if (want > 1e-4 && moved < want * 0.6) { if (driving && Math.abs(S.v) > 20 && G.crash) G.crash('car'); S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt) }
       S.x = nx; S.z = nz
     }
     // rails: a stopped car is eased off the track strip
@@ -378,7 +378,7 @@ export function install(G) {
       const onRoad = roadDist(S.x, S.z) < 0.5 ? 1 : 0
       S.road += (onRoad - S.road) * (1 - Math.exp(-3 * dt))
       step(dt, tv, sx, !exiting && inp.space, dec)
-      if (S.drift > 0.5 && Math.abs(S.v) > 4) dropMarks(dt)
+      if (S.drift > 0.5 && Math.abs(S.v) > 4 && !G.fx) dropMarks(dt) // js/world/vfx.js draws the skid marks when present
       p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
       // camera: a little further back when fast, and on portrait phones where the width is tight
       const cam = ctrl.camera, port = G.camera.aspect < 1 ? 1 : 0
@@ -402,5 +402,5 @@ export function install(G) {
     },
   }
   G.modes.register('car', ctrl)
-  G.car = { ctrl, state: S, park }
+  G.car = { ctrl, state: S, park, place }
 }

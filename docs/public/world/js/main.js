@@ -87,9 +87,12 @@ import { install as train } from './modes/train.js'
 import { install as boat } from './modes/boat.js'
 import { install as plane } from './modes/plane.js'
 import { install as rocket } from './modes/rocket.js'
+import { install as vfx } from './world/vfx.js'
 import { install as npcs } from './world/npcs.js'
 import { install as pet } from './world/pet.js'
 import { install as planet } from './scenes/planet.js'
+import { install as crash } from './world/crash.js'
+import { install as props } from './world/props.js'
 import { install as account } from './engine/account.js'
 import { install as character } from './world/character.js'
 
@@ -211,7 +214,7 @@ function boot() {
   G.addUpdater = fn => { updaters.push(fn) }
 
   // ---- install modules ----
-  const mods = [['island', island], ['daynight', daynight], ['waypoints', waypoints], ['minimap', minimap], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['npcs', npcs], ['pet', pet], ['planet', planet], ['account', account], ['character', character]]
+  const mods = [['island', island], ['daynight', daynight], ['waypoints', waypoints], ['minimap', minimap], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['vfx', vfx], ['crash', crash], ['props', props], ['npcs', npcs], ['pet', pet], ['planet', planet], ['account', account], ['character', character]]
   for (const [name, fn] of mods) {
     try { fn(G) } catch (e) { console.error('module ' + name + ' failed to install', e) }
   }

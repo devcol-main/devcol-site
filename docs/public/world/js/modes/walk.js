@@ -108,10 +108,10 @@ export function install(G) {
         p.x = nx; p.z = nz
       }
       p.y += (G.groundAt(p.x, p.z, p.y) - p.y) * (1 - Math.exp(-20 * dt))
-      if (inp.jump && jy === 0) vy = JUMP_V
+      if (inp.jump && jy === 0) { vy = JUMP_V; G.emit('jump') }
       if (vy !== 0 || jy > 0) {
         vy -= GRAVITY * dt; jy += vy * dt
-        if (jy <= 0) { jy = 0; vy = 0 }
+        if (jy <= 0) { jy = 0; vy = 0; G.emit('land') }
       }
       const air = jy > 0
       if (!air) phase += speed * dt * 1.7

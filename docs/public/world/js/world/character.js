@@ -110,29 +110,32 @@ export function install(G) {
 
   // Frame the figure from the front while the panel is open (follow cameras only), shifted clear of the sheet.
   let saved = null
+  const offset = () => {
+    const cam = G.camera, w = innerWidth, hh = innerHeight
+    if (w < 700) cam.setViewOffset(w, hh, 0, -hh * 0.2, w, hh)
+    else cam.setViewOffset(w, hh, w * 0.17, 0, w, hh)
+  }
   panel.onOpen = () => {
     refresh()
     const c = G.modes.current && G.modes.current.camera, cam = G.camera, o = G.camRig.orbit
     if (c && c.kind === 'follow' && !saved) {
-      saved = { yaw: o.yaw, pitch: o.pitch, zoom: cam.zoom }
-      o.yaw = G.player.h - c.yaw; o.pitch = 0.18 - c.pitch
-      cam.zoom = 1.9
-      const w = innerWidth, hh = innerHeight
-      if (w < 700) cam.setViewOffset(w, hh, 0, hh * 0.2, w, hh)
-      else cam.setViewOffset(w, hh, w * 0.17, 0, w, hh)
+      saved = { c, dist: c.dist, yaw: o.yaw, pitch: o.pitch, zoom: cam.zoom }
+      o.yaw = G.player.h - c.yaw; o.pitch = 0.16 - c.pitch
+      c.dist = 5.5; cam.zoom = 1.25
+      offset()
       cam.updateProjectionMatrix()
     }
   }
   const restore = () => {
     if (!saved) return
     const o = G.camRig.orbit, cam = G.camera
-    o.yaw = saved.yaw; o.pitch = saved.pitch; cam.zoom = saved.zoom
+    o.yaw = saved.yaw; o.pitch = saved.pitch; cam.zoom = saved.zoom; saved.c.dist = saved.dist
     cam.clearViewOffset(); cam.updateProjectionMatrix()
     saved = null
   }
   const baseClose = panel.close
   panel.close = () => { baseClose(); restore() }
-  G.on('resize', () => { if (saved && panel.isOpen()) { const cam = G.camera, w = innerWidth, hh = innerHeight; if (w < 700) cam.setViewOffset(w, hh, 0, hh * 0.2, w, hh); else cam.setViewOffset(w, hh, w * 0.17, 0, w, hh) } })
+  G.on('resize', () => { if (saved) offset() })
 
   ui.addMenuButton({ id: 'character', label: 'Character', onClick: () => panel.open() })
   refresh()

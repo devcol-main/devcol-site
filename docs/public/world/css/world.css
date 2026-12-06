@@ -237,3 +237,13 @@ body.show-summon #t-summon { display: block; }
 .tag.bubble { white-space: normal; width: max-content; max-width: min(250px, 70vw); text-align: center; align-items: center; padding: 8px 14px 10px; border-radius: 16px; line-height: 1.3; }
 .tag.bubble b { color: var(--accent); font-size: 12px; letter-spacing: 0.02em; margin-bottom: 2px; }
 .tag.bubble small { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Crash and God mode (world/crash.js) */
+.god-badge { display: none; margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: #f2b632; color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; vertical-align: 1px; }
+body.god .god-badge { display: inline-block; }
+#crash-flash { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(210,70,63,0.55)); }
+#crash-flash.go { animation: crash-flash 0.7s ease-out; }
+@keyframes crash-flash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+#c.crash-shake { animation: crash-shake 0.5s linear; }
+@keyframes crash-shake { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-9px, 4px); } 25% { transform: translate(8px, -6px); } 40% { transform: translate(-6px, -4px); } 55% { transform: translate(5px, 5px); } 70% { transform: translate(-3px, 2px); } 85% { transform: translate(2px, -2px); } }
+@media (prefers-reduced-motion: reduce) { #crash-flash.go, #c.crash-shake { animation: none; } }

@@ -8,7 +8,7 @@
 // floor above the terrain, so it cannot "touch" anything; a hard dive into that floor, a tower or a sky isle's rock counts).
 import { makeChunks } from './chunks.js'
 
-const SKY_PUSH = 3, TAU = Math.PI * 2
+const SKY_PUSH = 3
 
 export function install(G) {
   const L = G.L, p = G.player
