@@ -45,8 +45,8 @@ export function createFx(G) {
     const disc = g.createRadialGradient(192, 64, 0, 192, 64, 64)
     disc.addColorStop(0, 'rgba(255,255,255,1)'); disc.addColorStop(0.5, 'rgba(255,255,255,0.7)'); disc.addColorStop(1, 'rgba(255,255,255,0)')
     g.fillStyle = disc; g.fillRect(128, 0, 128, 128)
-    g.save(); g.shadowColor = 'white'; g.shadowBlur = 9; g.fillStyle = 'white'
-    g.beginPath(); g.roundRect(256 + 40, 8, 48, 112, 14); g.fill(); g.restore()
+    g.save(); g.shadowColor = 'white'; g.shadowBlur = 5; g.fillStyle = 'white'
+    g.beginPath(); g.roundRect(256 + 22, 1, 84, 126, 5); g.fill(); g.restore()
     atlasTex = new THREE.CanvasTexture(c)
     atlasTex.minFilter = THREE.LinearFilter; atlasTex.generateMipmaps = false
     return atlasTex

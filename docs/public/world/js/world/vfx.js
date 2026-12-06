@@ -70,7 +70,7 @@ export function install(G) {
             const dx = x - lastX[s], dz = z - lastZ[s], d = Math.hypot(dx, dz)
             if (d > 3) lastOn[s] = false
             else if (d > 0.7) {
-              cMarks.spawn((x + lastX[s]) / 2, gy + 0.1, (z + lastZ[s]) / 2, Math.atan2(dx, dz), 0.3, d * 1.04, 0.3, d * 1.04, 9, 0.5, 2, SKID)
+              cMarks.spawn((x + lastX[s]) / 2, gy + 0.1, (z + lastZ[s]) / 2, Math.atan2(dx, dz), 0.36, d * 1.02, 0.36, d * 1.02, 9, 0.5, 2, SKID)
               lastX[s] = x; lastZ[s] = z
             }
           } else { lastOn[s] = true; lastX[s] = x; lastZ[s] = z }
