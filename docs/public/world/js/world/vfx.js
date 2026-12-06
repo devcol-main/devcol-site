@@ -131,10 +131,10 @@ export function install(G) {
         hacc[i] += dt
         while (hacc[i] >= 0.032 && hage[i] < hlife[i]) {
           hacc[i] -= 0.032
-          const a = hage[i], u = a / hlife[i], wig = Math.sin(a * 6 + hph[i]) * 0.35 * a
-          const px = hx[i] + hdx[i] * a + r0 * (hside[i] * 0.5 * a + wig), pz = hz[i] + hdz[i] * a + r1 * (hside[i] * 0.5 * a + wig)
+          const a = hage[i], u = a / hlife[i], wig = Math.sin(a * 5 + hph[i]) * 0.5 * a
+          const px = hx[i] + hdx[i] * a + r0 * (hside[i] * 1.1 * a + wig), pz = hz[i] + hdz[i] * a + r1 * (hside[i] * 1.1 * a + wig)
           const py = hy[i] - 0.5 * a - 0.35 * a * a
-          bFx.emit(px, py, pz, 0, 0, 0, 0.45, 0.26 * (1 - u * 0.6), 0.06, 0.55 * hk[i] * (1 - u), WHITE, 0, 0)
+          bFx.emit(px, py, pz, 0, 0, 0, 0.5, 0.3 * (1 - u * 0.6), 0.07, 0.55 * hk[i] * (1 - u), WHITE, 0, 0)
         }
       }
     }
