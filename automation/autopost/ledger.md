@@ -228,6 +228,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-327 Sprint Feel.md -> 2026-12-06-pseudo-sprint-feel-speed-scaled-fov-edge-blur
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-05); ISS-008 and ISS-252 still open; issue records from ISS-328 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-05) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-328 HMG Casings.md -> skipped: chore (look-only: local Niagara casing particles)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-329 Drone Sounds.md -> 2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue (Pet Drone series, part 4)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-330 Drone Light Settings.md -> skipped: chore (tuning: flashlight settings exposed in the Details panel)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-331 Save Load Killed Enemies Versioning.md -> 2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-332 Map Async Loading Screen Seamless Travel Streaming.md -> 2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-06); ISS-008 and ISS-252 still open; issue records from ISS-333 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-06) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -235,10 +242,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 ## Screenshots wanted
 
 - 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: the hit marker and kill marker on the crosshair, and the white body flash (`Documents/Issues/Images/ISS-246/marker.png`, `kill_marker.png`; checked 2026-12-05: debug spheres cover the crosshair in both, not usable, a clean capture is needed).
-- 2026-11-29-pseudo-ranged-stances-anim-notify-shots: the heavy gun stance hold and the basic ammo regen bar under the crosshair (`Documents/Debugging/Images/ISS-184/11_basic_ammo_bar.png`, Git LFS).
 - 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement: the fall warning (danger pose with the vignette) just before a 1200 cm landing.
-- 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth: before / after side strafe of the coat. Already captured in the PSEUDO repo (`Documents/Debugging/Images/ISS-141/before_strafe_1.png`, `after_strafe_1.png`, `ISS-155/before_turn_iter4_subdiv2.png`, `after_turn.png`) but stored in Git LFS, which this run could not download.
-- 2026-11-27-pseudo-hit-marks-gameplay-cue-decals: the slash decal on an enemy and the per-ammo wall decals. Already captured (`Documents/Debugging/Images/ISS-144/slash.png`, `shots_v2.png`, `ISS-155/slash_minion_testred.png`, `slash_dummy_testred.png`), Git LFS, not downloadable from this run.
 - 2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes: the Common tree with the four Glitch nodes, and the damage breakdown line during the release buff.
 - 2026-11-24-pseudo-qte-real-time-judge-enhanced-input: the ring QTE on screen (ring, target circle, Good band, key name) during the slow motion.
 - 2026-11-24-pseudo-inventory-playerstate-replicated-saved: the inventory screen with a few stacks, the detail panel and the equipped / quick markers.
@@ -279,6 +283,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-03: linked today's posts in and corrected the wiki from ISS-293: /wiki/pseudo/systems/weapons (shots are traced from the muzzle to the camera's aim point, not from the camera; link to the muzzle-through-wall build log), /wiki/pseudo/systems/level-metrics (Limits -> vault build log), 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check (Next line adds Part 4), 2026-11-19-pseudo-hitscan-pistols-server-validated (Related line).
 - 2026-12-04: linked today's posts in and corrected the wiki from ISS-314 / ISS-320 / ISS-321: /wiki/pseudo/systems/defense (Reading enemy attacks: four kinds Basic / Strong / Special / Ultra with blue / orange / red flashes, was three kinds with old names; link), /wiki/pseudo/systems/enemy-ai (telegraph colours were red / purple, now the short blue / orange / red flash; link), /wiki/pseudo/systems/combo-and-cancels (Perfect inputs -> perfect input effects build log), 2026-11-17-pseudo-server-judged-parry-dodge (Related line), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> perfect input effects build log).
 - 2026-12-05: linked today's posts in and corrected the wiki from ISS-326 / ISS-327: /wiki/pseudo/systems/camera (sprint FOV is 65 plus up to 8 deg by speed, was a fixed 85; chart updated; links to the sprint feel and combat camera pulses build logs), /wiki/pseudo/systems/controls (potion is quick slot 1 on key 1 / D-pad up, was Q with a hold menu that was never built; D-pad down opens the inventory; link), 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction (Related line), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related line).
+- 2026-12-06: linked today's posts in: 2026-11-25-pseudo-pet-drone-scan-custom-stencil-post-process and 2026-11-24-pseudo-pet-drone-follow-statetree (Next lines -> Pet Drone, Part 4), 2026-11-22-pseudo-save-load-checkpoints-listen-server (Related line -> killed enemies and seamless travel build logs), 2026-11-19-pseudo-interact-portal-server-travel (Related line -> seamless travel build log).
 
 ## Media backfill done
 
@@ -288,3 +293,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst: 3 stills (Gravity black hole, Aegis and Glitch fields); arc_area_preview.png left out (a readable machine name above the other player)
 - 2026-11-30-pseudo-burn-slow-poison-gas-stack-refresh: 3 stills (Burn, Slow, Poison overlays)
 - 2026-11-29-pseudo-lock-on-screen-space-targeting: 2 stills (debug view before and after locking on)
+- 2026-11-29-pseudo-ranged-stances-anim-notify-shots: 2 stills (basic ammo regen bar, heavy machine gun with the bar hidden); taken from Documents/Issues/Images/ISS-184 (the ledger path under Debugging/Images was wrong)
+- 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth: 4 stills (strafe before / after the cap, turn with Iteration 4 / Subdivision 2 vs 2 / 1)
+- 2026-11-27-pseudo-hit-marks-gameplay-cue-decals: 2 stills (first floating-rod version, decal on a minion); shots_v2.png left out (wall decals not readable at post size)

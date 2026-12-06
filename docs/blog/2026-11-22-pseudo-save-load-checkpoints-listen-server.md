@@ -99,3 +99,5 @@ Still open: per-player keys with Steam ids, a save slot screen (only slot 0 is u
 - Restore each kind of state where its owner first exists, and make server `BeginPlay` initialisers fill defaults only.
 - Let actors opt in with `UPROPERTY(SaveGame)` and an `ArIsSaveGame` archive; use names for placed actors and class plus transform for spawned ones.
 - Decide who writes (the server) and how a client's record is matched again before the first save ships, especially if your PIE ids change every session.
+
+Related: [killed enemies that stay dead over saves and retries, and a save version trap](./2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default), and [seamless stage travel](./2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming), which also gets a new PlayerState for every player and restores the run through this same save path.
