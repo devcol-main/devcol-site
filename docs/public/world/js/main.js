@@ -78,15 +78,20 @@ import { createUI } from './engine/ui.js'
 import { pickLang, createT } from './engine/i18n.js'
 import { createInteract } from './engine/interact.js'
 import { install as island } from './world/island.js'
+import { install as daynight } from './world/daynight.js'
 import { install as waypoints } from './world/waypoints.js'
+import { install as minimap } from './world/minimap.js'
 import { install as walk } from './modes/walk.js'
 import { install as car } from './modes/car.js'
 import { install as train } from './modes/train.js'
 import { install as boat } from './modes/boat.js'
 import { install as plane } from './modes/plane.js'
 import { install as rocket } from './modes/rocket.js'
+import { install as npcs } from './world/npcs.js'
+import { install as pet } from './world/pet.js'
 import { install as planet } from './scenes/planet.js'
 import { install as account } from './engine/account.js'
+import { install as character } from './world/character.js'
 
 const $ = id => document.getElementById(id)
 
@@ -206,7 +211,7 @@ function boot() {
   G.addUpdater = fn => { updaters.push(fn) }
 
   // ---- install modules ----
-  const mods = [['island', island], ['waypoints', waypoints], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['planet', planet], ['account', account]]
+  const mods = [['island', island], ['daynight', daynight], ['waypoints', waypoints], ['minimap', minimap], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['npcs', npcs], ['pet', pet], ['planet', planet], ['account', account], ['character', character]]
   for (const [name, fn] of mods) {
     try { fn(G) } catch (e) { console.error('module ' + name + ' failed to install', e) }
   }

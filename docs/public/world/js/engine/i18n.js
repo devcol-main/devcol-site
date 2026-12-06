@@ -160,3 +160,46 @@ Object.assign(KO, {
   'Thrust': '추력', 'Brake': '브레이크',
   'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 누르면 추력 · Space 또는 X 브레이크 · 드래그로 조종 · R / F 상승·하강',
 })
+
+// Character panel (world/character.js)
+Object.assign(KO, {
+  'Character': '캐릭터', 'Looks': '외형', 'Random': '랜덤', 'Skin': '피부', 'Hair colour': '머리 색', 'Hair style': '머리 모양', 'Shirt': '상의', 'Pants': '하의', 'Shoes': '신발', 'Hat': '모자', 'Hat colour': '모자 색', 'Backpack': '배낭', 'Pet': '반려동물', 'Short': '짧은 머리', 'Long': '긴 머리', 'Bun': '올림머리', 'Bald': '민머리', 'No hat': '모자 없음', 'Cap': '캡모자', 'Beanie': '비니', 'Straw hat': '밀짚모자', 'Crown': '왕관', 'No backpack': '배낭 없음', 'Small': '작은 배낭', 'Big': '큰 배낭', 'Dog': '강아지', 'Cat': '고양이', 'Fox': '여우', 'None': '없음', 'Explorer': '탐험가', 'Farmer': '농부', 'Royal': '왕족', 'Ninja': '닌자', 'Sunny': '써니',
+  'Sailor': '선원',
+})
+
+// Minimap and compass (world/minimap.js)
+Object.assign(KO, {
+  'Minimap': '미니맵', 'Compass': '나침반', 'Minimap. Tap to open the map.': '미니맵. 누르면 지도가 열려요.',
+})
+
+// Day and night cycle (world/daynight.js)
+Object.assign(KO, { 'Day and night cycle': '낮과 밤 주기' })
+
+// Villagers (world/npcs.js). Names stay as names.
+Object.assign(KO, {
+  'Welcome to devcol World! The golden rings are doors to the site. Stand in one and press E.': 'devcol World에 오신 걸 환영해요! 금빛 링은 사이트로 들어가는 문이에요. 링 안에 서서 E를 누르세요.',
+  'Press M for the map. Click anywhere on it to drop your own marker, then follow the arrow.': 'M을 누르면 지도가 열려요. 아무 곳이나 눌러 나만의 마커를 놓아 보세요.',
+  'You can jump with Space. It does nothing, but it is fun.': 'Space로 점프할 수 있어요. 별 쓸모는 없지만 재밌답니다.',
+  'That building to the west is the Garage. Step into its ring and a car is yours.': '서쪽의 저 건물이 차고예요. 링 안에 들어가면 차가 생겨요.',
+  'Press C anywhere on foot and your car drives over to you.': '걷는 중에 C를 누르면 내 차가 달려와요.',
+  'Hold Shift to sprint. Handy on the long roads.': 'Shift를 누르고 있으면 달려요. 긴 길에서 편해요.',
+  'The cabinet east of the plaza is a portal to Arcade Planet. Gravity is different up there.': '광장 동쪽의 오락기는 아케이드 행성으로 가는 문이에요. 거기선 중력이 조금 달라요.',
+  'Seven games live on the planet. Every building is a game you can really play.': '행성에는 게임이 일곱 개 있어요. 건물마다 진짜로 플레이할 수 있는 게임이에요.',
+  'The glowing portal on the planet brings you straight back to the plaza.': '행성의 빛나는 포털을 타면 곧바로 광장으로 돌아와요.',
+  'The train circles the whole island. Reach any station and the pass is yours.': '기차는 섬을 한 바퀴 돌아요. 아무 역에나 도착하면 승차권이 생겨요.',
+  'The Village station is just south of here. Stand on the platform ring to get on.': '마을 역은 바로 남쪽이에요. 승강장 링에 서면 탈 수 있어요.',
+  'The tunnels under the hill hide the train. It comes out the other side, promise.': '언덕 아래 터널 속으로 기차가 숨어요. 반대편으로 꼭 나오니까 걱정 마세요.',
+  'Boats leave from the end of this pier. Reach the Harbor Dock and a boat is waiting.': '배는 이 부두 끝에서 출발해요. 항구 부두에 도착하면 배가 기다리고 있어요.',
+  'Two small isles lie out east. Someone left a fuel cell on each, I hear.': '동쪽 바다에 작은 섬이 두 개 있어요. 섬마다 연료 전지가 놓여 있다더군요.',
+  'Three fuel cells power the rocket on the Launch Pad. Study Isle, Lighthouse Isle and Sky Isle.': '연료 전지 세 개면 발사대의 로켓이 움직여요. 스터디 섬, 등대 섬, 하늘 섬에 있어요.',
+  'Pilots need a licence. Visit all five village signs, then go to the Airstrip in the west.': '조종사는 면허가 필요해요. 마을 표지 다섯 곳을 모두 들른 다음 서쪽 활주로로 가세요.',
+  'Fuel cells glow green. Find three and the rocket is yours.': '연료 전지는 초록색으로 빛나요. 세 개를 모으면 로켓이 당신 거예요.',
+  'The Sky Isle is high up in the north-west. Land on the pad to find a cell and the observatory.': '하늘 섬은 북서쪽 높은 곳에 있어요. 착륙장에 내리면 연료 전지와 천문대가 있어요.',
+  'Nice pet! Pets follow you around, and sit when you stop.': '귀여운 친구네요! 펫은 따라다니다가 멈추면 얌전히 앉아요.',
+  'Say hi on Discord. The beacon is south-east of the plaza. Feedback is very welcome.': 'Discord에 인사하러 오세요. 광장 남동쪽의 신호탑이에요. 피드백은 언제나 환영이에요.',
+  'The PSEUDO obelisk is to the west. It opens the wiki for my favourite game.': '서쪽의 PSEUDO 오벨리스크는 제가 제일 좋아하는 게임의 위키로 이어져요.',
+  'DevLog and Projects are the two buildings up north. Worth a visit.': '북쪽의 두 건물이 DevLog와 Projects예요. 들러 볼 만해요.',
+  'Purple crystals are waypoints. Touch one and it joins your map for fast travel.': '보라색 수정은 웨이포인트예요. 닿으면 지도에 추가되고 빠른 이동을 할 수 있어요.',
+  'The lake in the middle has a few ducks. Okay, no ducks yet.': '가운데 호수에는 오리가 몇 마리 있어요. 아, 아직은 없네요.',
+})
+PATTERNS.unshift([/^Talk to (.+)$/, (m, t) => `${t(m[1])}에게 말 걸기`])
