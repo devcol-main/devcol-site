@@ -44,7 +44,7 @@ export function install(G) {
     if (p.mode === 'walk' && sp > 8.2 && wT <= 0 && G.walker.group.position.y - p.y < 0.05) {
       wT = 0.13
       const fx_ = Math.sin(p.h), fz_ = Math.cos(p.h)
-      wDust.emit(p.x - fx_ * 0.4 + (rnd() - 0.5) * 0.3, p.y + 0.1, p.z - fz_ * 0.4 + (rnd() - 0.5) * 0.3, -fx_ * 0.5 + (rnd() - 0.5) * 0.5, 0.35 + rnd() * 0.3, -fz_ * 0.5 + (rnd() - 0.5) * 0.5, 0.55 + rnd() * 0.2, 0.28, 0.75, 0.6, SOFT, 0, 2)
+      wDust.emit(p.x - fx_ * 0.4 + (rnd() - 0.5) * 0.3, p.y + 0.1, p.z - fz_ * 0.4 + (rnd() - 0.5) * 0.3, -fx_ * 0.5 + (rnd() - 0.5) * 0.5, 0.35 + rnd() * 0.3, -fz_ * 0.5 + (rnd() - 0.5) * 0.5, 0.55 + rnd() * 0.2, 0.3, 0.85, 0.7, SOFT, 0, 2)
     }
     wDust.update(dt); wRing.update(dt)
   }

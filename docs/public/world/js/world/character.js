@@ -129,7 +129,7 @@ export function install(G) {
         if (!cs.some(k => (x - k.x) * (x - k.x) + (z - k.z) * (z - k.z) < (k.r + 1) * (k.r + 1))) { best = da; break }
       }
       o.yaw = G.player.h + best - c.yaw; o.pitch = 0.16 - c.pitch
- c.lookY = 1.05; cam.zoom = 1.25
+ c.lookY = 1.05; cam.zoom = cam.aspect < 1 ? 0.8 : 1.25
       offset()
       cam.updateProjectionMatrix()
     }
