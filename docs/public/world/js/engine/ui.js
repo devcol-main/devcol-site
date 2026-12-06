@@ -103,6 +103,7 @@ export function createUI(G, root) {
       if (o.jump) tJump.textContent = t(typeof o.jump === 'string' ? o.jump : 'Jump')
       if (o.exit) tExit.textContent = t(typeof o.exit === 'string' ? o.exit : 'Exit')
       if (o.boost) tBoost.textContent = t(typeof o.boost === 'string' ? o.boost : 'Boost')
+      if (o.slow) tSlow.textContent = t(typeof o.slow === 'string' ? o.slow : 'Slow') // slow may be a label ('Brake')
     },
     // Floating name tag. Same id updates it. Returns { remove(), set(partial) }.
     label3d(id, o) {
