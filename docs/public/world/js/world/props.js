@@ -96,7 +96,7 @@ export function install(G) {
     const m = new THREE.Mesh(ballGeo(kind, r), ballMat)
     m.castShadow = true
     scene.add(m)
-    const b = { m, r, kind, hx: x, hz: z, x, y: G.heightAt(x, z) + r, z, vx: 0, vy: 0, vz: 0, bounce: o.bounce || 0.62, roll: o.roll || 0.9, away: 0, lost: 0, pop: 0, inWater: false }
+    const b = { m, r, kind, hx: x, hz: z, x, y: G.heightAt(x, z) + r, z, vx: 0, vy: 0, vz: 0, bounce: o.bounce || 0.62, roll: o.roll || 1.3, away: 0, lost: 0, pop: 0, inWater: false }
     m.position.set(b.x, b.y, b.z)
     balls.push(b)
     return b
@@ -113,13 +113,13 @@ export function install(G) {
   }
   {
     const L = G.L
-    const sb = shore(0, 0, 0.12, 1, 90, 170, 0.8)
+    const sb = shore(0, 0, 0.12, 1, 90, 170, 1.45)
     const beach = findSpot(sb.x, sb.z, (x, z) => dryOk(x, z))
     addBall('beach', 0.55, beach.x, beach.z, { bounce: 0.7, roll: 0.55 })
     const fb = findSpot(L.PLAZA.x + 4, L.PLAZA.z + 4, dryOk)
     addBall('football', 0.32, fb.x, fb.z, { bounce: 0.6 })
     const sl = shoreIn(L.LAKE.x, L.LAKE.z, -1, 0.1, 70, 10, 0.6)
-    const lk = findSpot(sl.x - 1, sl.z, (x, z) => G.heightAt(x, z) > 0.7 && clearOfColliders(x, z, 1))
+    const lk = findSpot(sl.x - 1, sl.z, (x, z) => G.heightAt(x, z) > 1.3 && clearOfColliders(x, z, 1))
     addBall('basket', 0.42, lk.x, lk.z, { bounce: 0.68 })
     const hb = findSpot(120, 22, dryOk)
     addBall('bouncy', 0.38, hb.x, hb.z, { bounce: 0.8, roll: 0.7 })
@@ -145,11 +145,12 @@ export function install(G) {
     b.inWater = gy < w - 0.05 || (w === 0 && gy < -0.2)
     const surface = b.inWater ? Math.max(w, 0) : gy
     if (b.inWater) {
-      const fl = surface + b.r * 0.9
+      const fl = surface + b.r * 1.1
       if (b.y < fl) b.vy += (fl - b.y) * 60 * dt
       b.vy *= Math.exp(-2.2 * dt)
       const f = Math.exp(-1.1 * dt); b.vx *= f; b.vz *= f
     }
+    const ad = Math.exp(-0.35 * dt); b.vx *= ad; b.vz *= ad
     b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt
     const g2 = G.heightAt(b.x, b.z)
     if (!b.inWater && b.y - b.r < g2) {
@@ -157,7 +158,7 @@ export function install(G) {
       if (b.vy < 0) { b.vy = -b.vy * b.bounce; if (b.vy < 1.6) b.vy = 0 }
       // roll down slopes, rolling friction
       const sx = (G.heightAt(b.x + 0.6, b.z) - g2) / 0.6, sz = (G.heightAt(b.x, b.z + 0.6) - g2) / 0.6
-      b.vx -= sx * GRAV * 0.55 * dt; b.vz -= sz * GRAV * 0.55 * dt
+      b.vx -= sx * GRAV * 0.4 * dt; b.vz -= sz * GRAV * 0.4 * dt
       const f = Math.exp(-b.roll * dt); b.vx *= f; b.vz *= f
     }
     // static colliders
@@ -185,7 +186,7 @@ export function install(G) {
           b.vy = Math.max(b.vy, 6.5 + ws * 0.25); b.pop = 0.35
           b.vx += nx * (1.2 + ws * 0.3); b.vz += nz * (1.2 + ws * 0.3)
         } else {
-          const tgt = ws > 0.4 ? Math.min(ws * 1.25 + 1.4, 16) : 0.7
+          const tgt = ws > 0.4 ? Math.min(ws * 1.0 + 1.0, 14) : 0.7
           const vn = b.vx * nx + b.vz * nz
           if (vn < tgt) { b.vx += nx * (tgt - vn); b.vz += nz * (tgt - vn) }
           if (ws > 4 && b.vy < 1) b.vy = 1.2 + ws * 0.12

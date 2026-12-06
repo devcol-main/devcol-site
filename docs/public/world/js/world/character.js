@@ -112,16 +112,16 @@ export function install(G) {
   let saved = null
   const offset = () => {
     const cam = G.camera, w = innerWidth, hh = innerHeight
-    if (w < 700) cam.setViewOffset(w, hh, 0, -hh * 0.2, w, hh)
+    if (w < 700) cam.setViewOffset(w, hh, 0, hh * 0.2, w, hh)
     else cam.setViewOffset(w, hh, w * 0.17, 0, w, hh)
   }
   panel.onOpen = () => {
     refresh()
     const c = G.modes.current && G.modes.current.camera, cam = G.camera, o = G.camRig.orbit
     if (c && c.kind === 'follow' && !saved) {
-      saved = { c, dist: c.dist, yaw: o.yaw, pitch: o.pitch, zoom: cam.zoom }
+      saved = { c, dist: c.dist, lookY: c.lookY, yaw: o.yaw, pitch: o.pitch, zoom: cam.zoom }
       o.yaw = G.player.h - c.yaw; o.pitch = 0.16 - c.pitch
-      c.dist = 5.5; cam.zoom = 1.25
+      c.dist = 5.5; c.lookY = 1.05; cam.zoom = 1.25
       offset()
       cam.updateProjectionMatrix()
     }
@@ -129,7 +129,7 @@ export function install(G) {
   const restore = () => {
     if (!saved) return
     const o = G.camRig.orbit, cam = G.camera
-    o.yaw = saved.yaw; o.pitch = saved.pitch; cam.zoom = saved.zoom; saved.c.dist = saved.dist
+    o.yaw = saved.yaw; o.pitch = saved.pitch; cam.zoom = saved.zoom; saved.c.dist = saved.dist; saved.c.lookY = saved.lookY
     cam.clearViewOffset(); cam.updateProjectionMatrix()
     saved = null
   }

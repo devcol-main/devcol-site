@@ -30,7 +30,7 @@ export function install(G) {
   })
   G.on('land', () => {
     if (p.scene !== 'island') return
-    wRing.spawn(p.x, p.y + 0.06, p.z, 0, 0.6, 0.6, 2.6, 2.6, 0.55, 0.9, 0, WHITE)
+    wRing.spawn(p.x, p.y + 0.2, p.z, 0, 0.6, 0.6, 2.6, 2.6, 0.55, 0.9, 0, WHITE)
     for (let k = 0; k < 4; k++) {
       const a = (k / 4) * 6.283 + rnd()
       wDust.emit(p.x + Math.cos(a) * 0.3, p.y + 0.1, p.z + Math.sin(a) * 0.3, Math.cos(a) * 1.6, 0.35, Math.sin(a) * 1.6, 0.5, 0.3, 0.7, 0.5, SOFT, 0, 3)
@@ -70,7 +70,7 @@ export function install(G) {
             const dx = x - lastX[s], dz = z - lastZ[s], d = Math.hypot(dx, dz)
             if (d > 3) lastOn[s] = false
             else if (d > 0.7) {
-              cMarks.spawn((x + lastX[s]) / 2, gy + 0.07, (z + lastZ[s]) / 2, Math.atan2(dx, dz), 0.3, d * 1.04, 0.3, d * 1.04, 9, 0.5, 2, SKID)
+              cMarks.spawn((x + lastX[s]) / 2, gy + 0.1, (z + lastZ[s]) / 2, Math.atan2(dx, dz), 0.3, d * 1.04, 0.3, d * 1.04, 9, 0.5, 2, SKID)
               lastX[s] = x; lastZ[s] = z
             }
           } else { lastOn[s] = true; lastX[s] = x; lastZ[s] = z }
