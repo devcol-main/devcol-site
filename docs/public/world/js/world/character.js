@@ -120,8 +120,16 @@ export function install(G) {
     const c = G.modes.current && G.modes.current.camera, cam = G.camera, o = G.camRig.orbit
     if (c && c.kind === 'follow' && !saved) {
       saved = { c, dist: c.dist, lookY: c.lookY, yaw: o.yaw, pitch: o.pitch, zoom: cam.zoom }
-      o.yaw = G.player.h - c.yaw; o.pitch = 0.16 - c.pitch
-      c.dist = 5.5; c.lookY = 1.05; cam.zoom = 1.25
+      c.dist = 4.6
+      // Front view unless a collider (house, tree, fountain) would sit around the camera: then swing to the nearest clear side.
+      const d = c.dist * (cam.aspect < 1 ? 1.45 : 1) * Math.cos(0.16), p = G.player, cs = G.colliders || []
+      let best = 0
+      for (const da of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2.2, -2.2, Math.PI]) {
+        const x = p.x + Math.sin(G.player.h + da) * d, z = p.z + Math.cos(G.player.h + da) * d
+        if (!cs.some(k => (x - k.x) * (x - k.x) + (z - k.z) * (z - k.z) < (k.r + 1) * (k.r + 1))) { best = da; break }
+      }
+      o.yaw = G.player.h + best - c.yaw; o.pitch = 0.16 - c.pitch
+ c.lookY = 1.05; cam.zoom = 1.25
       offset()
       cam.updateProjectionMatrix()
     }

@@ -15,13 +15,13 @@ const NOON_HOUR = 12
 const KEYS = [
   { h: 0, top: '#0e1b4a', hor: '#2c4585', fog: '#22346c', fn: 95, ff: 380, sc: '#ffffff', si: 0, mi: 0.62, hs: '#8aa2e0', hg: '#4b5d96', hi: 1.0, glow: 0, n: 1, cc: '#55639a', ce: 0.06 },
   { h: 4.6, top: '#0e1b4a', hor: '#2c4585', fog: '#22346c', fn: 95, ff: 380, sc: '#ffffff', si: 0, mi: 0.62, hs: '#8aa2e0', hg: '#4b5d96', hi: 1.0, glow: 0, n: 1, cc: '#55639a', ce: 0.06 },
-  { h: 5.9, top: '#6c86c8', hor: '#ffb27a', fog: '#efb592', fn: 100, ff: 400, sc: '#ffb070', si: 1.5, mi: 0.1, hs: '#ffd4bc', hg: '#b8a78e', hi: 0.8, glow: 1, n: 0.5, cc: '#ffc4a0', ce: 0.3 },
+  { h: 5.3, top: '#6c86c8', hor: '#ffb27a', fog: '#efb592', fn: 100, ff: 400, sc: '#ffd8b8', si: 2.0, mi: 0.1, hs: '#fff0e6', hg: '#cde0a8', hi: 1.0, glow: 1, n: 0.5, cc: '#ffc4a0', ce: 0.3 },
   { h: 8, top: '#4a9be0', hor: '#f2e0c4', fog: '#ebe0cc', fn: 108, ff: 415, sc: '#ffe4bc', si: 2.0, mi: 0, hs: '#f0f2ee', hg: '#c6e2a0', hi: 0.92, glow: 0.2, n: 0, cc: '#fff4e8', ce: 0.5 },
   { h: 10, top: '#3b97e6', hor: '#d2ecff', fog: '#d2ecff', fn: 110, ff: 420, sc: '#fff1d8', si: 2.3, mi: 0, hs: '#eaf6ff', hg: '#c3e6a2', hi: 0.95, glow: 0, n: 0, cc: '#ffffff', ce: 0.55 },
   { h: 15.5, top: '#3b97e6', hor: '#d2ecff', fog: '#d2ecff', fn: 110, ff: 420, sc: '#fff1d8', si: 2.3, mi: 0, hs: '#eaf6ff', hg: '#c3e6a2', hi: 0.95, glow: 0, n: 0, cc: '#ffffff', ce: 0.55 },
-  { h: 17.4, top: '#5870b8', hor: '#ff9a5c', fog: '#f0a878', fn: 100, ff: 400, sc: '#ff9a55', si: 1.6, mi: 0.1, hs: '#ffd0b2', hg: '#ab9a7a', hi: 0.82, glow: 1, n: 0.2, cc: '#ffb48a', ce: 0.3 },
-  { h: 18.8, top: '#2b3170', hor: '#c8607a', fog: '#7c5c88', fn: 95, ff: 390, sc: '#ff7a60', si: 0.5, mi: 0.4, hs: '#8e90cc', hg: '#5a5c86', hi: 0.85, glow: 0.7, n: 0.75, cc: '#c88aa8', ce: 0.18 },
-  { h: 20.2, top: '#0e1b4a', hor: '#2c4585', fog: '#22346c', fn: 95, ff: 380, sc: '#ffffff', si: 0, mi: 0.62, hs: '#8aa2e0', hg: '#4b5d96', hi: 1.0, glow: 0, n: 1, cc: '#55639a', ce: 0.06 },
+  { h: 17.6, top: '#5870b8', hor: '#ff9a5c', fog: '#f0a878', fn: 100, ff: 400, sc: '#ffd2a8', si: 2.0, mi: 0.1, hs: '#ffeadb', hg: '#c4d49c', hi: 0.98, glow: 1, n: 0.2, cc: '#ffb48a', ce: 0.3 },
+  { h: 18.9, top: '#2b3170', hor: '#c8607a', fog: '#7c5c88', fn: 95, ff: 390, sc: '#ffa890', si: 0.9, mi: 0.4, hs: '#a8a8d8', hg: '#70749a', hi: 0.9, glow: 0.7, n: 0.75, cc: '#c88aa8', ce: 0.18 },
+  { h: 20.4, top: '#0e1b4a', hor: '#2c4585', fog: '#22346c', fn: 95, ff: 380, sc: '#ffffff', si: 0, mi: 0.62, hs: '#8aa2e0', hg: '#4b5d96', hi: 1.0, glow: 0, n: 1, cc: '#55639a', ce: 0.06 },
   { h: 24, top: '#0e1b4a', hor: '#2c4585', fog: '#22346c', fn: 95, ff: 380, sc: '#ffffff', si: 0, mi: 0.62, hs: '#8aa2e0', hg: '#4b5d96', hi: 1.0, glow: 0, n: 1, cc: '#55639a', ce: 0.06 },
 ]
 const C = s => new THREE.Color(s)
@@ -160,9 +160,9 @@ export function install(G) {
     const th = (h - 12) / 12 * Math.PI, s = Math.sin(th), c = Math.cos(th)
     sdir.x = s * A.x + c * M.x; sdir.y = c * M.y; sdir.z = s * A.z + c * M.z
     // shadow light: the sun above the horizon, the moon (opposite) below it. Fade through the switch, keep the angle usable.
-    const up = sdir.y > 0
-    let ly = up ? sdir.y : -sdir.y, lx = up ? sdir.x : -sdir.x, lz = up ? sdir.z : -sdir.z
-    const fade = Math.min(1, ly / 0.16)
+    const up = sdir.y > -0.1
+    let lx = up ? sdir.x : -sdir.x, ly = up ? sdir.y : -sdir.y, lz = up ? sdir.z : -sdir.z
+    const fade = Math.min(1, Math.max(0, up ? (sdir.y + 0.1) / 0.15 : (-sdir.y - 0.1) / 0.15))
     if (ly < 0.3) { const k = Math.sqrt((1 - 0.09) / Math.max(1e-6, lx * lx + lz * lz)); lx *= k; lz *= k; ly = 0.3 }
     sun.userData.dx = lx; sun.userData.dy = ly; sun.userData.dz = lz
     if (up) { sun.color.copy(cur.sc); sun.intensity = cur.si * fade } else { sun.color.copy(MOONC); sun.intensity = cur.mi * fade }

@@ -176,9 +176,13 @@ export function install(G) {
         else { nx = S.x; nz = S.z }
       }
       slide(nx, nz)
+      if (driving && S.v > 20 && G.crash) { // head-on: the push-out from a collider points back against the travel direction
+        const ox = out[0] - nx, oz = out[1] - nz, ol = Math.hypot(ox, oz)
+        if (ol > 0.02 && -(ox * Math.sin(S.vh) + oz * Math.cos(S.vh)) / ol > 0.5) G.crash('car')
+      }
       if (okAt(out[0], out[1], S.h)) { nx = out[0]; nz = out[1] } else { nx = px; nz = pz }
       const moved = Math.hypot(nx - px, nz - pz), want = Math.abs(S.v) * dt
-      if (want > 1e-4 && moved < want * 0.6) { if (driving && Math.abs(S.v) > 20 && G.crash) G.crash('car'); S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt) }
+      if (want > 1e-4 && moved < want * 0.6) S.v *= 1 - Math.min(1, (1 - moved / want) * 6 * dt)
       S.x = nx; S.z = nz
     }
     // rails: a stopped car is eased off the track strip

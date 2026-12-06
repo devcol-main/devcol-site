@@ -40,7 +40,7 @@ export function createFx(G) {
     const c = document.createElement('canvas'); c.width = 384; c.height = 128
     const g = c.getContext('2d')
     const ring = g.createRadialGradient(64, 64, 0, 64, 64, 64)
-    ring.addColorStop(0, 'rgba(255,255,255,0)'); ring.addColorStop(0.6, 'rgba(255,255,255,0)'); ring.addColorStop(0.8, 'rgba(255,255,255,1)'); ring.addColorStop(0.94, 'rgba(255,255,255,0.15)'); ring.addColorStop(1, 'rgba(255,255,255,0)')
+    ring.addColorStop(0, 'rgba(255,255,255,0)'); ring.addColorStop(0.5, 'rgba(255,255,255,0)'); ring.addColorStop(0.72, 'rgba(255,255,255,1)'); ring.addColorStop(0.9, 'rgba(255,255,255,0.9)'); ring.addColorStop(1, 'rgba(255,255,255,0)')
     g.fillStyle = ring; g.fillRect(0, 0, 128, 128)
     const disc = g.createRadialGradient(192, 64, 0, 192, 64, 64)
     disc.addColorStop(0, 'rgba(255,255,255,1)'); disc.addColorStop(0.5, 'rgba(255,255,255,0.7)'); disc.addColorStop(1, 'rgba(255,255,255,0)')

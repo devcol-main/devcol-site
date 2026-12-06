@@ -172,9 +172,9 @@ export function install(G) {
       const cx = PZ.x + Math.cos(a) * b.r + Math.sin(t * 0.7 + b.ph) * 3, cz = PZ.z + Math.sin(a * 1.3) * b.r * 0.8 + Math.cos(t * 0.5 + b.ph) * 3
       const nx = PZ.x + Math.cos(a2) * b.r + Math.sin((t + 0.01) * 0.7 + b.ph) * 3, nz = PZ.z + Math.sin(a2 * 1.3) * b.r * 0.8 + Math.cos((t + 0.01) * 0.5 + b.ph) * 3
       const y = G.heightAt(cx, cz) + b.h + Math.sin(t * 1.7 + b.ph) * 0.4
-      // nothing within 3 m of the camera (it would fill the screen); fades in by 5.5 m
+      // nothing within 3 m of the camera (it would fill the screen); full size from 7 m
       const dx = cx - cam.x, dy = y - cam.y, dz = cz - cam.z
-      const k = clamp((Math.sqrt(dx * dx + dy * dy + dz * dz) - 3) / 2.5, 0, 1)
+      const k = clamp((Math.sqrt(dx * dx + dy * dy + dz * dz) - 3) / 4, 0, 1) * 0.85
       q4.setFromAxisAngle(yAxis, Math.atan2(nx - cx, nz - cz))
       const fl = 0.25 + 0.75 * Math.abs(Math.cos(t * b.fp + b.ph))
       bf.setMatrixAt(i, m4.compose(v3.set(cx, y, cz), q4, s3.set(fl * k, k, k)))
