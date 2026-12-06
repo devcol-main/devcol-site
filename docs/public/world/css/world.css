@@ -187,3 +187,8 @@ body.show-jump #t-jump { display: block; }
 body.show-slow #t-slow { display: block; }
 #t-summon { right: calc(106px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); }
 body.show-summon #t-summon { display: block; }
+
+/* Menu settings toggles (ui.addSetting) */
+.panel .row.setting { justify-content: space-between; align-items: center }
+.panel .row.setting button.toggle { min-width: 64px }
+.panel .row.setting button.toggle.on { background: var(--accent, #d9473f); color: #fff; border-color: transparent }

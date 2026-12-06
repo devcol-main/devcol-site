@@ -46,6 +46,8 @@ const KO = {
   'WASD / arrows move · Shift run · E use · M map': 'WASD / 방향키 이동 · Shift 달리기 · E 사용 · M 지도',
   'WASD / arrows move · Shift sprint · Space jump · E use · M map': 'WASD / 방향키 이동 · Shift 전력 질주 · Space 점프 · E 사용 · M 지도',
   'WASD / arrows move · Shift sprint · Space jump · E use · C call car · M map': 'WASD / 방향키 이동 · Shift 전력 질주 · Space 점프 · E 사용 · C 자동차 부르기 · M 지도',
+  'Settings': '설정', 'On': '켜짐', 'Off': '꺼짐',
+  'Move: WASD or arrows. Sprint: Shift. Jump: Space. Use: E or Enter. Leave vehicle: Q. Call car: C. Map: M. Look around: drag with the mouse.': '이동: WASD 또는 방향키. 질주: Shift. 점프: Space. 사용: E 또는 Enter. 탈것에서 내리기: Q. 자동차 부르기: C. 지도: M. 둘러보기: 마우스로 드래그.',
   'Sprint': '질주', 'Jump': '점프', 'Slow': '감속', 'Slow down': '감속',
   'WASD / arrows drive · Shift boost · Q get out': 'WASD / 방향키 운전 · Shift 가속 · Q 내리기',
   'WASD / arrows sail · Shift boost · E dock when near a pier': 'WASD / 방향키 항해 · Shift 가속 · 부두 근처에서 E 정박',

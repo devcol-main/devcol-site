@@ -23,6 +23,7 @@ export function createUI(G, root) {
   const t = G.t || (x => x)
   const labels = new Map()
   const panels = {}
+  const menuSettings = [], menuButtons = []
   let openPanel = null
   let lastFocus = null
   const v3 = new THREE.Vector3()
@@ -134,6 +135,11 @@ export function createUI(G, root) {
     },
     hideHint() { hintCard.hidden = true },
     openMenu() { panels.menu.open() },
+    // Menu extension points (rebuilt each time the menu opens):
+    //   addSetting({ id, label, get() -> bool, set(bool) })  an on/off toggle under "Settings" (store it with G.save.setting)
+    //   addMenuButton({ id, label, onClick })                 a button under "Settings" (e.g. open a Character panel)
+    addSetting(def) { menuSettings.push(def) },
+    addMenuButton(def) { menuButtons.push(def) },
     openMap() { ui.toast('Map is not ready yet') },
     closeMap() { if (panels.map) panels.map.close() },
     // Generic modal panel. Returns { el, body, open(), close(), isOpen(), onOpen }.
@@ -270,13 +276,27 @@ export function createUI(G, root) {
         reloadTo(u.toString())
       } }, l.name)))
 
+    const settingsBlock = (menuSettings.length || menuButtons.length) ? [
+      h('h3', null, t('Settings')),
+      ...menuButtons.map(b => h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => b.onClick() }, t(b.label)))),
+      ...menuSettings.map(d => {
+        const on = !!d.get()
+        const btn = h('button', { type: 'button', class: 'toggle' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => {
+          const v = !d.get(); d.set(v)
+          btn.classList.toggle('on', v); btn.setAttribute('aria-checked', v ? 'true' : 'false'); btn.textContent = t(v ? 'On' : 'Off')
+        } }, t(on ? 'On' : 'Off'))
+        return h('div', { class: 'row setting' }, h('span', null, t(d.label)), btn)
+      }),
+    ] : []
+
     body.replaceChildren(
       h('div', { class: 'rank' }, h('small', null, t('Rank')), h('b', null, t(rank))),
       h('p', { class: 'stats' }, t(`Places visited ${nEnt}/${L.ENTRANCES.length} · Waypoints ${nWp}/${L.WAYPOINTS.length} · Fuel cells ${s.fuelCount()}/${L.FUEL_CELLS.length}`)),
       h('h3', null, t('Language')), langRow,
+      ...settingsBlock,
       h('h3', null, t('Unlocks')), unlockList,
       h('h3', null, t('Controls')),
-      h('p', { class: 'small' }, t('Move: WASD or arrows. Run: Shift. Use: E, Enter or Space. Leave vehicle: Q. Map: M.')),
+      h('p', { class: 'small' }, t('Move: WASD or arrows. Sprint: Shift. Jump: Space. Use: E or Enter. Leave vehicle: Q. Call car: C. Map: M. Look around: drag with the mouse.')),
       h('p', { class: 'small' }, t('Phone: drag on the left side to move; the further you push, the faster you go. Hold Sprint to run, drag on the right to look. Buttons on the right appear when they do something.')),
       h('h3', null, t('Site')), links,
       ...saveBlock,

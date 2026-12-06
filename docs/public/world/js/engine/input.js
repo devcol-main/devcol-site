@@ -2,7 +2,7 @@
 // frame start. `look` is the camera drag for this frame in px (mouse drag anywhere, or a thumb on the right of a phone).
 //
 // Keys: WASD/arrows move · E/Enter use · Space jump (on foot) or drift (car), held = `space` · Shift sprint/boost ·
-// Ctrl or X slow (plane throttle down) · Q leave vehicle · R/F climb/descend · M map.
+// X slow / brake (plane airbrake, together with Space). Ctrl is NOT a game key (Ctrl+W closes the tab) · Q leave vehicle · R/F climb/descend · M map.
 // Touch: floating stick on the left (speed grows with distance, full at the ring), drag on the right to look,
 // buttons for use / exit / sprint / jump / slow / up / down appear when the current mode uses them.
 const STICK_MAX = 56 // ring radius in px
@@ -38,17 +38,15 @@ export function createInput(G, canvas) {
   }
   if (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) enableTouch()
 
-  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'KeyX', 'KeyC', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight'])
-  const CTRL = new Set(['ControlLeft', 'ControlRight'])
+  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyM', 'KeyX', 'KeyC', 'Enter', 'ShiftLeft', 'ShiftRight'])
 
   addEventListener('keydown', e => {
     const t = e.target
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
     const c = e.code
-    // Ctrl itself is a game key (throttle down); other keys pressed with Ctrl/Meta/Alt stay browser shortcuts.
-    if (!CTRL.has(c) && (e.metaKey || e.altKey)) return
+    // keys pressed with Ctrl/Meta/Alt stay browser shortcuts
+    if (e.ctrlKey || e.metaKey || e.altKey) return
     if (!GAME_KEYS.has(c)) return
-    if (e.ctrlKey && !CTRL.has(c) && !keys.has('ControlLeft') && !keys.has('ControlRight')) return
     const onControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A')
     if ((c === 'Enter' || c === 'Space') && onControl) return // let the focused control handle it
     e.preventDefault()
@@ -155,7 +153,7 @@ export function createInput(G, canvas) {
     const el = stickEl()
     if (el && stick.id >= 0) el.classList.toggle('run', held)
     input.space = keys.has('Space') || touchHeld.space
-    input.slow = keys.has('ControlLeft') || keys.has('ControlRight') || keys.has('KeyX') || touchHeld.slow
+    input.slow = keys.has('KeyX') || touchHeld.slow
     input.up = keys.has('KeyR') || touchHeld.up
     input.down = keys.has('KeyF') || touchHeld.down
   }

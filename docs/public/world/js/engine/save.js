@@ -19,6 +19,9 @@ export function createSave(G) {
   const blank = () => ({ v: 1, wp: {}, un: {}, ent: {}, fuel: {}, rings: 0, pos: null, veh: {}, flags: {} })
   let fresh = true
   let d = blank()
+  const PREFS_KEY = 'devcol-world-prefs'
+  let prefs = {}
+  try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {} } catch (e) { prefs = {} }
   let demo = false
   try { demo = isDemoCode(new URLSearchParams(location.search).get('code')) } catch (e) { /* ignore */ }
   if (demo) {
@@ -97,6 +100,14 @@ export function createSave(G) {
       else d.marker = { x: +val.x, z: +val.z }
       write()
       return d.marker || null
+    },
+    // Preferences (minimap on/off, character look, ...): kept apart from progress under their own key, not in the continue
+    // code, survive "Reset progress". setting(name) -> value or undefined; setting(name, v) stores it (memory only in demo).
+    setting(name, val) {
+      if (val === undefined) return prefs[name]
+      prefs[name] = val
+      if (!demo) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)) } catch (e) { /* ignore */ } }
+      return val
     },
     flag(name, val) {
       if (val === undefined) return !!d.flags[name]
