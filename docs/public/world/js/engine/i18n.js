@@ -88,7 +88,6 @@ const KO = {
   'Home': '홈', 'PSEUDO Wiki': 'PSEUDO 위키', 'Study': '스터디',
   'Drag to look around': '드래그해서 둘러보세요',
   'Throttle': '스로틀',
-  'W / S nose down / up · A / D bank · Shift faster · X or Ctrl slower · drag mouse to steer · R / F climb / descend': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 가속 · X 또는 Ctrl 감속 · 마우스 드래그로 조종 · R / F 상승·하강',
   'W/S drive · A/D steer · Space drift · Shift boost · Q get out': 'W/S 가속·후진 · A/D 핸들 · Space 드리프트 · Shift 부스트 · Q 내리기',
   'Drift': '드리프트', 'Car is here': '자동차가 왔어요', 'No room for the car here': '여기에는 자동차를 놓을 자리가 없어요', 'Call the car': '자동차 부르기'
 }
@@ -155,3 +154,9 @@ Object.assign(KO, {
   'Press Enter to place a marker at the cross.': 'Enter를 누르면 십자 위치에 마커를 놓습니다.',
 })
 PATTERNS.unshift([/^Marker · (\d+) m$/, m => `마커 · ${m[1]} m`])
+
+// Plane thrust / brake controls (modes/plane.js)
+Object.assign(KO, {
+  'Thrust': '추력', 'Brake': '브레이크',
+  'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 누르면 추력 · Space 또는 X 브레이크 · 드래그로 조종 · R / F 상승·하강',
+})

@@ -50,7 +50,7 @@ function buildCar(K) {
     K.add(spin, K.box(0.36, 0.1, 0.62), '#cfd3de', 0, 0, 0)
     wheels.push({ steer, spin, front: i < 2 })
   })
-  const driver = K.character({ shirt: '#5aa9e6' })
+  const driver = K.character({ player: true })
   driver.group.scale.setScalar(K.CHAR_SCALE * 0.95)
   driver.group.position.set(0.45, 0.58, -0.2)
   driver.group.visible = false

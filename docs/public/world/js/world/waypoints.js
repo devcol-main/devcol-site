@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js'
 import * as L from '../layout.js'
 import * as K from '../engine/kit.js'
+import { drawIsland } from './mapdraw.js'
 
 const BX0 = -265, BX1 = 312, BZ0 = -226, BZ1 = 150
 const MAP_S = 2 // canvas pixels per metre
@@ -149,47 +150,10 @@ export function install(G) {
     e.preventDefault(); e.stopPropagation()
     draw()
   })
-  function ell(ctx, e, grow) { ctx.beginPath(); ctx.ellipse(px(e.x), pz(e.z), (e.rx + grow) * MAP_S, (e.rz + grow) * MAP_S, 0, 0, Math.PI * 2) }
   function draw() {
     const c = canvas.getContext('2d')
-    c.fillStyle = '#bfe6fb'; c.fillRect(0, 0, cw, ch)
-    c.fillStyle = '#d6f0fd'; L.LAND.forEach(e => { ell(c, e, 12); c.fill() })
-    c.fillStyle = '#f2dc9c'; L.LAND.forEach(e => { ell(c, e, 2); c.fill() })
-    c.fillStyle = '#9bdc7f'; L.LAND.forEach(e => { ell(c, e, -5); c.fill() })
-    c.fillStyle = '#59c9ec'; ell(c, { x: L.LAKE.x, z: L.LAKE.z, rx: L.LAKE.rx, rz: L.LAKE.rz }, 2); c.fill()
-    const H = L.TUNNEL_HILL
-    c.fillStyle = '#7fb866'; c.beginPath(); c.arc(px(H.x), pz(H.z), H.r * MAP_S, 0, 6.3); c.fill()
-    const W = L.PINE_WOODS
-    c.fillStyle = 'rgba(63,160,110,0.55)'; c.beginPath(); c.arc(px(W.x), pz(W.z), W.r * MAP_S, 0, 6.3); c.fill()
-    c.fillStyle = '#f6e7c0'; c.beginPath(); c.arc(px(L.PLAZA.x), pz(L.PLAZA.z), L.PLAZA.r * MAP_S, 0, 6.3); c.fill()
-    // roads
-    const road = (width, style, path) => { c.strokeStyle = style; c.lineWidth = width * MAP_S; c.lineCap = 'round'; c.lineJoin = 'round'; path() ; c.stroke() }
-    const paths = []
-    paths.push(() => { ell(c, L.RING_ROAD, 0) })
-    L.ROAD_SPURS.forEach(s => paths.push(() => { c.beginPath(); s.pts.forEach((q, i) => (i ? c.lineTo(px(q[0]), pz(q[1])) : c.moveTo(px(q[0]), pz(q[1])))) }))
-    const widths = [L.RING_ROAD.width, ...L.ROAD_SPURS.map(s => s.width)]
-    paths.forEach((p, i) => road(widths[i] + 1.6, '#d9b866', p))
-    paths.forEach((p, i) => road(widths[i], '#fff1c9', p))
-    // rail
-    c.setLineDash([7, 6]); c.strokeStyle = '#59627a'; c.lineWidth = 2.5; ell(c, L.RAIL, 0); c.stroke(); c.setLineDash([])
-    c.fillStyle = '#59627a'; L.STATIONS.forEach(s => { c.fillRect(px(L.RAIL.x + L.RAIL.rx * Math.cos(s.a)) - 5, pz(L.RAIL.z + L.RAIL.rz * Math.sin(s.a)) - 5, 10, 10) })
-    // docks, airstrip, pad, garage
-    c.strokeStyle = '#a97a4a'; c.lineWidth = 4; L.DOCKS.forEach(d => { c.beginPath(); c.moveTo(px(d.x), pz(d.z)); c.lineTo(px(d.x + Math.sin(d.h) * d.len), pz(d.z + Math.cos(d.h) * d.len)); c.stroke() })
-    const A = L.AIRSTRIP
-    c.save(); c.translate(px(A.x), pz(A.z)); c.rotate(-A.h); c.fillStyle = '#59627a'; c.fillRect(-A.width / 2 * MAP_S, -A.len / 2 * MAP_S, A.width * MAP_S, A.len * MAP_S); c.restore()
-    c.fillStyle = '#9aa0b0'; c.beginPath(); c.arc(px(L.LAUNCH_PAD.x), pz(L.LAUNCH_PAD.z), L.LAUNCH_PAD.r * MAP_S, 0, 6.3); c.fill()
-    c.fillStyle = '#e2574c'; c.fillRect(px(L.GARAGE.x) - 6, pz(L.GARAGE.z) - 6, 12, 12)
-    // sky isles (dashed: reached by plane)
+    drawIsland(c, G, { s: MAP_S, x0: BX0, z0: BZ0, labels: true })
     c.font = '700 13px system-ui, sans-serif'; c.textAlign = 'center'
-    L.SKY_ISLES.forEach(s => {
-      c.fillStyle = 'rgba(255,255,255,0.4)'; c.beginPath(); c.arc(px(s.x), pz(s.z), s.r * MAP_S, 0, 6.3); c.fill()
-      c.setLineDash([8, 6]); c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke(); c.setLineDash([])
-      c.fillStyle = '#3b4a68'; c.fillText(G.t(s.name + ' (' + s.y + ' m)'), px(s.x), pz(s.z) + s.r * MAP_S + 16)
-    })
-    // places
-    c.font = '700 13px system-ui, sans-serif'
-    const places = [['Garage', L.GARAGE.x - 4, L.GARAGE.z + 22], ['Airstrip', L.AIRSTRIP.x, L.AIRSTRIP.z + L.AIRSTRIP.len / 2 + 14], ['Launch Pad', L.LAUNCH_PAD.x, L.LAUNCH_PAD.z - 14], ['Harbor', 150, 22], ['Lake', L.LAKE.x, L.LAKE.z + 4]]
-    places.forEach(q => { c.fillStyle = '#3b4a68'; c.fillText(G.t(q[0]), px(q[1]), pz(q[2])) })
     L.ENTRANCES.forEach(e => {
       const done = G.save.visited(e.id)
       c.fillStyle = done ? '#2a9d5c' : '#ffffff'; c.strokeStyle = '#1d2433'; c.lineWidth = 2

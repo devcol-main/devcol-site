@@ -44,7 +44,7 @@ export function createBoat(K) {
   const flag = K.add(rig, K.box(0.05, 0.35, 0.6), '#e2574c', 0, 5.45, -0.3)
 
   // Helmsman, shown only while sailing. Boat units are scaled, so undo most of it.
-  const ch = K.character()
+  const ch = K.character({ player: true })
   ch.group.scale.setScalar(K.CHAR_SCALE / BOAT_SCALE)
   ch.group.position.set(0.3, 0.73, -1.38)
   ch.group.visible = false

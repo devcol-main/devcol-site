@@ -7,14 +7,16 @@ import { buildPlane, CG } from './plane-model.js'
 import { makePath } from './plane-path.js'
 import { dressAirstrip, paintPad, makeBeacon, buildClouds, buildRingGates } from './plane-dress.js'
 import { dressIsles } from './plane-isles.js'
+import { buildTrails } from './plane-trails.js'
 
-const CRUISE = 34, BOOST = 52, MIN_SPEED = 25 // m/s
+const BOOST = 52, MIN_SPEED = 20 // m/s: speed at full thrust, and the glide minimum with the engine off (the landing approach assumes >= 20)
 const MAX_ROLL = 0.85, YAW_K = 1.1, MAX_PITCH = 0.55
 const TO_SPEED = 30, LIFT_SPEED = 23
 const RING_HIT = 7.8
 const ZONE_R = 95
-const HINT = 'W / S nose down / up · A / D bank · Shift faster · X or Ctrl slower · drag mouse to steer · R / F climb / descend'
-const THR_START = (CRUISE - MIN_SPEED) / (BOOST - MIN_SPEED), THR_RATE = 0.3 // throttle 0..1 maps MIN_SPEED..BOOST; per second while held
+const HINT = 'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend'
+const THR_START = 0.45, THR_UP = 0.6, THR_TAU = 2.0, THR_BRAKE_TAU = 0.7 // throttle 0..1 maps MIN_SPEED..BOOST; rises per second while Shift is held, decays like a switched-off engine
+const DRAG_TAU = 3.6, BRAKE_TAU = 0.9 // speed settles toward the glide minimum with this time constant: coasting vs airbrake
 const LOOK_K = 0.012, LOOK_BANK = 0.6 // mouse / thumb drag: px to pitch stick, and how much of a full bank a drag can ask for
 const TAU = Math.PI * 2
 
@@ -236,7 +238,12 @@ export function install(G) {
     // W / stick up = nose down, S / stick down = nose up; dragging up = nose down; R / F climb or descend directly
     const iy = clamp(-inp.move.y + dragP + (inp.up ? 1 : 0) - (inp.down ? 1 : 0), -1, 1)
     const ix = clamp(inp.move.x + dragB * LOOK_BANK, -1, 1)
-    thr = clamp(thr + ((inp.boost ? 1 : 0) - (inp.slow ? 1 : 0)) * THR_RATE * dt, 0, 1)
+    // Shift = engine thrust (throttle climbs); released = the engine winds down; Space / X = airbrake (everything falls fast)
+    const brake = !!(inp.space || inp.slow)
+    if (brake) thr *= Math.exp(-dt / THR_BRAKE_TAU)
+    else if (inp.boost) thr = Math.min(1, thr + THR_UP * dt)
+    else thr *= Math.exp(-dt / THR_TAU)
+    if (thr < 0.002) thr = 0
     roll += (ix * MAX_ROLL - roll) * (1 - Math.exp(-4.5 * dt))
     let yawRate = -Math.sin(roll) * YAW_K
     // world edge: blend in a turn back toward the centre
@@ -254,9 +261,10 @@ export function install(G) {
     const fl = Math.max(terrainFloor(p.x, p.z), terrainFloor(p.x + dxl * 0.5, p.z + dzl * 0.5), terrainFloor(p.x + dxl, p.z + dzl))
     if (p.y < fl + 10) pT = Math.max(pT, clamp((fl + 10 - p.y) * 0.06, 0, 0.5))
     if (p.y > L.FLIGHT.maxAlt - 20) pT = Math.min(pT, (L.FLIGHT.maxAlt - p.y) * 0.04)
+    if (speed < 26 && p.y > fl + 16) pT -= (26 - speed) * 0.012 // slow: the nose sinks gently, never a stall
     pitch += (pT - pitch) * (1 - Math.exp(-3 * dt))
-    const vT = MIN_SPEED + (BOOST - MIN_SPEED) * thr - pitch * 12
-    speed += (Math.max(MIN_SPEED, vT) - speed) * (1 - Math.exp(-1.3 * dt))
+    const vT = Math.max(MIN_SPEED, MIN_SPEED + (BOOST - MIN_SPEED) * thr - pitch * 12)
+    speed += (vT - speed) * (1 - Math.exp(-dt / (brake ? BRAKE_TAU : vT > speed ? 0.8 : DRAG_TAU)))
     const cp = Math.cos(pitch)
     prevX = p.x; prevY = p.y; prevZ = p.z
     p.x += Math.sin(p.h) * cp * speed * dt
@@ -423,6 +431,19 @@ export function install(G) {
     cam.lookAt(_look.set(cs.x + fx * 20, cs.y + fy * 20 + 1, cs.z + fz * 20))
   }
 
+  // ---------------------------------------------------------------- wingtip trails
+  const trails = buildTrails(scene, model.root)
+  const trailUpdate = dt => {
+    let k = 0
+    if (state === 'fly' || state === 'takeoff' || state === 'landing') {
+      const air = clamp((p.y - cur.gy - CG - 2) / 6, 0, 1) // none on the ground
+      const fast = clamp((speed - 26) / 10, 0, 1)
+      const act = clamp(0.35 + Math.abs(roll) / MAX_ROLL * 0.8 + Math.max(0, pitch) / MAX_PITCH * 0.5 + clamp((speed - 38) / 14, 0, 1) * 0.4, 0, 1.2)
+      k = state === 'landing' ? 0 : air * fast * act * 0.6
+    }
+    trails.update(dt, k, G.camera.position)
+  }
+
   // ---------------------------------------------------------------- mode controller
   const ctrl = {
     camera: { kind: 'custom', update: chaseCam },
@@ -431,11 +452,12 @@ export function install(G) {
       if (o && o.takeoff) { state = 'takeoff'; beginTakeoff(); thr = THR_START; dragP = dragB = 0 }
       hudEl.hidden = false
       lastNav = lastAlt = lastRg = ''; lastThr = -1
-      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Boost', slow: true, updown: true })
+      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Thrust', slow: 'Brake', updown: true })
       setPose()
     },
     exit() {
       hudEl.hidden = true
+      trails.hide()
       if (state !== 'parked') { // pulled out mid-air by something else: the plane goes back to where it was parked
         state = 'parked'; tk = null; ld = null
         showParked()
@@ -446,6 +468,7 @@ export function install(G) {
       if (state === 'takeoff') updateTakeoff(dt)
       else if (state === 'fly') updateFly(dt)
       else if (state === 'landing') updateLanding(dt)
+      trailUpdate(dt)
       hudT -= dt
       if (hudT <= 0) { hudT = 0.1; updateHud() }
     },

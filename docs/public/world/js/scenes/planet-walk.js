@@ -14,7 +14,7 @@ const r4 = v => Math.round(v * 10000) / 10000
 
 export function createPlanetWalk(G, env) {
   const K = G.kit, V = THREE.Vector3
-  const ch = K.character()
+  const ch = K.character({ player: true })
   const root = ch.group
   root.scale.setScalar(K.CHAR_SCALE)
   root.visible = false

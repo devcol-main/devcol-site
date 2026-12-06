@@ -164,22 +164,69 @@ export function landmark(p, kind, x, y, z, ry, s) {
 
 // Walking character. Faces local +z, feet at y = 0, ~2.9 units tall (scale by CHAR_SCALE for 1.8 m).
 // pose(phase, amount): phase is the walk-cycle angle in radians, amount 0 (idle) .. 1 (full stride).
+// Look options (all optional, defaults are the original look): skin, hair (colour), hairStyle 'short'|'long'|'bun'|'none',
+// shirt, pants, shoes, hat 'none'|'cap'|'beanie'|'straw'|'crown', hatColor, backpack 'none'|'small'|'big'.
+// setLook(partial) re-dresses the figure in place. `player: true` marks a figure that wears the visitor's own look: it is
+// registered here and follows setPlayerLook() (js/world/character.js), whatever order modules are installed in.
+export const DEFAULT_LOOK = { skin: '#f6cfa6', hair: '#3a2a22', hairStyle: 'short', shirt: '#e2574c', pants: '#34446b', shoes: '#3a2a22', hat: 'none', hatColor: '', backpack: 'small' }
+const playerFigures = []
+let playerLook = null
+export function setPlayerLook(look) {
+  playerLook = look ? Object.assign({}, look) : null
+  for (const c of playerFigures) c.setLook(playerLook || DEFAULT_LOOK)
+}
+export function getPlayerLook() { return playerLook }
+
+const HAT_DEFAULT = { cap: '#d9473f', beanie: '#3a86d9', straw: '#f0d68a', crown: '#ffc83d' }
 export function character(o) {
   o = o || {}
-  const shirt = o.shirt || '#e2574c', skin = '#f6cfa6', hair = '#3a2a22'
   const root = new THREE.Group()
   const body = new THREE.Group()
   root.add(body)
+  const parts = { skin: [], shirt: [], pants: [], shoes: [] }
+  const reg = (slot, m) => { parts[slot].push(m); return m }
   const l1 = grp(body, -0.22, 0.85, 0), l2 = grp(body, 0.22, 0.85, 0)
-  ;[l1, l2].forEach(l => { add(l, box(0.36, 0.85, 0.38), '#34446b', 0, -0.42, 0); add(l, box(0.38, 0.2, 0.5), hair, 0, -0.85, 0.06) })
-  add(body, box(0.98, 0.95, 0.58), shirt, 0, 1.33, 0); add(body, box(1, 0.14, 0.6), hair, 0, 0.9, 0)
+  ;[l1, l2].forEach(l => { reg('pants', add(l, box(0.36, 0.85, 0.38), '#fff', 0, -0.42, 0)); reg('shoes', add(l, box(0.38, 0.2, 0.5), '#fff', 0, -0.85, 0.06)) })
+  reg('shirt', add(body, box(0.98, 0.95, 0.58), '#fff', 0, 1.33, 0)); reg('shoes', add(body, box(1, 0.14, 0.6), '#fff', 0, 0.9, 0))
   const a1 = grp(body, -0.63, 1.72, 0), a2 = grp(body, 0.63, 1.72, 0)
-  ;[a1, a2].forEach(a => { add(a, box(0.26, 0.8, 0.28), shirt, 0, -0.36, 0); add(a, box(0.24, 0.22, 0.26), skin, 0, -0.84, 0) })
-  add(body, box(0.78, 0.72, 0.72), skin, 0, 2.2, 0); add(body, box(0.84, 0.3, 0.8), hair, 0, 2.62, -0.02); add(body, box(0.84, 0.5, 0.2), hair, 0, 2.3, -0.36)
+  ;[a1, a2].forEach(a => { reg('shirt', add(a, box(0.26, 0.8, 0.28), '#fff', 0, -0.36, 0)); reg('skin', add(a, box(0.24, 0.22, 0.26), '#fff', 0, -0.84, 0)) })
+  reg('skin', add(body, box(0.78, 0.72, 0.72), '#fff', 0, 2.2, 0))
   add(body, box(0.1, 0.14, 0.05), '#2b2320', -0.18, 2.22, 0.37); add(body, box(0.1, 0.14, 0.05), '#2b2320', 0.18, 2.22, 0.37)
-  add(body, box(0.66, 0.78, 0.32), '#ffd166', 0, 1.38, -0.45); add(body, box(0.5, 0.2, 0.34), '#f0b84a', 0, 1.82, -0.45)
-  return {
+  // Hair, hat and backpack are rebuilt on every setLook (a handful of boxes; geometry is disposed).
+  const dyn = new THREE.Group()
+  body.add(dyn)
+  const look = Object.assign({}, DEFAULT_LOOK)
+  const mine = (geo, color, x, y, z) => add(dyn, geo, color, x, y, z)
+  function dress() {
+    for (let i = dyn.children.length - 1; i >= 0; i--) { dyn.children[i].geometry.dispose(); dyn.remove(dyn.children[i]) }
+    const hc = look.hair, hs = look.hairStyle
+    if (hs !== 'none') {
+      mine(box(0.84, 0.3, 0.8), hc, 0, 2.62, -0.02); mine(box(0.84, 0.5, 0.2), hc, 0, 2.3, -0.36)
+      if (hs === 'long') { mine(box(0.9, 0.95, 0.2), hc, 0, 2.15, -0.38); mine(box(0.12, 0.7, 0.5), hc, -0.45, 2.3, -0.08); mine(box(0.12, 0.7, 0.5), hc, 0.45, 2.3, -0.08) }
+      if (hs === 'bun') mine(box(0.42, 0.42, 0.42), hc, 0, 2.98, -0.12)
+    }
+    const hat = look.hat, col = look.hatColor || HAT_DEFAULT[hat]
+    if (hat === 'cap') { mine(box(0.9, 0.3, 0.88), col, 0, 2.7, -0.02); mine(box(0.8, 0.06, 0.46), col, 0, 2.58, 0.62) }
+    else if (hat === 'beanie') { mine(box(0.92, 0.42, 0.9), col, 0, 2.66, -0.02); mine(box(0.96, 0.12, 0.94), '#fff', 0, 2.5, -0.02); mine(box(0.2, 0.2, 0.2), '#fff', 0, 2.97, -0.02) }
+    else if (hat === 'straw') { mine(cyl(1.05, 1.05, 0.07, 12), col, 0, 2.62, 0); mine(cyl(0.5, 0.56, 0.36, 10), col, 0, 2.82, 0); mine(cyl(0.57, 0.57, 0.1, 10), '#c9523f', 0, 2.72, 0) }
+    else if (hat === 'crown') {
+      mine(cyl(0.5, 0.5, 0.3, 8), col, 0, 2.74, 0)
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; mine(cone(0.13, 0.32, 4), col, Math.sin(a) * 0.4, 3.04, Math.cos(a) * 0.4) }
+      mine(box(0.14, 0.14, 0.06), '#e2574c', 0, 2.74, 0.5)
+    }
+    if (look.backpack === 'small') { mine(box(0.66, 0.78, 0.32), '#ffd166', 0, 1.38, -0.45); mine(box(0.5, 0.2, 0.34), '#f0b84a', 0, 1.82, -0.45) }
+    else if (look.backpack === 'big') { mine(box(0.9, 1.05, 0.46), '#ffd166', 0, 1.36, -0.5); mine(box(0.74, 0.26, 0.48), '#f0b84a', 0, 1.9, -0.5); mine(box(0.5, 0.36, 0.14), '#f0b84a', 0, 1.1, -0.76) }
+  }
+  function setLook(l) {
+    Object.assign(look, l)
+    for (const slot in parts) { const m = mat(look[slot]); for (const mesh of parts[slot]) mesh.material = m }
+    dress()
+  }
+  setLook(o)
+  const fig = {
     group: root,
+    setLook,
+    get look() { return look },
     pose(phase, amt) {
       const s = Math.sin(phase)
       l1.rotation.x = s * 0.8 * amt; l2.rotation.x = -s * 0.8 * amt
@@ -187,6 +234,8 @@ export function character(o) {
       body.position.y = Math.abs(Math.cos(phase)) * 0.09 * amt
     },
   }
+  if (o.player) { playerFigures.push(fig); if (playerLook) fig.setLook(playerLook) }
+  return fig
 }
 
 // ---- Instancing ----

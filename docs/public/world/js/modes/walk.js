@@ -6,7 +6,7 @@ const JUMP_V = 7.2, GRAVITY = 22 // about a 1.2 m hop, 0.65 s in the air
 
 export function install(G) {
   const K = G.kit, p = G.player
-  const ch = K.character()
+  const ch = K.character({ player: true })
   const root = ch.group
   root.scale.setScalar(K.CHAR_SCALE)
   root.visible = false
