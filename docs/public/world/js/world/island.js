@@ -96,8 +96,15 @@ export function install(G) {
 
   // ---- roads ----
   const roadMat = K.mat('#efd596', { rough: 1, side: THREE.DoubleSide })
+  // Inside the plaza the road runs under the plaza discs: sink it there, or the two nearly coplanar surfaces z-fight and
+  // the road shows through the plaza from some camera angles.
+  const PZ = L.PLAZA
+  const roadH = (x, z) => {
+    const d = Math.hypot(x - PZ.x, z - PZ.z)   // full sink well inside the plaza, none just outside its edge
+    return T.heightAt(x, z) - 0.2 * Math.min(1, Math.max(0, (PZ.r + 0.4 - d) / 1.2))
+  }
   T.roads.forEach((r, i) => {
-    const m = new THREE.Mesh(ribbon(r.pts, r.width, T.heightAt, 0.06 + i * 0.004), roadMat)
+    const m = new THREE.Mesh(ribbon(r.pts, r.width, roadH, 0.06 + i * 0.004), roadMat)
     m.receiveShadow = true
     scene.add(m)
   })
