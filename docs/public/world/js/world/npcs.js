@@ -93,6 +93,7 @@ export function install(G) {
     n.lineI = talking === n ? (n.lineI + 1) % lines.length : n.lineI % lines.length
     talking = n; bubbleT = 0
     n.state = 'talk'
+    G.emit('talk', n.def.name) // quests (world/quests.js)
     bubblePos.x = n.x; bubblePos.z = n.z; bubblePos.y = n.y + 2.55
     const o = { x: n.x, y: n.y + 2.55, z: n.z, text: n.def.name, sub: lines[n.lineI], cls: 'bubble', scene: 'island', max: 40 }
     if (!bubble) bubble = G.ui.label3d('npc-bubble', o)

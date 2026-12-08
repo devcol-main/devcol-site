@@ -14,7 +14,7 @@ const MAX_ROLL = 0.85, YAW_K = 1.1, MAX_PITCH = 0.55
 const TO_SPEED = 30, LIFT_SPEED = 23
 const RING_HIT = 7.8
 const ZONE_R = 95
-const HINT = 'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend'
+const HINT = 'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend · 1 2 3 view'
 const THR_START = 0.45, THR_UP = 0.6, THR_TAU = 2.0, THR_BRAKE_TAU = 0.7 // throttle 0..1 maps MIN_SPEED..BOOST; rises per second while Shift is held, decays like a switched-off engine
 const DRAG_TAU = 3.6, BRAKE_TAU = 0.9 // speed settles toward the glide minimum with this time constant: coasting vs airbrake
 const LOOK_K = 0.012, LOOK_BANK = 0.6 // mouse / thumb drag: px to pitch stick, and how much of a full bank a drag can ask for
@@ -234,7 +234,7 @@ export function install(G) {
   function updateFly(dt) {
     const inp = G.input
     // drag acts like a virtual stick: deflection follows the drag, springs back to centre on release
-    if (inp.look.active) { dragP = clamp(dragP + inp.look.y * LOOK_K, -1, 1); dragB = clamp(dragB + inp.look.x * LOOK_K, -1, 1) } else { const k = Math.exp(-3 * dt); dragP *= k; dragB *= k }
+    if (inp.look.active && G.camRig.views.current !== 1) { dragP = clamp(dragP + inp.look.y * LOOK_K, -1, 1); dragB = clamp(dragB + inp.look.x * LOOK_K, -1, 1) } else { const k = Math.exp(-3 * dt); dragP *= k; dragB *= k }
     // W / stick up = nose down, S / stick down = nose up; dragging up = nose down; R / F climb or descend directly
     const iy = clamp(-inp.move.y + dragP + (inp.up ? 1 : 0) - (inp.down ? 1 : 0), -1, 1)
     const ix = clamp(inp.move.x + dragB * LOOK_BANK, -1, 1)
@@ -447,16 +447,19 @@ export function install(G) {
   // ---------------------------------------------------------------- mode controller
   const ctrl = {
     camera: { kind: 'custom', update: chaseCam },
+    eye: { obj: model.eye, hide: [model.prop, model.canopy], top: { dist: 75, ahead: 22, k: 10 } },
+    onView() { cs.init = false },
     enter(o) {
       cs.init = false
       if (o && o.takeoff) { state = 'takeoff'; beginTakeoff(); thr = THR_START; dragP = dragB = 0 }
       hudEl.hidden = false
       lastNav = lastAlt = lastRg = ''; lastThr = -1
-      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Thrust', slow: 'Brake', updown: true })
+      G.ui.setHud({ mode: 'plane', hint: HINT, exit: false, boost: 'Thrust', slow: 'Brake', updown: true, view: true })
       setPose()
     },
     exit() {
       hudEl.hidden = true
+      model.prop.visible = true; model.canopy.visible = true
       trails.hide()
       if (state !== 'parked') { // pulled out mid-air by something else: the plane goes back to where it was parked
         state = 'parked'; tk = null; ld = null

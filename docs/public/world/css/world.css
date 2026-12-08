@@ -247,3 +247,29 @@ body.god .god-badge { display: inline-block; }
 #c.crash-shake { animation: crash-shake 0.5s linear; }
 @keyframes crash-shake { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-9px, 4px); } 25% { transform: translate(8px, -6px); } 40% { transform: translate(-6px, -4px); } 55% { transform: translate(5px, 5px); } 70% { transform: translate(-3px, 2px); } 85% { transform: translate(2px, -2px); } }
 @media (prefers-reduced-motion: reduce) { #crash-flash.go, #c.crash-shake { animation: none; } }
+
+/* Vehicle camera view button (engine/views.js): small, above the Up button on portrait phones, left of the button cluster on landscape ones */
+#t-view { right: calc(22px + var(--safe-r)); bottom: calc(270px + var(--safe-b)); width: 54px; height: 54px; font-size: 12px; line-height: 1.1; }
+body.show-view #t-view { display: block; }
+@media (max-height: 460px) { #t-view { right: calc(190px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); } }
+
+/* Cosmetic quests, lock states, rotate row, time control (world/character.js) */
+.char-wrap .ch-lock { margin: 6px 0 0; padding: 6px 10px; border-radius: 8px; background: #fff4d6; color: #5a4300; font-size: 13px; font-weight: 600; }
+.char-wrap .locked { opacity: 0.55; position: relative; }
+.char-wrap .ch-st button.locked::before { content: '\1F512'; font-size: 12px; }
+.char-wrap .sw.locked::after { content: '\1F512'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; }
+.char-wrap .ch-rot { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.char-wrap .ch-rot span { flex: 1; text-align: center; font-size: 13px; color: #5a6275; }
+.char-wrap .ch-rot button { min-width: 46px; min-height: 42px; border: 0; border-radius: 10px; background: #eef1f6; color: var(--ink, #1d2433); font-size: 16px; font-weight: 800; cursor: pointer; }
+ul.quests { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+ul.quests li { padding: 10px 12px; border-radius: 12px; background: #f3f5f9; display: grid; gap: 4px; }
+ul.quests li.has { background: #e6f5e8; }
+ul.quests .q-head { display: flex; justify-content: space-between; gap: 8px; }
+ul.quests .q-n { font-weight: 800; font-variant-numeric: tabular-nums; }
+ul.quests .q-bar { height: 6px; border-radius: 3px; background: #dfe4ee; overflow: hidden; }
+ul.quests .q-bar i { display: block; height: 100%; background: #3fb56a; }
+ul.quests .q-rw { color: #5a6275; }
+.row.timectl { display: grid; gap: 8px; }
+.timectl .tc-top { display: flex; justify-content: space-between; }
+.timectl .tc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.timectl input[type=range] { width: 100%; }

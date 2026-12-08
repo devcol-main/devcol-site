@@ -174,8 +174,8 @@ export function install(G) {
     m.legsFR.rotation.x = -sw * (1 - sit) - tuck + sit * 0.1
     m.legsHL.rotation.x = -sw * (1 - sit) + tuck - sit * 1.25
     m.legsHR.rotation.x = sw * (1 - sit) + tuck - sit * 1.25
-    m.rig.rotation.x = -0.62 * sit + (air ? -0.15 : 0)
-    m.rig.position.y = 0.58 - sit * 0.2 + Math.abs(Math.cos(pet.phase)) * 0.07 * pet.amt
+    m.rig.rotation.x = -0.4 * sit + (air ? -0.15 : 0) // a gentler sit: at -0.62 the haunches dipped 0.35 model units under the ground
+    m.rig.position.y = 0.58 - sit * 0.06 + Math.abs(Math.cos(pet.phase)) * 0.07 * pet.amt
     const near = d < 4
     const wag = m.kind === 'dog' ? (near ? 0.7 : 0.2) : m.kind === 'fox' ? 0.25 : 0.1
     m.tail.rotation.y = Math.sin(t * (m.kind === 'dog' ? 16 : 3)) * wag * (0.4 + sit)

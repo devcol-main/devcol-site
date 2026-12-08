@@ -3,6 +3,7 @@
 //   { kind: 'chase', dist, height, lookAhead }    stays behind G.player.h
 //   { kind: 'custom', update(cam, dt) }
 import * as THREE from '../../vendor/three.module.min.js'
+import { createViews } from './views.js'
 
 export function createCamera(G) {
   const cam = new THREE.PerspectiveCamera(42, 1, 0.4, 1800)
@@ -22,14 +23,17 @@ export function createCamera(G) {
     zoom = Math.min(2.4, Math.max(0.55, zoom * (e.deltaY > 0 ? 1.08 : 0.93)))
   }, { passive: true })
 
+  const views = createViews(G, cam) // vehicle views 1/2/3 (engine/views.js)
+
   const lerpAngle = (a, b, t) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t }
 
   const rig = {
     cam,
+    views,
     snap() { snapNext = true },
     orbit,
     // Azimuth of the follow camera around the player, including the user's orbit. Screen-relative controls use it.
-    viewYaw() { const c = G.modes.current && G.modes.current.camera; return (c && c.kind === 'follow' ? c.yaw : 0) + orbit.yaw },
+    viewYaw() { if (views.active && G.modes.current && G.modes.current.eye) return G.player.h + Math.PI; const c = G.modes.current && G.modes.current.camera; return (c && c.kind === 'follow' ? c.yaw : 0) + orbit.yaw },
     resetOrbit() { orbit.yaw = 0; orbit.pitch = 0 },
     resize(w, h) { cam.aspect = w / h; cam.updateProjectionMatrix() },
     update(dt) {
@@ -37,6 +41,7 @@ export function createCamera(G) {
       const ctrl = G.modes.current
       const c = (ctrl && ctrl.camera) || { kind: 'follow', yaw: 0, pitch: 0.5, dist: 10, lookY: 1.4 }
       const lk = G.input.look
+      if (views.update(ctrl, dt)) { snapNext = false; return }
       if (lk.x || lk.y) { orbit.yaw -= lk.x * LOOK_YAW; orbit.pitch += lk.y * LOOK_PITCH; orbit.idle = 0 } else if (!lk.active) orbit.idle += dt
       if (c.kind === 'custom') { c.update(cam, dt); snapNext = false; return }
       const k = snapNext ? 1 : 1 - Math.exp(-9 * dt)

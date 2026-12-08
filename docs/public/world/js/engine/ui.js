@@ -23,7 +23,7 @@ export function createUI(G, root) {
   const t = G.t || (x => x)
   const labels = new Map()
   const panels = {}
-  const menuSettings = [], menuButtons = []
+  const menuSettings = [], menuButtons = [], menuControls = []
   let openPanel = null
   let lastFocus = null
   const v3 = new THREE.Vector3()
@@ -66,7 +66,8 @@ export function createUI(G, root) {
   const tSlow = holdBtn('t-slow', 'Slow', 'slow', 'Slow down')
   const tUp = holdBtn('t-up', 'Up', 'up', 'Climb')
   const tDown = holdBtn('t-down', 'Down', 'down', 'Descend')
-  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tBoost, tJump, tSlow, tSummon, tExit, tAction)
+  const tView = tapBtn('t-view', 'View', () => G.input.pressViewCycle(), 'Change camera view')
+  const touchBox = h('div', { id: 'touch' }, stick, tUp, tDown, tView, tBoost, tJump, tSlow, tSummon, tExit, tAction)
 
   root.append(brand, labelBox, hud, hintCard, touchBox, promptEl, toastBox, h('div', { id: 'topbtns' }, btnMap, btnMenu), panelBox, fadeEl)
 
@@ -99,7 +100,7 @@ export function createUI(G, root) {
         hud.replaceChildren(h('b', null, t(MODE_NAMES[o.mode] || o.mode || '')), ...(o.hint ? [h('span', null, t(o.hint))] : []))
       }
       const flag = (name, v) => document.body.classList.toggle(name, !!v)
-      flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown); flag('show-jump', o.jump); flag('show-slow', o.slow)
+      flag('show-exit', o.exit); flag('show-boost', o.boost); flag('show-updown', o.updown); flag('show-jump', o.jump); flag('show-slow', o.slow); flag('show-view', o.view)
       if (o.jump) tJump.textContent = t(typeof o.jump === 'string' ? o.jump : 'Jump')
       if (o.exit) tExit.textContent = t(typeof o.exit === 'string' ? o.exit : 'Exit')
       if (o.boost) tBoost.textContent = t(typeof o.boost === 'string' ? o.boost : 'Boost')
@@ -141,6 +142,9 @@ export function createUI(G, root) {
     //   addMenuButton({ id, label, onClick })                 a button under "Settings" (e.g. open a Character panel)
     addSetting(def) { menuSettings.push(def) },
     addMenuButton(def) { menuButtons.push(def) },
+    //   addMenuControl({ id, label, enabled?() -> bool, render(container) })  a free-form control under "Settings" (sliders etc.);
+    //   render runs each time the menu opens, enabled() is checked then too.
+    addMenuControl(def) { menuControls.push(def) },
     openMap() { ui.toast('Map is not ready yet') },
     closeMap() { if (panels.map) panels.map.close() },
     // Generic modal panel. Returns { el, body, open(), close(), isOpen(), onOpen }.
@@ -278,9 +282,11 @@ export function createUI(G, root) {
         reloadTo(u.toString())
       } }, l.name)))
 
-    const settingsBlock = (menuSettings.length || menuButtons.length) ? [
+    const controls = menuControls.filter(c => !c.enabled || c.enabled())
+    const settingsBlock = (menuSettings.length || menuButtons.length || controls.length) ? [
       h('h3', null, t('Settings')),
       ...menuButtons.map(b => h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => b.onClick() }, t(b.label)))),
+      ...controls.map(c => { const box = h('div', { class: 'row ctl', 'data-ctl': c.id }); c.render(box); return box }),
       ...menuSettings.map(d => {
         const on = !!d.get()
         const btn = h('button', { type: 'button', class: 'toggle' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => {

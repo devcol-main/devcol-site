@@ -7,6 +7,8 @@ const POS_EVERY = 5 // seconds between position writes
 // Demo code: typed into "Use code" or passed as ?code=DevCol. Everything is unlocked for this page load only and
 // nothing is written to storage, so a visitor's real progress is untouched and the demo never carries over.
 export const DEMO_CODE = 'devcol'
+// Quest ids (world/quests.js). They fill the last 8 payload bits of the continue code, so append only and never exceed 8.
+export const QUEST_IDS = ['neighbours', 'fuel', 'places', 'rides', 'waypoints', 'striker', 'crates', 'night']
 export const isDemoCode = str => String(str || '').trim().toLowerCase() === DEMO_CODE
 export function demoUrl(on) {
   const u = new URL(location.href)
@@ -16,7 +18,7 @@ export function demoUrl(on) {
 }
 
 export function createSave(G) {
-  const blank = () => ({ v: 1, wp: {}, un: {}, ent: {}, fuel: {}, rings: 0, pos: null, veh: {}, flags: {} })
+  const blank = () => ({ v: 1, wp: {}, un: {}, ent: {}, fuel: {}, q: {}, qc: {}, rings: 0, pos: null, veh: {}, flags: {} })
   let fresh = true
   let d = blank()
   const PREFS_KEY = 'devcol-world-prefs'
@@ -29,6 +31,7 @@ export function createSave(G) {
     L.UNLOCKS.forEach(u => { d.un[u.id] = 1 })
     L.ENTRANCES.forEach(e => { d.ent[e.id] = 1 })
     L.FUEL_CELLS.forEach(f => { d.fuel[f.id] = 1 })
+    QUEST_IDS.forEach(q => { d.q[q] = 1 })
   } else try {
     const s = localStorage.getItem(KEY)
     if (s) {
@@ -52,6 +55,7 @@ export function createSave(G) {
   L.UNLOCKS.forEach(u => order.push(['un', u.id]))
   L.ENTRANCES.forEach(e => order.push(['ent', e.id]))
   L.FUEL_CELLS.forEach(f => order.push(['fuel', f.id]))
+  QUEST_IDS.forEach(q => order.push(['q', q]))
   const PAYLOAD_BITS = 32
 
   function checksum(bits) {
@@ -107,6 +111,15 @@ export function createSave(G) {
       if (val === undefined) return prefs[name]
       prefs[name] = val
       if (!demo) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)) } catch (e) { /* ignore */ } }
+      return val
+    },
+    // Cosmetic quests: quest(id) done?, setQuest(id) marks it done (writes now). counter(name) / counter(name, value) keeps quest
+    // progress (any JSON value) in progress data, so it is reset with the rest.
+    quest: id => !!d.q[id],
+    setQuest(id) { if (d.q[id]) return false; d.q[id] = 1; write(); return true },
+    counter(name, val) {
+      if (val === undefined) return d.qc[name]
+      d.qc[name] = val; posDirty = true
       return val
     },
     flag(name, val) {

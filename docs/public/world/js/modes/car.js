@@ -55,9 +55,13 @@ function buildCar(K) {
   driver.group.position.set(0.45, 0.58, -0.2)
   driver.group.visible = false
   body.add(driver.group)
+  // first-person eye: under root (not body) so the roll and the bounce are not followed; local +z = forward
+  const eye = new THREE.Object3D()
+  eye.position.set(0.38, 2.2, -0.4)
+  root.add(eye)
   root.scale.setScalar(SCALE)
   root.rotation.order = 'YXZ'
-  return { root, body, wheels, driver }
+  return { root, body, wheels, driver, eye }
 }
 
 export function install(G) {
@@ -352,6 +356,7 @@ export function install(G) {
   const BASE = { dist: 9.5, height: 4.3 }
   const ctrl = {
     camera: { kind: 'chase', dist: BASE.dist, height: BASE.height, lookAhead: 5 },
+    eye: { obj: car.eye, rollK: 0, hide: [car.driver.group], top: { dist: 24, ahead: 5, k: 10 } },
     enter() {
       driving = true; exiting = false
       if (ring) { ring.remove(); ring = null }
@@ -359,7 +364,7 @@ export function install(G) {
       p.x = S.x; p.z = S.z; p.y = S.y; p.h = S.h
       S.vh = S.h
       G.camRig.resetOrbit()
-      G.ui.setHud({ mode: 'car', hint: 'W/S drive · A/D steer · Space drift · Shift boost · Q get out', exit: 'Get out', boost: 'Boost', jump: 'Drift', updown: false })
+      G.ui.setHud({ mode: 'car', hint: 'W/S drive · A/D steer · Space drift · Shift boost · Q get out · 1 2 3 view', exit: 'Get out', boost: 'Boost', jump: 'Drift', updown: false, view: true })
     },
     exit() {
       driving = false

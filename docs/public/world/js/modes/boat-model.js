@@ -51,8 +51,13 @@ export function createBoat(K) {
   ch.pose(0, 0)
   boat.add(ch.group)
 
+  // first-person eye (helm, port side, ahead of the cabin); local +z = forward
+  const eye = new THREE.Object3D()
+  eye.position.set(0.68, 1.7, -0.5)
+  boat.add(eye)
+
   root.visible = true
-  return { root, boat, rig, main, jib, flag, helm: ch.group }
+  return { root, boat, rig, main, jib, flag, helm: ch.group, eye }
 }
 
 // Pool of flat foam discs recycled behind the boat. No allocation after creation.

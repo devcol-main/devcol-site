@@ -186,6 +186,8 @@ export function install(G) {
     tadd(spin, K.box(0.26, 0.08, 0.7), tmat('#cfd3de'), 0, 0, 0)
     wheels.push(spin)
   }
+  let trainEye = null
+  const trainHide = []
   function buildCar(kind, body) {
     const g = new THREE.Group()
     const c = K.grp(g, 0, 0.34, 0, 0, SCALE) // 0.34: wheel bottoms sit on the rail tops
@@ -195,13 +197,17 @@ export function install(G) {
       tadd(c, K.cyl(0.78, 0.78, 2.2, 12), tmat(body), 0, 1.5, 0.55).rotation.x = Math.PI / 2
       ;[0.05, 1.1].forEach(z => tadd(c, K.cyl(0.8, 0.8, 0.12, 12), tmat('#ffd166'), 0, 1.5, z).rotation.x = Math.PI / 2)
       tadd(c, K.box(1.8, 1.9, 1.3), tmat(body), 0, 1.65, -1.05)
-      tadd(c, K.box(2.05, 0.22, 1.6), tmat('#ffd166'), 0, 2.7, -1.05)
-      tadd(c, K.box(1.2, 0.6, 0.08), tmat('#8fd3ff', { rough: 0.2 }), 0, 2.05, -0.38)
+      trainHide.push(tadd(c, K.box(2.05, 0.22, 1.6), tmat('#ffd166'), 0, 2.7, -1.05)) // cab roof and front window are hidden in first person
+      trainHide.push(tadd(c, K.box(1.2, 0.6, 0.08), tmat('#8fd3ff', { rough: 0.2 }), 0, 2.05, -0.38))
       ;[-1, 1].forEach(s => tadd(c, K.box(0.08, 0.6, 0.7), tmat('#8fd3ff', { rough: 0.2 }), s * 0.92, 2.05, -1.05))
       tadd(c, K.cyl(0.26, 0.2, 0.9, 8), tmat('#46587a'), 0, 2.6, 1.1)
       tadd(c, K.cyl(0.36, 0.26, 0.25, 8), tmat('#46587a'), 0, 3.1, 1.1)
       tadd(c, K.cyl(0.3, 0.3, 0.2, 10), tglow('#ffe9a8', 1), 0, 1.5, 1.68).rotation.x = Math.PI / 2
       tadd(c, K.box(1.7, 0.4, 0.5), tmat('#ffd166'), 0, 0.55, 1.85)
+      // first-person eye: in the cab, left of the boiler, just under the roof; local +z = forward
+      trainEye = new THREE.Object3D()
+      trainEye.position.set(0.75, 2.5, -1.0)
+      c.add(trainEye)
     } else {
       tadd(c, K.box(0.3, 0.2, 0.5), tmat('#2f3a52'), 0, 0.6, 1.85)
       tadd(c, K.box(0.3, 0.2, 0.5), tmat('#2f3a52'), 0, 0.6, -1.85)
@@ -331,10 +337,10 @@ export function install(G) {
   function hud() {
     const nm = stations[S.next].name
     let key, hint
-    if (canAlight()) { key = 'a' + S.next; hint = 'At ' + nm + ' · E or Q to get off' } else if (S.mode === 1) { key = 'w' + S.next; hint = 'At ' + nm + ' · leaving soon' } else { key = 'n' + S.next; hint = 'Riding to ' + nm + ' · drag to look around' + (document.body.classList.contains('touch') ? '' : ' · hold Shift to go faster') }
+    if (canAlight()) { key = 'a' + S.next; hint = 'At ' + nm + ' · E or Q to get off · 1 2 3 view' } else if (S.mode === 1) { key = 'w' + S.next; hint = 'At ' + nm + ' · leaving soon · 1 2 3 view' } else { key = 'n' + S.next; hint = 'Riding to ' + nm + ' · drag to look around' + (document.body.classList.contains('touch') ? '' : ' · hold Shift to go faster') + ' · 1 2 3 view' }
     if (key === hudKey) return
     hudKey = key
-    G.ui.setHud({ mode: 'train', hint, exit: false, boost: 'Faster', updown: false })
+    G.ui.setHud({ mode: 'train', hint, exit: false, boost: 'Faster', updown: false, view: true })
   }
   const alightRing = G.interact.add({
     id: 'train-alight', x: 0, z: 0, r: 80, ring: false, modes: ['train'],
@@ -416,8 +422,17 @@ export function install(G) {
       cam.lookAt(camLook)
     },
   }
+  // Views 1 and 2 cannot show the inside of the hill (the train is clipped away there): while the cab is near or inside it,
+  // the automatic camera above (the exit mouth) takes over.
+  const eyeInTunnel = () => {
+    if (mIn < 0) return false
+    const s = S.s + CAR_OFF[0] - 1
+    return T.delta(s, mArc[mIn]) > -9 && T.delta(s, mArc[1 - mIn]) < 12
+  }
   const ctrl = {
     camera,
+    eye: { obj: trainEye, hide: trainHide, top: { dist: 48, ahead: 0, k: 9 }, fallback: eyeInTunnel },
+    onView() { snapCam = true },
     enter() {
       riding = true
       snapCam = true; camSide = 1
@@ -429,7 +444,7 @@ export function install(G) {
       hudKey = ''
       hud()
     },
-    exit() { riding = false; skip = -1; G.camRig.resetOrbit() },
+    exit() { riding = false; skip = -1; G.camRig.resetOrbit(); trainHide.forEach(m => { m.visible = true }) },
     update() {
       if (G.input.exit) { if (canAlight()) alight(); else G.ui.toast('Get off at the next stop') }
     },

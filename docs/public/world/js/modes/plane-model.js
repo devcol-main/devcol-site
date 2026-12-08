@@ -19,7 +19,8 @@ export function buildPlane(K) {
   K.add(b, K.box(0.9, 0.14, 1.17), red, 2.6, 0.05, 0.45)
   K.add(b, K.box(2.2, 0.1, 0.7), cream, 0, 0.1, -1.7)
   K.add(b, K.box(0.1, 0.95, 0.8), red, 0, 0.55, -1.75)
-  K.add(b, K.ico(0.48), K.mat('#8fd3ff', { rough: 0.2 }), 0, 0.42, 0.35).scale.set(0.9, 0.8, 1.3)
+  const canopy = K.add(b, K.ico(0.48), K.mat('#8fd3ff', { rough: 0.2 }), 0, 0.42, 0.35)
+  canopy.scale.set(0.9, 0.8, 1.3)
   K.add(b, K.box(0.08, 0.5, 0.08), slate, -1.3, 0.35, 0.45)
   K.add(b, K.box(0.08, 0.5, 0.08), slate, 1.3, 0.35, 0.45)
   K.add(b, K.box(5.2, 0.1, 0.9), cream, 0, 0.62, 0.45)
@@ -38,5 +39,9 @@ export function buildPlane(K) {
   const disc = K.add(b, K.cyl(1.15, 1.15, 0.02, 20), K.mat('#ffffff', { opacity: 0.2 }), 0, 0, 2.47)
   disc.rotation.x = Math.PI / 2
   disc.castShadow = false
-  return { root, prop, disc }
+  // first-person eye: pilot's head just behind the upper wing; local +z = forward (in b units, b is scaled by SCALE)
+  const eye = new THREE.Object3D()
+  eye.position.set(0, 0.92, -0.8)
+  b.add(eye)
+  return { root, prop, disc, eye, canopy }
 }

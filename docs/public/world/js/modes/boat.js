@@ -159,6 +159,7 @@ export function install(G) {
   // ---- the controller ----
   const ctrl = {
     camera: { kind: 'follow', yaw: 0, pitch: 0.6, dist: 27, lookY: 3 },
+    eye: { obj: B.eye, pitchK: 0.6, rollK: 0.6, hide: [B.helm], top: { dist: 50, ahead: 8, k: 9 } },
     enter() {
       B.root.visible = true
       B.helm.visible = true
@@ -167,7 +168,7 @@ export function install(G) {
       spd = 2.5; w = 0; roll = 0; edge = false; gl = null
       vx = Math.sin(p.h) * spd; vz = Math.cos(p.h) * spd
       wake.clear()
-      G.ui.setHud({ mode: 'boat', hint: 'WASD / arrows sail · Shift boost · E dock when near a pier', exit: false, boost: 'Boost', updown: false })
+      G.ui.setHud({ mode: 'boat', hint: 'WASD / arrows sail · Shift boost · E dock when near a pier · 1 2 3 view', exit: false, boost: 'Boost', updown: false, view: true })
     },
     exit() {
       B.helm.visible = false
