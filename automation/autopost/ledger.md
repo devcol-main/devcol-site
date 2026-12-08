@@ -235,6 +235,15 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-332 Map Async Loading Screen Seamless Travel Streaming.md -> 2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-06); ISS-008 and ISS-252 still open; issue records from ISS-333 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-06) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-333 Gravity Draft Gideon.md -> 2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch (earlier draft of the same look, folded)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-341 Feedback On 319 To 323.md -> skipped: chore (feedback batch: renames, test-map signs, lightning look)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-342 Ult Gun Vent Glow.md -> skipped: chore (look-only vent glow)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-345 Sign Particles Poise.md -> skipped: chore (follow-up: sign text, finisher particles, poise design note)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-366 Gravity Ship Gideon Look.md -> 2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-368 Post Process Look Standard.md -> 2026-12-08-pseudo-post-process-house-look-camera-owns
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-369 One Way Portal.md -> 2026-12-08-pseudo-one-way-portal-teleport-camera-fade
+- PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-07); ISS-008 and ISS-252 still open; issue records from ISS-370 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-07) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -252,12 +261,9 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-22-pseudo-hit-direction-indicator-camera-pitch: the hit edge at the bottom for a back hit with the camera pitched down and the attacker below (after the fix).
 - 2026-11-22-pseudo-combat-ui-overhead-boss-bars: the boss bar at the top and an elite overhead bar in the same frame.
 - 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail: side view of the hands on the rungs mid-climb and the top exit (no capture exists).
-- 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: mid-slide on the 20 degree slope, own camera and the other player's view. Already captured (`Documents/Design/Images/Traversal/slide_20_own_camera.png`, `slide_20_other_view.png`, `slide_20_host_side.png`, `slide_20_other_side.png`), Git LFS, not downloaded in this run.
-- 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade: wall on the right with the camera on the left shoulder, back to the wall with the dither fade, and the client seeing the faded host fully drawn. Already captured (`Documents/Design/Images/Camera/ISS-285_1_wall_right_shift_left.png`, `ISS-285_3_back_to_wall_dither_fade.png`, `ISS-285_5_client_sees_faded_host.png`), Git LFS, not downloadable from this run.
-- 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. Already captured (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`), Git LFS, not downloadable from this run.
+- 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. The existing capture (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`, checked 2026-12-07) shows a test-map sign with an issue number readable through the fade; a clean capture is needed.
 - 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: a short clip of a heavy hit from the side (camera pushed away from the attacker); no capture exists.
 
-- 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback: the vault frozen mid-move from the own camera and from the other player's view. Already captured (`Documents/Design/Images/Traversal/vault_100_own_camera.png`, `vault_100_other_view.png`), Git LFS, not downloadable from this run.
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 
 ## Maintenance log
@@ -284,9 +290,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-04: linked today's posts in and corrected the wiki from ISS-314 / ISS-320 / ISS-321: /wiki/pseudo/systems/defense (Reading enemy attacks: four kinds Basic / Strong / Special / Ultra with blue / orange / red flashes, was three kinds with old names; link), /wiki/pseudo/systems/enemy-ai (telegraph colours were red / purple, now the short blue / orange / red flash; link), /wiki/pseudo/systems/combo-and-cancels (Perfect inputs -> perfect input effects build log), 2026-11-17-pseudo-server-judged-parry-dodge (Related line), 2026-11-14-pseudo-melee-combo-graph-build (What changed later -> perfect input effects build log).
 - 2026-12-05: linked today's posts in and corrected the wiki from ISS-326 / ISS-327: /wiki/pseudo/systems/camera (sprint FOV is 65 plus up to 8 deg by speed, was a fixed 85; chart updated; links to the sprint feel and combat camera pulses build logs), /wiki/pseudo/systems/controls (potion is quick slot 1 on key 1 / D-pad up, was Q with a hold menu that was never built; D-pad down opens the inventory; link), 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction (Related line), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related line).
 - 2026-12-06: linked today's posts in: 2026-11-25-pseudo-pet-drone-scan-custom-stencil-post-process and 2026-11-24-pseudo-pet-drone-follow-statetree (Next lines -> Pet Drone, Part 4), 2026-11-22-pseudo-save-load-checkpoints-listen-server (Related line -> killed enemies and seamless travel build logs), 2026-11-19-pseudo-interact-portal-server-travel (Related line -> seamless travel build log).
+- 2026-12-07: linked today's posts in: /wiki/pseudo/systems/weapons (grenade paragraph -> black hole suction build log), /wiki/pseudo/systems/camera (camera owns the post process look -> house look build log), 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst and 2026-11-19-pseudo-interact-portal-server-travel (Related lines).
 
 ## Media backfill done
 
+- 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: 2 stills (own camera and other player's view mid-slide)
+- 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade: 3 stills (shoulder shift at a wall, dither fade, client view of the faded host)
+- 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback: 2 stills (own camera and other player's view mid-vault)
 - 2026-12-01-pseudo-parkour-mantle-motion-warping-server-check: 4 stills (one vs two warp windows at 1 m and 2 m)
 - 2026-12-01-pseudo-attack-tokens-strafe-eqs: 3 stills (strafe and firing-spot EQS queries, six-minion fight)
 - 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying: 1 still (brute and flyer); siege_minion.png left out (a readable sign names an unreleased boss), no landing ring capture exists

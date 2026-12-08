@@ -135,6 +135,16 @@ Nothing plays them through the network. The anim instance on every machine looks
 
 The clips were made for flat ground. On a 20 to 30 degree slope the body sits back on the slope and the legs float slightly above it in places. The sample has a curve to lean the body toward the slope, which I am not using yet.
 
+<figure>
+  <img src="/blog/pseudo-slope-slide-01.jpg" alt="Mid-slide on the 20 degree slope, seen from the sliding player's own camera." loading="lazy">
+  <figcaption>Mid-slide on the 20 degree slope, seen from the sliding player's own camera.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-slope-slide-02.jpg" alt="The same moment on the other machine: the slide pose is driven locally from the replicated movement mode." loading="lazy">
+  <figcaption>The same moment on the other machine: the slide pose is driven locally from the replicated movement mode.</figcaption>
+</figure>
+
 ## What the tests showed
 
 The test map has six lanes: 20 and 30 degree marked slopes, a 12 degree one, an unmarked 25, a 25 with a marked flat run-out, and a 25 that ends in the air. Tests ran as a listen server with one client, with scripted input, three full runs over the fixes.

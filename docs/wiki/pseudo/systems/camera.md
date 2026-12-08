@@ -38,6 +38,8 @@ Two terms come up a lot on this page:
 - **Camera lag** means the camera follows its target position with a short delay (exponential smoothing) instead of being glued to it. It hides small jitters: steps, landings, the arm shortening at a wall. Lower `CameraLagSpeed` is more lag. In PSEUDO, 15 is "slight" and 5 is "strong".
 - **FOV** here is the horizontal field of view. Wider shows more and feels faster, at the price of stretching near the screen edges.
 
+The player camera also carries the game's post process look (bloom, vignette, motion blur and the rest), so the image is the same on every map; map volumes only set exposure and color grading. [Why the look lives on the camera](/blog/2026-12-08-pseudo-post-process-house-look-camera-owns).
+
 ## One active mode, picked by tags
 
 Each state is a data asset, `DA_CameraMode_<State>`, holding the socket offset, arm length, FOV, lag and blend time. A camera mode component on the player decides which one is active.

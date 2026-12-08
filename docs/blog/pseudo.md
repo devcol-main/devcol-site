@@ -229,6 +229,9 @@ Each group is folded; open the one you want.
 - [Pet Drone, Part 4: Companion Voice Chirps in UE5 Multiplayer Without New Replication, Mood Lists in a Data Asset, Replicated Tags and Health Read Locally, and One Gameplay Cue for the Server-Only Kill Event](./2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue)
 - [Killed Enemies That Stay Dead in a UE5 Save: Stable Enemy IDs Without ActorGuid, Kill XP Carried Over a Checkpoint Retry, and the SaveGame Version Field That Was Never Written Because It Equalled Its Default](./2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default)
 - [Seamless Travel With a Loading Screen in UE 5.8: Why the PlayerState Is New Anyway, a Slate Overlay That Survives the World Change, and Server-Decided Level Streaming Volumes for a Listen Server](./2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming)
+- [A Black Hole Pull That Reads as Suction in UE5 Multiplayer: an Eased Spiral on the Server, a Body Stretch on Every Machine, and Custom Primitive Data Driving World Position Offset](./2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch)
+- [One Post Process Look for Every Map in UE5: Camera PostProcessSettings Win Over Volumes, Map Volumes Keep Only Exposure and Grading, and Histogram Exposure Bands of Target ± 1.5 EV](./2026-12-08-pseudo-post-process-house-look-camera-owns)
+- [A One-Use Teleport Portal in UE5 Multiplayer: ClientSetCameraFade Instead of a New RPC, TeleportTo Plus ClientSetRotation, Real-Time Phases That Slow Motion Cannot Stretch, and a Replicated Close](./2026-12-08-pseudo-one-way-portal-teleport-camera-fade)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

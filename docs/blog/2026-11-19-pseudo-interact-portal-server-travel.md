@@ -80,3 +80,5 @@ One more issue from the map setup: the portal placed in the hub showed no mesh, 
 The gamepad rule is still missing: L2 should interact when something is in focus and swap weapons otherwise (the [controls page](/wiki/pseudo/systems/controls) describes it). Real UI with fades, a dressed hub, credits content, ending variants and a save before the ending are still to come.
 
 Related: portal travel between stages is now seamless, with a loading screen and streamed sublevels: [seamless travel build log](./2026-12-07-pseudo-seamless-travel-loading-screen-server-streaming).
+
+Related: a one-use portal that teleports a player inside the same map, with a camera fade: [one-way portal build log](./2026-12-08-pseudo-one-way-portal-teleport-camera-fade).

@@ -126,6 +126,16 @@ The tests ran on a listen server with one client in one process, in my parkour g
 
 Frozen mid-vault, the host's own camera showed the body crouched over the wall top from behind, and the client's copy of the host had its hands on the top and its legs tucked over the wall.
 
+<figure>
+  <img src="/blog/pseudo-vault-01.jpg" alt="Frozen mid-vault from the vaulting player's own camera: the body crouched over the wall top." loading="lazy">
+  <figcaption>Frozen mid-vault from the vaulting player's own camera: the body crouched over the wall top.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-vault-02.jpg" alt="The other player's view of the same vault: hands on the top, legs tucked over the wall." loading="lazy">
+  <figcaption>The other player's view of the same vault: hands on the top, legs tucked over the wall.</figcaption>
+</figure>
+
 ## What is still open
 
 - Walls thinner than about 12 cm, such as fences and rails, do not vault. The top probe sits 10 cm behind the face and misses them.
