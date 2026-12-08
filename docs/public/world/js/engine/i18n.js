@@ -158,7 +158,7 @@ PATTERNS.unshift([/^Marker · (\d+) m$/, m => `마커 · ${m[1]} m`])
 // Plane thrust / brake controls (modes/plane.js)
 Object.assign(KO, {
   'Thrust': '추력', 'Brake': '브레이크',
-  'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 누르면 추력 · Space 또는 X 브레이크 · 드래그로 조종 · R / F 상승·하강',
+  'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · R / F climb / descend · 1 2 3 view (2 / 3: drag to steer)': 'W / S 기수 내리기·올리기 · A / D 선회 · Shift 누르면 추력 · Space 또는 X 브레이크 · R / F 상승·하강 · 1 2 3 시점 (2 / 3: 드래그로 조종)',
 })
 
 // Character panel (world/character.js)

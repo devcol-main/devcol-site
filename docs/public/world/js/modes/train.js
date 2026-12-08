@@ -204,9 +204,9 @@ export function install(G) {
       tadd(c, K.cyl(0.36, 0.26, 0.25, 8), tmat('#46587a'), 0, 3.1, 1.1)
       tadd(c, K.cyl(0.3, 0.3, 0.2, 10), tglow('#ffe9a8', 1), 0, 1.5, 1.68).rotation.x = Math.PI / 2
       tadd(c, K.box(1.7, 0.4, 0.5), tmat('#ffd166'), 0, 0.55, 1.85)
-      // first-person eye: in the cab, left of the boiler, just under the roof; local +z = forward
+      // first-person eye: leaning out of the cab window, so the chimney sits off to the side; local +z = forward
       trainEye = new THREE.Object3D()
-      trainEye.position.set(0.75, 2.5, -1.0)
+      trainEye.position.set(1.4, 2.6, -1.2)
       c.add(trainEye)
     } else {
       tadd(c, K.box(0.3, 0.2, 0.5), tmat('#2f3a52'), 0, 0.6, 1.85)

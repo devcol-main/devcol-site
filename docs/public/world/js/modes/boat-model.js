@@ -51,9 +51,9 @@ export function createBoat(K) {
   ch.pose(0, 0)
   boat.add(ch.group)
 
-  // first-person eye (helm, port side, ahead of the cabin); local +z = forward
+  // first-person eye: up at the bow, ahead of the mast, so the sails are behind you (the jib is hidden in 1P); +z = forward
   const eye = new THREE.Object3D()
-  eye.position.set(0.68, 1.7, -0.5)
+  eye.position.set(0.32, 1.45, 1.05)
   boat.add(eye)
 
   root.visible = true

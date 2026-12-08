@@ -159,7 +159,7 @@ export function install(G) {
   // ---- the controller ----
   const ctrl = {
     camera: { kind: 'follow', yaw: 0, pitch: 0.6, dist: 27, lookY: 3 },
-    eye: { obj: B.eye, pitchK: 0.6, rollK: 0.6, hide: [B.helm], top: { dist: 50, ahead: 8, k: 9 } },
+    eye: { obj: B.eye, pitchK: 0.6, rollK: 0.6, hide: [B.helm, B.jib], top: { dist: 50, ahead: 8, k: 9 } },
     enter() {
       B.root.visible = true
       B.helm.visible = true

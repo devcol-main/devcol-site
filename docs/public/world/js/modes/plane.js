@@ -14,7 +14,7 @@ const MAX_ROLL = 0.85, YAW_K = 1.1, MAX_PITCH = 0.55
 const TO_SPEED = 30, LIFT_SPEED = 23
 const RING_HIT = 7.8
 const ZONE_R = 95
-const HINT = 'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · drag to steer · R / F climb / descend · 1 2 3 view'
+const HINT = 'W / S nose down / up · A / D bank · hold Shift thrust · Space or X brake · R / F climb / descend · 1 2 3 view (2 / 3: drag to steer)'
 const THR_START = 0.45, THR_UP = 0.6, THR_TAU = 2.0, THR_BRAKE_TAU = 0.7 // throttle 0..1 maps MIN_SPEED..BOOST; rises per second while Shift is held, decays like a switched-off engine
 const DRAG_TAU = 3.6, BRAKE_TAU = 0.9 // speed settles toward the glide minimum with this time constant: coasting vs airbrake
 const LOOK_K = 0.012, LOOK_BANK = 0.6 // mouse / thumb drag: px to pitch stick, and how much of a full bank a drag can ask for
@@ -447,7 +447,7 @@ export function install(G) {
   // ---------------------------------------------------------------- mode controller
   const ctrl = {
     camera: { kind: 'custom', update: chaseCam },
-    eye: { obj: model.eye, hide: [model.prop, model.canopy], top: { dist: 75, ahead: 22, k: 10 } },
+    eye: { obj: model.eye, hide: [model.prop, model.canopy, ...model.topWing], top: { dist: 75, ahead: 22, k: 10 } },
     onView() { cs.init = false },
     enter(o) {
       cs.init = false
@@ -459,7 +459,7 @@ export function install(G) {
     },
     exit() {
       hudEl.hidden = true
-      model.prop.visible = true; model.canopy.visible = true
+      model.prop.visible = true; model.canopy.visible = true; model.topWing.forEach(m => { m.visible = true })
       trails.hide()
       if (state !== 'parked') { // pulled out mid-air by something else: the plane goes back to where it was parked
         state = 'parked'; tk = null; ld = null

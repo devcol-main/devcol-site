@@ -21,9 +21,7 @@ export function buildPlane(K) {
   K.add(b, K.box(0.1, 0.95, 0.8), red, 0, 0.55, -1.75)
   const canopy = K.add(b, K.ico(0.48), K.mat('#8fd3ff', { rough: 0.2 }), 0, 0.42, 0.35)
   canopy.scale.set(0.9, 0.8, 1.3)
-  K.add(b, K.box(0.08, 0.5, 0.08), slate, -1.3, 0.35, 0.45)
-  K.add(b, K.box(0.08, 0.5, 0.08), slate, 1.3, 0.35, 0.45)
-  K.add(b, K.box(5.2, 0.1, 0.9), cream, 0, 0.62, 0.45)
+  const topWing = [K.add(b, K.box(0.08, 0.5, 0.08), slate, -1.3, 0.35, 0.45), K.add(b, K.box(0.08, 0.5, 0.08), slate, 1.3, 0.35, 0.45), K.add(b, K.box(5.2, 0.1, 0.9), cream, 0, 0.62, 0.45)] // hidden in first person: it would fill the view
   // landing gear
   ;[-0.7, 0.7].forEach(x => {
     K.add(b, K.box(0.08, 0.6, 0.08), slate, x, -0.5, 0.5)
@@ -41,7 +39,7 @@ export function buildPlane(K) {
   disc.castShadow = false
   // first-person eye: pilot's head just behind the upper wing; local +z = forward (in b units, b is scaled by SCALE)
   const eye = new THREE.Object3D()
-  eye.position.set(0, 0.92, -0.8)
+  eye.position.set(0, 0.8, -0.5)
   b.add(eye)
-  return { root, prop, disc, eye, canopy }
+  return { root, prop, disc, eye, canopy, topWing }
 }
