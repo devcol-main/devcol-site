@@ -86,6 +86,11 @@ PIE listen server and one client, High settings:
 
 - Fresh spawn with Poison and Burn: the client shows 2 systems and the overlay, the same as the server.
 - Back in relevancy with Burn running: the new client actor shows 1 Burn system.
+
+<figure>
+  <img src="/blog/pseudo-status-look-01.jpg" alt="The client's view after walking back toward a burning test enemy: the enemy is covered in flames among several player characters." loading="lazy">
+  <figcaption>The client's view after coming back into relevancy: the enemy that already had Burn running shows its flames.</figcaption>
+</figure>
 - Ends: the client logs `hides` in the same frame as the server, for a caught-up Burn and a caught-up Poison. Afterwards there are 0 status tags and 0 status systems on every enemy in both worlds.
 - 4 `already has` lines in total, all on the client, which is where the catch-up is expected to happen.
 

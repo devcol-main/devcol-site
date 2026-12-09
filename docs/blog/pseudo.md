@@ -237,6 +237,9 @@ Each group is folded; open the one you want.
 - [A Background Battle Without AI in UE5: PlayAnimation on Skeletal Mesh Components, Full-Body Copies of Additive Clips, a Replicated Kill Time and Frozen Corpses with bNoSkeletonUpdate](./2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses)
 - [Blood Puddles on a Sloped Landscape in UE5: Deferred Decals Sized to the Slope, a Procedural Outline from World-Space Noise, and Foot Splashes from a Line Trace](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace)
 - [A Niagara Fluids Shallow Water Puddle the Player Can Walk Through in UE5: SetSourceActors for the Rigid Mesh Collision Query, a Distance Switch with Hysteresis, and a Round Opacity Mask](./2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors)
+- [Swaying Trees Cost 2 ms of Virtual Shadow Maps in UE5: Shadow Cache Invalidation Behavior Rigid vs Auto, and World Position Offset Disable Distance for Near-Only Sway](./2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance)
+- [Cross-Fading Animation Clips Without an Animation Blueprint in UE5: a Native UAnimInstance for Eleven Skeletons, Hit Times Sampled From Clips With No Notifies, and Culled Background Fight FX](./2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times)
+- [Surface Footsteps in UE5 Multiplayer Without Replication: Anim Notifies, a Line Trace for the Physical Material, Surface Names Instead of EPhysicalSurface, and Blood Decals That Carry No Physical Material](./2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

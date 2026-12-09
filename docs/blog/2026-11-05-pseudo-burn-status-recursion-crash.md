@@ -76,6 +76,11 @@ If a system can't run, it now finishes once per tick instead of infinitely withi
 
 After an editor restart, Burn was active on both the server and the client, the flames were visible on the body and followed the animation, and they were removed when the status ended. Poison and Slow behaved the same way, and there was at most one system per status per enemy.
 
+<figure>
+  <img src="/blog/pseudo-burn-flames-01.jpg" alt="A test enemy on a grey test floor with the orange Burn overlay and flames on its hands, legs and head." loading="lazy">
+  <figcaption>Burn after the fix: flames on the body on top of the orange overlay. Before it, only the overlay showed.</figcaption>
+</figure>
+
 One honest gap: I didn't re-trigger the recursion after the fix. Now that the emitter runs, nothing finishes inside `Activate`, so the crash path can't be reached the easy way. The code fix is verified by reading the path, not by a test.
 
 ## What I took from it

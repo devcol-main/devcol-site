@@ -252,6 +252,15 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-373 Opening Fluid Puddles.md -> 2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors
 - PSEUDO: ISS-008 and ISS-252 still open (checked 2026-12-09); issue records from ISS-374 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-09) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-374 Opening Performance At High.md -> 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-383 Opening Despair Pass.md -> skipped: chore (look pass on the opening level: grade, more corpses and decals)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-384 Opening Portal Gideon Look.md -> skipped: chore (look-only portal effect swap)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-385 Opening Staged Fight FX.md -> 2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-386 Eye Cube Map Merge.md -> skipped: chore (asset dedupe)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-387 Opening Near Tree Shadow Sway.md -> 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance (redesign of the ISS-374 foliage change, written as one post)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-388 Surface Footsteps.md -> 2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material
+- PSEUDO: no new Debugging notes after DBG-056 (checked 2026-12-10); ISS-008 and ISS-252 still open; issue records from ISS-389 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-10) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -272,6 +281,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: the pillar dithered at 0.8 with the character visible behind it. The existing capture (`Documents/Design/Images/Camera/ISS-286_1_pillar_faded.png`, checked 2026-12-07) shows a test-map sign with an issue number readable through the fade; a clean capture is needed.
 - 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: a short clip of a heavy hit from the side (camera pushed away from the attacker); no capture exists.
 
+- 2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material: a footstep dust / gravel puff and a blood step splash on the ground. The existing captures (`Documents/Issues/Images/ISS-388/`, checked 2026-12-10) show a readable machine name above the second player or effects too faint under the red grade; a clean capture is needed.
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 
 ## Maintenance log
@@ -300,6 +310,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-06: linked today's posts in: 2026-11-25-pseudo-pet-drone-scan-custom-stencil-post-process and 2026-11-24-pseudo-pet-drone-follow-statetree (Next lines -> Pet Drone, Part 4), 2026-11-22-pseudo-save-load-checkpoints-listen-server (Related line -> killed enemies and seamless travel build logs), 2026-11-19-pseudo-interact-portal-server-travel (Related line -> seamless travel build log).
 - 2026-12-07: linked today's posts in: /wiki/pseudo/systems/weapons (grenade paragraph -> black hole suction build log), /wiki/pseudo/systems/camera (camera owns the post process look -> house look build log), 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst and 2026-11-19-pseudo-interact-portal-server-travel (Related lines).
 - 2026-12-09: linked today's posts in: /wiki/pseudo/systems/enemy-ai (attack tokens paragraph: approach time limit `MaxApproachTime`, bosses rely on it; link to the approach stall post), /wiki/pseudo/systems/rampage (Related pages -> approach stall post), 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth (Related line -> cloth friction post).
+- 2026-12-10: linked today's posts in: 2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses (Next line -> cross-fade and fight FX build log), 2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace (Related line -> surface footsteps build log).
 
 ## Media backfill done
 
@@ -318,3 +329,30 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-05-pseudo-dash-distortion-cuts-body: 2 stills (same paused frame with the distortion ribbon on and off)
 - 2026-11-05-pseudo-sword-distortion-cuts-body-front: 2 stills (same frozen frame with the distortion pair on and off)
 - 2026-11-06-pseudo-buff-enemies-no-physics-asset: 1 still (lock-on marker on the minion's chest socket); the 8x marker-glow crop left out (shows nothing a reader can use)
+- 2026-11-05-pseudo-burn-status-recursion-crash: 1 still (Burn flames after the fix, linked from DBG-035)
+- 2026-11-07-pseudo-status-look-missing-on-client: 1 still (client view after the return to relevancy)
+- 2026-11-05-pseudo-dash-pose-blend-out-cuts-dash: no captures
+- 2026-11-05-pseudo-distortion-effects-draw-nothing: no captures
+- 2026-11-05-pseudo-remote-shot-stale-muzzle: no captures
+- 2026-11-14-pseudo-data-driven-stats-mmc: no captures
+- 2026-11-14-pseudo-melee-combo-graph-build: no captures
+- 2026-11-14-pseudo-melee-hit-detection-build: no captures
+- 2026-11-15-pseudo-enemy-ai-statetree-core: no captures
+- 2026-11-15-pseudo-foot-floor-guard: no captures
+- 2026-11-15-pseudo-weapon-swap-auto-stow: no captures
+- 2026-11-16-pseudo-elements-resistances-gas: no captures
+- 2026-11-16-pseudo-skill-tree-progression-gas: no captures
+- 2026-11-16-pseudo-time-dilation-lock-on-hitstop: no captures
+- 2026-11-17-pseudo-hit-reactions-groggy-break-fall: no captures
+- 2026-11-17-pseudo-server-judged-parry-dodge: no captures
+- 2026-11-18-pseudo-aoe-attacks-server-validated: no captures
+- 2026-11-18-pseudo-boss-phases-statetree: no captures
+- 2026-11-18-pseudo-breakable-parts-shield: no captures
+- 2026-11-19-pseudo-coyote-time-fall-damage-break-fall: no captures
+- 2026-11-19-pseudo-hitscan-pistols-server-validated: no captures
+- 2026-11-19-pseudo-interact-portal-server-travel: no captures
+- 2026-11-20-pseudo-ai-perception-awareness-states: no captures
+- 2026-11-20-pseudo-detour-crowd-max-agent-radius-jitter: no captures
+- 2026-11-20-pseudo-dice-advantage-reroll-undo: no captures
+- 2026-11-20-pseudo-dodge-tap-sprint-hold: no captures
+- 2026-11-20-pseudo-ragdoll-launch-on-death: no captures

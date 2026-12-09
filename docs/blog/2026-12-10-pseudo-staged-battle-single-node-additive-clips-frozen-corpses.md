@@ -178,3 +178,5 @@ Placement is a script that lays groups out in a route frame: a fraction along th
 6. Turn off collision, ray tracing and shadows on the props, cull them, and measure with an A/B toggle in the same build.
 
 The ground under these bodies got blood pools next: [decal puddles that follow the landscape](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace).
+
+Next: the clip switches still popped and the fights had no hit effects. The follow-up adds [cross-fades with one native anim instance for every skeleton, and blood and sparks timed to each clip's impact frame](./2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times).

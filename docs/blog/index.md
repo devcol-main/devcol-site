@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-11: [Surface Footsteps in UE5 Multiplayer Without Replication: Anim Notifies, a Line Trace for the Physical Material, Surface Names Instead of EPhysicalSurface, and Blood Decals That Carry No Physical Material](./2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material)
+- 2026-12-11: [Cross-Fading Animation Clips Without an Animation Blueprint in UE5: a Native UAnimInstance for Eleven Skeletons, Hit Times Sampled From Clips With No Notifies, and Culled Background Fight FX](./2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times)
+- 2026-12-11: [Swaying Trees Cost 2 ms of Virtual Shadow Maps in UE5: Shadow Cache Invalidation Behavior Rigid vs Auto, and World Position Offset Disable Distance for Near-Only Sway](./2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance)
 - 2026-12-10: [Chaos Cloth Coat Wraps Between the Legs When Running in UE5: FrictionCoefficient Lets the Calf Collision Drag the Panel, Not Missing Collision](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs)
 - 2026-12-10: [UE5 Boss Stands Still Next to the Player: a State Tree Approach Task Waiting on a MoveTo That Reports Moving at Speed 0, and Why Every Walking Enemy Needs an Approach Time Limit](./2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time)
 - 2026-12-10: [A Niagara Fluids Shallow Water Puddle the Player Can Walk Through in UE5: SetSourceActors for the Rigid Mesh Collision Query, a Distance Switch with Hysteresis, and a Round Opacity Mask](./2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors)

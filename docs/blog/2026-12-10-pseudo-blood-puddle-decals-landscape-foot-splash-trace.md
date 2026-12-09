@@ -123,3 +123,5 @@ That is +0.12 ms at the start and +0.21 ms mid route, under the 0.3 ms budget I 
 - For footstep effects on uneven ground, test "inside the area" in 2D and only then trace for the surface.
 
 Two of the puddles later became real liquid that the player can disturb: [a Niagara Fluids puddle that only simulates near a player](./2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors).
+
+Related: the player's [surface footsteps](./2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material) treat these pools as Blood by building circles from the pool decals at `BeginPlay`, since decals carry no physical material, and take over the walking splashes for characters that step.
