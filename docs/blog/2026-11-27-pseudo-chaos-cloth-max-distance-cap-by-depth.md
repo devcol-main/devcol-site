@@ -141,3 +141,5 @@ One more cause turned up after this, and it is in its own post: the anim drive t
 - **Scale the cap by depth.** `MaxDistance <= k × depth below the top of the free region` turns "never more than A degrees" into `k = 2 × sin(A/2)`: 0.5 for about 29 degrees, 0.77 for about 45.
 - **Measure an angle.** Compute particle angles around a pivot in the cloth reference bone's space, and compare against a pinned copy so you know what the animation contributes.
 - **Change one solver setting at a time.** If cloth starts to tear into shards after a config copy, check Iteration and Subdivision Count and self collision first, and look at screenshots of direction changes as well as any numbers.
+
+Related: a later problem with the same coat, the back panel wrapping between the legs while sprinting, came from cloth friction, not from Max Distance: [Chaos Cloth Coat Wraps Between the Legs When Running](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs).

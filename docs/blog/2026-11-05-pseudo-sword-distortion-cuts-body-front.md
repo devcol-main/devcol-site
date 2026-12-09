@@ -23,6 +23,16 @@ Earlier the same day I had removed the dash's distortion trail because it cut th
 - **Expected**: the whole body stays visible from every angle.
 - **Observed**: with the pair at the pack's defaults (width 100, `mul_Refraction` 2), Light_2 frozen 0.3 s into its hit window with the camera at yaw 210, in front of the attacker: only the legs were left. A flat band of floor stood where the torso should have been.
 
+<figure>
+  <img src="/blog/pseudo-sword-distortion-01.jpg" alt="Seen from the front with the distortion pair at the pack defaults: a band of floor replaces the attacker's torso." loading="lazy">
+  <figcaption>Seen from the front with the distortion pair at the pack defaults: a band of floor replaces the attacker's torso.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-sword-distortion-02.jpg" alt="The same frozen frame with both distortion components hidden: the whole body is visible." loading="lazy">
+  <figcaption>The same frozen frame with both distortion components hidden: the whole body is visible.</figcaption>
+</figure>
+
 ## What I ruled out
 
 | # | Hypothesis | How I checked | Result |

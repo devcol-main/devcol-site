@@ -36,6 +36,16 @@ There were really only two questions, and both came back yes.
 
 The paused-frame comparison found the first one in a single step. The second one meant that removing the notify in the script wouldn't have been enough on its own: the stray copies would have stayed on the montages.
 
+<figure>
+  <img src="/blog/pseudo-dash-distortion-01.jpg" alt="The paused dash frame with the distortion ribbon visible: the lower body is refracted away." loading="lazy">
+  <figcaption>The paused dash frame with the distortion ribbon visible: the lower body is refracted away.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-dash-distortion-02.jpg" alt="The same paused frame with the distortion component hidden: the legs are back." loading="lazy">
+  <figcaption>The same paused frame with the distortion component hidden: the legs are back.</figcaption>
+</figure>
+
 ## The cause
 
 A distortion material doesn't draw color of its own. Every pixel it covers shows the scene color from a slightly offset position, offset along the ribbon's normal. When the ribbon lies edge-on between the camera and the body, the pixels of the body behind it get replaced with background pixels from the side. From the camera, that looks like half the body disappearing.

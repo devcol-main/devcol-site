@@ -244,6 +244,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-369 One Way Portal.md -> 2026-12-08-pseudo-one-way-portal-teleport-camera-fade
 - PSEUDO: no new Debugging notes after DBG-054 (checked 2026-12-07); ISS-008 and ISS-252 still open; issue records from ISS-370 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-07) -> nothing to post
+- PSEUDO: Documents/Debugging/DBG-055 Rampage Idles Next To The Player (2026-12-07).md -> 2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time (status Workaround: the 4 s give-up ships; why the move stalls is still unknown)
+- PSEUDO: Documents/Debugging/DBG-056 Coat Back Panel Wraps Into The Leg Gap While Sprinting (2026-12-08).md -> 2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-370 Opening Dressing Assets.md -> skipped: chore (asset additions: copies out of the packs for the staged battle)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-371 Opening Staged Battle.md -> 2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-372 Opening Blood Puddles.md -> 2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-373 Opening Fluid Puddles.md -> 2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors
+- PSEUDO: ISS-008 and ISS-252 still open (checked 2026-12-09); issue records from ISS-374 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-09) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -291,6 +299,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-05: linked today's posts in and corrected the wiki from ISS-326 / ISS-327: /wiki/pseudo/systems/camera (sprint FOV is 65 plus up to 8 deg by speed, was a fixed 85; chart updated; links to the sprint feel and combat camera pulses build logs), /wiki/pseudo/systems/controls (potion is quick slot 1 on key 1 / D-pad up, was Q with a hold menu that was never built; D-pad down opens the inventory; link), 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction (Related line), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related line).
 - 2026-12-06: linked today's posts in: 2026-11-25-pseudo-pet-drone-scan-custom-stencil-post-process and 2026-11-24-pseudo-pet-drone-follow-statetree (Next lines -> Pet Drone, Part 4), 2026-11-22-pseudo-save-load-checkpoints-listen-server (Related line -> killed enemies and seamless travel build logs), 2026-11-19-pseudo-interact-portal-server-travel (Related line -> seamless travel build log).
 - 2026-12-07: linked today's posts in: /wiki/pseudo/systems/weapons (grenade paragraph -> black hole suction build log), /wiki/pseudo/systems/camera (camera owns the post process look -> house look build log), 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst and 2026-11-19-pseudo-interact-portal-server-travel (Related lines).
+- 2026-12-09: linked today's posts in: /wiki/pseudo/systems/enemy-ai (attack tokens paragraph: approach time limit `MaxApproachTime`, bosses rely on it; link to the approach stall post), /wiki/pseudo/systems/rampage (Related pages -> approach stall post), 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth (Related line -> cloth friction post).
 
 ## Media backfill done
 
@@ -306,3 +315,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-29-pseudo-ranged-stances-anim-notify-shots: 2 stills (basic ammo regen bar, heavy machine gun with the bar hidden); taken from Documents/Issues/Images/ISS-184 (the ledger path under Debugging/Images was wrong)
 - 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth: 4 stills (strafe before / after the cap, turn with Iteration 4 / Subdivision 2 vs 2 / 1)
 - 2026-11-27-pseudo-hit-marks-gameplay-cue-decals: 2 stills (first floating-rod version, decal on a minion); shots_v2.png left out (wall decals not readable at post size)
+- 2026-11-05-pseudo-dash-distortion-cuts-body: 2 stills (same paused frame with the distortion ribbon on and off)
+- 2026-11-05-pseudo-sword-distortion-cuts-body-front: 2 stills (same frozen frame with the distortion pair on and off)
+- 2026-11-06-pseudo-buff-enemies-no-physics-asset: 1 still (lock-on marker on the minion's chest socket); the 8x marker-glow crop left out (shows nothing a reader can use)

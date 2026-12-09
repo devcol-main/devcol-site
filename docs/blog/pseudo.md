@@ -159,6 +159,8 @@ Each group is folded; open the one you want.
 - [Gameplay Cues Never Reach PIE Clients When Fired From Editor Python: FEditorScriptExecutionGuard Makes Every RPC Local in UE5](./2026-11-23-pseudo-editor-python-rpcs-run-locally)
 - [A Dead Player Gets Up After Pressing Attack in UE5 GAS: State.Dead Missing From ActivationBlockedTags, and Two Other Ways a Death Montage Breaks](./2026-11-23-pseudo-dead-player-ability-replaces-death-montage)
 - [A Flying ACharacter Bobs at the Water Surface in UE5: bCanSwim Defaults to True and PhysicsVolumeChanged Switches It to MOVE_Swimming](./2026-11-23-pseudo-flying-character-bcanswim-water-bob)
+- [UE5 Boss Stands Still Next to the Player: a State Tree Approach Task Waiting on a MoveTo That Reports Moving at Speed 0, and Why Every Walking Enemy Needs an Approach Time Limit](./2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time)
+- [Chaos Cloth Coat Wraps Between the Legs When Running in UE5: FrictionCoefficient Lets the Calf Collision Drag the Panel, Not Missing Collision](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs)
 :::
 
 ::: details Build logs
@@ -232,6 +234,9 @@ Each group is folded; open the one you want.
 - [A Black Hole Pull That Reads as Suction in UE5 Multiplayer: an Eased Spiral on the Server, a Body Stretch on Every Machine, and Custom Primitive Data Driving World Position Offset](./2026-12-08-pseudo-black-hole-pull-eased-spiral-body-stretch)
 - [One Post Process Look for Every Map in UE5: Camera PostProcessSettings Win Over Volumes, Map Volumes Keep Only Exposure and Grading, and Histogram Exposure Bands of Target ± 1.5 EV](./2026-12-08-pseudo-post-process-house-look-camera-owns)
 - [A One-Use Teleport Portal in UE5 Multiplayer: ClientSetCameraFade Instead of a New RPC, TeleportTo Plus ClientSetRotation, Real-Time Phases That Slow Motion Cannot Stretch, and a Replicated Close](./2026-12-08-pseudo-one-way-portal-teleport-camera-fade)
+- [A Background Battle Without AI in UE5: PlayAnimation on Skeletal Mesh Components, Full-Body Copies of Additive Clips, a Replicated Kill Time and Frozen Corpses with bNoSkeletonUpdate](./2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses)
+- [Blood Puddles on a Sloped Landscape in UE5: Deferred Decals Sized to the Slope, a Procedural Outline from World-Space Noise, and Foot Splashes from a Line Trace](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace)
+- [A Niagara Fluids Shallow Water Puddle the Player Can Walk Through in UE5: SetSourceActors for the Rigid Mesh Collision Query, a Distance Switch with Hysteresis, and a Round Opacity Mask](./2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

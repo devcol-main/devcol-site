@@ -93,6 +93,11 @@ What I didn't test: melee on a Flyer (the one valid attempt ran with the pistols
 
 One visual note from the screenshots: the white marker on the minion's chest is hard to see against its white armor. That's a separate polish item.
 
+<figure>
+  <img src="/blog/pseudo-buff-lockon-01.jpg" alt="A locked melee minion: the marker now sits on its chest socket, white on white armor." loading="lazy">
+  <figcaption>A locked melee minion: the marker now sits on its chest socket, white on white armor.</figcaption>
+</figure>
+
 ## What I took from it
 
 **Every new enemy mesh needs a Physics Asset.** With a two-phase hit test, the capsule only decides whether the narrow test runs. Without bodies the enemy can't be hit at all, and nothing in the log says so. The Paragon Buff meshes don't ship one, so it's now a step on the checklist for bringing in any enemy.
