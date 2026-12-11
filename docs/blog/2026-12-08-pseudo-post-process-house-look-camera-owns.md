@@ -142,3 +142,5 @@ Reading the archetype means the restore follows any later change to the house va
 3. Strip them from the volumes, keep exposure, grading and rendering switches there, and do it with a script so it can be re-run.
 4. Measure each map's current EV100 with `ShowFlag.VisualizeHDR 1` and give it a histogram band around that value, so nothing changes brightness on the day you switch.
 5. Any effect that temporarily writes a camera post process field should restore the camera's default value, not turn the override off.
+
+Related: two later effects follow the same rule and leave the map's volumes alone: [the rain and lightning weather actor](./2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast) and [the lens drops post-process material](./2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas).

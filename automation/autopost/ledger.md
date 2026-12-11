@@ -261,6 +261,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-388 Surface Footsteps.md -> 2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material
 - PSEUDO: no new Debugging notes after DBG-056 (checked 2026-12-10); ISS-008 and ISS-252 still open; issue records from ISS-389 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-10) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-389 Resolution And Frame Rate Targets.md -> 2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-391 Opening Blood And Barriers.md -> skipped: chore (look pass: decal brightness, barrier fillers, more pools)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-392 Opening Route Lights.md -> skipped: chore (level dressing: route light placement and a local exposure volume)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-393 Opening Fog Wall.md -> skipped: chore (look and tuning pass: fog density and cull distances)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-394 Opening Rain And Lightning.md -> 2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-395 Lens Droplets.md -> 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas
+- PSEUDO: DBG-057 still Open (checked 2026-12-12); ISS-008 and ISS-252 still open; issue records from ISS-396 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-12) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -311,9 +319,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-07: linked today's posts in: /wiki/pseudo/systems/weapons (grenade paragraph -> black hole suction build log), /wiki/pseudo/systems/camera (camera owns the post process look -> house look build log), 2026-11-30-pseudo-vortex-grenade-server-spawned-arc-airburst and 2026-11-19-pseudo-interact-portal-server-travel (Related lines).
 - 2026-12-09: linked today's posts in: /wiki/pseudo/systems/enemy-ai (attack tokens paragraph: approach time limit `MaxApproachTime`, bosses rely on it; link to the approach stall post), /wiki/pseudo/systems/rampage (Related pages -> approach stall post), 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth (Related line -> cloth friction post).
 - 2026-12-10: linked today's posts in: 2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses (Next line -> cross-fade and fight FX build log), 2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace (Related line -> surface footsteps build log).
+- 2026-12-12: linked today's posts in: /wiki/pseudo/systems/camera (post process paragraph -> lens drops build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related line -> weather and lens drops build logs), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> screen percentage build log).
 
 ## Media backfill done
 
+- 2026-11-22-pseudo-ai-stopmovement-velocity-reset-hitch: no captures
+- 2026-11-22-pseudo-death-montage-stands-up-touching-segments: no captures
+- 2026-11-22-pseudo-low-health-heartbeat-not-heard: no captures
 - 2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc: 2 stills (own camera and other player's view mid-slide)
 - 2026-12-03-pseudo-spring-arm-shoulder-swap-dither-fade: 3 stills (shoulder shift at a wall, dither fade, client view of the faded host)
 - 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback: 2 stills (own camera and other player's view mid-vault)
