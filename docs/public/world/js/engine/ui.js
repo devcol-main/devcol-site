@@ -31,7 +31,8 @@ export function createUI(G, root) {
   addEventListener('keydown', e => { kbd = true; if (e.key === 'Escape' && openPanel) openPanel.close() }, true)
   addEventListener('pointerdown', () => { kbd = false }, true)
 
-  const brand = h('a', { id: 'brand', href: '/', 'aria-label': 'devcol home' }, 'devcol ', h('b', null, 'World'))
+  // The site's own logo and name, like the site header. Home opens in a new tab so the World keeps running.
+  const brand = h('a', { id: 'brand', href: '/', target: '_blank', rel: 'noopener', 'aria-label': 'DevCol home (opens in a new tab)' }, h('img', { src: '/logo.png', alt: '', width: '24', height: '24' }), h('span', null, 'DevCol'))
   const btnMap = h('button', { id: 'btn-map', type: 'button', onclick: () => toggleMap() }, t('Map'))
   const btnMenu = h('button', { id: 'btn-menu', type: 'button', onclick: () => (panels.menu.isOpen() ? panels.menu.close() : panels.menu.open()) }, t('Menu'))
   const toastBox = h('div', { id: 'toasts', role: 'status', 'aria-live': 'polite' })
@@ -219,7 +220,7 @@ export function createUI(G, root) {
   }
 
   // ---- Menu ----
-  const menu = ui.createPanel('menu', 'devcol World')
+  const menu = ui.createPanel('menu', 'DevCol World')
   menu.onOpen = body => renderMenu(body)
   function renderMenu(body) {
     const s = G.save
@@ -230,7 +231,17 @@ export function createUI(G, root) {
       const has = G.has(u.id)
       return h('li', { class: has ? 'has' : '' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, has ? '✓' : '·'), h('span', null, h('b', null, t(u.name)), ' ', h('small', null, has ? t('Rank: ' + u.rank) : t(u.how))))
     }))
-    const links = h('ul', { class: 'links' }, L.SITE_LINKS.map(l => h('li', null, h('a', { href: l.to, target: isExternal(l.to) ? '_blank' : false, rel: isExternal(l.to) ? 'noopener' : false }, t(l.name)))))
+    // Home and other sites open in a new tab; the site's pages open in a window inside the World (G.world.go).
+    const newTab = to => isExternal(to) || to === '/'
+    const links = h('ul', { class: 'links' }, L.SITE_LINKS.map(l => h('li', null, h('a', {
+      href: l.to, target: newTab(l.to) ? '_blank' : false, rel: newTab(l.to) ? 'noopener' : false,
+      onclick: e => {
+        if (newTab(l.to) || !G.world || !G.world.go || e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        menu.close()
+        G.world.go(l.to, { title: t(l.name) })
+      },
+    }, t(l.name)))))
     const msg = h('p', { class: 'msg', role: 'status' })
     const copyText = (text, ok) => {
       const done = () => { msg.textContent = t(ok) }

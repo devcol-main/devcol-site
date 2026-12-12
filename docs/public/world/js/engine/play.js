@@ -2,8 +2,12 @@
 // building stands and grows into a centred window, and the world behind it freezes and blurs. Closing reverses it
 // and the visitor carries on from the same place. Works for any embeddable page (our /games/ builds and itch.io).
 //
-// G.play.open({ id, title, src, ratio, page, target, front, up }) -> bool
-//   target Vector3   the point the camera looks at (front face of the building, world space)
+// Site pages (DevLog, wiki, About...) open the same way with kind: 'page': a wide reading window instead of the game's
+// shape. Without a target (the menu's links) the window simply grows from the middle of the screen.
+//
+// G.play.open({ id, title, src, kind, ratio, page, target, front, up }) -> bool
+//   kind             'game' (default) or 'page'
+//   target Vector3   the point the camera looks at (front face of the building, world space); optional
 //   front  Vector3   unit vector from that point toward where the camera should stand
 //   up     Vector3   unit "up" at that point (the surface normal on the planet)
 //   ratio            width / height of the game, 9 / 16 when absent;  page  link to the game's page on the site
@@ -37,7 +41,7 @@ export function createPlay(G) {
   const canvas = document.getElementById('c')
 
   let state = 'idle' // idle | in | open | out
-  let cur = null, tw = null, popGuard = false
+  let cur = null, tw = null, popGuard = false, histLen = 0
   const from = { pos: new V(), look: new V(), up: new V() }
   const to = { pos: new V(), look: new V(), up: new V() }
   const tmpLook = new V(), tmpUp = new V()
@@ -47,7 +51,8 @@ export function createPlay(G) {
 
   // The rectangle in front of the building, projected to the screen: the window starts and ends there.
   function quadRect(cam) {
-    const ratio = cur.ratio, hh = QUAD_H / 2, hw = hh * ratio
+    if (!cur.target) { const w = innerWidth * 0.3, hg = innerHeight * 0.3; return { l: (innerWidth - w) / 2, t: (innerHeight - hg) / 2, w, h: hg } }
+    const ratio = cur.ratio || 1.3, hh = QUAD_H / 2, hw = hh * ratio
     const right = new V().crossVectors(cur.up, cur.front).normalize()
     const xs = [], ys = []
     for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
@@ -57,10 +62,11 @@ export function createPlay(G) {
     const l = Math.min(...xs), tp = Math.min(...ys)
     return { l, t: tp, w: Math.max(...xs) - l, h: Math.max(...ys) - tp }
   }
-  // The open window: as large as fits under the bar, keeping the game's shape.
+  // The open window: as large as fits under the bar, keeping the game's shape (a page takes the room, up to 1200 px wide).
   function finalRect() {
     const barH = 52, m = innerWidth < 600 ? 6 : 18
     const maxW = innerWidth - m * 2, maxH = innerHeight - barH - m * 2
+    if (!cur.ratio) { const w = Math.min(maxW, 1200); return { l: (innerWidth - w) / 2, t: m + barH, w, h: maxH } }
     let w = maxW, hgt = w / cur.ratio
     if (hgt > maxH) { hgt = maxH; w = hgt * cur.ratio }
     return { l: (innerWidth - w) / 2, t: m + barH + (maxH - hgt) / 2, w, h: hgt }
@@ -77,14 +83,18 @@ export function createPlay(G) {
   function open(o) {
     if (state !== 'idle' || !o || !o.src) return false
     const cam = G.camera
-    cur = { ...o, ratio: o.ratio || 9 / 16, target: o.target.clone(), front: o.front.clone().normalize(), up: o.up.clone().normalize() }
+    const page = o.kind === 'page'
+    cur = { ...o, page: o.page || (page ? o.src : null), ratio: page ? null : o.ratio || 9 / 16, target: o.target ? o.target.clone() : null }
     from.pos.copy(cam.position)
     from.look.copy(cam.position).add(cam.getWorldDirection(new V()).multiplyScalar(DIST))
     from.up.copy(cam.up)
-    const dist = DIST * (cam.aspect < 1 ? 1.35 : 1)
-    to.pos.copy(cur.target).addScaledVector(cur.front, dist).addScaledVector(cur.up, 0.6)
-    to.look.copy(cur.target)
-    to.up.copy(cur.up)
+    if (cur.target) {
+      cur.front = o.front.clone().normalize(); cur.up = o.up.clone().normalize()
+      const dist = (o.dist || DIST) * (cam.aspect < 1 ? 1.35 : 1)
+      to.pos.copy(cur.target).addScaledVector(cur.front, dist).addScaledVector(cur.up, 0.6)
+      to.look.copy(cur.target)
+      to.up.copy(cur.up)
+    } else { to.pos.copy(from.pos); to.look.copy(from.look); to.up.copy(from.up) } // no flight: stay put
 
     G.ui.clearPrompt()
     G.ui.modalOpen = true
@@ -92,14 +102,16 @@ export function createPlay(G) {
     G.save.flush()
     document.body.classList.add('playing')
     titleEl.textContent = o.title || ''
-    pageA.textContent = t('Game page') + ' ↗'
-    if (o.page) { pageA.href = o.page; pageA.hidden = false } else pageA.hidden = true
+    pageA.textContent = t(page ? 'Open in a new tab' : 'Game page') + ' ↗'
+    if (cur.page) { pageA.href = cur.page; pageA.hidden = false } else pageA.hidden = true
+    root.classList.toggle('is-page', page)
     // Esc works only while focus can reach us: inside an itch.io frame it cannot, so the hint is shown for our own builds
     const sameOrigin = new URL(cur.src, location.href).origin === location.origin
     closeBtn.textContent = t('Back to the world') + (G.input.touch || !sameOrigin ? '' : ' (Esc)')
     try { history.pushState({ devcolPlay: o.id || 1 }, '') } catch (e) { /* ignore */ }
+    histLen = history.length
     state = 'in'
-    tw = { t0: performance.now(), ms: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : FLY_MS }
+    tw = { t0: performance.now(), ms: !cur.target || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : FLY_MS }
     return true
   }
 
@@ -110,7 +122,7 @@ export function createPlay(G) {
     box.style.transition = 'none'
     place(quadRect(cam))
     canvas.classList.add('play-dim')
-    frame = h('iframe', { title: cur.title || 'Game', allow: 'autoplay; fullscreen; gamepad', allowfullscreen: '', src: cur.src })
+    frame = h('iframe', { title: cur.title || 'Page', allow: 'autoplay; fullscreen; gamepad', allowfullscreen: '', src: cur.src })
     frame.addEventListener('load', () => { if (state === 'open') { try { frame.contentWindow.focus() } catch (e) { /* ignore */ } } })
     box.replaceChildren(frame)
     hookFrame()
@@ -141,17 +153,22 @@ export function createPlay(G) {
   function close(fromPop) {
     if (state !== 'open') return
     state = 'out'
-    if (!fromPop && history.state && history.state.devcolPlay) { popGuard = true; try { history.back() } catch (e) { popGuard = false } }
+    box.replaceChildren(); frame = null
+    // Closed with the button or Esc: take our history entry back off, so Back then leaves the World as usual. If links were
+    // followed inside the window, its pages sit on top of our entry and stepping back would land on one of them: leave
+    // the history alone then (marking our entry spent), and one later Back press does nothing.
+    if (!fromPop && history.state && history.state.devcolPlay) {
+      if (history.length === histLen) { popGuard = true; setTimeout(() => { popGuard = false }, 800); try { history.back() } catch (e) { popGuard = false } } else { try { history.replaceState(null, '') } catch (e) { /* ignore */ } }
+    }
     root.classList.remove('shown')
     place(quadRect(G.camera))
     canvas.classList.remove('play-dim')
     setTimeout(() => {
-      box.replaceChildren(); frame = null
       root.hidden = true
       // fly back to where the visitor was
       const swap = (a, b) => { const c = a.clone(); a.copy(b); b.copy(c) }
       swap(from.pos, to.pos); swap(from.look, to.look); swap(from.up, to.up)
-      tw = { t0: performance.now(), ms: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : FLY_MS }
+      tw = { t0: performance.now(), ms: !cur.target || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : FLY_MS }
     }, 380)
   }
 

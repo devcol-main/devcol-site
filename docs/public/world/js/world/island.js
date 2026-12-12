@@ -131,15 +131,21 @@ export function install(G) {
     LAKE_WATER: T.LAKE_WATER,
   }
 
-  function go(to) {
+  // Where a link goes from inside the World:
+  //   'scene:planet'      the Arcade Planet scene
+  //   '/' and full URLs   a new tab (the home page is the site itself; Discord and the like are other sites)
+  //   any other site path a page window inside the World (engine/play.js); `from` = { title, target, front, up, dist }
+  //                       makes the camera fly to the building first
+  function go(to, from) {
     G.save.flush()
     if (to === 'scene:planet') { G.switchScene('planet'); return }
-    if (/^https?:/i.test(to)) {
+    if (to === '/' || /^https?:/i.test(to)) {
       // 'noopener' as a feature makes window.open return null even on success, so cut the opener by hand
       const w = window.open(to, '_blank')
       if (w) { try { w.opener = null } catch (e) { /* cross-origin, already isolated */ } } else location.href = to
       return
     }
+    if (G.play && G.play.open({ kind: 'page', id: to, src: to, ...(from || {}) })) return
     location.href = to
   }
 
@@ -149,14 +155,16 @@ export function install(G) {
     const sceneId = def.scene || 'island'
     const target = G.scenes[sceneId] || scene
     const gy = def.y !== undefined ? def.y : G.heightAt(def.x, def.z)
-    const g = K.grp(target, def.x, gy, def.z, def.ry !== undefined ? def.ry : Math.atan2(L.PLAZA.x - def.x, L.PLAZA.z - def.z))
+    const ry = def.ry !== undefined ? def.ry : Math.atan2(L.PLAZA.x - def.x, L.PLAZA.z - def.z)
+    const g = K.grp(target, def.x, gy, def.z, ry)
     const padY = def.y !== undefined ? 0 : 0.02
     K.add(g, K.cyl(4.4, 4.7, 0.3, 24), '#f1e0b4', 0, padY + 0.1, 0).castShadow = false
     if (def.build) def.build(g, G, def)
     else K.landmark(g, def.kind, 0, 0.2, 0, 0, ENT_SCALE)
     if (def.collider !== false && sceneId === 'island') G.addCollider(def.x, def.z, def.colliderR || 2.4)
     const done = () => G.save.visited(def.id)
-    const tag = G.ui.label3d('ent-' + def.id, { x: def.x, y: gy + (def.tagY !== undefined ? def.tagY : K.tagHeight(def.kind) * ENT_SCALE + 0.6), z: def.z, text: def.name, sub: def.sub, scene: sceneId, max: 130, cls: done() ? 'visited' : '' })
+    const tagH = def.tagY !== undefined ? def.tagY : K.tagHeight(def.kind) * ENT_SCALE + 0.6
+    const tag = G.ui.label3d('ent-' + def.id, { x: def.x, y: gy + tagH, z: def.z, text: def.name, sub: def.sub, scene: sceneId, max: 130, cls: done() ? 'visited' : '' })
     const ring = G.interact.add({
       id: 'ent-' + def.id, x: def.x, z: def.z, y: def.y, r: L.ENTRANCE_RADIUS, scene: sceneId, ring: done() ? ENT_DONE : ENT_GOLD,
       label: 'Enter ' + def.name, hint: def.sub,
@@ -168,7 +176,12 @@ export function install(G) {
         }
         refresh()
       },
-      onUse() { go(def.to) },
+      onUse() {
+        // the camera flies to the building's front (local +z), then the page opens over it
+        const front = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry))
+        const target = new THREE.Vector3(def.x, gy + tagH * 0.42, def.z).addScaledVector(front, 2)
+        go(def.to, { title: def.name, target, front, up: new THREE.Vector3(0, 1, 0), dist: Math.max(9, tagH * 1.1) })
+      },
     })
     function refresh() { const d = done(); ring.setColor(d ? ENT_DONE : ENT_GOLD); tag.set({ cls: d ? 'visited' : '' }) }
     entrances[def.id] = { def, group: g, ring, tag, refresh }

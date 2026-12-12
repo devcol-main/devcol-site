@@ -377,6 +377,10 @@ export default defineConfig({
 
   head: [
     ['script', {}, "document.documentElement.classList.add('js')"],
+    // Shown inside DevCol World's page window (an iframe on the same site): drop the top bar (custom.css), and send links
+    // to the home page, the World itself or other sites to a new tab so the World never ends up inside its own window.
+    // (On window in the capture phase, registered before the app: VitePress's router listens there too.)
+    ['script', {}, "if (window.self !== window.top) { document.documentElement.classList.add('in-world'); window.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return; var u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname !== '/' && !/^\\/world(\\/|$)/.test(u.pathname)) return; e.preventDefault(); e.stopImmediatePropagation(); window.open(u.href, '_blank', 'noopener') }, true) }"],
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     // DevCol analytics (no cookies). Source and minify step: devcol-main/devcol-analytics
     ['script', { defer: '', src: '/t.js' }],

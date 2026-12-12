@@ -1283,3 +1283,8 @@ html.dark .img-light {
 .vp-doc .clip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 20px 0 24px; }
 .vp-doc .clip-grid figure.clip { margin: 0; }
 .vp-doc .clip-grid video { aspect-ratio: 16 / 10; object-fit: contain; }
+
+/* Inside DevCol World's page window (set by a head script in config.mts when the page is framed):
+   the World draws its own title bar and close button, so the site's top bar goes. */
+:root.in-world { --vp-nav-height: 0px; }
+:root.in-world .VPNav { display: none; }
