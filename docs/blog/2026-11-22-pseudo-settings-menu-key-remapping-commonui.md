@@ -95,3 +95,5 @@ Not covered: a listen server with a client (each machine keeps its own settings 
 - Give every button explicit navigation when rows and labels sit side by side.
 - Don't read defaults from the settings CDO after config has loaded.
 - Let a 0 or empty user value mean "project default" so later tuning reaches players who never changed it.
+
+Related: the Graphics menu later got "Resolution scale" and "Frame rate limit" rows, with Auto values picked from the output resolution: [screen percentage by output resolution](./2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability).

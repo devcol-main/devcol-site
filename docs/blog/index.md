@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-13: [Rain and Blood Drops on the Camera Lens in UE5: A CPU Drop Simulation, a Render Target Height Map, and Why `BeginDrawCanvasToRenderTarget` Cost 4 ms Until I Swapped In a Deferred `FCanvas`](./2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas)
+- 2026-12-13: [Rain and Lightning in UE5 Without Touching the Map's Lights: GPU Niagara Rain With Depth Collision, Wet DBuffer Decals Over Pack Materials, and a Multicast Strike With Thunder Delayed by Distance](./2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast)
+- 2026-12-13: [UE5 Screen Percentage by Output Resolution: Why `Scalability 2` Quietly Set `r.ScreenPercentage` to 87, and How I Set 100 / 67 % Defaults That Presets Can't Override](./2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability)
 - 2026-12-11: [Surface Footsteps in UE5 Multiplayer Without Replication: Anim Notifies, a Line Trace for the Physical Material, Surface Names Instead of EPhysicalSurface, and Blood Decals That Carry No Physical Material](./2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material)
 - 2026-12-11: [Cross-Fading Animation Clips Without an Animation Blueprint in UE5: a Native UAnimInstance for Eleven Skeletons, Hit Times Sampled From Clips With No Notifies, and Culled Background Fight FX](./2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times)
 - 2026-12-11: [Swaying Trees Cost 2 ms of Virtual Shadow Maps in UE5: Shadow Cache Invalidation Behavior Rigid vs Auto, and World Position Offset Disable Distance for Near-Only Sway](./2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance)
