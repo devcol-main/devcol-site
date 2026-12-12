@@ -135,7 +135,16 @@ export function install(G) {
     res.colliders.forEach(c => addCol(grp.localToWorld(new V(c[0], 0, c[1])), c[2] * BS, (res.tagY - 1.5) * BS))
     if (res.update) anim.push(res.update)
     tag('pl-' + g.def.id, grp.localToWorld(new V(0, res.tagY, 0)), g.def.name, g.def.sub)
-    addSpot('game-' + g.def.id, g.ringP, 2.5, g.def.color, 'Play ' + g.def.name, g.def.sub, () => go(g.def.to))
+    // Play inside the world: the camera flies to the building's front and the game opens over it (engine/play.js).
+    const play = () => {
+      if (!g.def.src || !G.play) return go(g.def.to)
+      const o = grp.localToWorld(new V(0, 0, 0)), up = g.p.clone().normalize()
+      const front = grp.localToWorld(new V(0, 0, 1)).sub(o).normalize()
+      const target = o.clone().addScaledVector(up, res.tagY * BS * 0.42).addScaledVector(front, 2.2 * BS)
+      walk.savePos(true)
+      G.play.open({ id: g.def.id, title: g.def.name, src: g.def.src, ratio: g.def.ratio, page: g.def.to, target, front, up })
+    }
+    addSpot('game-' + g.def.id, g.ringP, 2.5, g.def.color, 'Play ' + g.def.name, g.def.sub, play)
   })
 
   // ---------------------------------------------------------------- return portal

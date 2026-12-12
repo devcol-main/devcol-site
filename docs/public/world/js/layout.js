@@ -107,14 +107,16 @@ export const WAYPOINTS = [
 
 // Arcade Planet: a separate scene. Each game is a building on a small sphere.
 export const PLANET = { radius: 26 }
+// `src` is what the game page's <GameFrame> embeds (keep them in step with docs/arcade/*.md); `ratio` is width / height, 9 / 16 when absent.
+// In the World a game plays in an in-world window (engine/play.js); `to` is its page on the site.
 export const ARCADE_GAMES = [
-  { id: 'jet-rush', name: 'Jet Rush', sub: 'Endless flying runner', to: '/arcade/jet-rush', lat: 0.55, lon: 0.0, color: '#5aa9e6' },
-  { id: 'melon-merge', name: 'Melon Merge', sub: 'Drop and merge fruit', to: '/arcade/melon-merge', lat: 0.25, lon: 1.1, color: '#57c06a' },
-  { id: 'bug-squash', name: 'Bug Squash', sub: 'Whack-a-mole in a terminal', to: '/arcade/bug-squash', lat: -0.35, lon: 0.55, color: '#9b8cff' },
-  { id: 'stack-up', name: 'Stack Up', sub: 'One-button tower', to: '/arcade/stack-up', lat: 0.15, lon: -1.1, color: '#ffb347' },
-  { id: 'press-plane', name: 'Press Plane', sub: 'Hold to climb', to: '/arcade/press-plane', lat: -0.45, lon: -0.6, color: '#e2574c' },
-  { id: 'toy-claw', name: 'Toy Claw', sub: '3D claw machine', to: '/arcade/toy-claw', lat: -0.1, lon: -2.2, color: '#ff7eb6' },
-  { id: 'rps-advance', name: 'Rock Paper Scissors', sub: 'Advance', to: '/arcade/rock-paper-scissors-advance', lat: 0.2, lon: 2.6, color: '#3fb5a0' },
+  { id: 'jet-rush', name: 'Jet Rush', sub: 'Endless flying runner', to: '/arcade/jet-rush', src: '/games/jet-rush/index.html', lat: 0.55, lon: 0.0, color: '#5aa9e6' },
+  { id: 'melon-merge', name: 'Melon Merge', sub: 'Drop and merge fruit', to: '/arcade/melon-merge', src: '/games/melon-merge/index.html', lat: 0.25, lon: 1.1, color: '#57c06a' },
+  { id: 'bug-squash', name: 'Bug Squash', sub: 'Whack-a-mole in a terminal', to: '/arcade/bug-squash', src: '/games/bug-squash/index.html', lat: -0.35, lon: 0.55, color: '#9b8cff' },
+  { id: 'stack-up', name: 'Stack Up', sub: 'One-button tower', to: '/arcade/stack-up', src: '/games/stack-up/index.html', lat: 0.15, lon: -1.1, color: '#ffb347' },
+  { id: 'press-plane', name: 'Press Plane', sub: 'Hold to climb', to: '/arcade/press-plane', src: 'https://itch.io/embed-upload/15969002?color=333333', ratio: 2 / 3, lat: -0.45, lon: -0.6, color: '#e2574c' },
+  { id: 'toy-claw', name: 'Toy Claw', sub: '3D claw machine', to: '/arcade/toy-claw', src: '/games/toy-claw/index.html', lat: -0.1, lon: -2.2, color: '#ff7eb6' },
+  { id: 'rps-advance', name: 'Rock Paper Scissors', sub: 'Advance', to: '/arcade/rock-paper-scissors-advance', src: 'https://itch.io/embed-upload/15989559?color=333333', ratio: 2 / 3, lat: 0.2, lon: 2.6, color: '#3fb5a0' },
 ]
 export const PLANET_SPAWN = { lat: 0.2, lon: 0.15 }
 export const PLANET_EXIT = { lat: 0.85, lon: 0.9 } // return portal back to the Plaza

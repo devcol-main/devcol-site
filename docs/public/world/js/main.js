@@ -26,6 +26,7 @@
  *   G.waterAt(x, z)          water surface y at that point (0 sea, ~0.55 lake).
  *   G.groundAt(x, z, fromY)  where a walker/car stands: platform top (sky isles) if fromY is near it, else heightAt.
  *   G.colliders, G.addCollider(x, z, r) -> collider (static circles; walker and car slide along them)
+ *   G.play     open({id,title,src,ratio,page,target,front,up}) plays a web game in an in-world window (engine/play.js), close(), active
  *   G.interact.add({id,x,z,y?,r,scene?,modes?,label,hint?,onUse,onEnter?,onLeave?,enabled?,ring?}) -> handle {remove(), setColor(hex), mesh}
  *              label/hint may be functions. ring: true (default, gold ring on the ground) | '#hex' | false (invisible trigger).
  *              Several rings: the nearest one containing the player wins. The prompt/button show only for the winner.
@@ -77,6 +78,7 @@ import { createCamera } from './engine/camera.js'
 import { createUI } from './engine/ui.js'
 import { pickLang, createT } from './engine/i18n.js'
 import { createInteract } from './engine/interact.js'
+import { createPlay } from './engine/play.js'
 import { install as island } from './world/island.js'
 import { install as daynight } from './world/daynight.js'
 import { install as waypoints } from './world/waypoints.js'
@@ -147,6 +149,7 @@ function boot() {
   G.camera = G.camRig.cam
   G.ui = createUI(G, $('ui'))
   G.interact = createInteract(G)
+  G.play = createPlay(G)
   G.addCollider = (x, z, r) => { const c = { x, z, r }; G.colliders.push(c); return c }
 
   // ---- unlocks and rank ----
@@ -265,6 +268,10 @@ function boot() {
     const dt = Math.min(raw, 0.05)
     G.dt = dt
     G.time += dt
+    if (G.play.active) { // a game window is open: the world is frozen behind it (engine/play.js)
+      if (G.play.update(dt, G.camera)) renderer.render(G.scene, G.camera)
+      return
+    }
     G.input.poll()
     const c = G.modes.current
     if (c && c.update) c.update(dt)

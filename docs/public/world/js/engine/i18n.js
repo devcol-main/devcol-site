@@ -30,6 +30,8 @@ const KO = {
   'Waypoint': '웨이포인트', 'Touch to unlock': '닿으면 해금', 'Train station': '기차역', 'Train is here': '기차 도착',
   'Observatory and landing pad': '천문대와 착륙장', 'Rest stop and landing pad': '쉼터와 착륙장',
   'Rocket': '로켓', 'Ready for launch': '발사 준비 완료',
+  // in-world game window (engine/play.js)
+  'Game page': '게임 페이지', 'Back to the world': '월드로 돌아가기',
   // arcade game subtitles (game titles stay as they are)
   'Endless flying runner': '끝없는 비행 러너', 'Drop and merge fruit': '과일을 떨어뜨려 합치기', 'Whack-a-mole in a terminal': '터미널 두더지 잡기',
   'One-button tower': '버튼 하나로 탑 쌓기', 'Hold to climb': '누르고 있으면 상승', '3D claw machine': '3D 인형뽑기', 'Advance': '어드밴스',
