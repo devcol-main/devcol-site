@@ -129,3 +129,5 @@ One case stayed untested: a client-side interrupt in real play, because nothing 
 - Camp rest stow waits for interaction.
 - The pistols are still part of the body mesh, so they float while the greatsword sheathes. They become separate meshes with the ranged work.
 - The stowed animation layer and faster travel movement belong to the melee weapons work.
+
+Related: why the auto stow's sheathe montage faded out at half the clip, and how a late swap notify raced the ability's blend-out handler: [UE5 Montage Blends Out at Half the Clip](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime).

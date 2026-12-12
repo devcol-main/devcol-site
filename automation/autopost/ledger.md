@@ -269,6 +269,15 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-395 Lens Droplets.md -> 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas
 - PSEUDO: DBG-057 still Open (checked 2026-12-12); ISS-008 and ISS-252 still open; issue records from ISS-396 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-12) -> nothing to post
+- PSEUDO: Documents/Debugging/DBG-058 Draw Notify Warning and Auto-Sheathe Blend-Out (2026-12-13).md -> 2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-396 PIE Vs Standalone Look.md -> 2026-12-14-pseudo-pie-vs-standalone-look-editor-scalability
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-397 Center Dot Crosshair.md -> skipped: no general lesson (small HUD option: a center dot when no ranged weapon is drawn)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-398 Grenade VFX.md -> skipped: chore (look pass: per-shell aim line styles, missile flame and trail)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-399 Lock-On Dash Direction.md -> 2026-12-14-pseudo-lock-on-dash-direction-target-frame
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-400 Dash Jump VFX.md -> skipped: chore (look-only effect swap through a settings default)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-401 Jump Glide Stamina.md -> 2026-12-14-pseudo-glide-saved-move-flag-stamina-gas
+- PSEUDO: DBG-057 still Open (checked 2026-12-13); ISS-008 and ISS-252 still open; issue records from ISS-402 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-13) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -291,6 +300,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 
 - 2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material: a footstep dust / gravel puff and a blood step splash on the ground. The existing captures (`Documents/Issues/Images/ISS-388/`, checked 2026-12-10) show a readable machine name above the second player or effects too faint under the red grade; a clean capture is needed.
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
+- 2026-12-14-pseudo-lock-on-dash-direction-target-frame: a short clip of a locked-on backdash and a side dash around a target (no capture exists).
 
 ## Maintenance log
 
@@ -320,6 +330,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-09: linked today's posts in: /wiki/pseudo/systems/enemy-ai (attack tokens paragraph: approach time limit `MaxApproachTime`, bosses rely on it; link to the approach stall post), /wiki/pseudo/systems/rampage (Related pages -> approach stall post), 2026-11-27-pseudo-chaos-cloth-max-distance-cap-by-depth (Related line -> cloth friction post).
 - 2026-12-10: linked today's posts in: 2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses (Next line -> cross-fade and fight FX build log), 2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace (Related line -> surface footsteps build log).
 - 2026-12-12: linked today's posts in: /wiki/pseudo/systems/camera (post process paragraph -> lens drops build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related line -> weather and lens drops build logs), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> screen percentage build log).
+- 2026-12-13: linked today's posts in: /wiki/pseudo/systems/defense (dash paragraph -> lock-on dash direction build log), /wiki/pseudo/systems/level-metrics (jump height paragraph -> glide build log), 2026-11-15-pseudo-weapon-swap-auto-stow (Related line -> montage blend-out debugging post).
 
 ## Media backfill done
 
@@ -368,3 +379,10 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-20-pseudo-dice-advantage-reroll-undo: no captures
 - 2026-11-20-pseudo-dodge-tap-sprint-hold: no captures
 - 2026-11-20-pseudo-ragdoll-launch-on-death: no captures
+- 2026-11-01-pseudo-lock-on-click-on-press: 2 stills (lock marker after a short tap in the old build, locked from the press after the fix)
+- 2026-10-19-pseudo-greatsword-grip-and-hits: no captures
+- 2026-10-19-pseudo-predicted-weapon-swap: no captures
+- 2026-10-20-pseudo-first-enemy-camera-and-facing: no captures
+- 2026-10-20-pseudo-guard-input-release: no captures
+- 2026-10-20-pseudo-hit-cue-never-plays: no captures
+- 2026-10-20-pseudo-offscreen-enemy-hits: no captures

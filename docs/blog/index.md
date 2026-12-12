@@ -15,6 +15,10 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-14: [UE5 Montage Blends Out at Half the Clip: How `RateScale` Stretches the Default 0.25 s Blend-Out, Why `OnBlendOut` Raced an Anim Notify, and the `BlendOutTriggerTime` 0 Fix](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime)
+- 2026-12-14: [A Predicted Hold-Jump Glide in UE5: a Custom Saved-Move Flag (`FLAG_Custom_1`), a Fall Cap in `NewFallVelocity`, GAS Stamina Drain, and the 0.5 s Server Grace That Removed 18 Corrections](./2026-12-14-pseudo-glide-saved-move-flag-stamina-gas)
+- 2026-12-14: [Lock-On Backdash and Side Dashes in UE5: Why Picking the Dash Clip Against the Character's Facing Fails With bOrientRotationToMovement, and Sending the Lock Frame With the GAS Press](./2026-12-14-pseudo-lock-on-dash-direction-target-frame)
+- 2026-12-14: [Why UE5 Play In Editor Looks Different From Standalone: Hor+ Framing in the Docked Viewport, the Editor's Own Engine Scalability, and a First Run That Started at Epic](./2026-12-14-pseudo-pie-vs-standalone-look-editor-scalability)
 - 2026-12-13: [Rain and Blood Drops on the Camera Lens in UE5: A CPU Drop Simulation, a Render Target Height Map, and Why `BeginDrawCanvasToRenderTarget` Cost 4 ms Until I Swapped In a Deferred `FCanvas`](./2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas)
 - 2026-12-13: [Rain and Lightning in UE5 Without Touching the Map's Lights: GPU Niagara Rain With Depth Collision, Wet DBuffer Decals Over Pack Materials, and a Multicast Strike With Thunder Delayed by Distance](./2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast)
 - 2026-12-13: [UE5 Screen Percentage by Output Resolution: Why `Scalability 2` Quietly Set `r.ScreenPercentage` to 87, and How I Set 100 / 67 % Defaults That Presets Can't Override](./2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability)

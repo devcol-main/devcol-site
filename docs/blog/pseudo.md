@@ -161,6 +161,7 @@ Each group is folded; open the one you want.
 - [A Flying ACharacter Bobs at the Water Surface in UE5: bCanSwim Defaults to True and PhysicsVolumeChanged Switches It to MOVE_Swimming](./2026-11-23-pseudo-flying-character-bcanswim-water-bob)
 - [UE5 Boss Stands Still Next to the Player: a State Tree Approach Task Waiting on a MoveTo That Reports Moving at Speed 0, and Why Every Walking Enemy Needs an Approach Time Limit](./2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time)
 - [Chaos Cloth Coat Wraps Between the Legs When Running in UE5: FrictionCoefficient Lets the Calf Collision Drag the Panel, Not Missing Collision](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs)
+- [UE5 Montage Blends Out at Half the Clip: How `RateScale` Stretches the Default 0.25 s Blend-Out, Why `OnBlendOut` Raced an Anim Notify, and the `BlendOutTriggerTime` 0 Fix](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime)
 :::
 
 ::: details Build logs
@@ -243,6 +244,9 @@ Each group is folded; open the one you want.
 - [UE5 Screen Percentage by Output Resolution: Why `Scalability 2` Quietly Set `r.ScreenPercentage` to 87, and How I Set 100 / 67 % Defaults That Presets Can't Override](./2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability)
 - [Rain and Lightning in UE5 Without Touching the Map's Lights: GPU Niagara Rain With Depth Collision, Wet DBuffer Decals Over Pack Materials, and a Multicast Strike With Thunder Delayed by Distance](./2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast)
 - [Rain and Blood Drops on the Camera Lens in UE5: A CPU Drop Simulation, a Render Target Height Map, and Why `BeginDrawCanvasToRenderTarget` Cost 4 ms Until I Swapped In a Deferred `FCanvas`](./2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas)
+- [Why UE5 Play In Editor Looks Different From Standalone: Hor+ Framing in the Docked Viewport, the Editor's Own Engine Scalability, and a First Run That Started at Epic](./2026-12-14-pseudo-pie-vs-standalone-look-editor-scalability)
+- [Lock-On Backdash and Side Dashes in UE5: Why Picking the Dash Clip Against the Character's Facing Fails With bOrientRotationToMovement, and Sending the Lock Frame With the GAS Press](./2026-12-14-pseudo-lock-on-dash-direction-target-frame)
+- [A Predicted Hold-Jump Glide in UE5: a Custom Saved-Move Flag (`FLAG_Custom_1`), a Fall Cap in `NewFallVelocity`, GAS Stamina Drain, and the 0.5 s Server Grace That Removed 18 Corrections](./2026-12-14-pseudo-glide-saved-move-flag-stamina-gas)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

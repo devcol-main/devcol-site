@@ -25,6 +25,11 @@ The cause turned out to be a timing rule I had written myself, and the reason I 
 - **Observed**: clicks that did nothing, and clicks that locked a little after I'd let go.
 - **Repro**: `L_Test_Combat`, PIE listen server plus one client, enemies frozen, the player 500 cm in front of a training dummy, melee or unarmed. Hold the wheel click for 0.35 s or 0.5 s: no lock, and no log line at all.
 
+<figure>
+  <img src="/blog/pseudo-lockon-click-01.jpg" alt="The old build after a clean short tap: the lock-on marker sits on the training dummy's chest." loading="lazy">
+  <figcaption>The old build after a clean short tap: the lock-on marker on the dummy's chest. Short taps worked; longer clicks did not.</figcaption>
+</figure>
+
 ## What I ruled out
 
 | # | Hypothesis | How I checked | Result |
@@ -111,6 +116,11 @@ Both builds compile. PIE listen server plus one client on `L_Test_Combat`, enemi
 | Pistols drawn | Ammo wheel opens on the press and closes on release, no lock |
 
 The 300 and 450 ms real clicks are the important rows. In the old build, both lengths fell into the dead zone.
+
+<figure>
+  <img src="/blog/pseudo-lockon-click-02.jpg" alt="After the fix: the player has drawn the greatsword and is locked on to the dummy from the press." loading="lazy">
+  <figcaption>After the fix: locked on from the press, with the marker on the same dummy.</figcaption>
+</figure>
 
 ## A second report, same day
 
