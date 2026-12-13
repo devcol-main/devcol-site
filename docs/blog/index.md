@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-15: [Why My UE5 Hit Decals Stopped Drawing on Characters: `SetReceivesDecals(false)` for Ground Markers, Turning It Back On Per Mesh, and Blood Splats Aimed With the Hit's `TraceStart` / `TraceEnd`](./2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction)
+- 2026-12-15: [Making a Blocked Hit Feel Heavy in UE5 Multiplayer: Tiered Hitstop, a Guarding-Player-Only Camera Kick and Block-Point VFX, All From One GAS Gameplay Cue (and Why Not Slow Motion)](./2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue)
+- 2026-12-15: [A Guard Montage With Start, Hold and React Sections in UE5: Seamless Joins Cut From Clip Frames, and Why a Server `Montage_JumpToSection` Never Reaches the Owning Client](./2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue)
 - 2026-12-14: [UE5 Montage Blends Out at Half the Clip: How `RateScale` Stretches the Default 0.25 s Blend-Out, Why `OnBlendOut` Raced an Anim Notify, and the `BlendOutTriggerTime` 0 Fix](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime)
 - 2026-12-14: [A Predicted Hold-Jump Glide in UE5: a Custom Saved-Move Flag (`FLAG_Custom_1`), a Fall Cap in `NewFallVelocity`, GAS Stamina Drain, and the 0.5 s Server Grace That Removed 18 Corrections](./2026-12-14-pseudo-glide-saved-move-flag-stamina-gas)
 - 2026-12-14: [Lock-On Backdash and Side Dashes in UE5: Why Picking the Dash Clip Against the Character's Facing Fails With bOrientRotationToMovement, and Sending the Lock Frame With the GAS Press](./2026-12-14-pseudo-lock-on-dash-direction-target-frame)

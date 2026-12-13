@@ -27,6 +27,11 @@ Each of those fixes had been tested and looked clean. This post is about why.
 
 That last line is the important one, but I only knew to write it that way at the end.
 
+<figure>
+  <img src="/blog/pseudo-coat-shards-01.jpg" alt="Before the fix: walking and turning with the sword stowed, the lower coat splits into flat, dark panels sticking out around the legs." loading="lazy">
+  <figcaption>Before the fix: walking and turning with the sword stowed, the lower coat splits into flat, dark panels sticking out around the legs.</figcaption>
+</figure>
+
 ## What I ruled out
 
 The player uses my own copy of the Twinblast mesh, `TwinBlast_ActionHero_Player`, so that I can change the cloth without touching the read-only original from the Paragon pack. That gave me a clean comparison to start with.
@@ -79,6 +84,11 @@ Everything else stayed: the Max Distance cap of 0.77 that keeps the swing under 
 This time the test followed the repro exactly: save, restart the editor so the asset loads from disk, fresh PIE listen server in a new editor window, `L_Test_Combat`, real frame rate (about 60 fps, no fixed tick).
 
 I took 18 screenshots and checked each by eye: spawn idle with the sword stowed, walking forward, turning, strafing while turning the camera, walking back, dash, after the dash, jump, after landing, an attack with the sword drawn, running and a front view, pistols aimed, 20 seconds of idle, and a camera orbit around the idle character. No shards or folded panels in any of them.
+
+<figure>
+  <img src="/blog/pseudo-coat-shards-02.jpg" alt="After the fix, from a fresh PIE session: running with the sword stowed, the coat stays in one piece and trails behind the legs." loading="lazy">
+  <figcaption>After the fix, from a fresh PIE session: running with the sword stowed, the coat stays in one piece and trails behind the legs.</figcaption>
+</figure>
 
 I also ran my cloth probe, a script that drives the host through a fixed movement sequence and measures the hem angle from vertical, with one client connected. Maximum single particle / maximum hem average, in degrees:
 

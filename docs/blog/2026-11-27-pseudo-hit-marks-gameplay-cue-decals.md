@@ -131,3 +131,5 @@ Still open: real art (a Niagara ribbon for the slash, bullet-hole textures, Niag
 - **Keep marks local.** A world subsystem with a per-target cap and a fade is enough. Run the lifetime on real time if you have slow motion.
 - **Don't trust `ImpactPoint` to be on the visible mesh.** If your physics bodies don't hug the mesh, project a decal (attached to the hit bone, depth scaled with the body) instead of placing geometry at the point.
 - **Put world decals on WorldStatic only** and use attached components or short-lived bone-attached decals on characters.
+
+Related: the body slash mark later stopped drawing because character meshes had been set not to receive decals; the fix and the directional blood splats are in [the body decals and blood splats build log](./2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction).

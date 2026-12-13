@@ -50,6 +50,8 @@ A dash with no stick input is a backstep in combat and a forward dash out of com
 
 Guarding with the weapon stowed draws the melee weapon instantly, with no draw animation. A guard press that has to wait for a draw is a guard that comes too late.
 
+A blocked hit is visible: the guard pose flinches, both fighters freeze for 0.05 s (0.09 s for a heavy block from a Strong attack, a Knockback-or-stronger attack or a boss), the guarding player's camera kicks, and blue-white sparks burst where the blow met the guard. How the react animation was built is in [the guard montage build log](/blog/2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue), and the rest in [the blocked hit feedback build log](/blog/2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue).
+
 ## How the timing is judged
 
 Parry and dodge windows are a fraction of a second, and in multiplayer the client and server don't agree on what "now" is. If the server judged a parry by checking whether the defender had a guard tag at the moment the hit landed, a client with 80 ms of latency would effectively have an 80 ms shorter window.

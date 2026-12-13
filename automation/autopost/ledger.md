@@ -278,6 +278,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-401 Jump Glide Stamina.md -> 2026-12-14-pseudo-glide-saved-move-flag-stamina-gas
 - PSEUDO: DBG-057 still Open (checked 2026-12-13); ISS-008 and ISS-252 still open; issue records from ISS-402 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-13) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-402 Guard Animation.md -> 2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-403 Cluster Howitzer VFX.md -> skipped: chore (look pass: cluster grenade effects copied from a Paragon pack)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-404 Guard Block Feedback.md -> 2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-405 Directional Blood And Hit Marks.md -> 2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction
+- PSEUDO: DBG-057 still Open (checked 2026-12-14); ISS-008 and ISS-252 still open; issue records from ISS-407 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-14) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -331,6 +337,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-10: linked today's posts in: 2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses (Next line -> cross-fade and fight FX build log), 2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace (Related line -> surface footsteps build log).
 - 2026-12-12: linked today's posts in: /wiki/pseudo/systems/camera (post process paragraph -> lens drops build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related line -> weather and lens drops build logs), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> screen percentage build log).
 - 2026-12-13: linked today's posts in: /wiki/pseudo/systems/defense (dash paragraph -> lock-on dash direction build log), /wiki/pseudo/systems/level-metrics (jump height paragraph -> glide build log), 2026-11-15-pseudo-weapon-swap-auto-stow (Related line -> montage blend-out debugging post).
+- 2026-12-14: linked today's posts in: /wiki/pseudo/systems/defense (new paragraph on what a blocked hit shows, links to the guard montage and blocked hit feedback build logs), 2026-11-27-pseudo-hit-marks-gameplay-cue-decals (Related line -> body decals and blood splats build log).
 
 ## Media backfill done
 
@@ -386,3 +393,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-10-20-pseudo-guard-input-release: no captures
 - 2026-10-20-pseudo-hit-cue-never-plays: no captures
 - 2026-10-20-pseudo-offscreen-enemy-hits: no captures
+- 2026-11-01-pseudo-coat-shards-anim-drive: 2 stills (shards while turning before the fix, intact coat running after)
+- 2026-11-01-pseudo-coat-through-thigh-relaxed-idle: 1 still (edited relaxed idle, panel over the thigh); the cloth-off capture left out (a readable sign names an unreleased boss slot), no before capture exists
+- 2026-10-23-pseudo-player-groggy-never-triggers: no captures

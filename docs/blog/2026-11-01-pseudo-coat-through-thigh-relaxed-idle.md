@@ -56,6 +56,11 @@ I did it from Python: read each frame's local bone keys with `AnimationLibrary.g
 
 I checked the edited idle from the front and from the side, and the panel is back in front of the thigh.
 
+<figure>
+  <img src="/blog/pseudo-coat-thigh-01.jpg" alt="The edited relaxed idle from the front: the left leg swings back a little and the coat's front panel covers the thigh again." loading="lazy">
+  <figcaption>The edited relaxed idle from the front: the left leg swings back a little and the coat's front panel covers the thigh again.</figcaption>
+</figure>
+
 I'd just tried three fixes on the cloth side. A 10-degree change to one bone in one idle is small, easy to redo with a different angle, and leaves the cloth settings alone.
 
 ## Loosening the swing to 60 degrees
