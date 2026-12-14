@@ -236,6 +236,21 @@ const nav = pruneNav([
     ],
   },
   {
+    text: 'Arcade',
+    activeMatch: '^/arcade/',
+    items: [
+      { text: 'All Games', link: '/arcade/' },
+      { text: 'Toy Claw', link: '/arcade/toy-claw' },
+      { text: 'Bukang Run', link: '/arcade/bukang-run' },
+      { text: 'Jet Rush', link: '/arcade/jet-rush' },
+      { text: 'Melon Merge', link: '/arcade/melon-merge' },
+      { text: 'Bug Squash', link: '/arcade/bug-squash' },
+      { text: 'Stack Up', link: '/arcade/stack-up' },
+      { text: 'Press Plane', link: '/arcade/press-plane' },
+      { text: 'Rock Paper Scissors - Advance', link: '/arcade/rock-paper-scissors-advance' },
+    ],
+  },
+  {
     text: 'DevLog',
     activeMatch: '^/blog/',
     items: [
@@ -278,21 +293,6 @@ const nav = pruneNav([
           { text: 'World', link: '/wiki/pseudo/world/' },
         ],
       },
-    ],
-  },
-  {
-    text: 'Arcade',
-    activeMatch: '^/arcade/',
-    items: [
-      { text: 'All Games', link: '/arcade/' },
-      { text: 'Toy Claw', link: '/arcade/toy-claw' },
-      { text: 'Bukang Run', link: '/arcade/bukang-run' },
-      { text: 'Jet Rush', link: '/arcade/jet-rush' },
-      { text: 'Melon Merge', link: '/arcade/melon-merge' },
-      { text: 'Bug Squash', link: '/arcade/bug-squash' },
-      { text: 'Stack Up', link: '/arcade/stack-up' },
-      { text: 'Press Plane', link: '/arcade/press-plane' },
-      { text: 'Rock Paper Scissors - Advance', link: '/arcade/rock-paper-scissors-advance' },
     ],
   },
   {
