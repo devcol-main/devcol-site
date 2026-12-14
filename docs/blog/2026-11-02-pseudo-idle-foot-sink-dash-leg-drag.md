@@ -25,6 +25,16 @@ The repro: `L_Test_Combat`, PIE as a listen server with one player, a flat floor
 - **During the dash**: the right leg stretched far behind the pelvis and dragged.
 - **After the dash**: one foot hovering a few centimeters up.
 
+<figure>
+  <img src="/blog/pseudo-idle-foot-01.jpg" alt="Before: unarmed idle, low camera. The front of the left boot is pushed into the floor." loading="lazy">
+  <figcaption>Before: unarmed idle, low camera. The front of the left boot is pushed into the floor.</figcaption>
+</figure>
+
+<figure>
+  <img src="/blog/pseudo-idle-foot-02.jpg" alt="Before: mid-dash with the greatsword. The right leg trails far behind the pelvis." loading="lazy">
+  <figcaption>Before: mid-dash with the greatsword. The right leg trails far behind the pelvis.</figcaption>
+</figure>
+
 I had written the hovering one down as the left foot. The measurement said it was the character's right foot, which is the foot on the left of the screen when you look at the character from the front. Small thing, but it's why I measure before I believe my own bug report.
 
 ### How I measured
@@ -80,6 +90,11 @@ PIE listen server, one player, enemies frozen, same probe:
 | Dash: pelvis drop | 38 cm | 4.6 cm (sword) / 8.9 cm (unarmed) |
 | 1.5 s after a dash (unarmed) | `foot_r` +5.9 cm, 58 cm behind | -0.09 cm, 38.9 cm (36.9 before the dash) |
 | Coat at spawn, same views as the coat fix | — | not pierced |
+
+<figure>
+  <img src="/blog/pseudo-idle-foot-03.jpg" alt="After: the same unarmed idle. Both soles rest flat on the floor." loading="lazy">
+  <figcaption>After: the same unarmed idle. Both soles rest flat on the floor.</figcaption>
+</figure>
 
 One leftover went on the polish list: during the unarmed dash's 0.3 s blend-out, `ball_l` dips to -4.75 cm for a moment. I haven't judged the new dash pose's feel in play yet either, only its numbers.
 

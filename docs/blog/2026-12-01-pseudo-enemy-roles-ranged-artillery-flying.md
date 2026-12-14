@@ -158,3 +158,5 @@ Still open, all visual or tuning: the bolt and shell meshes are placeholders, th
 - **Flyers:** if you already have a ground AI, a flyer does not need a 3D navigation system to be usable. Steer the velocity toward a goal on a circle, sweep ahead and climb, and detect stalls by distance moved over time.
 - **Line of sight:** make it an attack property, tested on the same channel the projectile collides with, so "in range" and "can hit" mean the same thing.
 - **Runtime spawns:** if a data asset decides how an enemy looks, replicate it (initial-only is enough) or clients will see the default body.
+
+Related: [the enemy projectile VFX build log](./2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact) gives these shots their muzzle flashes, trails and impacts.

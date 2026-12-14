@@ -250,6 +250,9 @@ Each group is folded; open the one you want.
 - [A Guard Montage With Start, Hold and React Sections in UE5: Seamless Joins Cut From Clip Frames, and Why a Server `Montage_JumpToSection` Never Reaches the Owning Client](./2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue)
 - [Making a Blocked Hit Feel Heavy in UE5 Multiplayer: Tiered Hitstop, a Guarding-Player-Only Camera Kick and Block-Point VFX, All From One GAS Gameplay Cue (and Why Not Slow Motion)](./2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue)
 - [Why My UE5 Hit Decals Stopped Drawing on Characters: `SetReceivesDecals(false)` for Ground Markers, Turning It Back On Per Mesh, and Blood Splats Aimed With the Hit's `TraceStart` / `TraceEnd`](./2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction)
+- [Enemy Projectile VFX in UE5 Multiplayer: Muzzle and Trail Spawned Locally in BeginPlay, One Unreliable Multicast for the Impact, and a Cascade Emitter Toggle That `PreSave` Kept Undoing](./2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact)
+- [Getting a UE5 Lumen Level Back Under 16.67 ms Without Changing the Look: Lumen Final Gather Quality 2 to 1, a 40 m Foliage Cull Behind the Fog, and Measuring One Setting at a Time](./2026-12-16-pseudo-lumen-final-gather-quality-foliage-cull-gpu-pass)
+- [Niagara Effect Disappears When the Camera Turns in UE5: Fixed Bounds Smaller Than the Spline, and Fitting Them at Runtime With `SetSystemFixedBounds` Only Near the Player](./2026-12-16-pseudo-niagara-spline-fx-culled-fixed-bounds-setsystemfixedbounds)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

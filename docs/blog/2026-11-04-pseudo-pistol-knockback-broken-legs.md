@@ -23,6 +23,11 @@ I fixed it, called it done, and it was still broken. This post covers both round
 - **Expected**: the whole body follows the knockback [montage](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-montage-in-unreal-engine) `AM_TB_Knockback`, curled and pushed back, the same as with the greatsword.
 - **Repro**: `L_Test_Combat`, standalone PIE, `PseudoEquip Weapon.Ranged.DualPistols`, then `PseudoReact Knockback`, a side camera, and a pause 0.3 s into the reaction.
 
+<figure>
+  <img src="/blog/pseudo-pistol-knockback-01.jpg" alt="Before, Fire ammo: knocked back with the pistols out, the torso stays upright and aiming while one leg kicks out." loading="lazy">
+  <figcaption>Before, Fire ammo: knocked back with the pistols out, the torso stays upright and aiming while one leg kicks out.</figcaption>
+</figure>
+
 ## What I ruled out
 
 | # | Hypothesis | How I checked | Result |
@@ -60,6 +65,11 @@ It was still broken. And in hindsight the screenshot had told me: it showed **Ba
 
 This time I tested while moving, from a side camera. The torso now followed the clip, and one leg was stretched forward: a foot planted on the floor while the body slid away from it.
 
+<figure>
+  <img src="/blog/pseudo-pistol-knockback-02.jpg" alt="Round 2 before the curve, Basic ammo, moving: the torso curls with the clip, but one leg stays stretched toward a planted foot." loading="lazy">
+  <figcaption>Round 2 before the curve, Basic ammo, moving: the torso curls with the clip, but one leg stays stretched toward a planted foot.</figcaption>
+</figure>
+
 The relevant part of the anim graph, in order:
 
 ```
@@ -73,6 +83,11 @@ The fix was the dash rule, applied to one more clip: a float curve `DisableFootI
 ## Checking it
 
 - **Round 2**, Basic ammo, moving, knockback: 0.3 s in, both knees bent the way the clip has them and no stretched leg. At 0.55 s the character was back to walking normally.
+
+<figure>
+  <img src="/blog/pseudo-pistol-knockback-03.jpg" alt="After the DisableFootIK curve: the same knockback while moving, both knees bent the way the clip has them." loading="lazy">
+  <figcaption>After the DisableFootIK curve: the same knockback while moving, both knees bent the way the clip has them.</figcaption>
+</figure>
 - **Dash with the pistols**: with Basic ammo, normal. With a hold-pose ammo the dash also plays in `DefaultSlot`, so by the same rule it now shows the dash clip's upper body instead of the aim pose. That's intended, but I haven't checked it visually yet. If it looks wrong it goes on the polish list.
 
 Then the follow-up: if knockback had this, other reactions that push the body would too. The clip used for the down push, lying on the floor and death (`TB_Death_Bwd`) and the launch take-off (`TB_KnockUp`) got the same curve. Checked while moving with Basic ammo: down push at 0.25 s, lying at 1.3 s, launch take-off at 0.12 s, all normal. Stun and the hit reaction keep foot IK on, since they don't push the body and planted feet are correct there.

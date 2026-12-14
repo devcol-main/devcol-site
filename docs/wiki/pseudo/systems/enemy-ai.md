@@ -144,7 +144,7 @@ Bosses are where data alone runs out, so they get two layers.
 
 One rule keeps the two layers from fighting: **HP is never judged in a tree.** The tree reads the phase tag; only the phase component decides when the phase changes.
 
-Projectiles (the boss's thrown rock, the ranged enemies' bolts and the artillery shell) are their own server-judged actor and go through the same defense chain as a melee swing, so a perfect dodge works the same against both. How the ranged, artillery and flying roles were built is in [Ranged, Artillery and Flying Enemies in UE5](/blog/2026-12-01-pseudo-enemy-roles-ranged-artillery-flying).
+Projectiles (the boss's thrown rock, the ranged enemies' bolts and the artillery shell) are their own server-judged actor and go through the same defense chain as a melee swing, so a perfect dodge works the same against both. How the ranged, artillery and flying roles were built is in [Ranged, Artillery and Flying Enemies in UE5](/blog/2026-12-01-pseudo-enemy-roles-ranged-artillery-flying). Their muzzle flashes, trails and impacts are cosmetic and play on every machine; see [the enemy projectile VFX build log](/blog/2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact).
 
 ## What's still open
 

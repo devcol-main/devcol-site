@@ -132,3 +132,5 @@ In the far-tree region, 7.5 % of the pixels changed before and 3.0 % after. The 
 6. Check the result in the VSM shadow mask view, not in the final image, if your grading hides the ground shadows.
 
 Related: the [background battle](./2026-12-10-pseudo-staged-battle-single-node-additive-clips-frozen-corpses) and the [Niagara Fluids puddles](./2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors) in the same level, both with their own cost measurements.
+
+Later on the same level: [a GPU pass that cut the spike-tree cull distance to the fog line and lowered Lumen Final Gather Quality](./2026-12-16-pseudo-lumen-final-gather-quality-foliage-cull-gpu-pass), keeping the shadow sway from this post.

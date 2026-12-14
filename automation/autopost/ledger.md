@@ -284,6 +284,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-405 Directional Blood And Hit Marks.md -> 2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction
 - PSEUDO: DBG-057 still Open (checked 2026-12-14); ISS-008 and ISS-252 still open; issue records from ISS-407 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-14) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-407 Enemy Projectile GRIM VFX.md -> 2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-448 Token Ranged Shot Line.md -> 2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact (folded: the Cascade PreSave / SoloTracking fix for the same beam trim)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-429 Portal View Hitch.md -> skipped: covered by 2026-11-12-pseudo-gc-hitch-at-61-seconds (pointer to DBG-040)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-430 Opening GPU Pass.md -> 2026-12-16-pseudo-lumen-final-gather-quality-foliage-cull-gpu-pass
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-435 Spline FX Stays Visible.md -> 2026-12-16-pseudo-niagara-spline-fx-culled-fixed-bounds-setsystemfixedbounds
+- PSEUDO: DBG-057 still Open (checked 2026-12-15); ISS-008 and ISS-252 still open; issue records from ISS-436 on left for later runs (three-per-day limit; ISS-448 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-15) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -338,6 +345,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-12: linked today's posts in: /wiki/pseudo/systems/camera (post process paragraph -> lens drops build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related line -> weather and lens drops build logs), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> screen percentage build log).
 - 2026-12-13: linked today's posts in: /wiki/pseudo/systems/defense (dash paragraph -> lock-on dash direction build log), /wiki/pseudo/systems/level-metrics (jump height paragraph -> glide build log), 2026-11-15-pseudo-weapon-swap-auto-stow (Related line -> montage blend-out debugging post).
 - 2026-12-14: linked today's posts in: /wiki/pseudo/systems/defense (new paragraph on what a blocked hit shows, links to the guard montage and blocked hit feedback build logs), 2026-11-27-pseudo-hit-marks-gameplay-cue-decals (Related line -> body decals and blood splats build log).
+- 2026-12-15: linked today's posts in: /wiki/pseudo/systems/enemy-ai (projectiles paragraph -> enemy projectile VFX build log), 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying and 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance (Related lines -> enemy projectile VFX and GPU pass build logs).
 
 ## Media backfill done
 
@@ -396,3 +404,9 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-01-pseudo-coat-shards-anim-drive: 2 stills (shards while turning before the fix, intact coat running after)
 - 2026-11-01-pseudo-coat-through-thigh-relaxed-idle: 1 still (edited relaxed idle, panel over the thigh); the cloth-off capture left out (a readable sign names an unreleased boss slot), no before capture exists
 - 2026-10-23-pseudo-player-groggy-never-triggers: no captures
+- 2026-10-16-pseudo-air-control: 1 still (already in the post)
+- 2026-10-22-pseudo-menu-start-no-control: 1 still (already in the post)
+- 2026-10-22-pseudo-steam-release-backwards: no captures (planning post, no source images)
+- 2026-11-02-pseudo-idle-foot-sink-dash-leg-drag: 3 stills (sunken idle foot and dragging dash leg before, flat idle foot after)
+- 2026-11-03-pseudo-pistols-wont-fire-after-swap: no captures
+- 2026-11-04-pseudo-pistol-knockback-broken-legs: 3 stills (Fire ammo before, planted leg in round 2, after the DisableFootIK curve)
