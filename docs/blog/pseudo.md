@@ -253,6 +253,9 @@ Each group is folded; open the one you want.
 - [Enemy Projectile VFX in UE5 Multiplayer: Muzzle and Trail Spawned Locally in BeginPlay, One Unreliable Multicast for the Impact, and a Cascade Emitter Toggle That `PreSave` Kept Undoing](./2026-12-16-pseudo-enemy-projectile-vfx-local-spawn-unreliable-multicast-impact)
 - [Getting a UE5 Lumen Level Back Under 16.67 ms Without Changing the Look: Lumen Final Gather Quality 2 to 1, a 40 m Foliage Cull Behind the Fog, and Measuring One Setting at a Time](./2026-12-16-pseudo-lumen-final-gather-quality-foliage-cull-gpu-pass)
 - [Niagara Effect Disappears When the Camera Turns in UE5: Fixed Bounds Smaller Than the Spline, and Fitting Them at Runtime With `SetSystemFixedBounds` Only Near the Player](./2026-12-16-pseudo-niagara-spline-fx-culled-fixed-bounds-setsystemfixedbounds)
+- [Background Fights You Can Hear and See in UE5: Sound Concurrency With Platform Scaling Off, Sounds Not Tied to the VFX Cull, and Hit Flashes That Grow With Distance](./2026-12-17-pseudo-background-battle-sound-concurrency-distance-scaled-vfx)
+- [A Portal That Shows Its Destination in UE5 for Almost No Cost: a Scene Capture 2D Into a 256 px Render Target, Captured Every 0.25 s Only When Visible, and a Heat-Haze Wobble Material](./2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand)
+- [Both Hands on a Two-Handed Sword in UE5 Without Stretched Arms or Candy-Wrapped Wrists: Grip Sockets on the Weapon Mesh, Two Bone IK With Stretching Off, a Turn About the Grip Axis and RotationMultiplier Twist Bones](./2026-12-17-pseudo-two-handed-weapon-grip-two-bone-ik-no-stretch-forearm-twist)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

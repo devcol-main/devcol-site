@@ -291,6 +291,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-435 Spline FX Stays Visible.md -> 2026-12-16-pseudo-niagara-spline-fx-culled-fixed-bounds-setsystemfixedbounds
 - PSEUDO: DBG-057 still Open (checked 2026-12-15); ISS-008 and ISS-252 still open; issue records from ISS-436 on left for later runs (three-per-day limit; ISS-448 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-15) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-436 Staged Fight Sound And VFX.md -> 2026-12-17-pseudo-background-battle-sound-concurrency-distance-scaled-vfx
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-437 Portal Variant B.md -> 2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-438 Greatsword Hand IK.md -> 2026-12-17-pseudo-two-handed-weapon-grip-two-bone-ik-no-stretch-forearm-twist
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-471 Greatsword Hand IK Fix.md -> 2026-12-17-pseudo-two-handed-weapon-grip-two-bone-ik-no-stretch-forearm-twist (redesign of the ISS-438 grip IK, written as one post about the final version)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-439 Heavy Attack Light Style Distortion.md -> skipped: chore (look-only notify swap on the heavy swings)
+- PSEUDO: DBG-057 still Open (checked 2026-12-16); ISS-008 and ISS-252 still open; issue records from ISS-440 on left for later runs (three-per-day limit; ISS-448 and ISS-471 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-16) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -346,6 +353,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-13: linked today's posts in: /wiki/pseudo/systems/defense (dash paragraph -> lock-on dash direction build log), /wiki/pseudo/systems/level-metrics (jump height paragraph -> glide build log), 2026-11-15-pseudo-weapon-swap-auto-stow (Related line -> montage blend-out debugging post).
 - 2026-12-14: linked today's posts in: /wiki/pseudo/systems/defense (new paragraph on what a blocked hit shows, links to the guard montage and blocked hit feedback build logs), 2026-11-27-pseudo-hit-marks-gameplay-cue-decals (Related line -> body decals and blood splats build log).
 - 2026-12-15: linked today's posts in: /wiki/pseudo/systems/enemy-ai (projectiles paragraph -> enemy projectile VFX build log), 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying and 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance (Related lines -> enemy projectile VFX and GPU pass build logs).
+- 2026-12-16: linked today's posts in: 2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times (Next line -> background battle sound build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (Related line -> destination preview build log), 2026-10-19-pseudo-greatsword-grip-and-hits (Update line -> two-handed grip IK build log).
 
 ## Media backfill done
 
@@ -410,3 +418,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-02-pseudo-idle-foot-sink-dash-leg-drag: 3 stills (sunken idle foot and dragging dash leg before, flat idle foot after)
 - 2026-11-03-pseudo-pistols-wont-fire-after-swap: no captures
 - 2026-11-04-pseudo-pistol-knockback-broken-legs: 3 stills (Fire ammo before, planted leg in round 2, after the DisableFootIK curve)
+- 2026-11-04-pseudo-ammo-switch-gun-dip: no captures
+- 2026-11-04-pseudo-ammo-switch-lost-presses: no captures
+- 2026-11-04-pseudo-fire-blend-out-false-stuck: no captures
+- 2026-11-22-pseudo-ragdoll-corpse-jumps-climbs-slope: no captures

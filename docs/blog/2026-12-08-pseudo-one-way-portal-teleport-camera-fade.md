@@ -134,3 +134,5 @@ I also sampled the brightness of each player's window during the run. The host's
 3. Teleport with `TeleportTo` on the server, lift the target by the capsule half height if the marker is on the floor, and send the facing with `ClientSetRotation`.
 4. If your game dilates time, time the sequence with real time, and remember the engine's fade itself still runs on dilated time.
 5. Close with a replicated flag so every machine plays the same disappearance, and destroy on the server so late joiners never see a dead portal. Make it always relevant if players can be far away when it closes.
+
+Related: an optional look for this portal shows the arrival point inside the ring, using [a scene capture that renders only every 0.25 s and only while the portal is visible](./2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand).

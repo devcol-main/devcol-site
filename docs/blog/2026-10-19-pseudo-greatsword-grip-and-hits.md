@@ -113,3 +113,5 @@ I moved the dummies into the swing paths: one front-left, one front-right, plus 
 ## The common thread
 
 Both bugs came from trusting a proxy. A bone name stood in for "the grip," and a capsule touch stood in for "the blade reached them." In both cases the cheap check was to print the real number: the bone's offset from its parent, the blade tip's closest approach. Ten minutes of measuring replaced what could have been an afternoon in the weapon or trace code, neither of which had anything wrong with it.
+
+Update: the off hand later got its own fix. [Grip sockets on the sword and a Two Bone IK without stretch](./2026-12-17-pseudo-two-handed-weapon-grip-two-bone-ik-no-stretch-forearm-twist) put both hands on the grip in every clip.

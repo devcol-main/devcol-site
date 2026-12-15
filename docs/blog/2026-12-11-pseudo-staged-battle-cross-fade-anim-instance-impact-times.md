@@ -147,3 +147,5 @@ If you have background or prop characters on many skeletons and single-node play
 4. Measure pops by reading bone positions each frame and looking at the change in motion, with a switch that turns the blends off for comparison.
 5. If your attack clips have no notifies, find the impact frame from the fastest hand or weapon bone relative to the root, store it in a data asset, and time your hit effects from it instead of a fixed delay.
 6. Cull cosmetic effects by "rendered recently" and distance to the local camera, and pool them.
+
+Next: the fights were still silent and their sparks didn't read from the route, so the follow-up adds [clip-timed sounds with a concurrency cap and hit flashes that grow with distance](./2026-12-17-pseudo-background-battle-sound-concurrency-distance-scaled-vfx).
