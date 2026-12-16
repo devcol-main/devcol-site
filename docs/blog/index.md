@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-18: [Walking While Guarding in UE5: the Guard Montage on an Upper Body Slot So the Legs Keep Walking, and a Predicted Guard Speed From a Saved Move Flag With Upgrade Levels in a GAS Attribute](./2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag)
+- 2026-12-18: [A Dash Distortion That Can't Cut the Body in UE5: Refraction Method 2D Offset With a Depth-Gap Mask, and a Montage Recovery Window (AnimNotifyState + CurrentMontageStop) That Ends the Dash Tail Sooner](./2026-12-18-pseudo-dash-heat-haze-refraction-2d-offset-montage-recovery-notify-state)
+- 2026-12-18: [Hit Blood That Spawns Off the Body in UE5 Multiplayer: the Replicated ImpactPoint Is the Attacker's, So Snap It to Your Own Mesh With LineTraceComponent, and a Short Niagara Burst With an Exit Spray](./2026-12-18-pseudo-blood-burst-impact-point-snap-local-body-exit-spray)
 - 2026-12-17: [Both Hands on a Two-Handed Sword in UE5 Without Stretched Arms or Candy-Wrapped Wrists: Grip Sockets on the Weapon Mesh, Two Bone IK With Stretching Off, a Turn About the Grip Axis and RotationMultiplier Twist Bones](./2026-12-17-pseudo-two-handed-weapon-grip-two-bone-ik-no-stretch-forearm-twist)
 - 2026-12-17: [A Portal That Shows Its Destination in UE5 for Almost No Cost: a Scene Capture 2D Into a 256 px Render Target, Captured Every 0.25 s Only When Visible, and a Heat-Haze Wobble Material](./2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand)
 - 2026-12-17: [Background Fights You Can Hear and See in UE5: Sound Concurrency With Platform Scaling Off, Sounds Not Tied to the VFX Cull, and Hit Flashes That Grow With Distance](./2026-12-17-pseudo-background-battle-sound-concurrency-distance-scaled-vfx)

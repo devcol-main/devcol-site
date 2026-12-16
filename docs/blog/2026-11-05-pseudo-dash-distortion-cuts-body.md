@@ -71,3 +71,5 @@ I dashed in every direction (forward, back, left, right, roll) from three camera
 **A rebuild script that "clears" notifies has to find all of them.** That means both `notify` and `notify_state_class`, on every track. The montage editor moves overlapping notifies onto other tracks when it saves, and a script that only looks where it put them will miss those.
 
 **The on/off paused-frame diff is the fastest tool I have for effects bugs.** It turned "something is wrong with the dash" into "this component does it" in one step.
+
+Related: the dash got a distortion back later, built with the 2D Offset refraction method so the offset can't grow edge-on: [the dash heat haze build log](./2026-12-18-pseudo-dash-heat-haze-refraction-2d-offset-montage-recovery-notify-state).

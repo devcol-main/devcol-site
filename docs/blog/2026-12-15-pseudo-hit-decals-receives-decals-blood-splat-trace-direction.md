@@ -130,3 +130,5 @@ Listen server and one client, hitting training dummies.
 - For melee, store a short history of the weapon tip and measure the direction over a minimum distance, not over one frame.
 
 Still open: a shot's splat sprays out of the back of the target, so the shooter mostly doesn't see it behind the body. The blood reads dark brown in bright light at size 1.5. And there's no per-enemy switch yet to keep mechanical enemies from bleeding. Blood puddles on the ground are a separate system, covered in [the blood puddle build log](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace).
+
+Related: the splat was later replaced by a short droplet burst placed on each machine's own copy of the body, with an optional spray out of the back: [the blood at the hit point build log](./2026-12-18-pseudo-blood-burst-impact-point-snap-local-body-exit-spray).

@@ -50,6 +50,8 @@ A dash with no stick input is a backstep in combat and a forward dash out of com
 
 Guarding with the weapon stowed draws the melee weapon instantly, with no draw animation. A guard press that has to wait for a draw is a guard that comes too late.
 
+You can walk while guarding. The guard pose covers the upper body and the legs keep walking, at a quarter of normal speed; later upgrades raise that to 1/3, 1/2, 3/4 and full speed. How the walk and the predicted speed were built is in [the guard walk build log](/blog/2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag).
+
 A blocked hit is visible: the guard pose flinches, both fighters freeze for 0.05 s (0.09 s for a heavy block from a Strong attack, a Knockback-or-stronger attack or a boss), the guarding player's camera kicks, and blue-white sparks burst where the blow met the guard. How the react animation was built is in [the guard montage build log](/blog/2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue), and the rest in [the blocked hit feedback build log](/blog/2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue).
 
 ## How the timing is judged
@@ -190,7 +192,7 @@ Dash, guard, parry, perfect parry and perfect dodge are in the build and were te
 
 Dash and guard cancel a combo at any point except the hit frames. A press during the hit frames waits in the input buffer and fires as soon as they end. Taking a hit resets the perfect stack.
 
-Hit reactions, the groggy gauge (including parry and perfect-parry groggy) and break-fall are in the build as of 2026-10-21 and were tested the same way, on both machines. What's not done yet: the counter-attack state and the perfect-dodge slow motion, and an execution move on a groggy enemy. The Down reaction uses the last frame of a death clip until real knock-down and get-up animations exist. The guard pose is a held frame of a greatsword swing. The forward dash holds a single sprint pose; the back, left and right dashes still use borrowed evade animations until the animation pass. Enemy attacks don't show their kind on screen yet.
+Hit reactions, the groggy gauge (including parry and perfect-parry groggy) and break-fall are in the build as of 2026-10-21 and were tested the same way, on both machines. What's not done yet: the counter-attack state and the perfect-dodge slow motion, and an execution move on a groggy enemy. The Down reaction uses the last frame of a death clip until real knock-down and get-up animations exist. The forward dash holds a single sprint pose; the back, left and right dashes still use borrowed evade animations until the animation pass. Enemy attacks don't show their kind on screen yet.
 
 Updated 2026-10-21: the defense issue is built. Added the real window lengths, the no-input dash direction, instant draw on guard, how the server judges timing, the corrected unblockable rule (a perfect parry still works) and test results.
 

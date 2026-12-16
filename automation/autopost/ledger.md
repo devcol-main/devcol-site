@@ -298,6 +298,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-439 Heavy Attack Light Style Distortion.md -> skipped: chore (look-only notify swap on the heavy swings)
 - PSEUDO: DBG-057 still Open (checked 2026-12-16); ISS-008 and ISS-252 still open; issue records from ISS-440 on left for later runs (three-per-day limit; ISS-448 and ISS-471 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-16) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-440 Blood At The Hit Point.md -> 2026-12-18-pseudo-blood-burst-impact-point-snap-local-body-exit-spray
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-441 Glide Flame And Pose.md -> skipped: chore (follow-up look pass: looping booster flame and glide arm pose)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-442 Footstep Foley Layer.md -> skipped: chore (audio asset fix: Default footstep row used the Dirt waves)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-443 Grenade Line Half Speed And Overload Timer Fill.md -> skipped: chore (tuning and look follow-up: aim line speed halved, landing circle fill)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-445 Dash Distortion And Faster Blend Out.md -> 2026-12-18-pseudo-dash-heat-haze-refraction-2d-offset-montage-recovery-notify-state
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-446 Guard Pass.md -> 2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag
+- PSEUDO: DBG-057 still Open (checked 2026-12-17); ISS-008 and ISS-252 still open; issue records from ISS-447 on left for later runs (three-per-day limit; ISS-448 and ISS-471 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-17) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -354,6 +362,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-14: linked today's posts in: /wiki/pseudo/systems/defense (new paragraph on what a blocked hit shows, links to the guard montage and blocked hit feedback build logs), 2026-11-27-pseudo-hit-marks-gameplay-cue-decals (Related line -> body decals and blood splats build log).
 - 2026-12-15: linked today's posts in: /wiki/pseudo/systems/enemy-ai (projectiles paragraph -> enemy projectile VFX build log), 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying and 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance (Related lines -> enemy projectile VFX and GPU pass build logs).
 - 2026-12-16: linked today's posts in: 2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times (Next line -> background battle sound build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (Related line -> destination preview build log), 2026-10-19-pseudo-greatsword-grip-and-hits (Update line -> two-handed grip IK build log).
+- 2026-12-17: linked today's posts in and corrected the wiki from ISS-446: /wiki/pseudo/systems/defense (new paragraph on walking while guarding at 1/4 speed with upgrade levels, link to the guard walk build log; removed the stale "guard pose is a held frame of a greatsword swing" status sentence), 2026-11-05-pseudo-dash-distortion-cuts-body (Related line -> dash heat haze build log), 2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction (Related line -> blood at the hit point build log).
 
 ## Media backfill done
 
@@ -422,3 +431,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-04-pseudo-ammo-switch-lost-presses: no captures
 - 2026-11-04-pseudo-fire-blend-out-false-stuck: no captures
 - 2026-11-22-pseudo-ragdoll-corpse-jumps-climbs-slope: no captures
+- 2026-11-22-pseudo-save-load-checkpoints-listen-server: no captures
+- 2026-11-22-pseudo-settings-menu-key-remapping-commonui: no captures
+- 2026-11-23-pseudo-dead-player-ability-replaces-death-montage: no captures
