@@ -136,3 +136,5 @@ I also sampled the brightness of each player's window during the run. The host's
 5. Close with a replicated flag so every machine plays the same disappearance, and destroy on the server so late joiners never see a dead portal. Make it always relevant if players can be far away when it closes.
 
 Related: an optional look for this portal shows the arrival point inside the ring, using [a scene capture that renders only every 0.25 s and only while the portal is visible](./2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand).
+
+The portal entry later got a dolly zoom on the traveller's screen before the fade, built as a camera modifier: [a dolly zoom in UE5 with a camera modifier](./2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry).

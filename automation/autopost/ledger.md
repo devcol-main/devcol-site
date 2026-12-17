@@ -306,6 +306,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-446 Guard Pass.md -> 2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag
 - PSEUDO: DBG-057 still Open (checked 2026-12-17); ISS-008 and ISS-252 still open; issue records from ISS-447 on left for later runs (three-per-day limit; ISS-448 and ISS-471 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-17) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-447 Directional Guard Design.md -> 2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue (design record of the same feature, written as one post)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-447 Directional Guard.md -> 2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-488 Guard Left Right.md -> 2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue (the mirrored right guard the directional guard builds on; folded into the same post)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-475 Portal Preview Scale And Dolly Zoom.md -> 2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-477 Combat Quick Fixes.md -> skipped: chore (batch of small fixes: fire cadence, drone shot cap, ring color, blood look)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-478 Rain Presets And Indoor Rain.md -> 2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc
+- PSEUDO: DBG-057 still Open (checked 2026-12-18); ISS-008 and ISS-252 still open; issue records from ISS-479 on left for later runs (three-per-day limit; ISS-488 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-18) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -363,6 +371,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-15: linked today's posts in: /wiki/pseudo/systems/enemy-ai (projectiles paragraph -> enemy projectile VFX build log), 2026-12-01-pseudo-enemy-roles-ranged-artillery-flying and 2026-12-11-pseudo-swaying-foliage-virtual-shadow-maps-wpo-disable-distance (Related lines -> enemy projectile VFX and GPU pass build logs).
 - 2026-12-16: linked today's posts in: 2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times (Next line -> background battle sound build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (Related line -> destination preview build log), 2026-10-19-pseudo-greatsword-grip-and-hits (Update line -> two-handed grip IK build log).
 - 2026-12-17: linked today's posts in and corrected the wiki from ISS-446: /wiki/pseudo/systems/defense (new paragraph on walking while guarding at 1/4 speed with upgrade levels, link to the guard walk build log; removed the stale "guard pose is a held frame of a greatsword swing" status sentence), 2026-11-05-pseudo-dash-distortion-cuts-body (Related line -> dash heat haze build log), 2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction (Related line -> blood at the hit point build log).
+- 2026-12-18: linked today's posts in: /wiki/pseudo/systems/defense (guard section: front-half coverage and left / right guard, per ISS-447 / ISS-488, link to the directional guard build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> dolly zoom build log), 2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue (closing line -> directional guard build log).
 
 ## Media backfill done
 
@@ -434,3 +443,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-22-pseudo-save-load-checkpoints-listen-server: no captures
 - 2026-11-22-pseudo-settings-menu-key-remapping-commonui: no captures
 - 2026-11-23-pseudo-dead-player-ability-replaces-death-montage: no captures
+- 2026-11-23-pseudo-editor-python-rpcs-run-locally: no captures
+- 2026-11-23-pseudo-flying-character-bcanswim-water-bob: no captures
+- 2026-11-23-pseudo-npc-dialogue-quests-world-flags: no captures

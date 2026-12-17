@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-19: [Niagara GPU Rain in UE5 That Stays Out of Buildings: Depth-Buffer Collision With Visible Splashes, Kill Occluded Off, and No-Rain Boxes Passed to the Material Through a Material Parameter Collection](./2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc)
+- 2026-12-19: [A Dolly Zoom in UE5 With a Camera Modifier: Widen the FOV and Move the Camera So D × tan(FOV/2) Stays Constant, Played Only on the Local Player's Screen](./2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry)
+- 2026-12-19: [Directional Blocking in UE5: Pick a Left or Right Guard React From the Weapon's Swing Chord on the Server, Send It as a Gameplay Tag, and Give Parries Their Own Execute Gameplay Cue](./2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue)
 - 2026-12-18: [Walking While Guarding in UE5: the Guard Montage on an Upper Body Slot So the Legs Keep Walking, and a Predicted Guard Speed From a Saved Move Flag With Upgrade Levels in a GAS Attribute](./2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag)
 - 2026-12-18: [A Dash Distortion That Can't Cut the Body in UE5: Refraction Method 2D Offset With a Depth-Gap Mask, and a Montage Recovery Window (AnimNotifyState + CurrentMontageStop) That Ends the Dash Tail Sooner](./2026-12-18-pseudo-dash-heat-haze-refraction-2d-offset-montage-recovery-notify-state)
 - 2026-12-18: [Hit Blood That Spawns Off the Body in UE5 Multiplayer: the Replicated ImpactPoint Is the Attacker's, So Snap It to Your Own Mesh With LineTraceComponent, and a Short Niagara Burst With an Exit Spray](./2026-12-18-pseudo-blood-burst-impact-point-snap-local-body-exit-spray)

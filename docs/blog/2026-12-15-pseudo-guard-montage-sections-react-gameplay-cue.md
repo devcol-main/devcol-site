@@ -115,3 +115,5 @@ I didn't test a blocked hit during the 0.2 s raise (the jump is allowed there, a
 - Don't replay the same montage to fake a crossfade if a montage task is watching it.
 
 What a blocked hit looks like beyond the animation (hitstop, camera kick and a block effect at the contact point) is in the next build log: [making a blocked hit feel heavy](./2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue).
+
+The single `React` section later became a left and a right guard with crossing reacts, picked from the enemy's swing on the server: [directional blocking in UE5](./2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue).

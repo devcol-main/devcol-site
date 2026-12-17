@@ -54,6 +54,8 @@ You can walk while guarding. The guard pose covers the upper body and the legs k
 
 A blocked hit is visible: the guard pose flinches, both fighters freeze for 0.05 s (0.09 s for a heavy block from a Strong attack, a Knockback-or-stronger attack or a boss), the guarding player's camera kicks, and blue-white sparks burst where the blow met the guard. How the react animation was built is in [the guard montage build log](/blog/2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue), and the rest in [the blocked hit feedback build log](/blog/2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue).
 
+Guard, parry and perfect parry only cover your front half: a hit from an attacker behind you lands at full damage, though a dodge still works from any side. The greatsword guard also reacts to the side the blow comes from, switching between a left and a right guard pose, and parries play the same left or right react. How the side is read from the enemy's swing is in [the directional guard build log](/blog/2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue).
+
 ## How the timing is judged
 
 Parry and dodge windows are a fraction of a second, and in multiplayer the client and server don't agree on what "now" is. If the server judged a parry by checking whether the defender had a guard tag at the moment the hit landed, a client with 80 ms of latency would effectively have an 80 ms shorter window.
