@@ -314,6 +314,11 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-478 Rain Presets And Indoor Rain.md -> 2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc
 - PSEUDO: DBG-057 still Open (checked 2026-12-18); ISS-008 and ISS-252 still open; issue records from ISS-479 on left for later runs (three-per-day limit; ISS-488 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-18) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-479 Opening Boss Room.md -> 2026-12-20-pseudo-blood-river-floor-local-niagara-fluid-patches-flow-map
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-480 Sevarog Boss.md -> 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-481 Guard Lock-On Movement.md -> 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation
+- PSEUDO: DBG-057 still Open (checked 2026-12-19); ISS-008 and ISS-252 still open; issue records from ISS-482 on left for later runs (three-per-day limit; ISS-488 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-19) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -372,6 +377,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-16: linked today's posts in: 2026-12-11-pseudo-staged-battle-cross-fade-anim-instance-impact-times (Next line -> background battle sound build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (Related line -> destination preview build log), 2026-10-19-pseudo-greatsword-grip-and-hits (Update line -> two-handed grip IK build log).
 - 2026-12-17: linked today's posts in and corrected the wiki from ISS-446: /wiki/pseudo/systems/defense (new paragraph on walking while guarding at 1/4 speed with upgrade levels, link to the guard walk build log; removed the stale "guard pose is a held frame of a greatsword swing" status sentence), 2026-11-05-pseudo-dash-distortion-cuts-body (Related line -> dash heat haze build log), 2026-12-15-pseudo-hit-decals-receives-decals-blood-splat-trace-direction (Related line -> blood at the hit point build log).
 - 2026-12-18: linked today's posts in: /wiki/pseudo/systems/defense (guard section: front-half coverage and left / right guard, per ISS-447 / ISS-488, link to the directional guard build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> dolly zoom build log), 2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue (closing line -> directional guard build log).
+- 2026-12-19: linked today's posts in: /wiki/pseudo/systems/defense (lock-on paragraph now mentions the guard backpedal rule, links the guard lock-on post), Related line on 2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag (its leftover named this follow-up), Related line on 2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors (blood river post).
 
 ## Media backfill done
 
@@ -446,3 +452,30 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-11-23-pseudo-editor-python-rpcs-run-locally: no captures
 - 2026-11-23-pseudo-flying-character-bcanswim-water-bob: no captures
 - 2026-11-23-pseudo-npc-dialogue-quests-world-flags: no captures
+- 2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker: no usable captures (see Screenshots wanted; checked again 2026-12-19)
+- 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data: no usable captures (see Screenshots wanted)
+- 2026-12-11-pseudo-surface-footsteps-anim-notify-physical-material: no usable captures (see Screenshots wanted)
+- 2026-12-14-pseudo-glide-saved-move-flag-stamina-gas: no usable captures (glide_host_hud.png shows a readable test-map sign naming an unreleased boss slot)
+- 2026-11-22-pseudo-combat-ui-overhead-boss-bars: no captures
+- 2026-11-22-pseudo-hit-direction-indicator-camera-pitch: no captures
+- 2026-11-23-pseudo-2d-side-scroll-plane-constraint: no captures
+- 2026-11-23-pseudo-puzzle-gimmick-signal-system: no captures
+- 2026-11-24-pseudo-inventory-playerstate-replicated-saved: no captures
+- 2026-11-24-pseudo-pet-drone-follow-statetree: no captures
+- 2026-11-24-pseudo-qte-real-time-judge-enhanced-input: no captures
+- 2026-11-25-pseudo-pet-drone-attack-target-kill-credit: no captures
+- 2026-11-26-pseudo-backward-perfect-dodge-dash-start-check: no captures
+- 2026-11-26-pseudo-light-heavy-combo-one-ability-two-specs: no captures
+- 2026-11-27-pseudo-ranked-skill-nodes-replicated-attributes: no captures
+- 2026-11-29-pseudo-hard-landing-knockback-animation-vs-movement: no captures
+- 2026-12-02-pseudo-dash-ends-at-root-motion-finish: no captures
+- 2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail: no captures
+- 2026-12-03-pseudo-hit-taken-camera-shake-kick-direction: no captures
+- 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: no captures
+- 2026-12-04-pseudo-stage-data-asset-ongoing-tag-requirement: no captures
+- 2026-12-07-pseudo-killed-enemies-stay-dead-save-version-default: no captures
+- 2026-12-07-pseudo-pet-drone-voice-chirps-gameplay-cue: no captures
+- 2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time: no captures
+- 2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability: no captures
+- 2026-12-14-pseudo-lock-on-dash-direction-target-frame: no captures
+- 2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry: no captures

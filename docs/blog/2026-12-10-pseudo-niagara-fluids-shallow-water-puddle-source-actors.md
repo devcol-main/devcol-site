@@ -146,3 +146,5 @@ My budget was 1 ms per puddle, with the plain decal puddle as the fallback. No f
 4. Keep a static stand-in (a decal) under the water for when the sim is off.
 5. Mask the grid into the shape you want in the water material; the sim fills the whole grid.
 6. Place it on the flattest spot you can find near where you want it.
+
+Related: the same shallow-water simulation later covered a whole arena floor as small patches dropped ahead of each wading character: [A Wadeable Liquid Floor in UE5 Without Simulating the Whole Floor](./2026-12-20-pseudo-blood-river-floor-local-niagara-fluid-patches-flow-map).

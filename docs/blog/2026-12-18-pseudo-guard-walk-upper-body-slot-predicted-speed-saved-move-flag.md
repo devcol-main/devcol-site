@@ -124,4 +124,4 @@ I also checked the blade angle in the hold pose (grip to tip, against the horizo
 - The melee body still turns toward the stick while guarding, so walking backward turns your back to the enemy. Strafing while guarding (facing the camera or the lock-on target) is the likely next step, and may need strafe walk clips for the legs.
 - Guarding while falling is allowed by the code but wasn't tested, and no skill node uses the speed levels yet.
 
-Related: [the blocked hit feedback build log](./2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue), and the [Defense wiki page](/wiki/pseudo/systems/defense) for how guard, parry and dodge are judged.
+Related: the follow-up that makes a locked-on guard face its target, so walking back is a backpedal: [Backpedalling While Blocking in UE5](./2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation). Also [the blocked hit feedback build log](./2026-12-15-pseudo-guard-block-feedback-hitstop-camera-kick-gameplay-cue), and the [Defense wiki page](/wiki/pseudo/systems/defense) for how guard, parry and dodge are judged.

@@ -262,6 +262,9 @@ Each group is folded; open the one you want.
 - [Directional Blocking in UE5: Pick a Left or Right Guard React From the Weapon's Swing Chord on the Server, Send It as a Gameplay Tag, and Give Parries Their Own Execute Gameplay Cue](./2026-12-19-pseudo-directional-guard-swing-chord-left-right-parry-cue)
 - [A Dolly Zoom in UE5 With a Camera Modifier: Widen the FOV and Move the Camera So D × tan(FOV/2) Stays Constant, Played Only on the Local Player's Screen](./2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry)
 - [Niagara GPU Rain in UE5 That Stays Out of Buildings: Depth-Buffer Collision With Visible Splashes, Kill Occluded Off, and No-Rain Boxes Passed to the Material Through a Material Parameter Collection](./2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc)
+- [A Wadeable Liquid Floor in UE5 Without Simulating the Whole Floor: a Flow-Map Material for the Surface and Small Niagara Fluids Shallow-Water Patches Dropped Ahead of Each Pawn](./2026-12-20-pseudo-blood-river-floor-local-niagara-fluid-patches-flow-map)
+- [A Boss Leap Slam in UE5 Without Root Motion or Motion Warping: a Ballistic LaunchCharacter Arc Timed by an AnimNotifyState, Pattern Cooldowns Read From a Data Asset by StateTree Tasks, and a Fade-and-Teleport Arena Entrance](./2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance)
+- [Backpedalling While Blocking in UE5 Instead of Turning Your Back: Face the Lock-On Target From PhysicsRotation in a Custom CharacterMovementComponent, Keyed on the Saved Move's Guard Flag](./2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)
