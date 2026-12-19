@@ -265,6 +265,9 @@ Each group is folded; open the one you want.
 - [A Wadeable Liquid Floor in UE5 Without Simulating the Whole Floor: a Flow-Map Material for the Surface and Small Niagara Fluids Shallow-Water Patches Dropped Ahead of Each Pawn](./2026-12-20-pseudo-blood-river-floor-local-niagara-fluid-patches-flow-map)
 - [A Boss Leap Slam in UE5 Without Root Motion or Motion Warping: a Ballistic LaunchCharacter Arc Timed by an AnimNotifyState, Pattern Cooldowns Read From a Data Asset by StateTree Tasks, and a Fade-and-Teleport Arena Entrance](./2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance)
 - [Backpedalling While Blocking in UE5 Instead of Turning Your Back: Face the Lock-On Target From PhysicsRotation in a Custom CharacterMovementComponent, Keyed on the Saved Move's Guard Flag](./2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation)
+- [A Rideable Elevator in UE5 Multiplayer Without Replicated Movement: One Replicated Trip Struct, the Car Posed From GetServerWorldTimeSeconds, and a Movable Car That Characters Use as Their Movement Base](./2026-12-21-pseudo-elevator-server-clock-based-movement-tick-prerequisite)
+- [Parkour, Part 5: Random Vault Animations in a Predicted UE5 Move Without Desync: a Server-Owned Roll Replicated to the Owner, Sent Back in the Target Data, and Weighted Montage Variants in a Data Asset](./2026-12-21-pseudo-parkour-random-vault-variant-predicted-server-roll)
+- [Parkour, Part 6: Ledge Hang and Pole Climb in UE5 Multiplayer Without Placing Ledge Actors: a Rail Each Machine Scans From the Wall, Ledge Ends Found by Bisection, and a Server That Re-Scans Instead of Trusting the Client](./2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

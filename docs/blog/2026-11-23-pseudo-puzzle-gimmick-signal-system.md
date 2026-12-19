@@ -90,3 +90,5 @@ Still open: no sound or effects on hits, failures or solves; the lever handle sn
 - Let puzzle pieces join your existing hit validation through a small interface rather than giving them an ability system.
 - Decide edge versus level per logic type: anything that resets its own inputs must react to edges.
 - If you have checkpoint retries that reload a save, autosave on solve, and don't save half-finished timed puzzles.
+
+Related: the same server-clock pattern carries players in a [rideable elevator](./2026-12-21-pseudo-elevator-server-clock-based-movement-tick-prerequisite), where the car also has to be the riders' movement base.

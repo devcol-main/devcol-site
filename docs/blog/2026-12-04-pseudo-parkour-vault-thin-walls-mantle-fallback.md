@@ -154,4 +154,4 @@ Frozen mid-vault, the host's own camera showed the body crouched over the wall t
 6. On the server, re-scan with a tolerance and compare the client's landing with a fixed distance. Test it with a forged landing, not only with honest ones.
 7. Check the air case separately. A jump lifts the feet while the wall comes into reach, so the lower height limit needs to be lower in the air.
 
-Previous parts: [Part 1, the mantle](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check), [Part 2, the ladder](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail) and [Part 3, the slope slide](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc).
+Previous parts: [Part 1, the mantle](./2026-12-01-pseudo-parkour-mantle-motion-warping-server-check), [Part 2, the ladder](./2026-12-02-pseudo-parkour-ladder-custom-movement-mode-rail) and [Part 3, the slope slide](./2026-12-02-pseudo-parkour-slope-slide-movement-mode-no-rpc). Next: [Part 5, a second vault clip picked by a server roll](./2026-12-21-pseudo-parkour-random-vault-variant-predicted-server-roll).

@@ -319,6 +319,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-481 Guard Lock-On Movement.md -> 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation
 - PSEUDO: DBG-057 still Open (checked 2026-12-19); ISS-008 and ISS-252 still open; issue records from ISS-482 on left for later runs (three-per-day limit; ISS-488 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-19) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-482 Wasteland Elevator.md -> 2026-12-21-pseudo-elevator-server-clock-based-movement-tick-prerequisite
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-483 Test Combat Zones And Spawn UI.md -> skipped: chore (test map zones and a cheat-driven spawn menu)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-484 Parkour Mantle Ladder Vault Clips.md -> 2026-12-21-pseudo-parkour-random-vault-variant-predicted-server-roll
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-485 Ledge And Pole Climb.md -> 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail
+- PSEUDO: DBG-057 still Open (checked 2026-12-20); ISS-008 and ISS-252 still open; issue records from ISS-486 on left for later runs (three-per-day limit; ISS-488 already handled)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-20) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -343,6 +349,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 - 2026-12-14-pseudo-lock-on-dash-direction-target-frame: a short clip of a locked-on backdash and a side dash around a target (no capture exists).
 
+- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: the pole climb (hands around the pole). The existing capture (`Documents/Issues/Images/ISS-485/pole_climb.png`, checked 2026-12-20) shows a readable machine name above the second player; a clean capture is needed.
 ## Maintenance log
 
 - 2026-11-13: wiki follow-up done: /wiki/pseudo/systems/defense "Status" now says the forward dash holds a single sprint pose and only back/left/right use borrowed evade clips (DBG-031).
@@ -379,6 +386,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-18: linked today's posts in: /wiki/pseudo/systems/defense (guard section: front-half coverage and left / right guard, per ISS-447 / ISS-488, link to the directional guard build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> dolly zoom build log), 2026-12-15-pseudo-guard-montage-sections-react-gameplay-cue (closing line -> directional guard build log).
 - 2026-12-19: linked today's posts in: /wiki/pseudo/systems/defense (lock-on paragraph now mentions the guard backpedal rule, links the guard lock-on post), Related line on 2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag (its leftover named this follow-up), Related line on 2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors (blood river post).
 
+- 2026-12-20: linked today's posts in: /wiki/pseudo/systems/level-metrics (marked slide slopes paragraph: ledge hang band 140-260 cm, walls up to about 390 / 510 cm climbable from a hang (computed, per ISS-485), link to Part 6), 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback (Next line -> Part 5), 2026-11-23-pseudo-puzzle-gimmick-signal-system (Related line -> elevator build log).
 ## Media backfill done
 
 - 2026-11-22-pseudo-ai-stopmovement-velocity-reset-hitch: no captures
@@ -479,3 +487,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability: no captures
 - 2026-12-14-pseudo-lock-on-dash-direction-target-frame: no captures
 - 2026-12-19-pseudo-dolly-zoom-camera-modifier-fov-distance-portal-entry: no captures
+- 2026-10-11-pseudo-git-setup: no captures (setup post, no source images)
+- 2026-10-13-pseudo-player-controller-tick-blocks-input: no captures
+- 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation: no captures
