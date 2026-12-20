@@ -325,6 +325,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-485 Ledge And Pole Climb.md -> 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail
 - PSEUDO: DBG-057 still Open (checked 2026-12-20); ISS-008 and ISS-252 still open; issue records from ISS-486 on left for later runs (three-per-day limit; ISS-488 already handled)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-20) -> nothing to post
+- PSEUDO: Documents/Debugging/DBG-059 Git LFS Quota Full (2026-12-20).md -> 2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-486 Doors And Interactions.md -> 2026-12-22-pseudo-door-push-kick-valve-button-motion-warping-predicted-interact
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-487 Swimming.md -> 2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-490 Drone Attack Ranks And Blood Burst.md -> 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (blood half; the drone rank part is data tuning and is left out)
+- PSEUDO: DBG-057 still Open (checked 2026-12-21); ISS-008 and ISS-252 still open; issue records from ISS-505 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-21) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -387,6 +393,8 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-19: linked today's posts in: /wiki/pseudo/systems/defense (lock-on paragraph now mentions the guard backpedal rule, links the guard lock-on post), Related line on 2026-12-18-pseudo-guard-walk-upper-body-slot-predicted-speed-saved-move-flag (its leftover named this follow-up), Related line on 2026-12-10-pseudo-niagara-fluids-shallow-water-puddle-source-actors (blood river post).
 
 - 2026-12-20: linked today's posts in: /wiki/pseudo/systems/level-metrics (marked slide slopes paragraph: ledge hang band 140-260 cm, walls up to about 390 / 510 cm climbable from a hang (computed, per ISS-485), link to Part 6), 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback (Next line -> Part 5), 2026-11-23-pseudo-puzzle-gimmick-signal-system (Related line -> elevator build log).
+- 2026-12-21: linked today's posts in: /wiki/pseudo/systems/controls (interact paragraph -> doors build log), 2026-11-23 bCanSwim post (Related -> swimming build log), 2026-12-18 hit blood post (Related -> blood droplets build log).
+
 ## Media backfill done
 
 - 2026-11-22-pseudo-ai-stopmovement-velocity-reset-hitch: no captures

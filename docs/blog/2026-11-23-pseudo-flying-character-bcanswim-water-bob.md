@@ -64,4 +64,4 @@ Same harness after the change, driven from the host and from the client, logged 
 - A custom movement component that keeps flyers flying in `PhysicsVolumeChanged` only helps the classes that actually use it.
 - When a character jitters, log the movement mode next to the position. Here the mode flip pointed at the cause in a single run, where the position alone only showed "it bounces".
 
-Related: how the drone follows the player in the first place (owner-tracking steering, wall sweeps, the stuck teleport) is in [Pet Drone, Part 1](./2026-11-24-pseudo-pet-drone-follow-statetree).
+Related: how the drone follows the player in the first place (owner-tracking steering, wall sweeps, the stuck teleport) is in [Pet Drone, Part 1](./2026-11-24-pseudo-pet-drone-follow-statetree). How the player's own swimming was built on the same `PhysicsVolumeChanged` path is in [surface swimming without the Water plugin](./2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring).

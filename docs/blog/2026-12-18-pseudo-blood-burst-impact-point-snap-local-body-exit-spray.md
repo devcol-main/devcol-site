@@ -126,4 +126,4 @@ One exception remains. On the other machine, knockback finishers measured 0-121 
 - The minion's physics asset includes its weapon bodies, so a blade hit on the minion's sword bleeds. Hit detection wasn't changed here.
 - I haven't decided whether to keep the exit spray on by default.
 
-Related: [the blood puddles and foot splashes on the ground](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace), and [how hit feedback is confirmed by the server](./2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker).
+Related: [the blood puddles and foot splashes on the ground](./2026-12-10-pseudo-blood-puddle-decals-landscape-foot-splash-trace), [how hit feedback is confirmed by the server](./2026-11-30-pseudo-hit-feedback-flash-rumble-server-confirmed-marker), and the later pass that [replaced the splash sprites with lit mesh droplets](./2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity).

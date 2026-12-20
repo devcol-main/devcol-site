@@ -162,6 +162,7 @@ Each group is folded; open the one you want.
 - [UE5 Boss Stands Still Next to the Player: a State Tree Approach Task Waiting on a MoveTo That Reports Moving at Speed 0, and Why Every Walking Enemy Needs an Approach Time Limit](./2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time)
 - [Chaos Cloth Coat Wraps Between the Legs When Running in UE5: FrictionCoefficient Lets the Calf Collision Drag the Panel, Not Missing Collision](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs)
 - [UE5 Montage Blends Out at Half the Clip: How `RateScale` Stretches the Default 0.25 s Blend-Out, Why `OnBlendOut` Raced an Anim Notify, and the `BlendOutTriggerTime` 0 Fix](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime)
+- [GitHub Git LFS "Over Its Data Quota" on a UE5 Project: Keeping Git and Pull Requests on GitHub and Moving Only the LFS Storage to Azure DevOps With .lfsconfig (Plus the HTTP 413 on Files Over 128 MB)](./2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig)
 :::
 
 ::: details Build logs
@@ -268,6 +269,9 @@ Each group is folded; open the one you want.
 - [A Rideable Elevator in UE5 Multiplayer Without Replicated Movement: One Replicated Trip Struct, the Car Posed From GetServerWorldTimeSeconds, and a Movable Car That Characters Use as Their Movement Base](./2026-12-21-pseudo-elevator-server-clock-based-movement-tick-prerequisite)
 - [Parkour, Part 5: Random Vault Animations in a Predicted UE5 Move Without Desync: a Server-Owned Roll Replicated to the Owner, Sent Back in the Target Data, and Weighted Montage Variants in a Data Asset](./2026-12-21-pseudo-parkour-random-vault-variant-predicted-server-roll)
 - [Parkour, Part 6: Ledge Hang and Pole Climb in UE5 Multiplayer Without Placing Ledge Actors: a Rail Each Machine Scans From the Wall, Ledge Ends Found by Bisection, and a Server That Re-Scans Instead of Trusting the Client](./2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail)
+- [Doors, Valves and Buttons in UE5 Multiplayer: a Predicted Interact Ability With Motion Warping, a Server That Finds the Object From the Sent Move, and Notifies That Fire the Object on the Server Only](./2026-12-22-pseudo-door-push-kick-valve-button-motion-warping-predicted-interact)
+- [Surface Swimming in UE5 Without the Water Plugin: a Water PhysicsVolume, PhysSwimming Replaced by a Critically Damped Spring to a Fixed Float Height, and Swim Clips Picked From Velocity So Remote Players Match](./2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring)
+- [Hit Blood That Doesn't Look Like a Flat Sticker in UE5 Niagara: Lit Opaque Mesh Spheres Stretched Along Their Velocity, Shrunk to Zero Instead of Faded, and the DirectionalBurst Template's Hidden 1 s Loop](./2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)
