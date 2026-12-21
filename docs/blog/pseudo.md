@@ -272,6 +272,9 @@ Each group is folded; open the one you want.
 - [Doors, Valves and Buttons in UE5 Multiplayer: a Predicted Interact Ability With Motion Warping, a Server That Finds the Object From the Sent Move, and Notifies That Fire the Object on the Server Only](./2026-12-22-pseudo-door-push-kick-valve-button-motion-warping-predicted-interact)
 - [Surface Swimming in UE5 Without the Water Plugin: a Water PhysicsVolume, PhysSwimming Replaced by a Critically Damped Spring to a Fixed Float Height, and Swim Clips Picked From Velocity So Remote Players Match](./2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring)
 - [Hit Blood That Doesn't Look Like a Flat Sticker in UE5 Niagara: Lit Opaque Mesh Spheres Stretched Along Their Velocity, Shrunk to Zero Instead of Faded, and the DirectionalBurst Template's Hidden 1 s Loop](./2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity)
+- [Turning a Cascade Drip Effect Into Camera-Following Rain in UE5, and the Crash From Changing a Component's Type Under the Same UPROPERTY Name](./2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename)
+- [Mouse Stops Turning the Camera After Closing a CommonUI Menu in UE5: the Input Config Reset to NoCapture, and Restoring Game Input Yourself](./2026-12-23-pseudo-commonui-menu-close-mouse-look-stops-input-config-reset)
+- [A Radial Skill Tree Screen in UE5 Drawn in One UUserWidget's NativePaint: Nodes Placed by Branch and Depth, D-pad Navigation That Reaches Every Node, and a Hold-to-Learn That Still Goes Through the Server](./2026-12-23-pseudo-skill-tree-radial-dial-nativepaint-gamepad-navigation)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

@@ -331,6 +331,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-490 Drone Attack Ranks And Blood Burst.md -> 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (blood half; the drone rank part is data tuning and is left out)
 - PSEUDO: DBG-057 still Open (checked 2026-12-21); ISS-008 and ISS-252 still open; issue records from ISS-505 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after e9e584d (checked 2026-12-21) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-505 Rain Rework Cascade And Lens.md -> 2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-506 Test Zone Menu Mouse.md -> 2026-12-23-pseudo-commonui-menu-close-mouse-look-stops-input-config-reset
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-508 Soft Rain Sound And Rain Above 1.md -> 2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename (folded: softer rain loop, intensity above 1, blur-only lens blobs)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-510 Opening Boss Room Pass.md -> skipped: chore (tuning pass: boss damage and room dressing)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-513 Skill Tree Radial Dial.md -> 2026-12-23-pseudo-skill-tree-radial-dial-nativepaint-gamepad-navigation
+- PSEUDO: DBG-057 still Open (checked 2026-12-22); ISS-008 and ISS-252 still open; issue records from ISS-518 on left for later runs (three-per-day limit)
+- TumbleTeams: commits e9e584d..fe0d8a1 (map layouts, fall respawn, kick dummy, two-player bot playtest, jump pad launch speed) -> 2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection
 
 ## Wiki follow-ups
 
@@ -394,6 +401,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 
 - 2026-12-20: linked today's posts in: /wiki/pseudo/systems/level-metrics (marked slide slopes paragraph: ledge hang band 140-260 cm, walls up to about 390 / 510 cm climbable from a hang (computed, per ISS-485), link to Part 6), 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback (Next line -> Part 5), 2026-11-23-pseudo-puzzle-gimmick-signal-system (Related line -> elevator build log).
 - 2026-12-21: linked today's posts in: /wiki/pseudo/systems/controls (interact paragraph -> doors build log), 2026-11-23 bCanSwim post (Related -> swimming build log), 2026-12-18 hit blood post (Related -> blood droplets build log).
+- 2026-12-22: linked today's posts in: /wiki/pseudo/systems/skill-tree (status paragraph -> radial dial build log), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Update note: the CommonUI close reset is All with no mouse capture, link to the input restore build log), 2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc (Next line -> Cascade rain rework build log).
 
 ## Media backfill done
 
@@ -498,3 +506,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-10-11-pseudo-git-setup: no captures (setup post, no source images)
 - 2026-10-13-pseudo-player-controller-tick-blocks-input: no captures
 - 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation: no captures
+- 2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig: no captures (setup post, no source images)

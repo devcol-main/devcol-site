@@ -155,3 +155,5 @@ The lens drops changed too: rain drops on the lens no longer run down (drops fro
 ## Not settled
 
 The brightness and the drop and splash sizes are first guesses taken from a docked editor viewport and need a look at High in a full window. Only the tower has volumes; spots under the big arches and the stairways could get some later. Ripples on puddles need a second emitter, and an earlier attempt at that hit a compile error. Nothing was checked in a packaged build, at Medium or Low settings, or on a client, although the preset replicates the same way the rain amount already did.
+
+Next: [the rain moved to the VFX pack's own Cascade systems, spread over the camera area, with soft lens blobs](./2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename).

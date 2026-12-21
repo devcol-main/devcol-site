@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-23: [A Radial Skill Tree Screen in UE5 Drawn in One UUserWidget's NativePaint: Nodes Placed by Branch and Depth, D-pad Navigation That Reaches Every Node, and a Hold-to-Learn That Still Goes Through the Server](./2026-12-23-pseudo-skill-tree-radial-dial-nativepaint-gamepad-navigation)
+- 2026-12-23: [Mouse Stops Turning the Camera After Closing a CommonUI Menu in UE5: the Input Config Reset to NoCapture, and Restoring Game Input Yourself](./2026-12-23-pseudo-commonui-menu-close-mouse-look-stops-input-config-reset)
+- 2026-12-23: [Turning a Cascade Drip Effect Into Camera-Following Rain in UE5, and the Crash From Changing a Component's Type Under the Same UPROPERTY Name](./2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename)
 - 2026-12-22: [GitHub Git LFS "Over Its Data Quota" on a UE5 Project: Keeping Git and Pull Requests on GitHub and Moving Only the LFS Storage to Azure DevOps With .lfsconfig (Plus the HTTP 413 on Files Over 128 MB)](./2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig)
 - 2026-12-22: [Hit Blood That Doesn't Look Like a Flat Sticker in UE5 Niagara: Lit Opaque Mesh Spheres Stretched Along Their Velocity, Shrunk to Zero Instead of Faded, and the DirectionalBurst Template's Hidden 1 s Loop](./2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity)
 - 2026-12-22: [Surface Swimming in UE5 Without the Water Plugin: a Water PhysicsVolume, PhysSwimming Replaced by a Critically Damped Spring to a Fixed Float Height, and Swim Clips Picked From Velocity So Remote Players Match](./2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring)
@@ -177,6 +180,7 @@ A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
 An Unreal Engine 5 multiplayer game.
 
+- 2026-12-23: [Tumble Teams DevLog #4: Two Bots Playing the Whole Series in UE5 Through Enhanced Input Injection, Fall Respawn, and a Jump Pad That Braked Mid-Air](./2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection)
 - 2026-11-04: [Tumble Teams DevLog #3: Five Minigames on One Match Flow](./2026-10-24-tumble-teams-devlog-03-minigame-playlist)
 - 2026-10-05: [Server-Side Damage and Hit Detection for Melee Abilities in UE5 GAS](./2026-10-03-tumble-teams-damage-and-hit-detection)
 - 2026-10-05: [Why Mixamo Animations Broke on My Character, and the Retargeting Pipeline That Fixed It](./2026-10-03-tumble-teams-mixamo-retargeting)
