@@ -6,15 +6,17 @@ import { EMOTES, PHRASES, nameText } from './words.js'
 const DELAY = 240 // ms: the 200 ms send interval plus up to two frames on the sender's side
 const SEE = { walk: 170, other: 420 } // metres: beyond this no meshes exist
 const PET_SEE = 70
-const MODES = ['walk', 'car', 'train', 'boat', 'plane', 'away']
+const MODES = ['walk', 'car', 'train', 'boat', 'plane', 'away', 'in']
 const JUMP_V = 7.2, GRAVITY = 22 // as in modes/walk.js
 const BUBBLE_S = 4.5
 const TAU = Math.PI * 2
 const angle = d => ((d + Math.PI) % TAU + TAU) % TAU - Math.PI
 const ease = (k, dt) => 1 - Math.exp(-k * dt)
 
-export function createRemote(G, d) {
-  const K = G.kit, scene = G.scenes.island
+// home = we are on a personal island: walkers are outside there, or in the house ('in').
+export function createRemote(G, d, home) {
+  const K = G.kit, where = m => (!home ? 'island' : MODES[m] === 'in' ? 'house' : 'home')
+  let at = where(d.m), scene = G.scenes[at]
   const looks = l => (isPanelLook(l) ? l : K.DEFAULT_LOOK)
   let look = looks(d.look), pet = d.pet
   let fig = null, dog = null, ride = null, rideKind = '', tag = null
@@ -28,6 +30,7 @@ export function createRemote(G, d) {
   const r = {
     id: d.id, name: d.name, label: nameText(d.name, G.lang), hidden: false, cur,
     get kind() { return MODES[cur.m] },
+    get scene() { return at },
     move(m) {
       const now = performance.now(), last = buf[buf.length - 1], lag = now - m.k
       off = off === undefined ? lag : Math.min(lag, off + Math.max(0, now - last.t) * 0.02) // drifts up slowly if the route gets longer
@@ -43,7 +46,7 @@ export function createRemote(G, d) {
     update,
     dispose() { strip(); untag() },
   }
-  function heard(name) { if (!r.hidden && MODES[cur.m] !== 'away' && G.player.scene === 'island') G.emit('sfx', { name, x: cur.x, z: cur.z, who: r.id }) }
+  function heard(name) { if (!r.hidden && MODES[cur.m] !== 'away' && G.player.scene === at) G.emit('sfx', { name, x: cur.x, z: cur.z, who: r.id }) }
   function bubble(kind, text) {
     if (r.hidden || !text) return
     bubbleT = BUBBLE_S
@@ -76,9 +79,10 @@ export function createRemote(G, d) {
     if (bubbleT > 0 && (bubbleT -= dt) <= 0) { r.pending = null; if (tag) tag.set({ sub: '', cls: 'player' }) }
     if (act >= 0 && (actT += dt) > GESTURE_S) { act = -1; if (fig) rest(fig.pivots) }
 
-    const P = G.player, kind = MODES[cur.m], cp = G.camera.position
+    if (where(cur.m) !== at && MODES[cur.m] !== 'away') { strip(); untag(); at = where(cur.m); scene = G.scenes[at] }
+    const P = G.player, kind = MODES[cur.m] === 'in' ? 'walk' : MODES[cur.m], cp = G.camera.position
     const far = Math.hypot(cur.x - cp.x, cur.z - cp.z)
-    if (r.hidden || P.scene !== 'island' || kind === 'away' || far > (kind === 'walk' ? SEE.walk : SEE.other)) { strip(); untag(); return }
+    if (r.hidden || P.scene !== at || kind === 'away' || (home && kind !== 'walk') || far > (kind === 'walk' ? SEE.walk : SEE.other)) { strip(); untag(); return }
 
     if (!fig) { fig = person(K, look); scene.add(fig.group) }
     if (rideKind !== kind) {
@@ -105,7 +109,7 @@ export function createRemote(G, d) {
       if (jy === 0) phase += step * 1.7
       amt += ((jy > 0 ? 0.35 : Math.min(1, speed / 5)) - amt) * ease(10, dt)
       // Feet on our own terrain when it agrees with the sender's height.
-      const g = G.groundAt(cur.x, cur.z, cur.y), y = Math.abs(g - cur.y) < 1.5 ? g : cur.y
+      const g = ground(cur.x, cur.z, cur.y), y = Math.abs(g - cur.y) < 1.5 ? g : cur.y
       fig.pose(phase, amt)
       fig.group.position.set(cur.x, y + jy, cur.z)
       fig.group.rotation.y = cur.h
@@ -119,10 +123,11 @@ export function createRemote(G, d) {
       follow(dt, speed)
     }
 
-    if (!tag) tag = G.ui.label3d('player-' + r.id, { scene: 'island', text: r.label, sub: '', cls: 'player', x: cur.x, y: 0, z: cur.z, ...r.pending })
+    if (!tag) tag = G.ui.label3d('player-' + r.id, { scene: at, text: r.label, sub: '', cls: 'player', x: cur.x, y: 0, z: cur.z, ...r.pending })
     place.x = cur.x; place.y = cur.y + top; place.z = cur.z; place.max = kind === 'walk' ? 70 : 160
     tag.set(place)
   }
+  const ground = (x, z, y) => (G.place || G).groundAt(x, z, y) // drawn only where we are ourselves
   const place = { x: 0, y: 0, z: 0, max: 70 }
 
   // A lighter version of world/pet.js: trot after the owner, sit when they stop. No collisions.
@@ -132,7 +137,7 @@ export function createRemote(G, d) {
     const go = dist > 3.2 || (q.amt > 0.2 && dist > 1.7), sp = go ? Math.min(11, 2.2 + (dist - 1.7) * 2.2) : 0
     if (go) { q.x += dx / dist * sp * dt; q.z += dz / dist * sp * dt }
     q.h += angle(Math.atan2(dx, dz) - q.h) * ease(go ? 10 : 3, dt)
-    q.y = G.groundAt(q.x, q.z, cur.y)
+    q.y = ground(q.x, q.z, cur.y)
     q.phase += sp * dt * 3.2
     q.amt += (Math.min(1, sp / 5) - q.amt) * ease(9, dt)
     q.sit += ((!go && ownerSpeed < 0.3 ? 1 : 0) - q.sit) * ease(4, dt)

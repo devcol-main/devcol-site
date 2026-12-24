@@ -10,6 +10,7 @@ import { DEFAULT_LOOK } from '../engine/kit.js'
 const SEND_EVERY = 200 // ms, so at most 5 position updates a second
 const HIDDEN_LEAVE = 180000 // a tab in the background this long gives its place in the room back
 const MODES = { walk: 0, car: 1, train: 2, boat: 3, plane: 4 }
+const INSIDE = 6 // in the house of a personal island
 const AWAY = 5 // on the planet or in the rocket: others do not see us
 const LEAP = 4 // metres in one frame: no vehicle does that, so it was a teleport
 
@@ -29,12 +30,19 @@ export function install(G) {
   let name = G.save.setting('online_name')
   if (!isName(name)) { name = newName(); G.save.setting('online_name', name) }
   const solo = () => !!G.save.setting('online_solo')
+  // The personal island we are connected to instead of a public room: { id, key } when it is ours, { id } when visiting.
+  // js/online/visit.js decides that. on(m) gets the island messages, ended(why) is told when the server ends it.
+  let isle = null
+  const sections = [] // more content for the panel: () => nodes
+  const canSee = () => (isle ? P.scene === 'home' || P.scene === 'house' : P.scene === 'island')
   const remotes = new Map()
   const hiddenNames = new Set() // by name: ids change on every reconnect
   let skew = 0 // server clock - performance.now()
   let sentAt = 0
   let invited = /^p\d{1,2}$/.test(params.get('room') || '') ? params.get('room') : ''
   let told = false // the "cannot reach" notice was shown for this outage
+  let holding = params.has('isle') || (() => { try { return !!sessionStorage.getItem('devcol-world-gate') } catch (e) { return false } })() // visit.js decides
+  let most = 16
   let asleep = false // left because the tab was in the background
 
   // ---- what we send ----
@@ -44,7 +52,7 @@ export function install(G) {
   let nextSend = 0, leapt = false, jumped = false, force = false, resend = 0
   const r2 = v => Math.round(v * 100) / 100
   function spot() {
-    const m = P.scene === 'island' && MODES[P.mode] !== undefined ? MODES[P.mode] : AWAY
+    const m = !canSee() || MODES[P.mode] === undefined ? AWAY : P.scene === 'house' ? INSIDE : MODES[P.mode]
     if (m !== AWAY) { stay.x = P.x; stay.y = P.y; stay.z = P.z; stay.h = P.h }
     return m
   }
@@ -76,7 +84,7 @@ export function install(G) {
   // ---- what we receive ----
   function add(p) {
     if (remotes.has(p.id) || !isName(p.name)) return
-    const r = createRemote(G, p)
+    const r = createRemote(G, p, !!isle)
     r.hidden = hiddenNames.has(r.label)
     remotes.set(p.id, r)
   }
@@ -86,7 +94,7 @@ export function install(G) {
       clearTimeout(lookT)
       const m = spot()
       remember(m); sentAt = performance.now(); leapt = jumped = force = false; resend = 0
-      return { t: 'join', name, ...outfit(), m, p: packed() }
+      return { t: 'join', name, ...outfit(), m, p: packed(), ...(isle && isle.join) }
     },
     message(m) {
       if (m.t === 'welcome') {
@@ -96,10 +104,12 @@ export function install(G) {
         m.players.forEach(add)
         name = m.name
         if (invited && invited !== m.room) G.ui.toast('That room is full or empty now, so you joined another one.')
-        invited = ''
+        invited = ''; most = m.max
+        if (isle) isle.on(m)
         listChanged(); return
       }
       if (m.t === 'join') { add(m.p); force = true; listChanged(); return }
+      if (m.t === 'isle' || m.t === 'owner' || m.t === 'water') { if (isle) isle.on(m); listChanged(); return }
       if (m.t === 'far') { force = true; resend = performance.now() + 1000; last.x = 1e6; return } // tp on the next try
       const r = remotes.get(m.id)
       if (!r) return
@@ -116,6 +126,7 @@ export function install(G) {
       } else {
         if (G.clock) G.clock.source = null
         clearRemotes()
+        if (isle && s === 'off' && why && why !== 'version') { const was = isle; isle = null; setTimeout(() => was.ended(why)); return }
         if (why === 'version') G.ui.toast('The World was updated. Reload the page to play online.')
         else if (why && !told) { told = true; G.ui.toast(why === 'full' ? 'Every room is full. You can keep playing solo.' : 'Cannot reach other players. You can keep playing solo.') }
       }
@@ -133,9 +144,9 @@ export function install(G) {
     actAt = now
     net.send({ t: kind, i })
     G.emit('sfx', kind)
-    if (P.scene !== 'island') return
+    if (!canSee()) return
     if (kind === 'emote') { act = i; actT = 0 }
-    const o = { scene: 'island', x: P.x, y: P.y + 2.4, z: P.z, max: 60, text: '', sub: kind === 'emote' ? EMOTES[i][0] : PHRASES[i], cls: 'player me ' + kind }
+    const o = { scene: P.scene, x: P.x, y: P.y + 2.4, z: P.z, max: 60, text: '', sub: kind === 'emote' ? EMOTES[i][0] : PHRASES[i], cls: 'player me ' + kind }
     if (bubble) bubble.set(o); else bubble = G.ui.label3d('player-me', o)
     bubbleT = 4.5
   }
@@ -150,7 +161,7 @@ export function install(G) {
     }
     if (!bubble) return
     bubbleT -= dt
-    if (bubbleT <= 0 || P.scene !== 'island') { bubble.remove(); bubble = null; return }
+    if (bubbleT <= 0 || !canSee()) { bubble.remove(); bubble = null; return }
     above.x = P.x; above.y = P.y + (P.mode === 'walk' ? 2.3 : 3.6); above.z = P.z
     bubble.set(above)
   }
@@ -163,11 +174,11 @@ export function install(G) {
   })
 
   // ---- joining, leaving, background tabs ----
-  function join() { if (!solo() && net.state === 'off') net.start(invited) }
+  function join() { if (!solo() && !holding && net.state === 'off') net.start(invited, isle && isle.id) }
   let hideT = 0
   document.addEventListener('visibilitychange', () => {
     clearTimeout(hideT)
-    if (document.hidden) hideT = setTimeout(() => { if (net.state !== 'off') { asleep = true; net.stop() } }, HIDDEN_LEAVE)
+    if (document.hidden) hideT = setTimeout(() => { if (net.state !== 'off' && !(isle && isle.key)) { asleep = true; net.stop() } }, HIDDEN_LEAVE)
     else if (asleep) { asleep = false; join() } else net.retryNow()
   })
   addEventListener('online', () => net.retryNow())
@@ -207,7 +218,8 @@ export function install(G) {
   const inviteUrl = () => {
     const u = new URL(location.href)
     u.hash = ''; u.searchParams.delete('code'); u.searchParams.delete('lang')
-    u.searchParams.set('room', net.room)
+    u.searchParams.delete('isle'); u.searchParams.delete('room')
+    if (isle) u.searchParams.set('isle', isle.id); else u.searchParams.set('room', net.room)
     return u.toString()
   }
   const panel = G.ui.createPanel('online', 'Online')
@@ -226,16 +238,17 @@ export function install(G) {
       const list = [...remotes.values()]
       kids.push(
         h('p', null, t('You appear as'), ' ', h('b', null, nameText(name, G.lang))),
-        h('div', { class: 'row' }, link, copy), h('p', { class: 'small' }, t('Friends who open the link join this room while it has space.')), note,
-        h('h3', null, t('Players here ' + (list.length + 1) + '/16')),
+        h('div', { class: 'row' }, link, copy), h('p', { class: 'small' }, t(isle ? 'Friends who open the link visit this island while its gate is open.' : 'Friends who open the link join this room while it has space.')), note,
+        h('h3', null, t('Players here ' + (list.length + 1) + '/' + most)),
         list.length ? h('ul', { class: 'on-list' }, list.map(r => h('li', null, h('span', null, r.label),
           h('button', { type: 'button', class: 'ghost', 'aria-label': t(r.hidden ? 'Show' : 'Hide') + ' ' + r.label, onclick: () => {
             r.hidden = !r.hidden
             if (r.hidden) hiddenNames.add(r.label); else hiddenNames.delete(r.label)
             render()
-          } }, t(r.hidden ? 'Show' : 'Hide'))))) : h('p', { class: 'small' }, t('Nobody else is here yet. Send a friend the invite link.')))
+          } }, t(r.hidden ? 'Show' : 'Hide')), isle && isle.key ? h('button', { type: 'button', class: 'ghost on-kick', 'aria-label': t('Send home') + ' ' + r.label, onclick: () => net.send({ t: 'kick', id: r.id }) }, t('Send home')) : ''))) : h('p', { class: 'small' }, t('Nobody else is here yet. Send a friend the invite link.')))
       if (list.length) kids.push(h('p', { class: 'small' }, t('Hidden players disappear only for you, until you reload the page.')))
     }
+    for (const s of sections) kids.push(...s(h, render))
     const sw = h('button', { type: 'button', class: 'toggle' + (solo() ? ' on' : ''), role: 'switch', 'aria-checked': String(solo()), 'aria-label': t('Solo play'), onclick: () => { setSolo(!solo()); render() } }, t(solo() ? 'On' : 'Off'))
     kids.push(h('div', { class: 'row setting' }, h('span', null, t('Solo play')), sw))
     panel.body.replaceChildren(...kids)
@@ -259,9 +272,14 @@ export function install(G) {
     get room() { return net.room },
     get count() { return net.state === 'on' ? remotes.size + 1 : 1 },
     get players() { return [...remotes.values()] },
-    dots: () => [...remotes.values()].filter(r => !r.hidden && r.kind !== 'away').map(r => r.cur),
+    dots: () => (isle ? [] : [...remotes.values()].filter(r => !r.hidden && r.kind !== 'away').map(r => r.cur)),
+    sections, refresh: listChanged, send: o => net.send(o), get isle() { return isle }, get name() { return name },
+    // Go to an opened personal island { id, key?, join, on, ended }, or back to a public room (null).
+    enter(to) { holding = false; net.stop(); isle = to; most = 16; told = false; join(); listChanged() },
+    openPanel: () => panel.open(),
     now: serverNow, express, join, leave: () => net.stop(),
   }
   listChanged()
+  if (holding) return
   if (solo()) { if (invited) G.ui.toast('Solo play is on. Turn it off under Online to join your friend.') } else join()
 }

@@ -183,7 +183,7 @@ export function install(G) {
   }
   G.ui.addMenuControl({ id: 'account', label: 'Account', render(c) { c.className = 'acct'; box = c; draw() } })
 
-  G.account = { token, api: API, signIn, get signedIn() { return !!token() }, get choosing() { return !!choice }, sync: () => queue(pull), flush: () => queue(push) }
+  G.account = { call, token, api: API, signIn, get signedIn() { return !!token() }, get choosing() { return !!choice }, sync: () => queue(pull), flush: () => queue(push) }
   const m = /^#dcw(-error)?=([A-Za-z0-9_-]{1,128})$/.exec(location.hash)
   if (m) history.replaceState(null, '', location.pathname + location.search)
   if (m && !m[1]) finish(m[2])

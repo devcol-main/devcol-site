@@ -2,7 +2,7 @@
 // The walker and the pet are the normal ones; G.place lends them this ground (see modes/walk.js). Sky, light and sea are
 // the main island's own objects, moved here while it is shown, so the time of day is the same everywhere.
 // H.isle = { places: { out, room }, view, show(view), go(), leave(), refresh() }. `view` is null for the visitor's own island,
-// or another player's { plots, out, room, paint } while visiting (js/home/visit.js).
+// or another player's { plots, out, room, paint } while visiting (js/online/visit.js).
 import * as THREE from '../../vendor/three.module.min.js'
 import * as D from './data.js'
 import { createSet, solids, plot, crop } from './furniture.js'
@@ -149,7 +149,7 @@ export function createIsle(G, H) {
   }
   const plotLabel = i => {
     const plots = data().plots, p = plots[i], day = S.day
-    if (!mine()) return p && D.thirsty(p, day) && p.f !== day && H.canHelp && H.canHelp(i) ? 'Water ' + D.ITEM[p.c].name : ''
+    if (!mine()) return H.canHelp && H.canHelp(i) ? 'Water ' + D.ITEM[p.c].name : ''
     if (i === plots.length) return 'Buy this plot'
     if (i > plots.length) return ''
     if (!p) return 'Plant'
