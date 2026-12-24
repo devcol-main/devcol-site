@@ -67,6 +67,7 @@ export const BOOK = [
 ]
 
 export const LIMIT = { coins: 9999999, stack: 999, plots: 16, startPlots: 6, out: 200, room: 40, bytes: 32768, isle: 30, roomSize: 8, mini: 200 }
+export const YIELD = 3 // pieces per harvested plot, plus one for every day a friend watered it
 export const PLOT_PRICE = 150 // times how many extra plots you will have
 export const START_COINS = 100
 

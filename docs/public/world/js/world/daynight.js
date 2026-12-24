@@ -117,6 +117,7 @@ export function install(G) {
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
     return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
   })()
+  if (G.world.backdrop) { G.world.backdrop.push(stars, moon, sunDisc); G.world.winMat = winMat } // winMat: windows that light up at night
   let dressed = false
   function dress() { // runs on the first frame, when every module has added its meshes
     dressed = true
@@ -227,8 +228,8 @@ export function install(G) {
       clock.t = clock.hour / 24
       dirty = true
     }
-    if (G.player.scene !== 'island') return
-    if (!dressed) dress()
+    if (sky.parent !== G.scene) return
+    if (!dressed && G.player.scene === 'island') dress()
     since += dt
     if (dirty) { apply(false); dirty = false }
     // shadow light follows the player along the current light direction (island.js snaps the target; we reuse it)

@@ -17,11 +17,19 @@ export const KO = {
   'It lives in the sea.': '바다에 살아요.', 'It lives in the lake.': '호수에 살아요.', 'Look along the beach.': '해변을 둘러보세요.', 'Look around the island.': '섬을 둘러보세요.',
   'Seeds, furniture, and a fair price': '씨앗과 가구를 팔고, 모은 것도 사요', 'Open shop': '상점 열기',
   'Cast a line': '낚싯대 던지기', 'Pull!': '당기기!', 'Reel in': '거두기', 'Wait until the float goes under': '찌가 물에 잠길 때까지 기다리세요', 'It got away. Pull when the float goes under.': '놓쳤어요. 찌가 잠기면 당기세요.',
+  'Rowing boat': '나룻배', 'To your own island': '내 섬으로 가는 배', 'Row to my island': '내 섬으로 가기', 'Row back': '돌아가기', 'Go inside': '집에 들어가기', 'Go outside': '밖으로 나가기',
+  'Go to my island': '내 섬으로 가기', 'Back to the main island': '공용 섬으로 돌아가기', 'Plant': '심기', 'You have no seeds. The shop on the plaza sells them.': '씨앗이 없어요. 광장 상점에서 팔아요.', 'Buy this plot': '이 밭 사기',
+  'This island is yours. Plant seeds in the field, water them once a day, and press Decorate to place furniture.': '이 섬은 내 섬이에요. 밭에 씨앗을 심고 하루에 한 번 물을 주세요. 꾸미기를 누르면 가구를 놓을 수 있어요.',
+  'Decorate': '꾸미기', 'Done': '끝내기', 'Rotate': '돌리기', 'Place': '놓기', 'Cancel': '취소', 'Move': '옮기기', 'Put away': '치우기', 'Roof colour': '지붕 색',
+  'It does not fit here': '여기에는 놓을 수 없어요', 'This place is full. Put something away first.': '더 놓을 수 없어요. 먼저 하나를 치워 주세요.',
+  'No outdoor furniture in your bag. The shop on the plaza sells some.': '가방에 야외용 가구가 없어요. 광장 상점에서 팔아요.', 'No indoor furniture in your bag. The shop on the plaza sells some.': '가방에 실내용 가구가 없어요. 광장 상점에서 팔아요.',
 }
 const ko = Object.fromEntries(ALL.map(i => [i.name, i.ko]))
 export const PATTERNS = [
   [/^Pick up (.+)$/, m => (ko[m[1]] || m[1]) + ' 줍기'],
   [/^New in your collection: (.+)$/, m => '도감에 새로 기록: ' + (ko[m[1]] || m[1])],
+  [/^Got: (.+) ×(\d+)$/, m => '얻었어요: ' + (ko[m[1]] || m[1]) + ' ×' + m[2]],
+  [/^Water (.+)$/, m => (ko[m[1]] || m[1]) + ' 물주기'], [/^Harvest (.+)$/, m => (ko[m[1]] || m[1]) + ' 수확'], [/^(\d+) coins$/, m => m[1] + ' 코인'],
   [/^Got: (.+)$/, m => '얻었어요: ' + (ko[m[1]] || m[1])],
   [/^Collection page complete! You got: (.+)$/, m => '도감 한 쪽 완성! 받은 것: ' + (ko[m[1]] || m[1])],
 ]

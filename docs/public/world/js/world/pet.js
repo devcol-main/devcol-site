@@ -1,5 +1,5 @@
 // A small low-poly companion (dog, cat or fox) that trots after the walker, sits when you stop and hops when you jump.
-// Hidden in vehicles and off the island; reappears beside the walker. G.pet = { kind, setKind('dog'|'cat'|'fox'|'none'), model(kind) }.
+// Hidden in vehicles and off the island (it does come along to the personal island, see G.place in modes/walk.js); reappears beside the walker. G.pet = { kind, setKind('dog'|'cat'|'fox'|'none'), model(kind) }.
 // setKind emits 'pet'; model(kind) builds a fresh, detached figure (js/online draws other players' pets from it).
 const KINDS = ['dog', 'cat', 'fox', 'none']
 const SCALE = 0.46        // model units -> metres
@@ -76,9 +76,10 @@ export function install(G) {
   let lastPx = 0, lastPz = 0
   const out = [0, 0]
 
-  const blockedAt = (x, z) => G.heightAt(x, z) < G.waterAt(x, z) - 0.25
+  const at = () => G.place || G
+  const blockedAt = (x, z) => at().heightAt(x, z) < at().waterAt(x, z) - 0.25
   function slide(x, z) {
-    const cs = G.colliders
+    const cs = at().colliders
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < cs.length; i++) {
         const c = cs[i]
@@ -89,6 +90,7 @@ export function install(G) {
         if (d2 < m * m) { const d = Math.sqrt(d2) || 1e-4; x = c.x + (dx / d) * m; z = c.z + (dz / d) * m }
       }
     }
+    if (G.place && G.place.slide) { const s = G.place.slide(x, z); x = s[0]; z = s[1] }
     out[0] = x; out[1] = z
   }
   const turn = (h, to, k) => {
@@ -102,7 +104,7 @@ export function install(G) {
     let x = P.x + sx - Math.sin(P.h) * 0.8, z = P.z + sz - Math.cos(P.h) * 0.8
     if (blockedAt(x, z)) { x = P.x; z = P.z }
     slide(x, z); pet.x = out[0]; pet.z = out[1]
-    pet.y = G.groundAt(pet.x, pet.z, P.y); pet.h = P.h
+    pet.y = at().groundAt(pet.x, pet.z, P.y); pet.h = P.h
     pet.jy = pet.vy = 0; pet.hopT = -1; pet.still = 0; pet.sit = 0
     lastPx = P.x; lastPz = P.z
   }
@@ -127,7 +129,9 @@ export function install(G) {
   }
 
   function update(dt) {
-    const show = !!cur && P.scene === 'island' && P.mode === 'walk'
+    const home = G.place ? G.place.scene : G.scenes.island
+    const show = !!cur && (P.scene === 'island' || !!G.place) && P.mode === 'walk'
+    if (cur && cur.root.parent !== home) { home.add(cur.root); if (show) snap() }
     if (show !== pet.shown) {
       pet.shown = show
       if (cur) cur.root.visible = show
@@ -160,7 +164,7 @@ export function install(G) {
     } else {
       pet.h = turn(pet.h, Math.atan2(dx, dz), 1 - Math.exp(-3 * dt)) // look at the walker
     }
-    pet.y += (G.groundAt(pet.x, pet.z, P.y) - pet.y) * (1 - Math.exp(-18 * dt))
+    pet.y += (at().groundAt(pet.x, pet.z, P.y) - pet.y) * (1 - Math.exp(-18 * dt))
 
     pet.still = moving || pSpeed > 0.3 ? 0 : pet.still + dt
     const wantSit = pet.still > 1 && pet.jy === 0 ? 1 : 0
