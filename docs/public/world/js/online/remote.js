@@ -28,7 +28,7 @@ export function createRemote(G, d, home) {
   const dogAt = { x: cur.x, z: cur.z, y: cur.y, h: cur.h, phase: 0, amt: 0, sit: 0 }
 
   const r = {
-    id: d.id, name: d.name, label: nameText(d.name, G.lang), hidden: false, cur,
+    id: d.id, name: d.name, label: nameText(d.name, G.lang), hidden: false, named: true, cur, // named = close enough for a name tag (online.js)
     get kind() { return MODES[cur.m] },
     get scene() { return at },
     move(m) {
@@ -127,6 +127,7 @@ export function createRemote(G, d, home) {
       follow(dt, speed)
     }
 
+    if (!r.named && bubbleT <= 0) { untag(); return }
     if (!tag) tag = G.ui.label3d('player-' + r.id, { scene: at, text: r.label, sub: '', cls: 'player', x: cur.x, y: 0, z: cur.z, ...r.pending })
     place.x = cur.x; place.y = cur.y + top; place.z = cur.z; place.max = kind === 'walk' ? 70 : 160
     tag.set(place)

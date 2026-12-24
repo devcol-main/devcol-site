@@ -170,9 +170,20 @@ export function install(G) {
     bubble.set(above)
   }
 
+  // Name tags are HTML and cost more than the figures (measured in stage 1), so only the nearest players carry one.
+  const NAMED = G.input.touch || innerWidth < 760 ? 4 : 8
+  let sortAt = 0
+  function nameNearest(now) {
+    if (now < sortAt) return
+    sortAt = now + 300
+    const far = r => (r.cur.x - P.x) ** 2 + (r.cur.z - P.z) ** 2 - (r.named ? 9 : 0) // a small bonus, so tags do not flicker
+    ;[...remotes.values()].sort((a, b) => far(a) - far(b)).forEach((r, i) => { r.named = i < NAMED })
+  }
+
   G.addUpdater(dt => {
     const now = performance.now()
     sendMove(now)
+    nameNearest(now)
     for (const r of remotes.values()) r.update(dt, now)
     ownFigure(dt)
   })
@@ -226,6 +237,10 @@ export function install(G) {
     if (isle) u.searchParams.set('isle', isle.id); else u.searchParams.set('room', net.room)
     return u.toString()
   }
+  function rename() { // the server gives names out at the door, so come in again
+    name = newName(); G.save.setting('online_name', name)
+    net.stop(); join(); render()
+  }
   const panel = G.ui.createPanel('online', 'Online')
   const note = h('p', { class: 'msg', role: 'status' })
   function render() {
@@ -241,7 +256,7 @@ export function install(G) {
       } }, t('Copy invite link'))
       const list = [...remotes.values()]
       kids.push(
-        h('p', null, t('You appear as'), ' ', h('b', null, nameText(name, G.lang))),
+        h('p', null, t('You appear as'), ' ', h('b', null, nameText(name, G.lang)), ' ', !isle && !(G.online.games && G.online.games.mine()) ? h('button', { type: 'button', class: 'ghost', id: 'on-rename', onclick: rename }, t('Another name')) : ''),
         h('div', { class: 'row' }, link, copy), h('p', { class: 'small' }, t(isle ? 'Friends who open the link visit this island while its gate is open.' : 'Friends who open the link join this room while it has space.')), note,
         h('h3', null, t('Players here ' + (list.length + 1) + '/' + most)),
         list.length ? h('ul', { class: 'on-list' }, list.map(r => h('li', null, h('span', null, r.label),
@@ -282,6 +297,7 @@ export function install(G) {
     // Go to an opened personal island { id, key?, join, on, ended }, or back to a public room (null).
     enter(to) { holding = false; net.stop(); isle = to; most = 16; told = false; join(); listChanged() },
     openPanel: () => panel.open(),
+    get held() { return holding }, // waiting for visit.js to say where to go
     now: serverNow, express, join, leave: () => net.stop(),
   }
   listChanged()
