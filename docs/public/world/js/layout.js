@@ -30,6 +30,10 @@ export const ENTRANCES = [
   { id: 'about', name: 'About', sub: 'Lighthouse Isle', to: '/about', x: 255, z: 100, kind: 'lighthouse' },
   { id: 'stats', name: 'Site Stats', sub: 'Sky Isle observatory', to: '/stats', x: -224, z: -146, y: 48, kind: 'observatory' },
 ]
+// Shop stall and the villager with the daily request (js/home, only while that is switched on).
+export const SHOP = { x: -17, z: 39 }
+export const REQUEST_SPOT = { x: -22, z: 41 }
+
 export const ENTRANCE_RADIUS = 6.5
 
 export const LAKE = { x: 0, z: -25, rx: 36, rz: 19 }
