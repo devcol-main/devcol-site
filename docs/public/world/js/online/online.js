@@ -132,6 +132,7 @@ export function install(G) {
     if (now - actAt < 900) return // the server allows one a second
     actAt = now
     net.send({ t: kind, i })
+    G.emit('sfx', kind)
     if (P.scene !== 'island') return
     if (kind === 'emote') { act = i; actT = 0 }
     const o = { scene: 'island', x: P.x, y: P.y + 2.4, z: P.z, max: 60, text: '', sub: kind === 'emote' ? EMOTES[i][0] : PHRASES[i], cls: 'player me ' + kind }

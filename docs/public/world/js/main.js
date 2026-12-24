@@ -68,6 +68,8 @@
  * ADDED BY js/online/online.js (only when online play is on, see ONLINE_ENABLED below; otherwise G.online is undefined and
  *   none of its files are requested):  G.online { state, count, dots() -> [{x,z}], now() server time in ms, leave(), join() }.
  *   While connected G.clock.source gives everyone the same time of day. Events 'look' and 'pet' announce a changed outfit.
+ * ADDED BY js/sound/sound.js (only when sound is on, see SOUND_ENABLED below; otherwise G.sound is undefined):
+ *   G.emit('sfx', name | { name, x, z, vol }) plays an effect. Safe to emit while sound is off.
  *
  * Quality: average frame > 34 ms over 3 s drops one step (shadows off, then pixel ratio 1). ?quality=high disables dropping,
  * ?quality=low starts at the lowest step.
@@ -105,7 +107,10 @@ import { install as character } from './world/character.js'
 // Online play (js/online, server: devcol-world-server). OFF until the public release (automation/world-online/PLAN.md).
 // While it is off nothing is imported, requested or shown. ?online=1 turns it on, on a local host only.
 const ONLINE_ENABLED = false
-const onlineWanted = params => ONLINE_ENABLED || (params.get('online') === '1' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
+// Sound (js/sound): the same rule, ?sound=1 on a local host. Also OFF until the public release.
+const SOUND_ENABLED = false
+const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const wanted = (params, name, enabled) => enabled || (LOCAL && params.get(name) === '1')
 
 const $ = id => document.getElementById(id)
 
@@ -237,7 +242,8 @@ function boot() {
   if (sp && G.isLand(sp.x, sp.z)) start = sp
   G.setMode('walk', start)
 
-  if (onlineWanted(params)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
+  if (wanted(params, 'sound', SOUND_ENABLED)) import('./sound/sound.js').then(m => m.install(G)).catch(e => console.error('module sound failed to install', e))
+  if (wanted(params, 'online', ONLINE_ENABLED)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
 
   // ---- resize ----
   function resize() {
