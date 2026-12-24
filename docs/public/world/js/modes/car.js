@@ -12,7 +12,8 @@ const ACC = 13, BRAKE = 22, TURN = 2.4, CAR_R = 1.4, WHEEL_R = 0.46, SCALE = 0.9
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v)
 const angDiff = (a, b) => ((a - b + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI
 
-function buildCar(K) {
+// { driver: false } leaves the visitor's own figure out (js/online draws other players in this car).
+export function buildCar(K, o) {
   const root = new THREE.Group()
   const body = K.grp(root, 0, 0, 0)
   const add = (geo, c, x, y, z, o) => K.add(body, geo, c, x, y, z, o)
@@ -50,11 +51,14 @@ function buildCar(K) {
     K.add(spin, K.box(0.36, 0.1, 0.62), '#cfd3de', 0, 0, 0)
     wheels.push({ steer, spin, front: i < 2 })
   })
-  const driver = K.character({ player: true })
-  driver.group.scale.setScalar(K.CHAR_SCALE * 0.95)
-  driver.group.position.set(0.45, 0.58, -0.2)
-  driver.group.visible = false
-  body.add(driver.group)
+  let driver = null
+  if (!o || o.driver !== false) {
+    driver = K.character({ player: true })
+    driver.group.scale.setScalar(K.CHAR_SCALE * 0.95)
+    driver.group.position.set(0.45, 0.58, -0.2)
+    driver.group.visible = false
+    body.add(driver.group)
+  }
   // first-person eye: under root (not body) so the roll and the bounce are not followed; local +z = forward
   const eye = new THREE.Object3D()
   eye.position.set(0.38, 2.2, -0.4)

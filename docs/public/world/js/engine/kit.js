@@ -225,6 +225,7 @@ export function character(o) {
   setLook(o)
   const fig = {
     group: root,
+    pivots: { body, l1, l2, a1, a2 }, // hips and shoulders (rotation.x swings); a2 is the figure's left arm
     setLook,
     get look() { return look },
     pose(phase, amt) {

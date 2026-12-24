@@ -130,6 +130,9 @@ const PATTERNS = [
   [/^Riding to (.+) · drag to look around$/, (m, t) => `${t(m[1])}행 · 드래그로 둘러보기`],
 ]
 
+// For modules that are loaded later and bring their own strings (js/online).
+export function addWords(words, patterns) { Object.assign(KO, words); if (patterns) PATTERNS.unshift(...patterns) }
+
 export function createT(lang) {
   if (lang !== 'ko') return s => s
   const cache = new Map()

@@ -24,6 +24,15 @@ const PRESETS = [
   ['Sunny', { skin: '#b97a4c', hair: '#c9523f', hairStyle: 'long', shirt: '#f2c230', pants: '#2fa39b', shoes: '#f4f1ea', hat: 'beanie', hatColor: '#ec7fb0', backpack: 'small' }],
 ]
 
+// Is this a look the panel can produce? Used on looks that come from other players (js/online), so colours stay within the
+// palettes and the material cache stays small.
+const COLOURS = new Set([].concat(SKIN, HAIR, SHIRT, PANTS, SHOES, HATC, ...Object.values(NIGHT)))
+export function isPanelLook(l) {
+  const has = (list, v) => list.some(a => a[0] === v)
+  return !!l && ['skin', 'hair', 'shirt', 'pants', 'shoes'].every(k => COLOURS.has(l[k])) && (l.hatColor === '' || COLOURS.has(l.hatColor)) &&
+    has(HAIR_STYLES, l.hairStyle) && has(HATS, l.hat) && has(PACKS, l.backpack)
+}
+
 export function install(G) {
   const K = G.kit, ui = G.ui, t = G.t || (x => x)
   installQuests(G)
@@ -62,7 +71,7 @@ export function install(G) {
 
   const apply = save => {
     K.setPlayerLook(look)
-    if (save) G.save.setting('look', JSON.stringify(look))
+    if (save) { G.save.setting('look', JSON.stringify(look)); G.emit('look') }
   }
   apply(false)
   G.look = { get: () => Object.assign({}, look), set(l) { Object.assign(look, l); clean(look); apply(true); refresh() } }
@@ -245,7 +254,7 @@ export function install(G) {
   // ---- cheats: a time-of-day control in Settings (demo mode or after the GOD code) ----
   const fmtHour = hr => { const m = Math.round(hr * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') }
   ui.addMenuControl({
-    id: 'time', label: 'Time of day', enabled: () => Q.cheat() && !!G.clock,
+    id: 'time', label: 'Time of day', enabled: () => Q.cheat() && !!G.clock && !G.clock.source, // online everyone shares the server's time
     render(box) {
       const c = G.clock
       const out = h('b', { class: 'tc-val' }, fmtHour(c.hour))

@@ -65,6 +65,10 @@
  * ADDED BY modes/walk.js:  G.walker { group, place(x,z,h,y) }.  The island does NOT register the unlock rings (garage, stations,
  *   harbor dock, airstrip parking, launch pad) or vehicles: each vehicle module adds its own ring via G.interact.add and calls G.unlock.
  *
+ * ADDED BY js/online/online.js (only when online play is on, see ONLINE_ENABLED below; otherwise G.online is undefined and
+ *   none of its files are requested):  G.online { state, count, dots() -> [{x,z}], now() server time in ms, leave(), join() }.
+ *   While connected G.clock.source gives everyone the same time of day. Events 'look' and 'pet' announce a changed outfit.
+ *
  * Quality: average frame > 34 ms over 3 s drops one step (shadows off, then pixel ratio 1). ?quality=high disables dropping,
  * ?quality=low starts at the lowest step.
  */
@@ -97,6 +101,11 @@ import { install as crash } from './world/crash.js'
 import { install as props } from './world/props.js'
 import { install as account } from './engine/account.js'
 import { install as character } from './world/character.js'
+
+// Online play (js/online, server: devcol-world-server). OFF until the public release (automation/world-online/PLAN.md).
+// While it is off nothing is imported, requested or shown. ?online=1 turns it on, on a local host only.
+const ONLINE_ENABLED = false
+const onlineWanted = params => ONLINE_ENABLED || (params.get('online') === '1' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
 
 const $ = id => document.getElementById(id)
 
@@ -227,6 +236,8 @@ function boot() {
   const sp = G.save.position()
   if (sp && G.isLand(sp.x, sp.z)) start = sp
   G.setMode('walk', start)
+
+  if (onlineWanted(params)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
 
   // ---- resize ----
   function resize() {

@@ -1,5 +1,6 @@
 // A small low-poly companion (dog, cat or fox) that trots after the walker, sits when you stop and hops when you jump.
-// Hidden in vehicles and off the island; reappears beside the walker. G.pet = { kind, setKind('dog'|'cat'|'fox'|'none') }.
+// Hidden in vehicles and off the island; reappears beside the walker. G.pet = { kind, setKind('dog'|'cat'|'fox'|'none'), model(kind) }.
+// setKind emits 'pet'; model(kind) builds a fresh, detached figure (js/online draws other players' pets from it).
 const KINDS = ['dog', 'cat', 'fox', 'none']
 const SCALE = 0.46        // model units -> metres
 const FOLLOW_FAR = 3.2, FOLLOW_NEAR = 1.7, PERSONAL = 1.0
@@ -117,6 +118,7 @@ export function install(G) {
       cur = models[k] || (models[k] = build(k))
       if (pet.shown) { cur.root.visible = true; place() }
     }
+    G.emit('pet', k)
   }
   function place() {
     if (!cur) return
@@ -185,7 +187,7 @@ export function install(G) {
   }
   G.addUpdater(update)
 
-  G.pet = { kind: 'dog', setKind, get hidden() { return !pet.shown } }
+  G.pet = { kind: 'dog', setKind, model(k) { const m = build(k); m.root.removeFromParent(); m.root.visible = true; return m }, get hidden() { return !pet.shown } }
   let saved
   try { saved = G.save.setting('pet') } catch (e) { saved = undefined }
   setKind(KINDS.indexOf(saved) >= 0 ? saved : 'dog', false)
