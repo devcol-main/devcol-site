@@ -24,7 +24,7 @@ export const KO = {
   'Online': '온라인', 'Emotes and phrases': '이모트와 문구', 'Solo': '혼자', 'Solo play': '혼자 플레이', 'Connecting...': '연결 중...',
   'You are on your own right now. Trying to reconnect.': '지금은 혼자 플레이 중이에요. 다시 연결하고 있어요.',
   'Solo play is on. Nobody sees you and nothing is sent.': '혼자 플레이가 켜져 있어요. 다른 사람에게 보이지 않고 아무것도 보내지 않아요.',
-  'You appear as': '내 이름', 'Players here': '함께 있는 사람', 'Nobody else is here yet. Send a friend the invite link.': '아직 아무도 없어요. 친구에게 초대 링크를 보내 보세요.',
+  'You appear as': '내 이름', 'Another name': '다른 이름', 'Players here': '함께 있는 사람', 'Nobody else is here yet. Send a friend the invite link.': '아직 아무도 없어요. 친구에게 초대 링크를 보내 보세요.',
   'Copy invite link': '초대 링크 복사', 'Invite link copied.': '초대 링크를 복사했어요.', 'Select the link and copy it.': '링크를 선택해서 복사하세요.',
   'Friends who open the link join this room while it has space.': '자리가 있으면 링크를 연 친구가 이 방으로 들어와요.',
   'Hide': '숨기기', 'Show': '보이기', 'Hidden players disappear only for you, until you reload the page.': '숨긴 사람은 나에게만 안 보이고, 페이지를 새로 열면 다시 보여요.',

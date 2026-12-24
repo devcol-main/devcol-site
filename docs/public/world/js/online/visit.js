@@ -18,7 +18,7 @@ export function install(G) {
   const N = G.online, H = G.home, P = G.player, t = G.t
   const params = new URLSearchParams(location.search), link = params.get('isle') || ''
   if (link) { const u = new URL(location.href); u.searchParams.delete('isle'); history.replaceState(null, '', u) } // a reload is not another visit
-  if (!H) { N.enter(null); return }
+  if (!H) { if (N.held) N.enter(null); return }
   addWords(KO, PATTERNS)
   const S = H.store, atHome = () => P.scene === 'home' || P.scene === 'house'
   const solo = () => !!G.save.setting('online_solo')
@@ -143,5 +143,5 @@ export function install(G) {
   if (link) {
     if (!ID.test(link)) { G.ui.toast('That island is closed. Ask your friend for a new link.'); N.enter(null) } else if (solo()) { G.ui.toast('Solo play is on. Turn it off under Online and open the link again.'); N.enter(null) } else visit(link)
   } else if (gate && ID.test(gate.id) && gate.key && !solo()) H.isle.go().then(() => host(gate))
-  else N.enter(null)
+  else if (N.held) N.enter(null)
 }
