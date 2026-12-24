@@ -248,3 +248,15 @@ node scripts/static.mjs <devcol-site>/docs/public
 - 밭 한 칸에서 작물 3개를 수확한다(`YIELD`). 추가 밭은 150코인부터 한 칸마다 150씩 비싸진다. 모두 제안값.
 - 200개를 놓은 섬에서 프레임 16ms대, 저장본은 약 5KB(시험용 맥 기준). **실제 휴대폰은 확인하지 않았다.**
 - 시험: `devcol-world-server`의 `node scripts/isle.mjs`(날짜를 넘긴 성장 포함).
+
+### 5단계 결과 (2026-12-25, 꺼진 상태로 합침)
+
+- 화면은 `docs/public/world/js/account/`, 스위치는 `main.js`의 `ACCOUNT_ENABLED`(로컬에서 `?account=1`). 서버는 `devcol-world-server`의 `src/account.ts`와 D1. 옛 초안(`automation/world-auth/worker-routes.js`, a.devcol.net용)은 실행된 적이 없고 이것으로 대체해서 지웠다.
+- 탐험 진행은 묻지 않고 합친다. 섬은 마지막으로 맞춘 뒤 **양쪽에서 모두** 바뀌었을 때만 묻고, 저장 날짜, 코인, 가구, 도감, 작물 수를 보여 준다. 버린 쪽은 그 브라우저의 `devcol-world-home-v1-before`에 한 벌 남는다.
+- 바뀐 뒤 10초에 한 번 모아서 보내고, 페이지를 닫을 때도 보낸다. 서버가 안 되면 기기 저장으로 계속하고 간격을 늘려 다시 시도한다.
+- 저장본은 서버가 `home/data.js`와 같은 파일로 검사한다(`npm run rules`로 복사). 규칙을 바꾸면 복사하고 서버를 **먼저** 배포한다.
+- 세션은 무작위 토큰이고 서버에는 해시만 있다. 로그인은 시작한 브라우저만 끝낼 수 있다(준비된 링크로 남의 계정에 로그인되는 일을 막음). "내 데이터 삭제"는 모든 기기의 로그인까지 지운다.
+- 1년 동안 안 쓴 저장본은 매일 도는 정리 작업이 지운다.
+- 메뉴에 "내 섬 지우기"도 넣었다(기기 저장).
+- 시험: 서버 테스트 28개, `node scripts/account.mjs`(기기 두 대, 가짜 Discord). **진짜 Discord와는 연결해 보지 않았다.** 앱을 만든 뒤 확인한다.
+

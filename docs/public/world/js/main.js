@@ -5,7 +5,7 @@
  * MODULE SHAPE
  *   export function install(G) { ... }      each file below is installed once, in this order:
  *   world/island, world/waypoints, modes/walk, modes/car, modes/train, modes/boat, modes/plane, modes/rocket,
- *   scenes/planet, engine/account. A module that throws is logged and skipped; the rest still run.
+ *   scenes/planet. A module that throws is logged and skipped; the rest still run.
  *   Edit only your own file. Boot finishes by calling G.setMode('walk', saved-or-spawn position).
  *
  * G (also window.__world)
@@ -103,7 +103,6 @@ import { install as pet } from './world/pet.js'
 import { install as planet } from './scenes/planet.js'
 import { install as crash } from './world/crash.js'
 import { install as props } from './world/props.js'
-import { install as account } from './engine/account.js'
 import { install as character } from './world/character.js'
 
 // Online play (js/online, server: devcol-world-server). OFF until the public release (automation/world-online/PLAN.md).
@@ -113,6 +112,9 @@ const ONLINE_ENABLED = false
 const SOUND_ENABLED = false
 // Gathering, shop and the personal island (js/home): ?home=1 on a local host. OFF until the public release.
 const HOME_ENABLED = false
+// Optional Discord sign-in (js/account): ?account=1 on a local host. OFF until the public release; change the privacy policy
+// in the same commit (automation/world-online/PLAN.md).
+const ACCOUNT_ENABLED = false
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const wanted = (params, name, enabled) => enabled || (LOCAL && params.get(name) === '1')
 
@@ -235,7 +237,7 @@ function boot() {
   G.addUpdater = fn => { updaters.push(fn) }
 
   // ---- install modules ----
-  const mods = [['island', island], ['daynight', daynight], ['waypoints', waypoints], ['minimap', minimap], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['vfx', vfx], ['crash', crash], ['props', props], ['npcs', npcs], ['pet', pet], ['planet', planet], ['account', account], ['character', character]]
+  const mods = [['island', island], ['daynight', daynight], ['waypoints', waypoints], ['minimap', minimap], ['walk', walk], ['car', car], ['train', train], ['boat', boat], ['plane', plane], ['rocket', rocket], ['vfx', vfx], ['crash', crash], ['props', props], ['npcs', npcs], ['pet', pet], ['planet', planet], ['character', character]]
   for (const [name, fn] of mods) {
     try { fn(G) } catch (e) { console.error('module ' + name + ' failed to install', e) }
   }
@@ -246,7 +248,8 @@ function boot() {
   if (sp && G.isLand(sp.x, sp.z)) start = sp
   G.setMode('walk', start)
 
-  if (wanted(params, 'home', HOME_ENABLED)) import('./home/home.js').then(m => m.install(G)).catch(e => console.error('module home failed to install', e))
+  const home = !wanted(params, 'home', HOME_ENABLED) ? null : import('./home/home.js').then(m => m.install(G)).catch(e => console.error('module home failed to install', e))
+  if (wanted(params, 'account', ACCOUNT_ENABLED)) Promise.resolve(home).then(() => import('./account/account.js')).then(m => m.install(G)).catch(e => console.error('module account failed to install', e))
   if (wanted(params, 'sound', SOUND_ENABLED)) import('./sound/sound.js').then(m => m.install(G)).catch(e => console.error('module sound failed to install', e))
   if (wanted(params, 'online', ONLINE_ENABLED)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
 

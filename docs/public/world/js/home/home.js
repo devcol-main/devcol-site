@@ -38,6 +38,10 @@ export function install(G) {
   H.gather.lay()
   H.panels = createPanels(G, H)
   if (H.store.locked) G.ui.toast('This island was saved by a newer version. Reload the page.')
+  G.ui.addMenuControl({ id: 'home-erase', label: 'My island', render(c) {
+    const first = el('button', { type: 'button', class: 'ghost', id: 'hm-erase', onclick: () => c.replaceChildren(el('div', { class: 'confirm' }, el('span', null, G.t('Erase your island, bag, coins and collection for good?')), el('button', { type: 'button', class: 'danger', id: 'hm-erase-yes', onclick: () => { H.store.erase(); H.store.today(); c.replaceChildren(first); G.ui.toast('Your island was erased. A new one is ready.') } }, G.t('Yes, erase')), el('button', { type: 'button', onclick: () => c.replaceChildren(first) }, G.t('Cancel')))) }, G.t('Erase my island'))
+    c.append(first)
+  } })
   H.isle = createIsle(G, H)
   H.deco = createDecorate(G, H)
   G.addUpdater(dt => { H.gather.update(dt); H.isle.update(dt); H.deco.update() })

@@ -23,6 +23,7 @@ export const KO = {
   'Decorate': '꾸미기', 'Done': '끝내기', 'Rotate': '돌리기', 'Place': '놓기', 'Cancel': '취소', 'Move': '옮기기', 'Put away': '치우기', 'Roof colour': '지붕 색',
   'It does not fit here': '여기에는 놓을 수 없어요', 'This place is full. Put something away first.': '더 놓을 수 없어요. 먼저 하나를 치워 주세요.',
   'No outdoor furniture in your bag. The shop on the plaza sells some.': '가방에 야외용 가구가 없어요. 광장 상점에서 팔아요.', 'No indoor furniture in your bag. The shop on the plaza sells some.': '가방에 실내용 가구가 없어요. 광장 상점에서 팔아요.',
+  'Erase my island': '내 섬 지우기', 'Erase your island, bag, coins and collection for good?': '내 섬, 가방, 코인, 도감을 완전히 지울까요?', 'Yes, erase': '네, 지울게요', 'Your island was erased. A new one is ready.': '섬을 지웠어요. 새 섬이 준비됐어요.',
 }
 const ko = Object.fromEntries(ALL.map(i => [i.name, i.ko]))
 export const PATTERNS = [

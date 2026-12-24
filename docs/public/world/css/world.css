@@ -133,7 +133,7 @@ body.show-updown #t-up, body.show-updown #t-down { display: block; }
 .reset { margin-top: 14px; }
 .copy { margin-top: 18px; color: var(--muted); font-size: 13px; text-align: center; }
 
-/* Optional account section (js/engine/account.js; only exists when sign-in is switched on) */
+/* Optional account section (js/account; only exists when sign-in is switched on) */
 .acct { margin-top: 4px; }
 .acct .row { flex-wrap: wrap; }
 .acct-state { font-weight: 700; }
