@@ -81,11 +81,13 @@ export function createStore(G) {
     // A new day clears what was picked up, the request and the minigame cap.
     today() {
       const day = store.day
-      if (d.day !== day) { d.day = day; d.taken = []; d.mini = 0; changed() }
+      // `at` stays: a new day is not a change by the player, and must not look like one to the sync (js/account).
+      if (d.day !== day) { d.day = day; d.taken = []; d.mini = 0; if (!timer) timer = setTimeout(write, 250); G.emit('home') }
       return day
     },
-    replace(s) { const c = D.check(s); if (!c) return false; d = c; d.at = s.at; write(); G.emit('home'); G.emit('home-replaced'); return true },
-    erase() { d = fresh(); clearTimeout(timer); timer = 0; if (!demo) try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-broken') } catch (e) { /* ignore */ } G.emit('home'); G.emit('home-replaced') },
+    // The copy that is given up stays in this browser under '-before', in case the wrong one was picked.
+    replace(s) { const c = D.check(s); if (!c) return false; if (!demo) try { localStorage.setItem(KEY + '-before', JSON.stringify(d)) } catch (e) { /* ignore */ } d = c; d.at = s.at; write(); G.emit('home'); G.emit('home-replaced'); return true },
+    erase() { d = fresh(); clearTimeout(timer); timer = 0; if (!demo) try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-broken'); localStorage.removeItem(KEY + '-before') } catch (e) { /* ignore */ } G.emit('home'); G.emit('home-replaced') },
   }
   return store
 }
