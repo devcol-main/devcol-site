@@ -249,9 +249,11 @@ function boot() {
   G.setMode('walk', start)
 
   const home = !wanted(params, 'home', HOME_ENABLED) ? null : import('./home/home.js').then(m => m.install(G)).catch(e => console.error('module home failed to install', e))
-  if (wanted(params, 'account', ACCOUNT_ENABLED)) Promise.resolve(home).then(() => import('./account/account.js')).then(m => m.install(G)).catch(e => console.error('module account failed to install', e))
+  const account = !wanted(params, 'account', ACCOUNT_ENABLED) ? null : Promise.resolve(home).then(() => import('./account/account.js')).then(m => m.install(G)).catch(e => console.error('module account failed to install', e))
   if (wanted(params, 'sound', SOUND_ENABLED)) import('./sound/sound.js').then(m => m.install(G)).catch(e => console.error('module sound failed to install', e))
   if (wanted(params, 'online', ONLINE_ENABLED)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
+    // Visiting personal islands needs all of them (opening one also a sign-in).
+    .then(() => Promise.all([home, account])).then(() => G.online && import('./online/visit.js')).then(m => m && m.install(G)).catch(e => { console.error('module visit failed to install', e); if (G.online) G.online.enter(null) })
 
   // ---- resize ----
   function resize() {

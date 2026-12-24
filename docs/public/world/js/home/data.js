@@ -88,6 +88,9 @@ export const todaysFish = day => FISH[(daily(day, 0, 2)() * FISH.length) | 0] //
 export const grown = (p, day) => p.s - (p.w >= day ? 1 : 0) // today's watering shows tomorrow
 export const ripe = (p, day) => grown(p, day) >= ITEM[p.c].days
 export const thirsty = (p, day) => p.w < day && !ripe(p, day)
+// A visitor helps each crop once a day: one more to harvest, and it counts as today's watering when that was still missing.
+export const helpable = (p, day) => !!p && !ripe(p, day) && p.f !== day && p.b < 9
+export function help(p, day) { if (thirsty(p, day)) { p.s++; p.w = day } p.b++; p.f = day }
 
 export function blank(seed, now) {
   return { v: VERSION, seed, at: now, coins: START_COINS, bag: {}, book: {}, prizes: {}, day: 0, taken: [], asked: 0, mini: 0, plots: new Array(LIMIT.startPlots).fill(null), out: [], room: [], paint: 0 }
