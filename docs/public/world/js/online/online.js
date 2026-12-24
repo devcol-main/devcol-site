@@ -64,7 +64,7 @@ export function install(G) {
     frame.x = P.x; frame.z = P.z
     if (net.state !== 'on') return
     // Alone in the room: nobody to tell, and it saves most of the server's quota. The next arrival gets a fresh position.
-    if (!remotes.size) { jumped = false; return }
+    if (!remotes.size && !G.online.always) { jumped = false; return }
     if (now < nextSend || now < resend) return
     const moved = Math.hypot(stay.x - last.x, stay.y - last.y, stay.z - last.z)
     if (!force && !jumped && m === last.m && moved < 0.04 && Math.abs(stay.h - last.h) < 0.04) return
@@ -105,11 +105,14 @@ export function install(G) {
         name = m.name
         if (invited && invited !== m.room) G.ui.toast('That room is full or empty now, so you joined another one.')
         invited = ''; most = m.max
+        G.online.id = m.id
         if (isle) isle.on(m)
+        G.emit('online-game', m)
         listChanged(); return
       }
       if (m.t === 'join') { add(m.p); force = true; listChanged(); return }
       if (m.t === 'isle' || m.t === 'owner' || m.t === 'water') { if (isle) isle.on(m); listChanged(); return }
+      if (m.t === 'game') { G.emit('online-game', m); return }
       if (m.t === 'far') { force = true; resend = performance.now() + 1000; last.x = 1e6; return } // tp on the next try
       const r = remotes.get(m.id)
       if (!r) return
@@ -120,6 +123,7 @@ export function install(G) {
       else if (m.t === 'say') r.say(m.i)
     },
     state(s, why) {
+      G.emit('online-state', s)
       if (s === 'on') {
         G.clock && (G.clock.source = hour)
         if (told) { told = false; G.ui.toast('Connected again.') }
@@ -273,6 +277,7 @@ export function install(G) {
     get count() { return net.state === 'on' ? remotes.size + 1 : 1 },
     get players() { return [...remotes.values()] },
     dots: () => (isle ? [] : [...remotes.values()].filter(r => !r.hidden && r.kind !== 'away').map(r => r.cur)),
+    id: '', always: false, // always = send our position even when nobody else is here (a game is on)
     sections, refresh: listChanged, send: o => net.send(o), get isle() { return isle }, get name() { return name },
     // Go to an opened personal island { id, key?, join, on, ended }, or back to a public room (null).
     enter(to) { holding = false; net.stop(); isle = to; most = 16; told = false; join(); listChanged() },

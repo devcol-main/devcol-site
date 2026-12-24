@@ -34,3 +34,19 @@
 /* On a phone the hint card needs the same place. */
 @media (max-width: 759px) { #hint:not([hidden]) ~ #online { display: none; } }
 #panel-online .on-list li span { flex: 1; min-width: 0; }
+#game-bar { position: absolute; z-index: 4; top: calc(66px + var(--safe-t)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(440px, calc(100vw - 28px)); padding: 9px 10px 9px 18px; border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); color: var(--ink); }
+#game-bar[hidden], #game-bar ol:empty, #game-bar small:empty, #game-bar button[hidden], #game-count[hidden] { display: none; }
+#game-bar b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+#game-bar small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+#game-bar button { flex: none; white-space: nowrap; pointer-events: auto; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+#game-bar.ask button { background: var(--accent); }
+#game-bar.wait { padding-right: 18px; }
+#game-bar ol { list-style: none; margin: 6px 0 2px; padding: 0; font-size: 14px; font-weight: 600; }
+#game-bar li { display: flex; justify-content: space-between; gap: 18px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+#game-count { position: absolute; z-index: 4; top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: 110px; font-weight: 800; line-height: 1; color: #fff; text-shadow: 0 4px 24px rgba(29, 36, 51, 0.55); pointer-events: none; }
+body.has-compass #game-bar { top: calc(78px + var(--safe-t)); }
+.has-game #hint { display: none; }
+body.has-game #toasts { top: calc(76px + var(--game-h) + var(--safe-t)); }
+body.has-game.has-compass #toasts { top: calc(88px + var(--game-h) + var(--safe-t)); }
+@media (max-width: 759px) { #game-bar, body.has-compass #game-bar { top: calc(156px + var(--safe-t)); left: calc(14px + var(--safe-l)); transform: none; max-width: calc(100vw - 142px); } body.has-game #toasts, body.has-game.has-compass #toasts { top: calc(166px + var(--game-h) + var(--safe-t)); } }
+@media (max-height: 460px) { #game-bar { top: calc(10px + var(--safe-t)); } }

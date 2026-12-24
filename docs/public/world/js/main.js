@@ -253,7 +253,7 @@ function boot() {
   if (wanted(params, 'sound', SOUND_ENABLED)) import('./sound/sound.js').then(m => m.install(G)).catch(e => console.error('module sound failed to install', e))
   if (wanted(params, 'online', ONLINE_ENABLED)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
     // Visiting personal islands needs all of them (opening one also a sign-in).
-    .then(() => Promise.all([home, account])).then(() => G.online && import('./online/visit.js')).then(m => m && m.install(G)).catch(e => { console.error('module visit failed to install', e); if (G.online) G.online.enter(null) })
+    .then(() => Promise.all([home, account])).then(() => G.online && import('./online/visit.js')).then(m => m && m.install(G)).then(() => G.online && import('./online/minigames.js')).then(m => m && m.install(G)).catch(e => { console.error('module visit or minigames failed to install', e); if (G.online && G.online.state === 'off') G.online.enter(null) })
 
   // ---- resize ----
   function resize() {

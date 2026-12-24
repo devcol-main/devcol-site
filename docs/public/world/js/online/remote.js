@@ -115,6 +115,10 @@ export function createRemote(G, d, home) {
       fig.group.rotation.y = cur.h
       top += y - cur.y + jy
     }
+    // Players pass through each other: never let our own eye end up inside somebody's head or car.
+    const clear = Math.hypot(far, cur.y + 1.6 - cp.y) > (ride ? 3 : 1.3)
+    fig.group.visible = clear
+    if (ride) ride.group.visible = clear
     if (act >= 0) { rest(fig.pivots); gesture(fig.pivots, act, actT) }
 
     const wantPet = pet !== 'none' && kind === 'walk' && far < PET_SEE
