@@ -1,0 +1,34 @@
+// Gathering, bag, collection, shop (and the personal island in isle.js). Loaded by main.js only while switched on.
+// G.home: { store, gather, panels, outside(), got(item) }. Events: 'home' (anything in the save changed), 'home-replaced'.
+import { addWords } from '../engine/i18n.js'
+import { KO, PATTERNS } from './words.js'
+import { createStore } from './store.js'
+import { createGather } from './gather.js'
+import { createPanels } from './panels.js'
+import { ITEM } from './data.js'
+
+export function install(G) {
+  addWords(KO, PATTERNS)
+  const css = document.createElement('link')
+  css.rel = 'stylesheet'; css.href = new URL('./home.css', import.meta.url).href
+  document.head.append(css)
+
+  const H = G.home = {
+    store: createStore(G), planned: [],
+    outside: () => G.player.scene === 'island' && G.player.mode === 'walk',
+    fishing: () => !!H.gather && H.gather.state !== 'idle',
+    canOpen: () => !H.fishing(),
+    got(item) {
+      const r = H.store.record(item.id)
+      G.ui.toast((r.first ? 'New in your collection: ' : 'Got: ') + item.name, r.first ? 'unlock' : 'info')
+      if (r.page) { G.ui.toast('Collection page complete! You got: ' + ITEM[r.page.prize].name, 'unlock'); G.emit('sfx', 'finish') }
+      if (!H.store.demo && !G.save.setting('home_told')) { G.save.setting('home_told', 1); setTimeout(() => G.ui.hint('Your island is saved in this browser only. Clearing browser data erases it.'), 2500) }
+    },
+  }
+  H.store.today()
+  H.gather = createGather(G, H)
+  H.gather.lay()
+  H.panels = createPanels(G, H)
+  if (H.store.locked) G.ui.toast('This island was saved by a newer version. Reload the page.')
+  G.addUpdater(dt => H.gather.update(dt))
+}

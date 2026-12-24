@@ -71,6 +71,8 @@
  * ADDED BY js/sound/sound.js (only when sound is on, see SOUND_ENABLED below; otherwise G.sound is undefined):
  *   G.emit('sfx', name | { name, x, z, vol }) plays an effect. Safe to emit while sound is off.
  *
+ * ADDED BY js/home/home.js (only while HOME_ENABLED or ?home=1 locally): G.home, see that file.
+ *
  * Quality: average frame > 34 ms over 3 s drops one step (shadows off, then pixel ratio 1). ?quality=high disables dropping,
  * ?quality=low starts at the lowest step.
  */
@@ -109,6 +111,8 @@ import { install as character } from './world/character.js'
 const ONLINE_ENABLED = false
 // Sound (js/sound): the same rule, ?sound=1 on a local host. Also OFF until the public release.
 const SOUND_ENABLED = false
+// Gathering, shop and the personal island (js/home): ?home=1 on a local host. OFF until the public release.
+const HOME_ENABLED = false
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const wanted = (params, name, enabled) => enabled || (LOCAL && params.get(name) === '1')
 
@@ -242,6 +246,7 @@ function boot() {
   if (sp && G.isLand(sp.x, sp.z)) start = sp
   G.setMode('walk', start)
 
+  if (wanted(params, 'home', HOME_ENABLED)) import('./home/home.js').then(m => m.install(G)).catch(e => console.error('module home failed to install', e))
   if (wanted(params, 'sound', SOUND_ENABLED)) import('./sound/sound.js').then(m => m.install(G)).catch(e => console.error('module sound failed to install', e))
   if (wanted(params, 'online', ONLINE_ENABLED)) import('./online/online.js').then(m => m.install(G)).catch(e => console.error('module online failed to install', e))
 
