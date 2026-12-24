@@ -38,11 +38,12 @@ export function createRemote(G, d) {
       if (buf.length > 24) buf.splice(0, buf.length - 24)
     },
     dress(l, p) { look = looks(l); pet = p; strip() },
-    emote(i) { act = i; actT = 0; bubble('emote', EMOTES[i] ? EMOTES[i][0] : '') },
-    say(i) { bubble('say', PHRASES[i] || '') },
+    emote(i) { act = i; actT = 0; bubble('emote', EMOTES[i] ? EMOTES[i][0] : ''); heard('emote') },
+    say(i) { bubble('say', PHRASES[i] || ''); heard('say') },
     update,
     dispose() { strip(); untag() },
   }
+  function heard(name) { if (!r.hidden && MODES[cur.m] !== 'away' && G.player.scene === 'island') G.emit('sfx', { name, x: cur.x, z: cur.z, who: r.id }) }
   function bubble(kind, text) {
     if (r.hidden || !text) return
     bubbleT = BUBBLE_S
@@ -59,7 +60,7 @@ export function createRemote(G, d) {
     const t = now - DELAY
     while (buf.length > 1 && buf[1].t <= t) {
       buf.shift()
-      if (buf[0].j && jy === 0) vy = JUMP_V
+      if (buf[0].j && jy === 0) { vy = JUMP_V; heard('jump') }
     }
     const a = buf[0], b = buf[1]
     cur.m = a.m

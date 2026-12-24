@@ -220,3 +220,11 @@ npm install && npm run dev
 node scripts/static.mjs <devcol-site>/docs/public
 # 창 두 개로 http://localhost:4180/world/?online=1
 ```
+
+### 2단계 결과 (2026-12-25, 꺼진 상태로 합침)
+
+- `docs/public/world/js/sound/`. `SOUND_ENABLED = false`이고 로컬에서 `?sound=1`로 켠다. 온라인과 따로 켤 수 있다.
+- **음원 파일을 쓰지 않는다.** 음악 4곡(낮, 밤, 내 섬, Arcade 행성), 효과음, 탈것, 환경음을 모두 Web Audio로 합성한다. 받을 용량이 코드뿐이고 외부 라이선스가 없다.
+- 다른 모듈은 `G.emit('sfx', 이름)`만 부른다. 소리가 꺼져 있어도 안전하다.
+- 첫 클릭, 터치, 키 입력 뒤에 시작하고, 탭이 숨겨지거나 게임 창이 열리면 멈춘다. 음량 3개와 음소거는 메뉴 설정에 있고 저장된다.
+- 시험: `devcol-world-server`의 `node scripts/sound.mjs`. 모든 효과음과 곡을 렌더링해 무음과 찢어짐이 없는지 수치로 확인했다. **듣기 좋은지는 사람이 들어 봐야 한다.** 실제 휴대폰에서의 재생도 아직 확인하지 않았다(아이폰은 무음 스위치가 켜져 있으면 소리가 안 날 수 있다).
