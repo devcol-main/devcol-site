@@ -1,11 +1,13 @@
 // Gathering, bag, collection, shop (and the personal island in isle.js). Loaded by main.js only while switched on.
-// G.home: { store, gather, panels, outside(), got(item) }. Events: 'home' (anything in the save changed), 'home-replaced'.
+// G.home: { store, gather, panels, isle, deco, outside(), got(item) }. Events: 'home' (anything in the save changed), 'home-replaced'.
 import { addWords } from '../engine/i18n.js'
 import { KO, PATTERNS } from './words.js'
 import { createStore } from './store.js'
 import { createGather } from './gather.js'
-import { createPanels } from './panels.js'
+import { createPanels, el } from './panels.js'
 import { ITEM } from './data.js'
+import { createIsle } from './isle.js'
+import { createDecorate } from './decorate.js'
 
 export function install(G) {
   addWords(KO, PATTERNS)
@@ -18,6 +20,12 @@ export function install(G) {
     outside: () => G.player.scene === 'island' && G.player.mode === 'walk',
     fishing: () => !!H.gather && H.gather.state !== 'idle',
     canOpen: () => !H.fishing(),
+    // Bag buttons: "Place" on furniture that belongs where you stand.
+    useButton(item, close) {
+      const at = G.player.scene === 'home' ? 'out' : G.player.scene === 'house' ? 'in' : ''
+      if (item.kind !== 'furniture' || !at || !H.isle.mine() || (item.at !== 'both' && item.at !== at)) return null
+      return el('button', { type: 'button', onclick: () => { close(); H.deco.start(); H.deco.take(item.id) } }, G.t('Place'))
+    },
     got(item) {
       const r = H.store.record(item.id)
       G.ui.toast((r.first ? 'New in your collection: ' : 'Got: ') + item.name, r.first ? 'unlock' : 'info')
@@ -30,5 +38,7 @@ export function install(G) {
   H.gather.lay()
   H.panels = createPanels(G, H)
   if (H.store.locked) G.ui.toast('This island was saved by a newer version. Reload the page.')
-  G.addUpdater(dt => H.gather.update(dt))
+  H.isle = createIsle(G, H)
+  H.deco = createDecorate(G, H)
+  G.addUpdater(dt => { H.gather.update(dt); H.isle.update(dt); H.deco.update() })
 }

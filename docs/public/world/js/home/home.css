@@ -20,3 +20,26 @@
 .tag.bite b { font-size: 30px; color: #fff; }
 .tag.bite small { display: none; }
 @media (max-width: 419px) { #btn-bag { min-width: 0 !important; padding-left: 10px !important; padding-right: 10px !important; } #topbtns { gap: 6px !important; } }
+
+/* decorating */
+#btn-deco[hidden] { display: none; }
+.at-home #btn-map { display: none; }
+.decorating #prompt, .decorating #touch .tbtn, .decorating #hint { display: none !important; }
+#deco { position: absolute; left: 50%; bottom: calc(12px + var(--safe-b)); transform: translateX(-50%); z-index: 4; width: min(760px, calc(100vw - 20px)); padding: 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--shadow); pointer-events: auto; }
+#deco[hidden], #deco [hidden] { display: none; }
+.deco-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.deco-row b { flex: 1 1 130px; font-size: 14px; padding: 0 4px; }
+.deco-row button { min-height: 42px; padding: 6px 12px; border: 0; border-radius: 10px; background: #eef1f6; color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer; }
+.deco-row button:disabled { color: #7a8396; cursor: default; }
+#deco-place, #deco-move { background: var(--ink); color: #fff; }
+#deco-place:disabled { background: #dfe3ec; color: #5a6478; }
+.deco-row kbd { margin-left: 6px; font: inherit; font-size: 11px; opacity: 0.65; }
+body.touch .deco-row kbd { display: none; }
+.deco-stock { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; overscroll-behavior: contain; }
+.deco-stock p { margin: 4px; font-size: 13px; color: var(--muted); }
+.deco-stock button { position: relative; flex: 0 0 78px; display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border: 2px solid transparent; border-radius: 12px; background: #f5f7fb; cursor: pointer; }
+.deco-stock button[aria-pressed="true"] { border-color: var(--accent); }
+.deco-stock span { font-size: 24px; line-height: 1.2; }
+.deco-stock small { font-size: 11.5px; font-weight: 700; line-height: 1.15; }
+.deco-stock i { position: absolute; right: 4px; top: 4px; min-width: 18px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: #fff; font: 700 11px/18px var(--font, system-ui); }
+@media (max-width: 519px) { .at-home #brand span, #deco-done { display: none; } }

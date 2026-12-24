@@ -1,3 +1,5 @@
+// Another scene can lend its own ground: G.place = { scene, heightAt, waterAt, groundAt, colliders, slide?(x, z) -> [x, z], camera? }
+// (js/home sets it while the visitor is on the personal island or in the house; null on the main island).
 // On-foot controller: screen-relative movement, slides along G.colliders, stays out of deep water, follows with a fixed-yaw camera.
 import * as THREE from '../../vendor/three.module.min.js'
 
@@ -16,12 +18,13 @@ export function install(G) {
   // keep working unchanged.
   let jy = 0, vy = 0
 
-  const blocked = (x, z) => G.heightAt(x, z) < G.waterAt(x, z) - ANKLE
-  const onPlatform = () => p.y > 6
+  const at = () => G.place || G
+  const blocked = (x, z) => at().heightAt(x, z) < at().waterAt(x, z) - ANKLE
+  const onPlatform = () => !G.place && p.y > 6
 
   function slide(x, z) {
     for (let pass = 0; pass < 2; pass++) {
-      const cs = G.colliders
+      const cs = at().colliders
       for (let i = 0; i < cs.length; i++) {
         const c = cs[i], dx = x - c.x, dz = z - c.z, m = c.r + BODY_R
         if (Math.abs(dx) > m || Math.abs(dz) > m) continue
@@ -32,7 +35,7 @@ export function install(G) {
         }
       }
     }
-    return [x, z]
+    return G.place && G.place.slide ? G.place.slide(x, z) : [x, z]
   }
   const out = [0, 0]
   function clampPlatform(x, z) {
@@ -46,7 +49,7 @@ export function install(G) {
   // Nearest standing spot to (x, z): not in water, not inside a collider.
   function findFree(x, z) {
     if (onPlatform()) return [x, z]
-    const ok = (a, b) => !blocked(a, b) && G.colliders.every(c => Math.hypot(a - c.x, b - c.z) > c.r + BODY_R)
+    const ok = (a, b) => !blocked(a, b) && at().colliders.every(c => Math.hypot(a - c.x, b - c.z) > c.r + BODY_R)
     if (ok(x, z)) return [x, z]
     for (let r = 1; r <= 14; r += 1) for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2, nx = x + Math.cos(a) * r, nz = z + Math.sin(a) * r
@@ -61,19 +64,22 @@ export function install(G) {
     if (y === undefined && p.y <= 6) { const f = findFree(x, z); x = f[0]; z = f[1] }
     p.x = x; p.z = z
     if (h !== undefined) p.h = h
-    p.y = G.groundAt(x, z, p.y)
+    p.y = at().groundAt(x, z, p.y)
     vx = vz = 0; jy = vy = 0
     root.position.set(p.x, p.y, p.z)
     root.rotation.y = p.h
   }
 
+  const CAM = { kind: 'follow', yaw: 0, pitch: 0.6, dist: 18, lookY: 2.4 }
   const ctrl = {
-    camera: { kind: 'follow', yaw: 0, pitch: 0.6, dist: 18, lookY: 2.4 },
+    get camera() { return (G.place && G.place.camera) || CAM },
     enter(o) {
+      const home = G.place ? G.place.scene : G.scenes.island
+      if (root.parent !== home) home.add(root)
       root.visible = true
       if (o && o.x !== undefined) place(o.x, o.z, o.h, o.y)
       else place(p.x, p.z, p.h)
-      G.ui.setHud({ mode: 'walk', hint: G.has('car') ? 'WASD / arrows move · Shift sprint · Space jump · E use · C call car · M map' : 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
+      G.ui.setHud({ mode: 'walk', hint: G.has('car') && !G.place ? 'WASD / arrows move · Shift sprint · Space jump · E use · C call car · M map' : 'WASD / arrows move · Shift sprint · Space jump · E use · M map', exit: false, boost: 'Sprint', jump: 'Jump', updown: false })
     },
     exit() { root.visible = false },
     update(dt) {
@@ -107,7 +113,7 @@ export function install(G) {
         } else { clampPlatform(nx, nz); nx = out[0]; nz = out[1] }
         p.x = nx; p.z = nz
       }
-      p.y += (G.groundAt(p.x, p.z, p.y) - p.y) * (1 - Math.exp(-20 * dt))
+      p.y += (at().groundAt(p.x, p.z, p.y) - p.y) * (1 - Math.exp(-20 * dt))
       if (inp.jump && jy === 0) { vy = JUMP_V; G.emit('jump') }
       if (vy !== 0 || jy > 0) {
         vy -= GRAVITY * dt; jy += vy * dt

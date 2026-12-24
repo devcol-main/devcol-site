@@ -68,6 +68,7 @@ export function install(G) {
   }
   K.instancedProp(cloudGroup, [{ geo: K.ico(1, 1), color: '#ffffff', scale: [1, 0.62, 1] }], puffs, { shadow: false }).forEach(m => { m.material = K.mat('#ffffff', { em: '#ffffff', ei: 0.55, flat: false }); m.receiveShadow = false })
   scene.add(cloudGroup)
+  const backdrop = [sky, sun, sun.target, sea, floor, cloudGroup, ...scene.children.filter(o => o.isHemisphereLight)]
 
   // ---- terrain ----
   const T = createTerrain()
@@ -125,6 +126,7 @@ export function install(G) {
     reserve: (x, z, r) => T.reserve(x, z, r, false),
     addPlatform: p => { platforms.push(p) },
     platformFor,
+    backdrop, // sky, lights, sea, clouds (and stars, moon, sun from daynight.js): lent to the personal island while it is shown
     parts,
     go,
     addEntrance,
@@ -201,7 +203,7 @@ export function install(G) {
   // ---- per frame: sky follows camera, shadow follows the player, water and clouds move ----
   const snap = 2
   G.addUpdater(dt => {
-    if (G.player.scene !== 'island') return
+    if (sky.parent !== G.scene) return
     const c = G.camera.position
     sky.position.copy(c)
     uTime.value = G.time

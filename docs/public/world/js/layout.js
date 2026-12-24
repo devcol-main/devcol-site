@@ -33,6 +33,17 @@ export const ENTRANCES = [
 // Shop stall and the villager with the daily request (js/home, only while that is switched on).
 export const SHOP = { x: -17, z: 39 }
 export const REQUEST_SPOT = { x: -22, z: 41 }
+// Rowing boat to the personal island, on the beach south of the harbour (no boat unlock needed). h points out to sea.
+export const FERRY = { x: 142, z: 28, h: 1.2 }
+// The personal island is its own scene with its own coordinates: centre (0, 0), north = -z.
+export const ISLE = {
+  r: 30, flat: 24, h: 1.2, // shoreline radius, radius of the level ground, its height
+  arrive: { x: 0, z: 23, h: Math.PI }, boat: { x: 0, z: 27, h: 0 },
+  house: { x: 0, z: -14 }, door: { x: 0, z: -9.2 },
+  field: { x: 9, z: -7, gap: 2.2, cols: 4 },
+  trees: [[-21, -8, 0], [-19, 9, 1], [20, 10, 0], [-10, -20, 2], [11, -19.5, 2], [21.5, -6, 1], [-22.5, 1, 2]], // x, z, kind
+}
+export const ROOM = { size: 8, door: { x: 0, z: 3.6 } } // the house, centre (0, 0)
 
 export const ENTRANCE_RADIUS = 6.5
 

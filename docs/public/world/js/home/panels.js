@@ -46,6 +46,8 @@ export function createPanels(G, H) {
       kids.push(el('p', { class: 'hm-purse' }, t('Coins'), ' ', coins(d.coins)))
       const own = D.ALL.filter(i => d.bag[i.id]).sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind))
       kids.push(own.length ? el('ul', { class: 'hm-grid' }, own.map(i => card(i, '×' + d.bag[i.id], H.useButton ? H.useButton(i, () => bag.close()) : null))) : el('p', { class: 'small' }, t('Your bag is empty. Pick up shells, fruit and flowers, or fish by the water.')))
+      const ride = G.player.scene === 'island' ? ['Go to my island', () => H.isle.go()] : ['Back to the main island', () => H.isle.leave()]
+      if ((G.save.setting('isle_seen') || S.demo || G.player.scene !== 'island') && G.player.mode === 'walk' && H.isle.mine()) kids.push(el('div', { class: 'row' }, el('button', { type: 'button', class: 'hm-all', id: 'hm-ride', onclick: () => { bag.close(); ride[1]() } }, t(ride[0]))))
       kids.push(el('p', { class: 'small' }, t(S.demo ? 'Demo mode: nothing here is saved.' : 'Saved in this browser only. Clearing browser data also erases your island.')))
     } else for (const p of D.BOOK) {
       const n = p.items.filter(i => d.book[i.id]).length
