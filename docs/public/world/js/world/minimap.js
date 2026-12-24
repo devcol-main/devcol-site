@@ -106,6 +106,14 @@ export function install(G) {
       if (d * s > lim) { const k = lim / (d * s); x = half + (x - half) * k; y = half + (y - half) * k }
       pin(mc, x, y, dpr * 0.85)
     }
+    // other players (js/online), only while online
+    const others = G.online ? G.online.dots() : null
+    if (others) for (let i = 0; i < others.length; i++) {
+      const o = others[i], dx = o.x - P.x, dz = o.z - P.z
+      if (Math.hypot(dx, dz) * s > lim) continue
+      mc.fillStyle = '#2f7de1'; mc.strokeStyle = '#fff'; mc.lineWidth = 1.8 * dpr
+      mc.beginPath(); mc.arc(half + (dx * cs - dz * sn) * s, half + (dx * sn + dz * cs) * s, 4.5 * dpr, 0, TAU); mc.fill(); mc.stroke()
+    }
     // player arrow, always centred
     mc.save(); mc.translate(half, half); mc.rotate(rot + Math.PI - P.h); mc.scale(dpr * 1.1, dpr * 1.1)
     mc.fillStyle = '#d2463f'; mc.strokeStyle = '#fff'; mc.lineWidth = 2.2

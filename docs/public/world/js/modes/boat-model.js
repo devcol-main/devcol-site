@@ -16,7 +16,8 @@ function sailGeo(pts, bulge) {
   return g
 }
 
-export function createBoat(K) {
+// { helm: false } leaves the visitor's own figure out (js/online draws other players in this boat).
+export function createBoat(K, o) {
   const root = new THREE.Group()
   const boat = K.grp(root, 0, 0, 0, 0, BOAT_SCALE)
   const add = (geo, c, x, y, z, o) => K.add(boat, geo, c, x, y, z, o)
@@ -44,12 +45,15 @@ export function createBoat(K) {
   const flag = K.add(rig, K.box(0.05, 0.35, 0.6), '#e2574c', 0, 5.45, -0.3)
 
   // Helmsman, shown only while sailing. Boat units are scaled, so undo most of it.
-  const ch = K.character({ player: true })
-  ch.group.scale.setScalar(K.CHAR_SCALE / BOAT_SCALE)
-  ch.group.position.set(0.3, 0.73, -1.38)
-  ch.group.visible = false
-  ch.pose(0, 0)
-  boat.add(ch.group)
+  let ch = null
+  if (!o || o.helm !== false) {
+    ch = K.character({ player: true })
+    ch.group.scale.setScalar(K.CHAR_SCALE / BOAT_SCALE)
+    ch.group.position.set(0.3, 0.73, -1.38)
+    ch.group.visible = false
+    ch.pose(0, 0)
+    boat.add(ch.group)
+  }
 
   // first-person eye: up at the bow, ahead of the mast, so the sails are behind you (the jib is hidden in 1P); +z = forward
   const eye = new THREE.Object3D()
@@ -57,7 +61,7 @@ export function createBoat(K) {
   boat.add(eye)
 
   root.visible = true
-  return { root, boat, rig, main, jib, flag, helm: ch.group, eye }
+  return { root, boat, rig, main, jib, flag, helm: ch && ch.group, eye }
 }
 
 // Pool of flat foam discs recycled behind the boat. No allocation after creation.

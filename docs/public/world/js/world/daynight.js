@@ -1,5 +1,6 @@
 // Game clock + day/night lighting for the island scene. One full day = DAY_SECONDS real seconds.
-// G.clock = { t (0..1, 0 = midnight), hour (0..24), isNight, paused, set(hour), enabled }.
+// G.clock = { t (0..1, 0 = midnight), hour (0..24), isNight, paused, set(hour), enabled, source, DAY_SECONDS }.
+// source: null, or a function returning the hour. While it is set the shared online time replaces the local clock (js/online).
 // It drives the pieces island.js built (sky dome vertex colours, fog, hemisphere light, the shadow-casting G.sun, cloud material)
 // by finding them in G.scenes.island, and adds stars, moon/sun discs, lit windows and lamp pools. Nothing allocates per frame.
 import * as THREE from '../../vendor/three.module.min.js'
@@ -55,7 +56,7 @@ export function install(G) {
 
   // ---- the clock ----
   const clock = {
-    t: START_HOUR / 24, hour: START_HOUR, isNight: false, paused: false, enabled: true,
+    t: START_HOUR / 24, hour: START_HOUR, isNight: false, paused: false, enabled: true, source: null, DAY_SECONDS,
     set(h) { h = ((h % 24) + 24) % 24; clock.hour = h; clock.t = h / 24; dirty = true; apply(true) },
   }
   G.clock = clock
@@ -220,8 +221,8 @@ export function install(G) {
   // ---- per frame ----
   const camPos = G.camera.position
   G.addUpdater(dt => {
-    if (clock.enabled && !clock.paused) {
-      clock.hour += dt * 24 / DAY_SECONDS
+    if (clock.enabled && (clock.source || !clock.paused)) {
+      clock.hour = clock.source ? clock.source() : clock.hour + dt * 24 / DAY_SECONDS
       if (clock.hour >= 24) clock.hour -= 24
       clock.t = clock.hour / 24
       dirty = true
