@@ -347,6 +347,11 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: DBG-057 still Open (checked 2026-12-25); ISS-008 and ISS-252 still open; issue records from ISS-522 on left for later runs (three-per-day limit)
 - TumbleTeams: Documents/Devlogs/devlog_2026-10-24_DEBUGGING_MatchFlowAndMinigames.md -> skipped: covered by 2026-10-24-tumble-teams-devlog-03-minigame-playlist (write-up of the same 10-24 work)
 - TumbleTeams: commits fe0d8a1..8ec2719 (front-end menus, code review fixes, map look and team colours, session hiding, candy HUD rebuilt per world) -> 2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-522 UI Fonts.md -> 2026-12-27-pseudo-runtime-composite-font-tabular-figures-bforcemonospaced-font-setting
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-523 UI Title Screen.md -> 2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry (story-stage logo text and the multiplayer note left out)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-524 UI Settings Screen.md -> 2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency
+- PSEUDO: DBG-057 still Open (checked 2026-12-26); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-525 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-26) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -371,7 +376,9 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 - 2026-12-14-pseudo-lock-on-dash-direction-target-frame: a short clip of a locked-on backdash and a side dash around a target (no capture exists).
 
-- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: the pole climb (hands around the pole). The existing capture (`Documents/Issues/Images/ISS-485/pole_climb.png`, checked 2026-12-20) shows a readable machine name above the second player; a clean capture is needed.- 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision: a short clip of the causeway walk with `pseudo.Camera.VerticalLag 0` and `1` (camera and pelvis bob before / after); no capture exists.
+- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: the pole climb (hands around the pole). The existing capture (`Documents/Issues/Images/ISS-485/pole_climb.png`, checked 2026-12-20) shows a readable machine name above the second player; a clean capture is needed.
+- 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision: a short clip of the causeway walk with `pseudo.Camera.VerticalLag 0` and `1` (camera and pelvis bob before / after); no capture exists.
+- 2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry: a title screen capture without the multiplayer note (every capture in `Documents/Issues/Images/ISS-523/`, checked 2026-12-26, shows either the story-stage logo or a readable "Arena · after release" line); the text cover is used for now.
 
 ## Maintenance log
 
@@ -413,6 +420,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-21: linked today's posts in: /wiki/pseudo/systems/controls (interact paragraph -> doors build log), 2026-11-23 bCanSwim post (Related -> swimming build log), 2026-12-18 hit blood post (Related -> blood droplets build log).
 - 2026-12-22: linked today's posts in: /wiki/pseudo/systems/skill-tree (status paragraph -> radial dial build log), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Update note: the CommonUI close reset is All with no mouse capture, link to the input restore build log), 2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc (Next line -> Cascade rain rework build log).
 - 2026-12-25: linked today's posts in: /wiki/pseudo/systems/camera (camera lag paragraph -> vertical lag build log), 2026-11-19-pseudo-coyote-time-fall-damage-break-fall (Related -> smash fall damage post), 2026-11-15-pseudo-boss-swing-whiffs-reach (Related -> DBG-061 update on the blend-out post).
+- 2026-12-26: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> accessibility settings build log), 2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus (closing line -> fonts, title screen and settings build logs). Also fixed a missing line break in Screenshots wanted.
 
 ## Media backfill done
 
@@ -519,3 +527,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation: no captures
 - 2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig: no captures (setup post, no source images)
 - 2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring: 1 still (already in the post as the cover; the only capture in its folder)
+- 2026-12-26-pseudo-fall-damage-from-landing-speed-combo-dive-isfalling-one-frame: no captures
+- 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision: no captures (see Screenshots wanted)
+- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: 1 still (already in the post as the cover); pole climb capture not usable (see Screenshots wanted)

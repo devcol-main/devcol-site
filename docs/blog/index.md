@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-27: [Accessibility Settings That Actually Change the Game in UE5: HUD Scale Without Moving Anchors, a Dynamic HUD, High Contrast, Slate Colour Vision Correction and Per-Machine Prefs](./2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency)
+- 2026-12-27: [A UE5 Title Screen That Mixes UMG Buttons and NativePaint: One ScaleBox Fit, Selection Brackets from GetPaintSpaceGeometry, and Hover That Takes Focus](./2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry)
+- 2026-12-27: [Switchable UI Fonts in UE5 C++ UMG: Runtime Composite Fonts, Tabular Digits with bForceMonospaced, and Staging OFL Licences](./2026-12-27-pseudo-runtime-composite-font-tabular-figures-bforcemonospaced-font-setting)
 - 2026-12-26: [Fall Damage on Flat Ground After a Forced Dive in UE5: Landing Speed Read as a 29 m Fall, and an IsFalling Check One Frame Too Early](./2026-12-26-pseudo-fall-damage-from-landing-speed-combo-dive-isfalling-one-frame)
 - 2026-12-26: [One Style Source for Every Menu Colour in a UE5 C++ UI: Tokens in UDeveloperSettings, a Game Instance Subsystem, and Repainting Open Widgets](./2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus)
 - 2026-12-26: [Camera and Body Shake When Walking on Uneven Ground in UE5: a Vertical-Only Spring Arm Lag, and Foot Placement Tracing Simple Collision](./2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision)

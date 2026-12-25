@@ -97,3 +97,5 @@ Not covered: a listen server with a client (each machine keeps its own settings 
 - Let a 0 or empty user value mean "project default" so later tuning reaches players who never changed it.
 
 Related: the Graphics menu later got "Resolution scale" and "Frame rate limit" rows, with Auto values picked from the output resolution: [screen percentage by output resolution](./2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability).
+
+Related: the screen was later restyled and got an Accessibility tab (HUD size, a dynamic HUD, high contrast, colour-blind presets, simplified QTEs) and per-device sensitivity: [accessibility settings that change the game](./2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency).

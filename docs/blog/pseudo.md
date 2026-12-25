@@ -279,6 +279,9 @@ Each group is folded; open the one you want.
 - [UE5 Loading Screen Hides Too Early: Low Mips, Foliage Pop-In and Grey Lumen Frames, and Waiting for Streaming, Asset Compilation and 30 Rendered Frames](./2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut)
 - [Camera and Body Shake When Walking on Uneven Ground in UE5: a Vertical-Only Spring Arm Lag, and Foot Placement Tracing Simple Collision](./2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision)
 - [One Style Source for Every Menu Colour in a UE5 C++ UI: Tokens in UDeveloperSettings, a Game Instance Subsystem, and Repainting Open Widgets](./2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus)
+- [Switchable UI Fonts in UE5 C++ UMG: Runtime Composite Fonts, Tabular Digits with bForceMonospaced, and Staging OFL Licences](./2026-12-27-pseudo-runtime-composite-font-tabular-figures-bforcemonospaced-font-setting)
+- [A UE5 Title Screen That Mixes UMG Buttons and NativePaint: One ScaleBox Fit, Selection Brackets from GetPaintSpaceGeometry, and Hover That Takes Focus](./2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry)
+- [Accessibility Settings That Actually Change the Game in UE5: HUD Scale Without Moving Anchors, a Dynamic HUD, High Contrast, Slate Colour Vision Correction and Per-Machine Prefs](./2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)
