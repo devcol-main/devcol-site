@@ -193,3 +193,5 @@ So I ran the offline reach measurement from this post over every traced melee at
 Attacks that move while they swing and area attacks were left as they were. One area attack still missed in testing because its centre landed on the far side of the room's wall, and the wall check correctly dropped the hit. I moved that test to an open room, and fixed the area centre calculation for an enemy standing close to a wall, which had found 0 targets before.
 
 With a still player, 16 enemies and 15 natural attack starts each, 223 of 225 attacks hit on the host and 221 of 226 on the client. The rule I keep now: whenever a melee attack is added, measure its reach offline and keep `MaxRange` at 75 to 85 % of it.
+
+Related: the facing hold that uses `Montage_IsPlaying` above later let a boss turn during a held recovery, because the query is already false during the blend-out. That follow-up is in the update at the end of [My Safety Net Ended Healthy Shots](./2026-11-04-pseudo-fire-blend-out-false-stuck).

@@ -163,6 +163,7 @@ Each group is folded; open the one you want.
 - [Chaos Cloth Coat Wraps Between the Legs When Running in UE5: FrictionCoefficient Lets the Calf Collision Drag the Panel, Not Missing Collision](./2026-12-10-pseudo-chaos-cloth-friction-coat-wraps-legs)
 - [UE5 Montage Blends Out at Half the Clip: How `RateScale` Stretches the Default 0.25 s Blend-Out, Why `OnBlendOut` Raced an Anim Notify, and the `BlendOutTriggerTime` 0 Fix](./2026-12-14-pseudo-montage-blend-out-ratescale-blendouttriggertime)
 - [GitHub Git LFS "Over Its Data Quota" on a UE5 Project: Keeping Git and Pull Requests on GitHub and Moving Only the LFS Storage to Azure DevOps With .lfsconfig (Plus the HTTP 413 on Files Over 128 MB)](./2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig)
+- [Fall Damage on Flat Ground After a Forced Dive in UE5: Landing Speed Read as a 29 m Fall, and an IsFalling Check One Frame Too Early](./2026-12-26-pseudo-fall-damage-from-landing-speed-combo-dive-isfalling-one-frame)
 :::
 
 ::: details Build logs
@@ -275,6 +276,9 @@ Each group is folded; open the one you want.
 - [Turning a Cascade Drip Effect Into Camera-Following Rain in UE5, and the Crash From Changing a Component's Type Under the Same UPROPERTY Name](./2026-12-23-pseudo-cascade-rain-camera-area-collision-splashes-component-property-rename)
 - [Mouse Stops Turning the Camera After Closing a CommonUI Menu in UE5: the Input Config Reset to NoCapture, and Restoring Game Input Yourself](./2026-12-23-pseudo-commonui-menu-close-mouse-look-stops-input-config-reset)
 - [A Radial Skill Tree Screen in UE5 Drawn in One UUserWidget's NativePaint: Nodes Placed by Branch and Depth, D-pad Navigation That Reaches Every Node, and a Hold-to-Learn That Still Goes Through the Server](./2026-12-23-pseudo-skill-tree-radial-dial-nativepaint-gamepad-navigation)
+- [UE5 Loading Screen Hides Too Early: Low Mips, Foliage Pop-In and Grey Lumen Frames, and Waiting for Streaming, Asset Compilation and 30 Rendered Frames](./2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut)
+- [Camera and Body Shake When Walking on Uneven Ground in UE5: a Vertical-Only Spring Arm Lag, and Foot Placement Tracing Simple Collision](./2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision)
+- [One Style Source for Every Menu Colour in a UE5 C++ UI: Tokens in UDeveloperSettings, a Game Instance Subsystem, and Repainting Open Widgets](./2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

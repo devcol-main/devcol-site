@@ -35,7 +35,7 @@ A few notes on those numbers:
 
 Two terms come up a lot on this page:
 
-- **Camera lag** means the camera follows its target position with a short delay (exponential smoothing) instead of being glued to it. It hides small jitters: steps, landings, the arm shortening at a wall. Lower `CameraLagSpeed` is more lag. In PSEUDO, 15 is "slight" and 5 is "strong".
+- **Camera lag** means the camera follows its target position with a short delay (exponential smoothing) instead of being glued to it. It hides small jitters: steps, landings, the arm shortening at a wall. Lower `CameraLagSpeed` is more lag. In PSEUDO, 15 is "slight" and 5 is "strong". Height has its own, softer lag while walking on the ground (`VerticalLagSpeed` 7, at most 60 cm behind), so step-ups on rubble and stairs don't shake the view while the horizontal follow stays at 15 ([how the vertical lag was built](/blog/2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision)).
 - **FOV** here is the horizontal field of view. Wider shows more and feels faster, at the price of stretching near the screen edges.
 
 The player camera also carries the game's post process look (bloom, vignette, motion blur and the rest), so the image is the same on every map; map volumes only set exposure and color grading. [Why the look lives on the camera](/blog/2026-12-08-pseudo-post-process-house-look-camera-owns). The camera manager also adds a lens effect when it rains or when the camera comes out of water or blood: drops on the screen that refract the scene ([how the lens drops were built](/blog/2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas)).

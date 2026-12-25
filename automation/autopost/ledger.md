@@ -338,6 +338,15 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-513 Skill Tree Radial Dial.md -> 2026-12-23-pseudo-skill-tree-radial-dial-nativepaint-gamepad-navigation
 - PSEUDO: DBG-057 still Open (checked 2026-12-22); ISS-008 and ISS-252 still open; issue records from ISS-518 on left for later runs (three-per-day limit)
 - TumbleTeams: commits e9e584d..fe0d8a1 (map layouts, fall respawn, kick dummy, two-player bot playtest, jump pad launch speed) -> 2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-518 Butterfly Sigil Mesh.md -> skipped: chore (asset addition: a script-built 12-triangle mesh)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-519 Loading Screen Render Readiness.md -> 2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-520 Walking Shake Camera And Foot IK.md -> 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-521 UI Style Source.md -> 2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus (story-stage palette names left out of the post)
+- PSEUDO: Documents/Debugging/DBG-060 Ground Smash Takes Fall Damage (2026-12-22).md -> 2026-12-26-pseudo-fall-damage-from-landing-speed-combo-dive-isfalling-one-frame
+- PSEUDO: Documents/Debugging/DBG-061 Boss Turns At The End Of A Recovery (2026-12-23).md -> updated 2026-11-04-pseudo-fire-blend-out-false-stuck (same Montage_IsPlaying blend-out cause)
+- PSEUDO: DBG-057 still Open (checked 2026-12-25); ISS-008 and ISS-252 still open; issue records from ISS-522 on left for later runs (three-per-day limit)
+- TumbleTeams: Documents/Devlogs/devlog_2026-10-24_DEBUGGING_MatchFlowAndMinigames.md -> skipped: covered by 2026-10-24-tumble-teams-devlog-03-minigame-playlist (write-up of the same 10-24 work)
+- TumbleTeams: commits fe0d8a1..8ec2719 (front-end menus, code review fixes, map look and team colours, session hiding, candy HUD rebuilt per world) -> 2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus
 
 ## Wiki follow-ups
 
@@ -362,7 +371,8 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-04-pseudo-muzzle-through-wall-capsule-trace-sphere-sweep: top view of a character pressed against a wall with the muzzle past it, and the shot ending on the wall (no capture exists).
 - 2026-12-14-pseudo-lock-on-dash-direction-target-frame: a short clip of a locked-on backdash and a side dash around a target (no capture exists).
 
-- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: the pole climb (hands around the pole). The existing capture (`Documents/Issues/Images/ISS-485/pole_climb.png`, checked 2026-12-20) shows a readable machine name above the second player; a clean capture is needed.
+- 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: the pole climb (hands around the pole). The existing capture (`Documents/Issues/Images/ISS-485/pole_climb.png`, checked 2026-12-20) shows a readable machine name above the second player; a clean capture is needed.- 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision: a short clip of the causeway walk with `pseudo.Camera.VerticalLag 0` and `1` (camera and pelvis bob before / after); no capture exists.
+
 ## Maintenance log
 
 - 2026-11-13: wiki follow-up done: /wiki/pseudo/systems/defense "Status" now says the forward dash holds a single sprint pose and only back/left/right use borrowed evade clips (DBG-031).
@@ -402,6 +412,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-20: linked today's posts in: /wiki/pseudo/systems/level-metrics (marked slide slopes paragraph: ledge hang band 140-260 cm, walls up to about 390 / 510 cm climbable from a hang (computed, per ISS-485), link to Part 6), 2026-12-04-pseudo-parkour-vault-thin-walls-mantle-fallback (Next line -> Part 5), 2026-11-23-pseudo-puzzle-gimmick-signal-system (Related line -> elevator build log).
 - 2026-12-21: linked today's posts in: /wiki/pseudo/systems/controls (interact paragraph -> doors build log), 2026-11-23 bCanSwim post (Related -> swimming build log), 2026-12-18 hit blood post (Related -> blood droplets build log).
 - 2026-12-22: linked today's posts in: /wiki/pseudo/systems/skill-tree (status paragraph -> radial dial build log), 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Update note: the CommonUI close reset is All with no mouse capture, link to the input restore build log), 2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc (Next line -> Cascade rain rework build log).
+- 2026-12-25: linked today's posts in: /wiki/pseudo/systems/camera (camera lag paragraph -> vertical lag build log), 2026-11-19-pseudo-coyote-time-fall-damage-break-fall (Related -> smash fall damage post), 2026-11-15-pseudo-boss-swing-whiffs-reach (Related -> DBG-061 update on the blend-out post).
 
 ## Media backfill done
 
@@ -507,3 +518,4 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-10-13-pseudo-player-controller-tick-blocks-input: no captures
 - 2026-12-20-pseudo-guard-strafe-backpedal-lock-on-physicsrotation: no captures
 - 2026-12-22-pseudo-git-lfs-over-data-quota-github-azure-devops-lfsconfig: no captures (setup post, no source images)
+- 2026-12-22-pseudo-surface-swimming-physicsvolume-physswimming-damped-spring: 1 still (already in the post as the cover; the only capture in its folder)

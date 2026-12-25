@@ -87,3 +87,5 @@ Measured with 150 max health: 415 cm did nothing, 1012 cm did 20 % (30.7) plus t
 ## Still rough
 
 The double jump reuses a jump start clip, the air dash plays the ground roll, and the landing recovery clip is a placeholder. Fall damage counts as combat, so a hard landing keeps the in-combat state alive for a moment. Enemies can't double jump or air dash, and wall jumps aren't planned.
+
+Related: the fallback that turns landing speed into a fall height later made a combo smash on flat ground cost 40 % health when its fall reference was skipped by one frame; see [Fall Damage on Flat Ground After a Forced Dive](./2026-12-26-pseudo-fall-damage-from-landing-speed-combo-dive-isfalling-one-frame).

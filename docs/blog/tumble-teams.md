@@ -42,6 +42,7 @@ Each group is folded; open the one you want.
 - [DevLog #2: Data-Driven Input and Preparing for GAS in UE5](./2026-10-03-tumble-teams-devlog-02-input-and-pawn-init)
 - [DevLog #3: Five Minigames on One Match Flow](./2026-10-24-tumble-teams-devlog-03-minigame-playlist)
 - [DevLog #4: Two Bots Playing the Whole Series Through Enhanced Input Injection, Fall Respawn, and a Jump Pad That Braked Mid-Air](./2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection)
+- [DevLog #5: HUD Widgets Gone After Seamless Travel, Rebuilding Them in ClientSetHUD, and Menus Built in C++ UMG](./2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus)
 :::
 
 ::: details Debugging notes and write-ups (in order of when they happened)

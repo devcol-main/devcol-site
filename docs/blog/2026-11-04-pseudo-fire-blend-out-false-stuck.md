@@ -128,3 +128,17 @@ Also noted for later: a modified client could still end and restart the fire abi
 **Predict the window, then measure it.** Working out each ammo type's window from its round length and blend-out time before sweeping presses made the test a yes-or-no check per row. Six rows that all matched were stronger evidence for the cause than any one log line.
 
 **An early end is a server problem, not just a client one.** The lost press was annoying. The cadence skip was worse, because the server's rate check trusted the activation boundaries, and ending an activation early moved them.
+
+## Update (2026-12-23): the same blend-out window turned a boss
+
+The same API behavior caught me again seven weeks later, this time in enemy AI. A boss attack in PSEUDO now ends with a recovery step that should hold the boss's facing until the recovery is over. In the test that moves the player from in front of the boss to its side once the recovery starts, the boss ended 8 of 8 recoveries turned 90 degrees, straight at the player. The allowed turn was under 3 degrees.
+
+The AI controller held the facing only while `Montage_IsPlaying(AttackFacingMontage)` was true. At the blend-out, by default 0.25 s before the end, `FAnimMontageInstance::Stop` calls `UAnimInstance::OnMontageInstanceStopped`, which removes the montage from the anim instance's active montage map. `Montage_IsPlaying` and `Montage_GetPosition` only look there, so they return false and 0 while the clip is still moving the mesh. That is the window this post is about.
+
+Normal attacks never showed it because their ability ends at the blend-out anyway. The recovery ends at `OnCompleted`, 0.25 s later, and at the controller's turn rate of 540 degrees per second the body can turn up to 135 degrees in that time. That was always enough to reach the player at 90.
+
+Before reading the engine source I ruled out three other explanations: the test reading the yaw after the attack (it only reads while the attacking tag is on), a recovery turn rate (not set for this boss, so 0), and root motion in the kneeling clips (off in both).
+
+The fix is a flag instead of a montage query. The recovery step calls a new `HoldFacingUntilAttackEnds()` on the AI controller, the facing update checks that flag first, and it is cleared when the attack ability ends. No other attack uses it. The re-test passed 9 of 9 recoveries, where it had passed 1 of 9; it now records the largest turn during the recovery, not only the last one.
+
+The rule from this post holds for AI too: if something has to last until `OnCompleted`, give it its own flag, because `Montage_IsPlaying` already says false during the blend-out.
