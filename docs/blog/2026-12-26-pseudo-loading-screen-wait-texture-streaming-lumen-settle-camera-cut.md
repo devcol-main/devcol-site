@@ -121,3 +121,5 @@ The approach, independent of my code:
 The first lightning strike now lands right at the fade on the opening map. Starting the weather's first strike timer when the loading screen goes down would fix it, but that belongs to the weather system and isn't changed yet.
 
 PSO precaching in a cooked build isn't waited for. The counts for that live in RenderCore and RHI, which the game module doesn't depend on yet. If the packaged game still shows missing materials in its first second, that will be a fifth condition.
+
+Related: the look of the screen itself (an animated widget the movie player keeps painting during the blocking load, without reading UObjects): [animated loading screen on the movie player thread](./2026-12-28-pseudo-animated-loading-screen-movie-player-thread-no-uobject-reads).

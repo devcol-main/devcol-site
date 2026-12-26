@@ -282,6 +282,9 @@ Each group is folded; open the one you want.
 - [Switchable UI Fonts in UE5 C++ UMG: Runtime Composite Fonts, Tabular Digits with bForceMonospaced, and Staging OFL Licences](./2026-12-27-pseudo-runtime-composite-font-tabular-figures-bforcemonospaced-font-setting)
 - [A UE5 Title Screen That Mixes UMG Buttons and NativePaint: One ScaleBox Fit, Selection Brackets from GetPaintSpaceGeometry, and Hover That Takes Focus](./2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry)
 - [Accessibility Settings That Actually Change the Game in UE5: HUD Scale Without Moving Anchors, a Dynamic HUD, High Contrast, Slate Colour Vision Correction and Per-Machine Prefs](./2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency)
+- [Gamepad Remapping as a Button Swap in UE5: A Controls Page on Enhanced Input User Settings, Duplicate-Key Warnings and Chord Lead Keys](./2026-12-28-pseudo-gamepad-remap-as-button-swap-enhanced-input-user-settings)
+- [Using an Item From the Inventory Did Nothing on the Client in UE5: Firing HandleGameplayEvent on the Owning Client for a LocalPredicted Ability, Plus a Gamepad-Friendly Inventory Screen](./2026-12-28-pseudo-inventory-screen-client-use-localpredicted-handlegameplayevent)
+- [An Animated Loading Screen That Keeps Moving During a Blocking Load in UE5: Painting on the Movie Player Thread Without Reading UObjects](./2026-12-28-pseudo-animated-loading-screen-movie-player-thread-no-uobject-reads)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

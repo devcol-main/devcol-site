@@ -104,3 +104,5 @@ The fix was to declare the category once with `DECLARE_LOG_CATEGORY_EXTERN` in t
 - A plain replicated array of stacks is fine for small inventories. Measure before reaching for a fast array.
 
 Related: the healing potion later moved to quick slot key 1, with a full-health refusal checked on the client and again on the server: [A Healing Potion on a Quick Slot in UE5 GAS Multiplayer](./2026-12-06-pseudo-quick-slot-potion-server-refusal-gas).
+
+Related: the menu screen was later rebuilt as a tile grid with stat compare, and Use from the screen was fixed for clients (the consumable event now fires on the owning client): [inventory screen and client Use](./2026-12-28-pseudo-inventory-screen-client-use-localpredicted-handlegameplayevent).

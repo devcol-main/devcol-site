@@ -96,6 +96,11 @@ High contrast is a variant of the style source: dim, mute, line and edge colours
 
 Subtitles On / Off is the engine switch (`GEngine->bSubtitlesEnabled`, for sound waves with subtitles). Subtitle size S / M / L / XL sets the dialogue line to 15, 18, 22 or 26 points. The dialogue box keeps its text with subtitles off, since it is the interactive conversation and there is no voice acting yet.
 
+<figure>
+  <img src="/blog/pseudo-settings-access-01.jpg" alt="Subtitle size XL: the dialogue box in the hub shows the speaker's line at 26 points." loading="lazy">
+  <figcaption>Subtitle size XL: the dialogue box in the hub shows the speaker's line at 26 points.</figcaption>
+</figure>
+
 Simplified QTE changes the rules: mash prompts need one press, and timing rings get a Good window twice as wide (capped at 0.9 times the target time) and a Perfect window 1.5 times as wide. It is read once when a QTE starts. With it off, one press on the mash prompt failed at 1 of 8 presses; with it on, one press scored Perfect. A ring press 0.391 seconds off target scored Good, where the normal 0.25 second window would have failed it. The QTE system itself is described in [the QTE build log](./2026-11-24-pseudo-qte-real-time-judge-enhanced-input).
 
 ## Colour vision correction is process-wide
