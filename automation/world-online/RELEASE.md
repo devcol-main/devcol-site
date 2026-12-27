@@ -40,6 +40,7 @@ node scripts/static.mjs ../devcol-site/world-stage-1/docs/public
    npm run release
    ```
 4. `https://w.devcol.net/`이 `Not found`라고 답하면 된 것이다. 이때까지 사이트는 그대로다.
+   닉네임 검사는 Workers AI를 쓴다. 따로 만들 것은 없고 배포할 때 연결된다. 무료 한도는 리더보드와 함께 쓴다.
 5. 로그인까지 켤 때만: `automation/world-auth/README.md`의 Discord 앱과 비밀값.
 
 ## 3. 켜기
@@ -47,6 +48,26 @@ node scripts/static.mjs ../devcol-site/world-stage-1/docs/public
 1. `main.js`의 스위치를 `true`로 바꾸고, 같은 커밋에서 `automation/world-auth/privacy-policy-section.md`대로 처리방침을 고친다.
 2. 배포 뒤 실제 휴대폰과 컴퓨터로 확인한다. 특히 서로 보이는지, 서버가 끊겼을 때 혼자 플레이가 되는지 본다.
 3. Cloudflare 대시보드에서 Durable Objects 사용량을 며칠 본다. 무료 한도는 `PLAN.md` 9번. 한도를 넘으면 접속만 안 되고 혼자 플레이로 이어진다.
+
+## 신고된 이름 확인하기
+
+알림은 오지 않는다. 공개한 뒤에는 며칠에 한 번 본다. `devcol-world-server` 폴더에서 실행하고, Cloudflare에 로그인되어 있어야 한다.
+
+```bash
+npm run names
+```
+
+`waiting`은 신고 3건으로 숨겨진 이름, `shown`은 신고가 있지만 아직 보이는 이름이다.
+
+| 할 일 | 명령 |
+|---|---|
+| 괜찮은 이름이라 되살리기(다시 신고해도 숨겨지지 않음) | `npm run names -- restore 이름` |
+| 막기(누구도 못 쓰고, 쓰던 사람은 다른 이름을 고름) | `npm run names -- block 이름` |
+| 그 단어가 들어간 이름을 모두 막기 | `npm run names -- word 단어` |
+| 단어 막기 취소 | `npm run names -- unword 단어` |
+| 쓰고 있는 이름 모두 보기 | `npm run names -- all` |
+
+되살리거나 막은 결과는 그 사람이 다시 접속할 때 보인다. `word`는 새 이름에 바로, 이미 쓰는 이름에는 하루 안에 적용된다.
 
 ## 끄기
 

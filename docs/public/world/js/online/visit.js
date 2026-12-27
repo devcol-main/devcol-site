@@ -4,7 +4,6 @@
 import { addWords } from '../engine/i18n.js'
 import { KO, PATTERNS } from './visit-words.js'
 import { ITEM, help, helpable } from '../home/data.js'
-import { nameText } from './words.js'
 
 const GATE_KEY = 'devcol-world-gate' // sessionStorage: { id, key } so that a reload does not close the gate
 const WHO_KEY = 'devcol-world-visitor'
@@ -35,7 +34,7 @@ export function install(G) {
   }
   const changed = () => { if (opened() && !timer) timer = setTimeout(tell, SEND_AFTER) }
   G.on('home', changed); G.on('home-replaced', changed)
-  const nameOf = id => { const r = N.players.find(q => q.id === id); return r ? nameText(r.name, G.lang) : t('A friend') }
+  const nameOf = id => { const r = N.players.find(q => q.id === id); return r ? r.label : t('A friend') }
 
   function host(gate) {
     keep('sessionStorage', GATE_KEY, JSON.stringify(gate))

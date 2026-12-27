@@ -3,7 +3,6 @@
 import { addWords } from '../engine/i18n.js'
 import { KO, PATTERNS } from './minigame-words.js'
 import * as R from './games.js'
-import { nameText } from './words.js'
 import { LIMIT } from '../home/data.js'
 
 const BEST = 'race_best' // a preference on this device, milliseconds
@@ -21,7 +20,7 @@ export function install(G) {
   const mine = () => all().find(s => R.playing(s, me(s))) || null
   const entry = s => s.who.find(w => w.id === me(s))
   const canPlay = g => P.scene === 'island' && (P.mode === 'walk' || P.mode === 'car') && (g === 'tag' || G.has('car'))
-  const nameOf = w => (w.id === N.id || w.id === 'me' ? t('You') : nameText(w.name, G.lang))
+  const nameOf = w => (w.id === N.id || w.id === 'me' ? t('You') : N.nameOf(w.id, w.name))
 
   // ---- joining and leaving ----
   function play(g) {
@@ -55,7 +54,7 @@ export function install(G) {
     }
     if (s.phase === 'run' && g === 'tag' && before.phase === 'run' && s.it !== before.it) {
       G.emit('sfx', 'tag')
-      G.ui.toast(s.it === N.id ? 'You are it! Tag someone.' : before.it === N.id ? 'Tagged! Now run.' : nameText((s.who.find(w => w.id === s.it) || my).name, G.lang) + ' is it!')
+      G.ui.toast(s.it === N.id ? 'You are it! Tag someone.' : before.it === N.id ? 'Tagged! Now run.' : nameOf(s.who.find(w => w.id === s.it) || my) + ' is it!')
     }
     if (s.phase === 'done' && before.phase !== 'done') end(s, my)
   }
@@ -202,7 +201,7 @@ export function install(G) {
     act = fn
     if (seen.a === a && seen.b === b && seen.key === key) return
     if (seen.key !== key) { btn.hidden = !label; if (label) btn.textContent = t(label); rows.replaceChildren(...(list || []).map(r => h('li', null, h('span', null, r[0]), h('span', null, r[1])))); bar.className = key.split(':')[0] }
-    Object.assign(seen, { a, b, key }); title.textContent = t(a); sub.textContent = b ? t(b) : ''; bar.hidden = false
+    Object.assign(seen, { a, b, key }); title.textContent = t(a); sub.textContent = b ? (key.startsWith('ask:') ? b : t(b)) : ''; bar.hidden = false // 'ask' shows a player's name
     if (tall !== key) { tall = key; document.body.classList.add('has-game'); document.body.style.setProperty('--game-h', bar.offsetHeight + 'px') } // messages move below it
   }
   function draw() {
@@ -215,7 +214,7 @@ export function install(G) {
         show('run:race', time(run), 'Lap ' + Math.min(R.COURSE.laps, Math.floor(my.n / R.COURSE.gates) + 1) + '/' + R.COURSE.laps + (s.who.length > 1 ? ' · ' + pos + '/' + s.who.length : ''), 'Leave', quit)
       } else {
         const far = Math.hypot(P.x - R.ARENA.x, P.z - R.ARENA.z) > R.ARENA.r - 4, it = s.who.find(w => w.id === s.it)
-        show('run:tag' + (s.it === N.id ? 'it' : ''), s.it === N.id ? 'You are it!' : it ? nameText(it.name, G.lang) + ' is it' : 'Tag', time(Math.max(0, s.due - T)).slice(0, -2) + (far ? ' · ' + t('Stay inside the ring') : ''), 'Leave', quit)
+        show('run:tag' + (s.it === N.id ? 'it' : ''), s.it === N.id ? 'You are it!' : it ? nameOf(it) + ' is it' : 'Tag', time(Math.max(0, s.due - T)).slice(0, -2) + (far ? ' · ' + t('Stay inside the ring') : ''), 'Leave', quit)
       }
       return
     }
@@ -223,7 +222,7 @@ export function install(G) {
     if (mineRun && mineRun.ms) { show('wait', 'Finished: ' + time(mineRun.ms), 'Waiting for the others'); return }
     if (result && T < result.until) { show('result:' + result.until, result.title, [result.line, result.note].filter(Boolean).map(t).join(' '), 'Close', () => { result = null }, result.rows); return }
     const open = ['race', 'tag'].map(g => games[g]).find(q => q && q.phase === 'lobby' && q.at !== hidden)
-    if (open && canPlay(open.g)) { show('ask:' + open.at, (open.g === 'race' ? 'Race starts in ' : 'Tag starts in ') + Math.max(0, Math.ceil((open.at - T) / 1000)), nameText(open.who[0].name, G.lang) + (open.who.length > 1 ? ' +' + (open.who.length - 1) : ''), 'Join', () => play(open.g)); return }
+    if (open && canPlay(open.g)) { show('ask:' + open.at, (open.g === 'race' ? 'Race starts in ' : 'Tag starts in ') + Math.max(0, Math.ceil((open.at - T) / 1000)), nameOf(open.who[0]) + (open.who.length > 1 ? ' +' + (open.who.length - 1) : ''), 'Join', () => play(open.g)); return }
     if (!bar.hidden) { bar.hidden = true; seen.key = tall = ''; document.body.classList.remove('has-game') }
   }
 

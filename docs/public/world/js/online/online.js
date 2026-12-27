@@ -3,7 +3,8 @@
 import { createNet } from './net.js'
 import { createRemote } from './remote.js'
 import { gesture, rest, GESTURE_S } from './figure.js'
-import { EMOTES, PHRASES, KO, PATTERNS, isName, newName, nameText } from './words.js'
+import { createNickname } from './nickname.js'
+import { EMOTES, PHRASES, KO, PATTERNS, isName, newName, isNick, nameText } from './words.js'
 import { addWords } from '../engine/i18n.js'
 import { DEFAULT_LOOK } from '../engine/kit.js'
 
@@ -29,6 +30,9 @@ export function install(G) {
 
   let name = G.save.setting('online_name')
   if (!isName(name)) { name = newName(); G.save.setting('online_name', name) }
+  let nick = '', askedAt = -1e9, sentAuth = '' // our nickname as the room shows it, when we last asked for it, and with which session
+  const labels = new Map() // id -> name of everyone met on this connection, also after they left (results of a game)
+  const auth = () => (G.account && G.account.token()) || ''
   const solo = () => !!G.save.setting('online_solo')
   // The personal island we are connected to instead of a public room: { id, key } when it is ours, { id } when visiting.
   // js/online/visit.js decides that. on(m) gets the island messages, ended(why) is told when the server ends it.
@@ -86,23 +90,24 @@ export function install(G) {
     if (remotes.has(p.id) || !isName(p.name)) return
     const r = createRemote(G, p, !!isle)
     r.hidden = hiddenNames.has(r.label)
-    remotes.set(p.id, r)
+    remotes.set(p.id, r); labels.set(p.id, r.label)
   }
   function clearRemotes() { for (const r of remotes.values()) r.dispose(); remotes.clear() }
   const net = createNet(serverUrl(), {
     hello() {
       clearTimeout(lookT)
       const m = spot()
-      remember(m); sentAt = performance.now(); leapt = jumped = force = false; resend = 0
-      return { t: 'join', name, ...outfit(), m, p: packed(), ...(isle && isle.join) }
+      remember(m); sentAt = performance.now(); leapt = jumped = force = false; resend = 0; sentAuth = auth()
+      return { t: 'join', name, ...outfit(), m, p: packed(), ...(isle && isle.join), ...(sentAuth && { auth: sentAuth }) }
     },
     message(m) {
       if (m.t === 'welcome') {
         const now = performance.now()
         skew = m.now + (now - sentAt) / 2 - now
-        clearRemotes()
+        clearRemotes(); labels.clear()
         m.players.forEach(add)
-        name = m.name
+        name = m.name; nick = isNick(m.nick) ? m.nick : ''
+        if (auth() !== sentAuth) setTimeout(renick) // signed in or out while we were connecting
         if (invited && invited !== m.room) G.ui.toast('That room is full or empty now, so you joined another one.')
         invited = ''; most = m.max
         G.online.id = m.id
@@ -113,12 +118,26 @@ export function install(G) {
       if (m.t === 'join') { add(m.p); force = true; listChanged(); return }
       if (m.t === 'isle' || m.t === 'owner' || m.t === 'water') { if (isle) isle.on(m); listChanged(); return }
       if (m.t === 'game') { G.emit('online-game', m); return }
+      if (m.t === 'nick' && m.id === G.online.id) {
+        const had = nick
+        nick = isNick(m.nick) ? m.nick : ''
+        if (had && !nick && performance.now() - askedAt > 5000) nickname.lost() // not our doing
+        listChanged(); return
+      }
       if (m.t === 'far') { force = true; resend = performance.now() + 1000; last.x = 1e6; return } // tp on the next try
       const r = remotes.get(m.id)
       if (!r) return
       if (m.t === 'leave') { r.dispose(); remotes.delete(m.id); listChanged() }
       else if (m.t === 'move') r.move(m)
-      else if (m.t === 'look') r.dress(m.look, m.pet)
+      else if (m.t === 'nick') {
+        r.rename(m.nick); labels.set(m.id, r.label)
+        if (r.hidden) hiddenNames.add(r.label)
+        listChanged()
+      } else if (m.t === 'reported') {
+        r.reported = !!m.ok
+        note.textContent = t(m.ok ? 'Thank you. Names with several reports are hidden and reviewed.' : 'Could not send the report. Try again in a minute.')
+        listChanged()
+      } else if (m.t === 'look') r.dress(m.look, m.pet)
       else if (m.t === 'emote') r.emote(m.i)
       else if (m.t === 'say') r.say(m.i)
     },
@@ -241,6 +260,10 @@ export function install(G) {
     name = newName(); G.save.setting('online_name', name)
     net.stop(); join(); render()
   }
+  // The nickname lives on the server: after a change there, signing in or signing out, the room asks for it again.
+  const renick = () => { const k = auth(); if (net.send({ t: 'nick', auth: k })) { sentAuth = k; askedAt = performance.now() } } // not connected yet: the welcome asks
+  const nickname = createNickname(G, h, renick)
+  G.on('account', renick)
   const panel = G.ui.createPanel('online', 'Online')
   const note = h('p', { class: 'msg', role: 'status' })
   function render() {
@@ -256,7 +279,7 @@ export function install(G) {
       } }, t('Copy invite link'))
       const list = [...remotes.values()]
       kids.push(
-        h('p', null, t('You appear as'), ' ', h('b', null, nameText(name, G.lang)), ' ', !isle && !(G.online.games && G.online.games.mine()) ? h('button', { type: 'button', class: 'ghost', id: 'on-rename', onclick: rename }, t('Another name')) : ''),
+        h('p', null, t('You appear as'), ' ', h('b', null, nick || nameText(name, G.lang)), ' ', nickname.button(), ' ', !nick && !isle && !(G.online.games && G.online.games.mine()) ? h('button', { type: 'button', class: 'ghost', id: 'on-rename', onclick: rename }, t('Another name')) : ''), nickname.note(),
         h('div', { class: 'row' }, link, copy), h('p', { class: 'small' }, t(isle ? 'Friends who open the link visit this island while its gate is open.' : 'Friends who open the link join this room while it has space.')), note,
         h('h3', null, t('Players here ' + (list.length + 1) + '/' + most)),
         list.length ? h('ul', { class: 'on-list' }, list.map(r => h('li', null, h('span', null, r.label),
@@ -264,7 +287,7 @@ export function install(G) {
             r.hidden = !r.hidden
             if (r.hidden) hiddenNames.add(r.label); else hiddenNames.delete(r.label)
             render()
-          } }, t(r.hidden ? 'Show' : 'Hide')), isle && isle.key ? h('button', { type: 'button', class: 'ghost on-kick', 'aria-label': t('Send home') + ' ' + r.label, onclick: () => net.send({ t: 'kick', id: r.id }) }, t('Send home')) : ''))) : h('p', { class: 'small' }, t('Nobody else is here yet. Send a friend the invite link.')))
+          } }, t(r.hidden ? 'Show' : 'Hide')), r.nick ? h('button', { type: 'button', class: 'ghost on-report', 'aria-label': t(r.reported ? 'Reported' : 'Report name') + ' ' + r.label, ...(r.reported && { disabled: '' }), onclick: () => net.send({ t: 'report', id: r.id }) }, t(r.reported ? 'Reported' : 'Report name')) : '', isle && isle.key ? h('button', { type: 'button', class: 'ghost on-kick', 'aria-label': t('Send home') + ' ' + r.label, onclick: () => net.send({ t: 'kick', id: r.id }) }, t('Send home')) : ''))) : h('p', { class: 'small' }, t('Nobody else is here yet. Send a friend the invite link.')))
       if (list.length) kids.push(h('p', { class: 'small' }, t('Hidden players disappear only for you, until you reload the page.')))
     }
     for (const s of sections) kids.push(...s(h, render))
@@ -293,7 +316,8 @@ export function install(G) {
     get players() { return [...remotes.values()] },
     dots: () => (isle ? [] : [...remotes.values()].filter(r => !r.hidden && r.kind !== 'away').map(r => r.cur)),
     id: '', always: false, // always = send our position even when nobody else is here (a game is on)
-    sections, refresh: listChanged, send: o => net.send(o), get isle() { return isle }, get name() { return name },
+    sections, refresh: listChanged, send: o => net.send(o), get isle() { return isle }, get name() { return name }, get nick() { return nick },
+    nameOf: (id, generated) => labels.get(id) || nameText(generated, G.lang), // for lists that only have the generated name
     // Go to an opened personal island { id, key?, join, on, ended }, or back to a public room (null).
     enter(to) { holding = false; net.stop(); isle = to; most = 16; told = false; join(); listChanged() },
     openPanel: () => panel.open(),

@@ -175,10 +175,10 @@ export function install(G) {
     else {
       kids.push(el('p', { class: 'acct-state' }, t(choice ? 'Two islands are waiting for your choice.' : 'Signed in. Syncs automatically.')))
       if (choice) kids.push(el('div', { class: 'row' }, b('acct-which', 'Choose an island', () => ask.open())))
-      kids.push(sure ? el('div', { class: 'confirm' }, el('span', null, t('Delete your progress and island from our server and sign out everywhere?')), b('acct-yes', 'Yes, delete', erase, { class: 'danger' }), b('acct-no', 'Cancel', () => { sure = false; draw() }))
+      kids.push(sure ? el('div', { class: 'confirm' }, el('span', null, t('Delete your progress, island and name from our server and sign out everywhere?')), b('acct-yes', 'Yes, delete', erase, { class: 'danger' }), b('acct-no', 'Cancel', () => { sure = false; draw() }))
         : el('div', { class: 'row' }, b('acct-out', 'Sign out', signOut), b('acct-del', 'Delete my data', () => { sure = true; draw() }, { class: 'ghost' })))
     }
-    kids.push(el('p', { class: 'acct-line' + (bad ? ' err' : ''), role: 'status' }, t(line)), el('p', { class: 'small' }, t('We store your Discord user ID, your World progress and your island. No email, no username.'), ' ', el('a', { href: '/privacy-policy', target: '_blank', rel: 'noopener' }, t('Privacy policy'))))
+    kids.push(el('p', { class: 'acct-line' + (bad ? ' err' : ''), role: 'status' }, t(line)), el('p', { class: 'small' }, t('We store your Discord user ID, your World progress, your island and the name you choose here. No email, no Discord username.'), ' ', el('a', { href: '/privacy-policy', target: '_blank', rel: 'noopener' }, t('Privacy policy'))))
     box.replaceChildren(...kids)
   }
   G.ui.addMenuControl({ id: 'account', label: 'Account', render(c) { c.className = 'acct'; box = c; draw() } })
