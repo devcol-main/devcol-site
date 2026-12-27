@@ -232,7 +232,8 @@ export function install(G) {
       const T = now(), before = JSON.stringify(alone)
       R.moved(alone, 'me', P.x, P.z, P.mode === 'car' ? 1 : 0, T, () => null, 0)
       alone = R.tick(alone, T, 0)
-      if (!alone || alone.phase === 'done') { if (alone) change(alone); alone = null; was.race = null } // the result needs to know which one was ours else if (JSON.stringify(alone) !== before) change(alone)
+      if (!alone || alone.phase === 'done') { if (alone) change(alone); alone = null; was.race = null } // the result needs to know which one was ours
+      else if (JSON.stringify(alone) !== before) change(alone)
     }
     const s = mine()
     if (s && s.phase === 'run') {
