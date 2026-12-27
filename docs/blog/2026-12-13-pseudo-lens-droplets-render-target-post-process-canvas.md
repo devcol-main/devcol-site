@@ -147,3 +147,5 @@ In the opening level the drops are subtle. That scene is foggy and red, so there
 - When drawing many items with `BeginDrawCanvasToRenderTarget`, replace its `FCanvas` with a `CDM_DeferDrawing` one on the same target. Same texture and blend means one batch.
 - Add the post-process material from the camera manager, for local controllers only, and only while drops exist.
 - Use real time for anything that belongs to the player's camera, if your game slows world time.
+
+Related: [the look pass that made these drops read as water](./2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade) (inverted refraction, fresnel rim, fade at constant size).

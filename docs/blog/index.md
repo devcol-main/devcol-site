@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-29: [One C++ Anim Notify for Every Boss Ground Slam in UE5: Niagara Dust and Rocks, a Fading Crack Decal, a Distance Camera Shake for Local Players, and Client Montage Copies That Fire the Notify Twice](./2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake)
+- 2026-12-29: [Simulating a Paragon Character's Cloth Bones in UE5 Without Touching Its Anim Blueprint: a Cloth-Only Physics Asset and a RigidBody Node in a Post Process Anim Blueprint](./2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint)
+- 2026-12-29: [Lens Drops That Read as Water, Not a Smudge, in a UE5 Post-Process Material: an Inverted Mini-Lens Refraction, a Fresnel Rim, and a Fade That Keeps the Size](./2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade)
 - 2026-12-28: [An Animated Loading Screen That Keeps Moving During a Blocking Load in UE5: Painting on the Movie Player Thread Without Reading UObjects](./2026-12-28-pseudo-animated-loading-screen-movie-player-thread-no-uobject-reads)
 - 2026-12-28: [Using an Item From the Inventory Did Nothing on the Client in UE5: Firing HandleGameplayEvent on the Owning Client for a LocalPredicted Ability, Plus a Gamepad-Friendly Inventory Screen](./2026-12-28-pseudo-inventory-screen-client-use-localpredicted-handlegameplayevent)
 - 2026-12-28: [Gamepad Remapping as a Button Swap in UE5: A Controls Page on Enhanced Input User Settings, Duplicate-Key Warnings and Chord Lead Keys](./2026-12-28-pseudo-gamepad-remap-as-button-swap-enhanced-input-user-settings)

@@ -357,6 +357,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-527 UI Loading Screen.md -> 2026-12-28-pseudo-animated-loading-screen-movie-player-thread-no-uobject-reads (the mockup's stage name block left out)
 - PSEUDO: DBG-057 still Open (checked 2026-12-27); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-529 on left for later runs (three-per-day limit; ISS-707, a follow-up of the loading die, not handled yet)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-27) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-529 Lens Drops Read As Water.md -> 2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-530 Paragon Cloth Physics.md -> 2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-541 Boss Attack VFX And Ground Slam.md -> 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake (placeholder-sound and perf questions kept as facts only)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-543 Lens Drops Fade Out.md -> 2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade (second pass of the same look: fewer, bigger drops, fade at constant size, look values in the data asset)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-544 Sevarog Attack Whiffs.md -> skipped: covered by 2026-11-15-pseudo-boss-swing-whiffs-reach (same work as DBG-041)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-707 Loading Die Face On Landing.md -> skipped: chore (follow-up fix of the loading screen die: the face index changes on landing)
+- PSEUDO: DBG-057 still Open (checked 2026-12-28); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-545 on left for later runs (three-per-day limit)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-28) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -428,6 +436,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-25: linked today's posts in: /wiki/pseudo/systems/camera (camera lag paragraph -> vertical lag build log), 2026-11-19-pseudo-coyote-time-fall-damage-break-fall (Related -> smash fall damage post), 2026-11-15-pseudo-boss-swing-whiffs-reach (Related -> DBG-061 update on the blend-out post).
 - 2026-12-26: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> accessibility settings build log), 2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus (closing line -> fonts, title screen and settings build logs). Also fixed a missing line break in Screenshots wanted.
 - 2026-12-27: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related -> controls page build log), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related -> inventory screen build log), 2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut (Related -> animated loading screen build log).
+- 2026-12-28: linked today's posts in: /wiki/pseudo/systems/camera (lens drops sentence -> lens look build log), 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas (Related line), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> cloth and ground slam build logs). Media backfill: no open Screenshots wanted line has a usable capture and no unchecked post is left.
 
 ## Media backfill done
 
@@ -539,3 +548,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-21-pseudo-parkour-ledge-hang-pole-climb-scanned-rail: 1 still (already in the post as the cover); pole climb capture not usable (see Screenshots wanted)
 - 2026-12-27-pseudo-settings-accessibility-hud-scale-dynamic-hud-colour-vision-deficiency: 1 still (subtitle XL); the HUD and controls captures show a readable machine name, not used
 - 2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry: no usable captures (see Screenshots wanted)
+- 2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade: 4 stills + cover (sky, dark rain, burst count, fade series)
+- 2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint: 3 stills + cover
+- 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake: 3 stills + cover

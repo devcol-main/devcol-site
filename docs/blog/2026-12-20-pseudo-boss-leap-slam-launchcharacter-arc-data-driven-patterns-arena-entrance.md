@@ -160,3 +160,5 @@ Not tested: a fight by hand (the script never attacks the boss, so no stagger on
 ## Open after this pass
 
 All three heavy reactions (knockback, knockdown, launch) use the same knockback clip, and the pack has no get-up clip. Soul Siphon doesn't heal yet, phase 2 has no shield or breakable parts, and the leap has no dedicated air pose. Whether the cutscene should go through the `LevelSequence` module properly is still undecided.
+
+Related: [the boss's robe simulated with a RigidBody node](./2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint) and [the ground slam effects on the leap and the hammer slams](./2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake).
