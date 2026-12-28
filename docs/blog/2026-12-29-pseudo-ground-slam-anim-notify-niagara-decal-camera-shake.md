@@ -67,7 +67,7 @@ To find the notify times I read the clips' poses back and took the frame where t
 
 ### Sizes follow the boss's scale
 
-Enemies in my game can be resized through a scale value in their data; Sevarog runs at 1.5. Slam sizes are authored for a body scale of 1 and multiplied by the owner's actor scale, so his effects, crack and shake radii grow by 1.5 without separate numbers. Three slam kinds cover every attack (all multiplied by the body scale):
+Enemies in my game can be resized through a scale value in their data ([how the resize works](./2026-12-30-pseudo-enemy-body-scale-replicated-actor-scale-feet-on-floor-attack-reach)); Sevarog runs at 1.5. Slam sizes are authored for a body scale of 1 and multiplied by the owner's actor scale, so his effects, crack and shake radii grow by 1.5 without separate numbers. Three slam kinds cover every attack (all multiplied by the body scale):
 
 | Kind | Effect size | Sound | Shake scale | Crack radius |
 |---|---|---|---|---|

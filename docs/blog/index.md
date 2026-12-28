@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2026-12-30: [Fading an Actor Out by Camera Distance in UE5 at Every View Distance Setting: Why Cull Distance Was Not Enough, Light Max Draw Distance, and a Custom Primitive Data Fade for Cascade Effects](./2026-12-30-pseudo-fade-actor-by-camera-distance-custom-primitive-data-cascade-view-distance-scale)
+- 2026-12-30: [A Boss Grab Attack in UE5 Multiplayer: Attaching the Player to a Hand Socket, a Server-Chosen Release Spot With No Movement Corrections, Mash or Teammate Escape, and Super Armor While Holding](./2026-12-30-pseudo-boss-grab-attack-attach-to-hand-socket-server-release-spot-no-corrections)
+- 2026-12-30: [Resizing an Enemy at Runtime in UE5 Multiplayer: One Replicated Actor Scale, Feet Kept on the Floor, Attack Reach That Grows With the Body, and a Copied Paragon Material That Rendered Grey](./2026-12-30-pseudo-enemy-body-scale-replicated-actor-scale-feet-on-floor-attack-reach)
 - 2026-12-29: [One C++ Anim Notify for Every Boss Ground Slam in UE5: Niagara Dust and Rocks, a Fading Crack Decal, a Distance Camera Shake for Local Players, and Client Montage Copies That Fire the Notify Twice](./2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake)
 - 2026-12-29: [Simulating a Paragon Character's Cloth Bones in UE5 Without Touching Its Anim Blueprint: a Cloth-Only Physics Asset and a RigidBody Node in a Post Process Anim Blueprint](./2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint)
 - 2026-12-29: [Lens Drops That Read as Water, Not a Smudge, in a UE5 Post-Process Material: an Inverted Mini-Lens Refraction, a Fresnel Rim, and a Fade That Keeps the Size](./2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade)

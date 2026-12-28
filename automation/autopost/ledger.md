@@ -365,6 +365,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-707 Loading Die Face On Landing.md -> skipped: chore (follow-up fix of the loading screen die: the face index changes on landing)
 - PSEUDO: DBG-057 still Open (checked 2026-12-28); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-545 on left for later runs (three-per-day limit)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-28) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-545 Sevarog Hammer Material And Scale.md -> 2026-12-30-pseudo-enemy-body-scale-replicated-actor-scale-feet-on-floor-attack-reach (also covers the copied-material lost function-call links noted under ISS-207)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-546 Sevarog Grab Attack.md -> 2026-12-30-pseudo-boss-grab-attack-attach-to-hand-socket-server-release-spot-no-corrections
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-559 Portal Visible Distance.md -> 2026-12-30-pseudo-fade-actor-by-camera-distance-custom-primitive-data-cascade-view-distance-scale (first version of the portal fade)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-622 Opening Portal Fade And Editor Preset.md -> 2026-12-30-pseudo-fade-actor-by-camera-distance-custom-primitive-data-cascade-view-distance-scale (portal half: later redesign of ISS-559, written as one post). Its editor light-preset preview half (lifted around save / PIE / undo, non-transactional targets) is NOT posted yet: fold it into the ISS-568 Opening Light Presets post.
+- PSEUDO: DBG-057 still Open (checked 2026-12-29); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-562 on left for later runs (three-per-day limit; ISS-622 already handled)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-29) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -437,6 +443,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-26: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related line -> accessibility settings build log), 2026-12-26-pseudo-ui-style-tokens-udevelopersettings-repaint-open-menus (closing line -> fonts, title screen and settings build logs). Also fixed a missing line break in Screenshots wanted.
 - 2026-12-27: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related -> controls page build log), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related -> inventory screen build log), 2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut (Related -> animated loading screen build log).
 - 2026-12-28: linked today's posts in: /wiki/pseudo/systems/camera (lens drops sentence -> lens look build log), 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas (Related line), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> cloth and ground slam build logs). Media backfill: no open Screenshots wanted line has a usable capture and no unchecked post is left.
+- 2026-12-29: linked today's posts in: /wiki/pseudo/systems/defense (Ultra paragraph -> boss grab build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> distance fade build log), 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake (body scale sentence -> enemy scale build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 
 ## Media backfill done
 

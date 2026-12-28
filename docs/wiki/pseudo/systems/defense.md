@@ -148,7 +148,7 @@ Enemy attacks are tagged as one of four kinds, and the attack shows which with a
 | Special | orange | No | No | Yes | Yes |
 | Ultra | red | No | No | No | Yes |
 
-Strong attacks take the same answers as Basic ones; the blue flash only says they hit harder. Special attacks punish a held guard and a lazy parry but still reward a perfect one. Ultra attacks are the ones where the answer is always to move. How the flash is timed to end on the hit frame is in [the attack telegraph build log](/blog/2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash). The point is that the player always knows which defensive tool the moment calls for. A fight shouldn't be a guess about whether a parry would have worked.
+Strong attacks take the same answers as Basic ones; the blue flash only says they hit harder. Special attacks punish a held guard and a lazy parry but still reward a perfect one. Ultra attacks are the ones where the answer is always to move. The boss grab is one of them: a guard does not stop it, only a dodge does ([the grab build log](/blog/2026-12-30-pseudo-boss-grab-attack-attach-to-hand-socket-server-release-spot-no-corrections)). How the flash is timed to end on the hit frame is in [the attack telegraph build log](/blog/2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash). The point is that the player always knows which defensive tool the moment calls for. A fight shouldn't be a guess about whether a parry would have worked.
 
 ### Area attacks and the warning ring
 
