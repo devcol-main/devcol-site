@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevCol World 비주얼 샘플</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#1c2530;--soft:#4b5763;--line:#d5dce2;--bg:#f4f6f7;--sel:#1c2530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{max-width:1440px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 64px}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:21px;margin:52px 0 12px;letter-spacing:-.01em}
+p{margin:0;max-width:68ch;color:var(--soft)}
+.ctl{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 12px;background:var(--bg)}
+.seg{display:flex;background:#e3e8ec;border-radius:10px;padding:3px}
+.seg button{font:inherit;font-weight:600;border:0;background:none;color:var(--ink);border-radius:8px;min-height:42px;padding:0 15px;cursor:pointer}
+.seg button:hover{background:#eef1f4}.seg button[aria-pressed=true]{background:var(--sel);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.g3{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}.g3 .s b{font-size:16px;display:block}.g3 .s b span{display:block;font-size:14px}
+.s{display:block;color:inherit;text-decoration:none}
+.s img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#dfe5e9}
+.s b{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;margin-top:10px}
+.s b span{font-size:15px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.s:hover b span{text-decoration-thickness:2px}
+button:focus-visible,a:focus-visible{outline:3px solid #ff2f6d;outline-offset:3px;border-radius:10px}
+.s small{display:block;font-size:15px;color:var(--soft);line-height:1.5}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+thead th{border-top:0;padding-top:0}tbody th{width:8.5em;font-weight:600}
+td{font-variant-numeric:tabular-nums}
+.n{margin-top:12px;font-size:14px}
+code{font:13px ui-monospace,Menlo,monospace;background:#e3e8ec;border-radius:5px;padding:2px 6px;word-break:break-all}
+.h3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.two{margin-bottom:22px}
+@media(max-width:760px){.grid,.g3,.h3{grid-template-columns:1fr}.seg button{padding:0 11px}}
+</style>
+</head>
+<body><main>
+<h1>DevCol World 비주얼 샘플</h1>
+<p>D의 모습으로 섬을 두 종류로 나눴습니다. D는 메인 트레일러와 내 섬(GM), F는 다른 유저들의 섬입니다. 그림을 누르면 직접 돌려볼 수 있는 3D 화면이 열리고, 글자를 눌러 바꿔도 보던 각도와 시간이 유지됩니다.</p>
+<div class="ctl">
+<div class="seg" role="group" aria-label="시점" id="v"><button data-k="all">전체</button><button data-k="who">캐릭터</button><button data-k="home">가구</button><button data-k="house">집</button></div>
+<div class="seg" role="group" aria-label="시간" id="t"><button data-k="">낮</button><button data-k="-eve">저녁</button></div>
+</div>
+<div class="grid">
+<a class="s" data-s="d"><img alt="샘플 D"><b>D. 메인 트레일러, 내 섬(GM) <span>3D로 보기</span></b><small>로고 조형물과 크레인, DevLog 게시판, 오락기가 있는 DevCol의 섬.</small></a>
+<a class="s" data-s="f"><img alt="샘플 F"><b>F. 다른 유저의 섬 <span>3D로 보기</span></b><small>로고는 우체통 옆면 하나. 언덕, 오솔길, 선착장과 이웃 캐릭터를 더했습니다. 꽃 교배, 텃밭, 기계와 로봇, 등대, 배 경주를 직접 해 볼 수 있습니다.</small></a>
+</div>
+<div class="grid g3">
+<a class="s" data-s="e"><img alt="샘플 E"><b>E. 종이 섬 <span>3D로 보기</span></b></a>
+<a class="s" data-s="a"><img alt="샘플 A"><b>A. 둥글고 포근하게 <span>3D로 보기</span></b></a>
+<a class="s" data-s="b"><img alt="샘플 B"><b>B. 지금의 블록을 더 풍부하게 <span>3D로 보기</span></b></a>
+<a class="s" data-s="now"><img alt="지금 World"><b>지금 World <span>3D로 보기</span></b></a>
+</div>
+<h2>F의 놀이 네 가지</h2>
+<p>기계와 로봇이 이미 놓인 예시 섬에서 바로 해 볼 수 있습니다. 화면 아래의 하루 보내기를 누르면 꽃과 작물이 다음 날로 넘어갑니다.</p>
+<p style="margin-top:8px"><a href="f.html?demo" style="color:inherit;font-weight:600">예시 섬 열기</a></p>
+<div class="grid h3 two">
+<a class="s" href="f.html?demo"><img alt="여러 색의 장미, 수국, 해바라기, 코스모스" src="shots/f-bloom.jpg"><b>1. 꽃 교배 <span>직접 해 보기</span></b><small>꽃 8종, 59색. 유전자는 종마다 3쌍, 장미만 4쌍입니다. 꽃 수첩에는 핀 것을 본 색만 적히고 나머지는 물음표입니다.</small></a>
+<a class="s" href="f.html?demo"><img alt="조리기, 벨트, 포장대, 출하 상자가 이어진 모습" src="shots/f-line.jpg"><b>2. 텃밭과 가공 기계 <span>직접 해 보기</span></b><small>작물 6종, 스프링클러, 조리기, 포장대, 벨트, 상자, 출하 상자. 작물을 조리하고 포장할수록 비싸게 팔립니다.</small></a>
+<a class="s" href="f.html?demo"><img alt="로봇에게 할 일을 정해 주는 카드" src="shots/f-bot.jpg"><b>3. 명령 블록 로봇 <span>직접 해 보기</span></b><small>로봇을 누르고 언제, 무엇을, 어디에를 골라 여섯 줄까지 적습니다. 위에서부터 지금 할 수 있는 첫 줄을 합니다.</small></a>
+<a class="s" href="f.html?demo"><img alt="저녁 바다에 완성된 등대" src="shots/f-light.jpg"><b>4. 함께 짓는 등대 <span>직접 해 보기</span></b><small>모든 섬이 재료를 보내 네 단계로 짓습니다. 이웃이 보낸 재료는 예시입니다.</small></a>
+<a class="s" href="f.html?demo"><img alt="반투명한 배와 겨루는 배 경주" src="shots/f-race.jpg"><b>4. 유령 배 경주 <span>직접 해 보기</span></b><small>부표 문 10개를 도는 한 바퀴. 연습 기록이나 내 최고 기록이 반투명한 배로 함께 달립니다.</small></a>
+</div>
+<div class="tw"><table class="n">
+<thead><tr><th></th><th>지금 넣어 둔 값</th></tr></thead>
+<tbody>
+<tr><th>꽃</th><td>70송이까지. 물 준 꽃만 밤사이 번식하고, 확률은 20%, 물을 준 친구 수에 따라 80%까지 오릅니다. 씨를 못 맺은 밤마다 5%씩 더해져 최대 90%입니다. 씨앗은 하루에 세 종만 팝니다.</td></tr>
+<tr><th>기계</th><td>로봇 3대를 포함해 14개, 벨트 24칸. 조리 12초, 포장 8초는 지켜보기 쉽게 줄인 시간입니다.</td></tr>
+<tr><th>로봇</th><td>자기 자리에서 9 m 안에서 일하고 한 번에 3개를 듭니다. 절벽과 물은 건너지 못합니다.</td></tr>
+<tr><th>자리를 비운 시간</th><td>1시간까지만 계산합니다.</td></tr>
+<tr><th>배 조종</th><td>왼쪽, 오른쪽 화살표나 A, D. 휴대폰은 화면 아래 두 버튼</td></tr>
+</tbody></table></div>
+<h2>F의 집 모양</h2>
+<p>집 모양과 섬 색은 건축 모드의 집과 색에서 고릅니다. 집 모양은 섬 주인이 고르고, 지붕 색은 고른 색을 따라갑니다. 색 네 가지와 자유롭게 섞을 수 있습니다.</p>
+<div class="grid h3">
+<a class="s" href="f.html?h=0&amp;view=house"><img alt="오두막" src="shots/f-h0.jpg"><b>오두막 <span>3D로 보기</span></b></a>
+<a class="s" href="f.html?h=1&amp;c=1&amp;view=house"><img alt="이층집" src="shots/f-h1.jpg"><b>이층집 <span>3D로 보기</span></b></a>
+<a class="s" href="f.html?h=2&amp;c=2&amp;view=house"><img alt="둥근집" src="shots/f-h2.jpg"><b>둥근집 <span>3D로 보기</span></b></a>
+</div>
+<h2>F의 건축 모드: 섬 꾸미기</h2>
+<p>꽃, 텃밭, 기계, 나무, 덤불, 바위, 집을 옮기고 15도씩 돌립니다. 땅은 1 m 칸마다 올리고, 깎고, 물길을 팝니다. 끄면 칸이 사라지고 풀밭만 남습니다.</p>
+<div class="grid h3">
+<a class="s" href="f.html"><img alt="평소의 F 섬" src="shots/f-all.jpg"><b>처음 섬 <span>3D로 보기</span></b></a>
+<a class="s" href="f.html?build"><img alt="칸이 보이는 섬에 언덕과 강을 만든 모습" src="shots/f-shape.jpg"><b>땅 고치기 <span>직접 해 보기</span></b></a>
+<a class="s" href="f.html?build"><img alt="끝까지 넓힌 섬에 언덕, 폭포, 강, 연못을 만든 모습" src="shots/f-land.jpg"><b>끝까지 넓히고 꾸민 예 <span>직접 해 보기</span></b></a>
+</div>
+<div class="tw"><table class="n">
+<thead><tr><th></th><th>마우스와 키보드</th><th>휴대폰</th></tr></thead>
+<tbody>
+<tr><th>옮기기</th><td>마우스를 따라옴. 화살표 키는 0.25 m씩</td><td>물건을 끌거나, 놓을 자리를 누름</td></tr>
+<tr><th>돌리기</th><td>R, 반대로는 Shift+R</td><td>15° 버튼</td></tr>
+<tr><th>모양 바꾸기</th><td>V (나무 등 모양이 여럿인 것)</td><td>모양 버튼</td></tr>
+<tr><th>놓기, 취소</th><td>클릭이나 Enter, Esc</td><td>놓기, 취소 버튼</td></tr>
+<tr><th>땅 고치기</th><td>도구를 고르고 클릭하거나 끌기</td><td>한 손가락으로 끌기. 두 손가락은 화면 이동</td></tr>
+</tbody></table></div>
+<h3>지금 넣어 둔 한도</h3>
+<div class="tw"><table class="n">
+<thead><tr><th></th><th>처음</th><th>2단계</th><th>3단계</th></tr></thead>
+<tbody>
+<tr><th>섬 크기</th><td>26 × 22 m</td><td>29 × 25 m</td><td>32 × 28 m</td></tr>
+<tr><th>고칠 수 있는 칸</th><td>120</td><td>160</td><td>200</td></tr>
+<tr><th>땅 높이</th><td colspan="3">3단까지, 한 단은 0.8 m</td></tr>
+</tbody></table></div>
+<h2>F의 집 안</h2>
+<p>섬에서 집을 누르거나 집 안 버튼으로 들어갑니다. 방은 7 × 6 m이고, 건축 모드에서 가구 여덟 가지를 놓고 벽 네 색과 바닥 세 색을 고릅니다.</p>
+<div class="grid h3">
+<a class="s" href="f.html?room"><img alt="낮의 집 안" src="shots/f-room.jpg"><b>낮 <span>들어가 보기</span></b></a>
+<a class="s" href="f.html?room&amp;eve"><img alt="저녁의 집 안" src="shots/f-room-eve.jpg"><b>저녁 <span>들어가 보기</span></b></a>
+<a class="s" href="f.html?room&amp;build"><img alt="가구와 색을 바꾼 방" src="shots/f-room-build.jpg"><b>꾸민 예 <span>직접 해 보기</span></b></a>
+</div>
+<h2>D와 F의 차이</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>D. 내 섬(GM)</th><th>F. 다른 유저의 섬</th></tr></thead>
+<tbody>
+<tr><th>로고</th><td>분수 조형물, 집 간판, 옷, 모자</td><td>우체통 옆면에 작게 하나</td></tr>
+<tr><th>광장</th><td>로고처럼 굵은 검은 테두리, 검은 타일, 크레인</td><td>모래색 테두리, 2단 분수</td></tr>
+<tr><th>DevCol 물건</th><td>DevLog 게시판, 오락기</td><td>없음. 그 자리에 텃밭</td></tr>
+<tr><th>색</th><td>지붕과 옷은 검정, 포인트는 빨강으로 고정</td><td>지붕, 옷, 소파, 포인트 색이 섬마다 다름. 청록, 벽돌, 남색, 겨자를 넣어 봄</td></tr>
+<tr><th>풍경</th><td>평평한 풀밭</td><td>올리고 깎는 땅, 물길, 오솔길, 선착장과 조각배, 구름. 저녁에는 달과 반딧불</td></tr>
+<tr><th>사람</th><td>내 캐릭터 하나</td><td>머리, 피부색, 옷이 다른 네 명. 눈을 깜빡이고 웃고 벤치에 앉음</td></tr>
+<tr><th>집</th><td>간판이 달린 오두막</td><td>오두막, 이층집, 둥근집 중에서 고름</td></tr>
+<tr><th>땅의 모눈</th><td>항상 보임</td><td>평소에는 없음. 건축 모드에서만 1 m 칸이 나타남</td></tr>
+<tr><th>광장 바닥</th><td>네모 타일</td><td>테두리를 따라 도는 자연스러운 돌</td></tr>
+<tr><th>같은 것</th><td colspan="2">둥근 모양, 둥근 사각 창문과 가구, 검은 창틀과 가로등, 종이색 벽, 나무, 바다, 빛</td></tr>
+</tbody></table></div>
+<h2>고를 때 볼 점</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>A, D, E, F 공통</th><th>B</th></tr></thead>
+<tbody>
+<tr><th>캐릭터</th><td>키 약 1.5 m (지금 1.8 m), 머리가 키의 약 40%. 모자, 머리 모양, 가방을 전부 새로 맞춰야 함</td><td>키와 뼈대가 지금과 같음. 꾸미기 항목을 그대로 씀</td></tr>
+<tr><th>가구 자리 크기</th><td>그대로. 앉는 높이와 탁자 높이만 20~25% 낮아짐</td><td>그대로</td></tr>
+<tr><th>섬 땅 모양</th><td>풀밭 끝이 둥글게 모래로 이어짐. 지금 높이 계산과 가장 비슷한 경사</td><td>풀밭 끝에 약 0.6 m 돌 턱이 생김. 배 타는 곳에 계단이나 길이 필요</td></tr>
+<tr><th>작업 범위</th><td>큼. 캐릭터, 펫, 건물, 가구 30종, 나무, 지형을 전부 새로 만듦. D와 F는 집, 가구, 나무 모델을 같이 쓰고, D 전용은 조형물, 크레인, 게시판, 오락기, 옷</td><td>중간. 빛, 색, 재질을 먼저 바꾸고 모델은 하나씩 올릴 수 있음</td></tr>
+<tr><th>이 장면의 무게</th><td>D: 드로우콜 18, 삼각형 329k, 한 장면 1.6 ms<br>F: 64, 371k, 2.5 ms (예시 섬 73, 424k, 2.6 ms, 집 안 27, 115k, 1.1 ms)<br>E: 18, 324k, 1.5 ms<br>A: 19, 252k, 1.4 ms<br>지금 World: 381, 34k, 1.3 ms</td><td>드로우콜 17, 삼각형 162k, 한 장면 1.6 ms</td></tr>
+</tbody></table></div>
+<p class="n">시간은 이 맥에서 휴대폰 크기 화면(390×844, 2배 해상도)으로 잰 값이라 서로 비교하는 용도입니다. 실제 휴대폰에서는 재지 않았습니다.</p>
+<h2>다시 여는 방법</h2>
+<p>Finder에서 아래 파일을 더블클릭하면 됩니다. 서버나 인터넷 연결이 필요 없습니다.</p>
+<p style="margin-top:8px"><code>automation/world-online/visual-samples/index.html</code></p>
+</main>
+<script>
+var v='all',t='';
+function draw(){
+  document.querySelectorAll('.s[data-s]').forEach(function(a){var s=a.dataset.s;a.querySelector('img').src='shots/'+s+'-'+v+t+'.jpg';a.href=s+'.html?view='+v+(t?'&eve':'')});
+  document.querySelectorAll('#v button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===v)});
+  document.querySelectorAll('#t button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===t)});
+}
+document.getElementById('v').onclick=function(e){if(e.target.dataset.k!==undefined){v=e.target.dataset.k;draw()}};
+document.getElementById('t').onclick=function(e){if(e.target.dataset.k!==undefined){t=e.target.dataset.k;draw()}};
+draw();
+</script></body></html>
