@@ -43,7 +43,7 @@ On a gamepad L2 is shared with interact. If something you can interact with is i
 - **In a combo, inside a swap window**: you get a swap attack, the other weapon's link move, and the combo keeps going. Swapping back resumes where you left off. The [Combos and Cancels](/wiki/pseudo/systems/combo-and-cancels) page covers how.
 - **In a combo, outside a swap window**: the combo ends and a plain swap plays.
 
-The melee weapon isn't hidden when the pistols are out. It goes on your back, in the grip position taken from the original travel animation.
+A stowed melee weapon is hidden: there is no sword on your back while the pistols are out or nothing is drawn. Drawing and stowing play a short green digital dissolve in the hand instead. Each weapon's data decides this (a hide-when-stowed flag and a dissolve time), so a weapon can still be shown on the back, in the grip position taken from the original travel animation. How the dissolve was built: [Hiding a Stowed Sword and Dissolving It In on Draw](/blog/2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data).
 
 ## Ranged resources
 
@@ -111,10 +111,10 @@ When the fight is over, the weapon goes away. Nothing drawn means faster travel 
 
 Movement doesn't count as combat input. Walking, looking around, jumping and dashing don't keep the weapon out, so wandering after a fight still stows it. In the current build combat ends 8 seconds after the last event, and the weapon stows after 3 more seconds without a combat input.
 
-Getting the weapon back out has no separate button. **An attack press while stowed is a draw attack**: the draw and the first swing are one motion. It's an entry in the greatsword's combo graph that only matches while nothing is drawn, and its animation carries the same swap marker as a swap attack. The swap key also draws the melee weapon. Nothing draws automatically when an enemy spots you; I want drawing to be the player's decision.
+Getting the weapon back out has no separate button. **An attack press while stowed draws the melee weapon**: it plays the draw animation and the sword dissolves into your hand, and the next press starts the combo. An earlier version made that press a draw attack (draw and first swing in one motion); the draw attack is still in the greatsword's combo graph but no longer wired in. The swap key also draws the melee weapon. Nothing draws automatically when an enemy spots you; I want drawing to be the player's decision.
 
 ## Status
 
-The weapon data assets, the greatsword mesh, the two slots, the swap ability and the stowed weapon on the back are in the build and tested with a host and a client. Auto stow and the draw attack are in the build and tested too. Ranged mode (one fire button, ammo cycling, the ammo wheel, regen while firing, the perfect-dodge refill and the muzzle effects) was built on 2026-10-22. The pistol meshes are still part of the body mesh, so the pistol tint waits for the mesh split.
+The weapon data assets, the greatsword mesh, the two slots, the swap ability and the hidden stowed weapon with its draw / stow dissolve are in the build and tested with a host and a client. Auto stow and the stowed press that draws are in the build and tested too. Ranged mode (one fire button, ammo cycling, the ammo wheel, regen while firing, the perfect-dodge refill and the muzzle effects) was built on 2026-10-22. The pistol meshes are still part of the body mesh, so the pistol tint waits for the mesh split.
 
 Updated 2026-10-24: added the ranged mode section (always aiming, one fire button, ammo type cycling and the ammo wheel, no lock-on with pistols) and the current ammo numbers; a perfect dodge now refills basic ammo to full.

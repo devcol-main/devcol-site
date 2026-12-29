@@ -291,6 +291,9 @@ Each group is folded; open the one you want.
 - [Resizing an Enemy at Runtime in UE5 Multiplayer: One Replicated Actor Scale, Feet Kept on the Floor, Attack Reach That Grows With the Body, and a Copied Paragon Material That Rendered Grey](./2026-12-30-pseudo-enemy-body-scale-replicated-actor-scale-feet-on-floor-attack-reach)
 - [A Boss Grab Attack in UE5 Multiplayer: Attaching the Player to a Hand Socket, a Server-Chosen Release Spot With No Movement Corrections, Mash or Teammate Escape, and Super Armor While Holding](./2026-12-30-pseudo-boss-grab-attack-attach-to-hand-socket-server-release-spot-no-corrections)
 - [Fading an Actor Out by Camera Distance in UE5 at Every View Distance Setting: Why Cull Distance Was Not Enough, Light Max Draw Distance, and a Custom Primitive Data Fade for Cascade Effects](./2026-12-30-pseudo-fade-actor-by-camera-distance-custom-primitive-data-cascade-view-distance-scale)
+- [Melee Hit Feedback in UE5 GAS: Hitstop That Reopens the Hit Window and Plays the Hit Cue Twice, Swing Sounds on the Montage, and Telling Blade Hits From Bullets in One Gameplay Cue](./2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue)
+- [Longer Melee Combos From the Same Montage Sections and a Forward Step on Every Swing in UE5 GAS: Repeat Nodes in a Combo Graph, ApplyRootMotionConstantForce, and a Matching Push on the Enemy](./2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push)
+- [Hiding a Stowed Sword and Dissolving It In on Draw in UE5 Multiplayer: Triggering the Effect From the Replicated Equipped Weapon, a Ghost Copy for the Fade-Out, and Custom Primitive Data Instead of a Material Swap](./2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

@@ -371,6 +371,13 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-622 Opening Portal Fade And Editor Preset.md -> 2026-12-30-pseudo-fade-actor-by-camera-distance-custom-primitive-data-cascade-view-distance-scale (portal half: later redesign of ISS-559, written as one post). Its editor light-preset preview half (lifted around save / PIE / undo, non-transactional targets) is NOT posted yet: fold it into the ISS-568 Opening Light Presets post.
 - PSEUDO: DBG-057 still Open (checked 2026-12-29); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-562 on left for later runs (three-per-day limit; ISS-622 already handled)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-29) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-562 Melee Hit VFX Swing Sound Kiai.md -> 2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue (PIE drone-attack CVar left out)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-564 LMB Random Blood Spread.md -> 2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue (folded: random spread on every greatsword attack type)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-565 Greatsword Combo Rework.md -> 2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push (the later LLRR move from ISS-626 mentioned in one sentence; ISS-626 itself, with the advance camera lag, not handled yet)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-566 Hidden Weapon Dissolve.md -> 2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-573 Stowed Press Draws Only.md -> 2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data (folded: final state, a stowed press only draws; ISS-625 dissolve order not handled yet)
+- PSEUDO: DBG-057 still Open (checked 2026-12-30); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-567 on left for later runs (three-per-day limit; ISS-573 already handled)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-30) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -399,6 +406,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-26-pseudo-walking-camera-shake-vertical-spring-arm-lag-foot-placement-simple-collision: a short clip of the causeway walk with `pseudo.Camera.VerticalLag 0` and `1` (camera and pelvis bob before / after); no capture exists.
 - 2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry: a title screen capture without the multiplayer note (every capture in `Documents/Issues/Images/ISS-523/`, checked 2026-12-26, shows either the story-stage logo or a readable "Arena · after release" line); the text cover is used for now.
 - 2026-12-28-pseudo-inventory-screen-client-use-localpredicted-handlegameplayevent: the host inventory with the stat compare arrows (`Documents/Issues/Images/ISS-526/game_inventory_compare.jpg`, checked 2026-12-27, shows a readable machine name above the second player through the backdrop); a clean capture is needed. The client captures are used for now.
+- 2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push: a short clip of an LLLL chain on the dummy (player steps in, dummy pushed back, gap unchanged); no capture exists.
 
 ## Maintenance log
 
@@ -444,6 +452,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-27: linked today's posts in: 2026-11-22-pseudo-settings-menu-key-remapping-commonui (Related -> controls page build log), 2026-11-24-pseudo-inventory-playerstate-replicated-saved (Related -> inventory screen build log), 2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut (Related -> animated loading screen build log).
 - 2026-12-28: linked today's posts in: /wiki/pseudo/systems/camera (lens drops sentence -> lens look build log), 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas (Related line), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> cloth and ground slam build logs). Media backfill: no open Screenshots wanted line has a usable capture and no unchecked post is left.
 - 2026-12-29: linked today's posts in: /wiki/pseudo/systems/defense (Ultra paragraph -> boss grab build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> distance fade build log), 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake (body scale sentence -> enemy scale build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
+- 2026-12-30: today's posts made two wiki pages wrong, fixed with facts from the records: /wiki/pseudo/systems/weapons (stowed melee weapon is hidden with a draw / stow dissolve, a stowed attack press only draws, status line) and /wiki/pseudo/systems/combo-and-cancels (current greatsword layout, forward step on every attack), both linking the new build logs. Linked in: 2026-11-15-pseudo-weapon-swap-auto-stow (closing line -> dissolve build log), 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (Related -> melee hit feedback build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 
 ## Media backfill done
 
@@ -558,3 +567,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-29-pseudo-lens-drops-look-like-water-inverted-refraction-fresnel-rim-fade: 4 stills + cover (sky, dark rain, burst count, fade series)
 - 2026-12-29-pseudo-boss-cloth-rigidbody-node-post-process-anim-blueprint: 3 stills + cover
 - 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake: 3 stills + cover
+- 2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue: 1 still + cover (LMB blood, RMB random spread); spark captures not used (editor toolbar, readable boss-room signs)
+- 2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push: no captures (see Screenshots wanted)
+- 2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data: 3 stills + cover

@@ -106,3 +106,5 @@ Not covered: the client's view (the cue path is the same as before), melee hits,
 - Whether the exit spray should go back to the old splash look while the hit keeps the drops.
 - The dark red may read darker still under the colour grade of the game's opening level; it needs a check there.
 - No floor decal or splash where the drops land yet.
+
+Related: the greatsword later switched its exit spray to this short exit burst (the old one hung in the air when the enemy was pushed), raised the drop counts, and added a random spread per attack type: [Melee Hit Feedback in UE5 GAS](./2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue).

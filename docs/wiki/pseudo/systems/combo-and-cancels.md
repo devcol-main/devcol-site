@@ -70,7 +70,7 @@ The first five are in the vertical slice. The rest come after it.
 
 ### The greatsword layout
 
-The greatsword started as a straight five-hit light chain. Testing it showed that the first two swings barely reach anything, which is wrong for a light attack. They're now a two-hit **heavy chain** on the heavy button (RMB, △ / Y), and the light chain is the last three swings, ending in the finisher. The graph change was data only: renamed nodes, different transitions and a heavy entry. The heavy swings still use the light numbers; making them hit harder is a tuning pass. There are no light-to-heavy transitions yet, so pressing the other button mid-combo starts the other chain only if the current one ends within the input buffer time. How it was built: [Light and Heavy Attacks From One GAS Combo Ability](/blog/2026-11-26-pseudo-light-heavy-combo-one-ability-two-specs).
+The greatsword started as a straight five-hit light chain. Testing it showed that the first two swings barely reach anything, which is wrong for a light attack. They're now a two-hit **heavy chain** on the heavy button (RMB, △ / Y), and the light chain is the last three swings, ending in the finisher. The graph change was data only: renamed nodes, different transitions and a heavy entry. The heavy swings still use the light numbers; making them hit harder is a tuning pass. A later rework made the chains longer by reusing the same swings as new graph nodes: four light hits in a row, or two lights, then a heavy and the finisher. The heavy chain on its own is unchanged. How it was built: [Light and Heavy Attacks From One GAS Combo Ability](/blog/2026-11-26-pseudo-light-heavy-combo-one-ability-two-specs).
 
 ## Perfect inputs
 
@@ -114,7 +114,7 @@ All of this is timed with animation markers, never with timers. PSEUDO has a slo
 
 ### Moving during a swing
 
-Melee attack clips have no root motion and play on the full body, so pushing the stick mid-swing makes the legs slide. The rule as built: movement input is ignored during the swing, and once the combo window opens (`State.Attack.CanMoveCancel`) a real stick push cancels the combo and you walk away. A small push below a threshold doesn't count, so a twitch of the stick doesn't throw away a combo. Some swings will get a short forward step later. The greatsword doesn't use an upper/lower body split. Ranged weapons do, so you can walk while shooting.
+Melee attack clips have no root motion and play on the full body, so pushing the stick mid-swing makes the legs slide. The rule as built: movement input is ignored during the swing, and once the combo window opens (`State.Attack.CanMoveCancel`) a real stick push cancels the combo and you walk away. A small push below a threshold doesn't count, so a twitch of the stick doesn't throw away a combo. Every greatsword attack now takes a short forward step with the swing (a root motion force, so the clips stay unchanged), and an enemy it staggers is pushed back about as far; how that works is in [Longer Melee Combos From the Same Montage Sections and a Forward Step on Every Swing](/blog/2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push). The greatsword doesn't use an upper/lower body split. Ranged weapons do, so you can walk while shooting.
 
 ## Skill chords
 
