@@ -378,6 +378,12 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-573 Stowed Press Draws Only.md -> 2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data (folded: final state, a stowed press only draws; ISS-625 dissolve order not handled yet)
 - PSEUDO: DBG-057 still Open (checked 2026-12-30); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-567 on left for later runs (three-per-day limit; ISS-573 already handled)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-30) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-567 Training Room.md -> 2027-01-01-pseudo-training-room-wall-fade-by-camera-distance-input-mapping-context-priority-panel (later passes ISS-605 / ISS-621 / ISS-669 / ISS-770 not handled yet)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-568 Opening Light Presets.md -> 2027-01-01-pseudo-runtime-lighting-presets-recapturesky-editor-preview-save-pie-undo (also covers the editor light-preset preview half of ISS-622, as noted on its line)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-570 Camera Auto Fade.md -> 2027-01-01-pseudo-camera-fade-props-by-size-object-type-trace-nanite-pixel-programmable-distance (later fade reworks ISS-689 / ISS-768 not handled yet)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-574 Telegraph Red.md -> skipped: chore (look-only: telegraph material colour)
+- PSEUDO: DBG-057 still Open (checked 2026-12-31); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-575 on left for later runs (three-per-day limit; ISS-613 / ISS-614 / ISS-622 / ISS-707 already handled)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-31) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -453,6 +459,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-28: linked today's posts in: /wiki/pseudo/systems/camera (lens drops sentence -> lens look build log), 2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas (Related line), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> cloth and ground slam build logs). Media backfill: no open Screenshots wanted line has a usable capture and no unchecked post is left.
 - 2026-12-29: linked today's posts in: /wiki/pseudo/systems/defense (Ultra paragraph -> boss grab build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> distance fade build log), 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake (body scale sentence -> enemy scale build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 - 2026-12-30: today's posts made two wiki pages wrong, fixed with facts from the records: /wiki/pseudo/systems/weapons (stowed melee weapon is hidden with a draw / stow dissolve, a stowed attack press only draws, status line) and /wiki/pseudo/systems/combo-and-cancels (current greatsword layout, forward step on every attack), both linking the new build logs. Linked in: 2026-11-15-pseudo-weapon-swap-auto-stow (closing line -> dissolve build log), 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (Related -> melee hit feedback build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
+- 2026-12-31: today's posts made the camera wiki page incomplete: /wiki/pseudo/systems/camera (fade objects paragraph: small props and pillars now fade automatically by size, role component forces either way; link to the auto fade build log). Linked in: 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data (Update line: the default flipped to size-based), 2026-11-26-pseudo-training-dummies-combat-test-map (Related -> training room build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related -> lighting presets build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 
 ## Media backfill done
 

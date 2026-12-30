@@ -124,3 +124,5 @@ On a listen server with one client:
 - **Give the formula its own log category, one line per hit,** with the same term names as your design document.
 - **Drive attacking dummies through the real attack functions** on a fixed timer instead of a behavior tree, so lanes test the defense code and nothing else.
 - **Generate the map from a script**, so the layout survives your changes to it.
+
+Related: the shipping [training room](./2027-01-01-pseudo-training-room-wall-fade-by-camera-distance-input-mapping-context-priority-panel) reuses the same health floor tag for its unkillable switch.

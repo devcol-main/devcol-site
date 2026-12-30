@@ -144,3 +144,4 @@ Reading the archetype means the restore follows any later change to the house va
 5. Any effect that temporarily writes a camera post process field should restore the camera's default value, not turn the override off.
 
 Related: two later effects follow the same rule and leave the map's volumes alone: [the rain and lightning weather actor](./2026-12-13-pseudo-rain-lightning-weather-actor-wet-decals-multicast) and [the lens drops post-process material](./2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas).
+The [lighting presets for the first map](./2027-01-01-pseudo-runtime-lighting-presets-recapturesky-editor-preview-save-pie-undo) also change only the map volume's grade and exposure fields.
