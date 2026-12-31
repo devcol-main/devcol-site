@@ -297,6 +297,9 @@ Each group is folded; open the one you want.
 - [Building an Endless-Looking Training Room in UE5: Boundary Walls That Fade In by Camera Distance, a Spawn Panel That Borrows the Arrow Keys With a High-Priority Input Mapping Context, and an Attacks-Off Switch for the AI](./2027-01-01-pseudo-training-room-wall-fade-by-camera-distance-input-mapping-context-priority-panel)
 - [Switchable Lighting Presets for One UE5 Map: Snapshotting the Map's Own Values for Preset 0, RecaptureSky After Every Switch, and an Editor Preview That Steps Aside Around Save, PIE and Undo](./2027-01-01-pseudo-runtime-lighting-presets-recapturesky-editor-preview-save-pie-undo)
 - [Fading Every Small Prop Between the UE5 Camera and the Player Automatically: Sorting Placed Meshes by Size at Level Load, Object-Type Traces That Still Find Camera-Ignored Props, and NanitePixelProgrammableDistance for Masked Fades](./2027-01-01-pseudo-camera-fade-props-by-size-object-type-trace-nanite-pixel-programmable-distance)
+- [Making a UE5 Boss Fair to Fight: a Recovery Montage Inside the Attack Ability, a Leap Slam Whose Landing Spot Is Pulled Back Toward the Boss Until It Fits, and Attack Choice by Distance in a StateTree Task](./2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance)
+- [An End-of-Level Narration With a Rigged 3D Die in UE5: Rolling Inside the Answer's Range, One Unlock Gameplay Tag Per Item, Carrying the Pick Across ServerTravel on the Save Object, and a 1.8 cm Die Hidden by the Near Clip Plane](./2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane)
+- [UE5 Server-Side Melee Hit Validation Rejects Hits on Big Enemies: Measure the Impact Point to the Capsule Surface, Not the Actor Location](./2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

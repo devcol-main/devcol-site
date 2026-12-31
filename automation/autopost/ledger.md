@@ -384,6 +384,11 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: Documents/Issues/Done/2026-11/ISS-574 Telegraph Red.md -> skipped: chore (look-only: telegraph material colour)
 - PSEUDO: DBG-057 still Open (checked 2026-12-31); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-575 on left for later runs (three-per-day limit; ISS-613 / ISS-614 / ISS-622 / ISS-707 already handled)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2026-12-31) -> nothing to post
+- PSEUDO: Documents/Issues/Done/2026-12/ISS-047 Rampage Feel Pass.md -> 2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance (unproven attack-pressure criterion kept as a fact; walk speed / scale / rock items not part of it)
+- PSEUDO: Documents/Issues/Done/2026-12/ISS-304 Opening Narration.md -> 2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane (no narration text quoted; capture die_result_4.png missing from LFS)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-575 Melee Impact Surface Check.md -> 2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface
+- PSEUDO: DBG-057 still Open (checked 2027-01-01); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-577 on left for later runs (three-per-day limit; ISS-613 / ISS-614 / ISS-622 / ISS-707 already handled)
+- TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2027-01-01) -> nothing to post
 
 ## Wiki follow-ups
 
@@ -413,6 +418,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-27-pseudo-title-screen-umg-nativepaint-scalebox-paint-space-geometry: a title screen capture without the multiplayer note (every capture in `Documents/Issues/Images/ISS-523/`, checked 2026-12-26, shows either the story-stage logo or a readable "Arena · after release" line); the text cover is used for now.
 - 2026-12-28-pseudo-inventory-screen-client-use-localpredicted-handlegameplayevent: the host inventory with the stat compare arrows (`Documents/Issues/Images/ISS-526/game_inventory_compare.jpg`, checked 2026-12-27, shows a readable machine name above the second player through the backdrop); a clean capture is needed. The client captures are used for now.
 - 2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push: a short clip of an LLLL chain on the dummy (player steps in, dummy pushed back, gap unchanged); no capture exists.
+- 2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane: the die on the narration screen with the number under it (`Documents/Issues/Images/ISS-304/die_result_4.png` is listed in the repo but its LFS object is missing on the server, checked 2027-01-01).
 
 ## Maintenance log
 
@@ -460,6 +466,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-29: linked today's posts in: /wiki/pseudo/systems/defense (Ultra paragraph -> boss grab build log), 2026-12-08-pseudo-one-way-portal-teleport-camera-fade (closing line -> distance fade build log), 2026-12-29-pseudo-ground-slam-anim-notify-niagara-decal-camera-shake (body scale sentence -> enemy scale build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 - 2026-12-30: today's posts made two wiki pages wrong, fixed with facts from the records: /wiki/pseudo/systems/weapons (stowed melee weapon is hidden with a draw / stow dissolve, a stowed attack press only draws, status line) and /wiki/pseudo/systems/combo-and-cancels (current greatsword layout, forward step on every attack), both linking the new build logs. Linked in: 2026-11-15-pseudo-weapon-swap-auto-stow (closing line -> dissolve build log), 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (Related -> melee hit feedback build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 - 2026-12-31: today's posts made the camera wiki page incomplete: /wiki/pseudo/systems/camera (fade objects paragraph: small props and pillars now fade automatically by size, role component forces either way; link to the auto fade build log). Linked in: 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data (Update line: the default flipped to size-based), 2026-11-26-pseudo-training-dummies-combat-test-map (Related -> training room build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related -> lighting presets build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
+- 2027-01-01: today's boss post made /wiki/pseudo/systems/rampage out of date: intro, patterns table (leap slam row, attack choice by distance), the recovery paragraph and the leap slam section now describe what was built, with facts from the record. Linked today's posts in: the rampage wiki page (Related pages + leap section), 2026-11-14-pseudo-melee-hit-detection-build (closing Related line -> capsule surface check), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> recovery / safe-landing leap post). Media backfill: no published PSEUDO post left without captures that is not already in the list below.
 
 ## Media backfill done
 
@@ -577,3 +584,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-31-pseudo-melee-hit-feedback-hitstop-reopens-notify-window-duplicate-hit-cue: 1 still + cover (LMB blood, RMB random spread); spark captures not used (editor toolbar, readable boss-room signs)
 - 2026-12-31-pseudo-combo-repeat-nodes-forward-step-root-motion-constant-force-victim-push: no captures (see Screenshots wanted)
 - 2026-12-31-pseudo-hidden-stowed-weapon-dissolve-replicated-equipped-weapon-custom-primitive-data: 3 stills + cover
+- 2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance: no captures
+- 2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane: no usable captures (see Screenshots wanted)
+- 2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface: no captures

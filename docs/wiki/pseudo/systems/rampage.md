@@ -39,7 +39,7 @@ The recovery column turned out to be the most useful one. Writing "recovery: non
 
 ## Rampage
 
-Rampage is the Stage 1 boss: a heavy brute built from Paragon's Rampage model. The brief is a big, slow hitter that **leaps at the player** and leaves readable pauses after its combos. It's built and playable; the feel pass is still ahead.
+Rampage is the Stage 1 boss: a heavy brute built from Paragon's Rampage model. The brief is a big, slow hitter that **leaps at the player** and leaves readable pauses after its combos. It's built and playable. A first feel pass added recovery steps after its big attacks, the leap slam, and attack choice by distance; walk speed, scale and the rock throw are still ahead.
 
 | | |
 |---|---|
@@ -71,8 +71,9 @@ The phase change is pure data: the threshold, the damage buff, the play-rate mul
 | Rock throw | 1 | 5–20 m | Tears a rock out of the ground and throws it | Purple flash | Dodge only |
 | Rampage | 2 | Within 3 m, 12 s cooldown | Swing, swing, ground smash | Floor ring + red flash | As the smash chain |
 | Double toss | 2 | 5–20 m, 16 s cooldown | Two enraged throws | Purple flash | Dodge only |
+| Leap slam | — | 5–15 m, 11 s cooldown; off with a broken arm | Leaps onto the player's position and slams | Floor ring (500 cm) at the landing spot from the attack start, 1.44 s warning (1.25 s in phase 2) | Get out of the ring |
 
-The distance bands make the fight push and pull. Close in and Rampage chains melee; back off and it throws. Running away is never safe, and standing in front of it isn't either.
+The distance bands make the fight push and pull. Close in and Rampage chains melee; back off and it throws or leaps. When the attack it rolled is out of range and another one fits the current distance, it uses that one instead of walking in. Running away is never safe, and standing in front of it isn't either.
 
 ### The shield and breakable parts
 
@@ -84,7 +85,7 @@ That gives phase 2 a goal beyond draining health. You can work on the arms from 
 
 The first playable version showed the problems the sheet was meant to catch, and they're all now written into it.
 
-**No recovery after melee.** Every melee row had "none yet" in the recovery column, and it played that way: Rampage chained one sequence into the next with no gap to answer. Every melee pattern now has a recovery step to build, with a first guess of 1.0 to 1.5 seconds, still to be tuned. Whether hits during recovery should do bonus damage is an open question.
+**No recovery after melee.** Every melee row had "none yet" in the recovery column, and it played that way: Rampage chained one sequence into the next with no gap to answer. The feel pass added a recovery step after the big hits: 1.4 s after the Ground Smash, 1.2 s after the Stump Slam and 1.6 s after the leap slam, each followed by a short 0.2–0.4 s opening. Rampage holds its facing and has no attack armor during a recovery, so it is the punish window. Single melee swings and throws are steps inside patterns and get no recovery. Whether hits during recovery should do bonus damage is still an open question.
 
 **The rock throw is hard to read.** The rock leaves the hand too early, and it's too small to see at range. That's a tuning fix (release timing and rock scale) plus a trail effect, not a new mechanism.
 
@@ -96,15 +97,16 @@ The brief said Rampage leaps at the player, and the first build has no leap. It'
 
 | Pattern | Phase | Starts when | Sequence | Defense | Recovery | Mechanism |
 |---|---|---|---|---|---|---|
-| Leap slam | 1 or 2? | Far (roughly 6–15 m?) | Leap onto the player, impact area attack | Unblockable? | Long | Jump to the target position |
+| Leap slam | — | Far (5–15 m) | Leap onto the player, impact area attack | Get out of the ring | 1.6 s | Jump to the target position (built) |
 
-Landing on a target means root motion that ends at a position chosen at runtime. There are two ways to get that: the Motion Warping plugin, which warps a root-motion animation toward a target, or my own code that adjusts the jump's trajectory. Motion Warping is the standard answer, but adding a plugin is a project change I make deliberately, so it's listed as a decision rather than assumed.
+The leap is now built. It reuses the leap the game already had for other bosses, so no Motion Warping plugin was added. The landing spot is locked when the attack starts, which is also when the warning ring appears there, and it is checked for floor, room for the body, nav mesh and a free path; a spot that fails is pulled back toward Rampage in 50 cm steps, and if none fits it slams in place. Damage and reaction are the same as the Ground Smash.
 
-Still open on the leap: which phase it belongs to, how the landing spot is telegraphed (a floor ring at the target is the likely answer, reusing the area-attack warning), and whether Rampage can be hit in the air.
+Still open on the leap: whether Rampage can be hit in the air, and how it plays in the real Stage 1 arena with its pillars. How it was built: [Making a UE5 boss fair to fight](/blog/2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance).
 
 ## Related pages
 
 - [Enemies and AI](/wiki/pseudo/systems/enemy-ai): the State Tree, attack selection, and how data phases and the boss tree divide the work.
 - [Defense](/wiki/pseudo/systems/defense): parryable, unblockable and dodge-only attacks, and the groggy gauge.
 - [Breakable parts and the part shield](/blog/2026-11-18-pseudo-breakable-parts-shield) and [boss phases and patterns](/blog/2026-11-18-pseudo-boss-phases-statetree): build logs for how the shield, the parts and the phase layer were made.
+- [Recovery steps, the leap slam and attack choice by distance](/blog/2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance): build log of the first feel pass.
 - [Boss stuck in its approach](/blog/2026-12-10-pseudo-statetree-moveto-stuck-max-approach-time): why Rampage has a 4 s approach time limit.
