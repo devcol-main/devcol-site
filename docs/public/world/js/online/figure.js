@@ -1,5 +1,5 @@
-// Meshes for other players. A kit figure is about 20 small meshes; with 15 players on screen that is too many draw calls,
-// so every rigid part is baked into one vertex-coloured mesh: 5 per person, 5 per pet, 1 per vehicle. One shared material.
+// Meshes for other players. With 15 players on screen draw calls count, so the small meshes of pets and vehicles are baked
+// into vertex-coloured ones: 5 per pet, 1 per vehicle, one shared material. A person is one mesh already (engine/person.js).
 import * as THREE from '../../vendor/three.module.min.js'
 import { buildCar } from '../modes/car.js'
 import { createBoat } from '../modes/boat-model.js'
@@ -35,16 +35,11 @@ function bake(root, skip, own) {
 }
 const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat || MAT); m.castShadow = true; return m }
 
-// -> { group, pivots, pose(phase, amt), dispose() }: same handles as kit.character, 1.8 m tall
+// One other player: a kit character, which already is one mesh with its own far version.
 export function person(K, look) {
-  const ch = K.character(look), { body, l1, l2, a1, a2 } = ch.pivots, limbs = [l1, l2, a1, a2], geos = []
-  for (const part of [body, ...limbs]) {
-    const geo = bake(part, part === body ? limbs : null)
-    for (const o of [...part.children]) if (!limbs.includes(o)) { part.remove(o); o.traverse(q => { if (q.isMesh) q.geometry.dispose() }) }
-    part.add(mesh(geo)); geos.push(geo)
-  }
+  const ch = K.character(look)
   ch.group.scale.setScalar(K.CHAR_SCALE)
-  return { group: ch.group, pivots: ch.pivots, pose: ch.pose, dispose() { ch.group.removeFromParent(); geos.forEach(g => g.dispose()) } }
+  return ch
 }
 
 const pets = {} // geometry per kind, shared and kept

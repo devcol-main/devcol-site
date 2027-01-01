@@ -50,7 +50,7 @@ export function createIsle(G, H) {
     for (const s of [-1, 1]) { const o = K.add(g, K.box(0.08, 0.08, 2.4), '#fff3dc', s * 1.25, 0.6, 0.2); o.rotation.set(0.1, s * 0.9, 0) }
     return g
   }
-  const ferryMan = (parent, x, y, z, h) => { const c = K.character({ shirt: '#5aa9e6', pants: '#34446b', hair: '#d8d3c8', hat: 'cap', hatColor: '#ffffff', backpack: 'none' }); c.group.scale.setScalar(K.CHAR_SCALE); c.group.position.set(x, y, z); c.group.rotation.y = h; c.pose(0, 0); parent.add(c.group) }
+  const ferryMan = (parent, x, y, z, h) => { const c = K.character({ shirt: '#5aa9e6', pants: '#34446b', hair: '#d8d3c8', hat: 'cap', hatColor: '#ffffff', outfit: 'hoodie', face: 'bold', backpack: 'none' }); c.group.scale.setScalar(K.CHAR_SCALE); c.group.position.set(x, y, z); c.group.rotation.y = h; c.pose(0, 0); parent.add(c.group) }
   const F = L.FERRY, main = G.scenes.island, fs = Math.sin(F.h), fc = Math.cos(F.h)
   const boats = [rowboat(main, F.x + fs * 6, 0, F.z + fc * 6, F.h), rowboat(scene, I.boat.x, 0, I.boat.z + 5, I.boat.h)]
   ferryMan(main, F.x + fc * 2.2, G.heightAt(F.x + fc * 2.2, F.z - fs * 2.2), F.z - fs * 2.2, F.h + Math.PI)

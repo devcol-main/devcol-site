@@ -113,12 +113,12 @@ export function createPanels(G, H) {
     K.add(g, K.box(4.6, 2, 0.12), '#c99a66', 0, 1.3, -1.1)
     ;[['#e2473f', -1.7], ['#ff9a2e', -1], ['#ffd23e', -0.2]].forEach(([c, px]) => { K.add(g, K.box(0.62, 0.22, 0.6), '#b98a5a', px, 1.24, 0.7); for (let i = 0; i < 4; i++) K.add(g, K.ico(0.13, 1), c, px - 0.14 + (i % 2) * 0.28, 1.4, 0.56 + (i >> 1) * 0.28) })
     K.add(g, K.box(0.5, 0.5, 0.5), '#5aa9e6', 1.1, 1.38, 0.6); K.add(g, K.cyl(0.18, 0.14, 0.34, 8), '#e2574c', 1.8, 1.3, 0.6); K.add(g, K.ico(0.24), '#4fbf5e', 1.8, 1.6, 0.6)
-    const keeper = K.character({ shirt: '#3fb5a0', hair: '#5a3a22', hairStyle: 'bun', backpack: 'none' }); keeper.group.scale.setScalar(K.CHAR_SCALE); keeper.group.position.set(0.3, 0, -0.45); keeper.pose(0, 0); g.add(keeper.group)
+    const keeper = K.character({ shirt: '#3fb5a0', hair: '#5a3a22', hairStyle: 'bun', outfit: 'overalls', face: 'happy', backpack: 'none' }); keeper.group.scale.setScalar(K.CHAR_SCALE); keeper.group.position.set(0.3, 0, -0.45); keeper.pose(0, 0); g.add(keeper.group)
     for (const o of [-1.6, 0, 1.6]) { const a = g.rotation.y; G.addCollider(x + Math.cos(a) * o, z - Math.sin(a) * o, 1.5) }
     G.ui.label3d('shop', { x, y: y + 4.1, z, text: 'Shop', sub: 'Seeds, furniture, and a fair price', max: 110, cls: '' })
     G.interact.add({ id: 'shop', x: x + Math.sin(g.rotation.y) * 2.6, z: z + Math.cos(g.rotation.y) * 2.6, r: 3.2, ring: '#5fe3a1', label: 'Open shop', onUse: () => { G.emit('sfx', 'open'); shop.open() } })
   }
-  const asker = K.character({ shirt: '#f2b632', pants: '#6b4a8a', hair: '#2b2320', hairStyle: 'long', hat: 'straw', backpack: 'none' })
+  const asker = K.character({ shirt: '#f2b632', pants: '#6b4a8a', hair: '#2b2320', hairStyle: 'bob', outfit: 'skirt', face: 'shy', hat: 'straw', backpack: 'none' })
   {
     const { x, z } = L.REQUEST_SPOT, y = G.heightAt(x, z)
     asker.group.scale.setScalar(K.CHAR_SCALE); asker.group.position.set(x, y, z); asker.group.rotation.y = Math.atan2(PZ.x - x, PZ.z - z); asker.pose(0, 0); scene.add(asker.group)

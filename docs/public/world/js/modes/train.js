@@ -156,7 +156,7 @@ export function install(G) {
     for (let i = 0; i < T.stations.length; i++) {
       const st = T.stations[i], dx = x - st.x, dz = z - st.z
       if (dx > 9 || dx < -9 || dz > 9 || dz < -9) continue
-      if (Math.abs(dx * st.tx + dz * st.tz) < PLAT.half && Math.abs(dx * st.ox + dz * st.oz) < PLAT.hw) return y + PLAT.h
+      if (Math.abs(dx * st.tx + dz * st.tz) < PLAT.half && Math.abs(dx * st.ox + dz * st.oz) < PLAT.hw) return G.heightAt(x, z) + PLAT.h
     }
     return y
   }

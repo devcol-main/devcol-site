@@ -55,7 +55,7 @@ export function buildCar(K, o) {
   if (!o || o.driver !== false) {
     driver = K.character({ player: true })
     driver.group.scale.setScalar(K.CHAR_SCALE * 0.95)
-    driver.group.position.set(0.45, 0.58, -0.2)
+    driver.group.position.set(0.45, 0.8, -0.24); driver.seated = true
     driver.group.visible = false
     body.add(driver.group)
   }

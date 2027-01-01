@@ -5,11 +5,13 @@ import { install as installQuests } from './quests.js'
 
 const SKIN = ['#fde3c8', '#f6cfa6', '#eab98a', '#d39a6a', '#b97a4c', '#8d5a3a', '#6b4128', '#4a2c1c']
 const HAIR = ['#14110f', '#3a2a22', '#6b4226', '#a8602b', '#d9a441', '#f0d68a', '#c9523f', '#8e6bd9', '#3a86d9', '#e8e8ee']
-const SHIRT = ['#e2574c', '#f08a3c', '#f2c230', '#5cbf5a', '#2fa39b', '#5aa9e6', '#3d62c9', '#8e6bd9', '#ec7fb0', '#f4f1ea', '#2b2f3a']
+const SHIRT = ['#3f8078', '#e2574c', '#f08a3c', '#f2c230', '#5cbf5a', '#2fa39b', '#5aa9e6', '#3d62c9', '#8e6bd9', '#ec7fb0', '#f4f1ea', '#2b2f3a']
 const PANTS = ['#34446b', '#1f2430', '#5d636f', '#8a6a46', '#a9b86a', '#4a7c59', '#7a3b46', '#d8cdb8', '#3a86d9']
-const SHOES = ['#3a2a22', '#14110f', '#f4f1ea', '#e2574c', '#3d62c9', '#f2c230', '#5cbf5a', '#8e6bd9']
+const SHOES = ['#8a6a46', '#3a2a22', '#14110f', '#f4f1ea', '#e2574c', '#3d62c9', '#f2c230', '#5cbf5a', '#8e6bd9']
 const HATC = ['#d9473f', '#f08a3c', '#f2c230', '#5cbf5a', '#3a86d9', '#8e6bd9', '#ec7fb0', '#14110f', '#f4f1ea']
-const HAIR_STYLES = [['short', 'Short'], ['long', 'Long'], ['bun', 'Bun'], ['none', 'Bald']]
+const HAIR_STYLES = [['short', 'Short'], ['long', 'Long'], ['bob', 'Bob'], ['tail', 'Ponytail'], ['bun', 'Bun'], ['curly', 'Curly'], ['none', 'Bald']]
+const OUTFITS = [['coat', 'Coat'], ['overalls', 'Overalls'], ['skirt', 'Skirt'], ['hoodie', 'Hoodie']]
+const FACE = [['plain', 'Calm'], ['logo', 'Logo'], ['rascal', 'Rascal'], ['happy', 'Happy'], ['aloof', 'Aloof'], ['bold', 'Bold'], ['wow', 'Surprised'], ['shy', 'Shy'], ['wink', 'Wink']]
 const HATS = [['none', 'No hat'], ['cap', 'Cap'], ['beanie', 'Beanie'], ['straw', 'Straw hat'], ['crown', 'Crown']]
 const PACKS = [['none', 'No backpack'], ['small', 'Small'], ['big', 'Big']]
 const PETS = [['dog', 'Dog'], ['cat', 'Cat'], ['fox', 'Fox'], ['none', 'None']]
@@ -17,11 +19,11 @@ const PETS = [['dog', 'Dog'], ['cat', 'Cat'], ['fox', 'Fox'], ['none', 'None']]
 const NIGHT = { hair: ['#27e0ff', '#ff4fd8', '#7cffb2'], shirt: ['#1b1f5e', '#7cffb2', '#ff4fd8'], pants: ['#1b1f5e', '#27e0ff'], shoes: ['#27e0ff', '#ff4fd8'], hatColor: ['#27e0ff', '#ff4fd8'] }
 const PRESETS = [
   ['Explorer', {}],
-  ['Sailor', { skin: '#eab98a', hair: '#e8e8ee', hairStyle: 'short', shirt: '#f4f1ea', pants: '#3d62c9', shoes: '#14110f', hat: 'cap', hatColor: '#3d62c9', backpack: 'none' }],
-  ['Farmer', { skin: '#d39a6a', hair: '#a8602b', hairStyle: 'short', shirt: '#4a7c59', pants: '#8a6a46', shoes: '#3a2a22', hat: 'straw', hatColor: '', backpack: 'small' }],
-  ['Royal', { skin: '#fde3c8', hair: '#d9a441', hairStyle: 'long', shirt: '#8e6bd9', pants: '#2b2f3a', shoes: '#f2c230', hat: 'crown', hatColor: '', backpack: 'none' }],
-  ['Ninja', { skin: '#f6cfa6', hair: '#14110f', hairStyle: 'bun', shirt: '#2b2f3a', pants: '#1f2430', shoes: '#14110f', hat: 'none', hatColor: '', backpack: 'big' }],
-  ['Sunny', { skin: '#b97a4c', hair: '#c9523f', hairStyle: 'long', shirt: '#f2c230', pants: '#2fa39b', shoes: '#f4f1ea', hat: 'beanie', hatColor: '#ec7fb0', backpack: 'small' }],
+  ['Sailor', { skin: '#eab98a', hair: '#e8e8ee', hairStyle: 'short', outfit: 'hoodie', face: 'bold', shirt: '#f4f1ea', pants: '#3d62c9', shoes: '#14110f', hat: 'cap', hatColor: '#3d62c9', backpack: 'none' }],
+  ['Farmer', { skin: '#d39a6a', hair: '#a8602b', hairStyle: 'short', outfit: 'overalls', face: 'happy', shirt: '#f2c230', pants: '#4a7c59', shoes: '#3a2a22', hat: 'straw', hatColor: '', backpack: 'small' }],
+  ['Royal', { skin: '#fde3c8', hair: '#d9a441', hairStyle: 'long', outfit: 'skirt', face: 'aloof', shirt: '#f4f1ea', pants: '#7a3b46', shoes: '#f2c230', hat: 'crown', hatColor: '', backpack: 'none' }],
+  ['Ninja', { skin: '#f6cfa6', hair: '#14110f', hairStyle: 'tail', outfit: 'hoodie', face: 'logo', shirt: '#2b2f3a', pants: '#1f2430', shoes: '#14110f', hat: 'none', hatColor: '', backpack: 'big' }],
+  ['Sunny', { skin: '#b97a4c', hair: '#c9523f', hairStyle: 'curly', outfit: 'overalls', face: 'wink', shirt: '#f2c230', pants: '#3a86d9', shoes: '#f4f1ea', hat: 'beanie', hatColor: '#ec7fb0', backpack: 'small' }],
 ]
 
 // Is this a look the panel can produce? Used on looks that come from other players (js/online), so colours stay within the
@@ -30,7 +32,7 @@ const COLOURS = new Set([].concat(SKIN, HAIR, SHIRT, PANTS, SHOES, HATC, ...Obje
 export function isPanelLook(l) {
   const has = (list, v) => list.some(a => a[0] === v)
   return !!l && ['skin', 'hair', 'shirt', 'pants', 'shoes'].every(k => COLOURS.has(l[k])) && (l.hatColor === '' || COLOURS.has(l.hatColor)) &&
-    has(HAIR_STYLES, l.hairStyle) && has(HATS, l.hat) && has(PACKS, l.backpack)
+    has(HAIR_STYLES, l.hairStyle) && (l.outfit === undefined || has(OUTFITS, l.outfit)) && (l.face === undefined || has(FACE, l.face)) && has(HATS, l.hat) && has(PACKS, l.backpack)
 }
 
 export function install(G) {
@@ -54,7 +56,7 @@ export function install(G) {
     return l
   }
   const look = Object.assign({}, DEFAULT_LOOK)
-  const allowed = { hairStyle: HAIR_STYLES, hat: HATS, backpack: PACKS }
+  const allowed = { hairStyle: HAIR_STYLES, outfit: OUTFITS, face: FACE, hat: HATS, backpack: PACKS }
   const isHex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
   // Saved value is untrusted (localStorage): keep only known fields with valid values.
   try {
@@ -133,7 +135,7 @@ export function install(G) {
     const ok = (k, v) => v === 'none' || !locked(k + ':' + v)
     const free = (list, v) => list.concat(locked('colours:night') ? [] : v || [])
     look.skin = pick(SKIN); look.hair = pick(free(HAIR, NIGHT.hair)); look.shirt = pick(free(SHIRT, NIGHT.shirt)); look.pants = pick(free(PANTS, NIGHT.pants)); look.shoes = pick(free(SHOES, NIGHT.shoes))
-    look.hairStyle = pick(HAIR_STYLES)[0]; look.hat = pick(HATS.filter(a => ok('hat', a[0])))[0]; look.hatColor = pick(free(HATC, NIGHT.hatColor)); look.backpack = pick(PACKS.filter(a => a[0] === 'small' || ok('backpack', a[0])))[0]
+    look.hairStyle = pick(HAIR_STYLES)[0]; look.outfit = pick(OUTFITS)[0]; look.face = pick(FACE)[0]; look.hat = pick(HATS.filter(a => ok('hat', a[0])))[0]; look.hatColor = pick(free(HATC, NIGHT.hatColor)); look.backpack = pick(PACKS.filter(a => a[0] === 'small' || ok('backpack', a[0])))[0]
     apply(true); refresh()
   }
   const petRow = h('div', null, h('h3', null, t('Pet')))
@@ -194,8 +196,8 @@ export function install(G) {
     h('div', { class: 'ch-top' }, h('h3', null, t('Rotate')), questBtn), rotRow,
     h('div', { class: 'ch-top' }, h('h3', null, t('Looks')), h('button', { type: 'button', class: 'ghost', onclick: randomize }, t('Random'))),
     presetNote, presets,
-    swatchRow('skin', SKIN, 'Skin'), swatchRow('hair', HAIR, 'Hair colour'), styleRow('hairStyle', HAIR_STYLES, 'Hair style'),
-    swatchRow('shirt', SHIRT, 'Shirt'), swatchRow('pants', PANTS, 'Pants'), swatchRow('shoes', SHOES, 'Shoes'),
+    styleRow('face', FACE, 'Face'), swatchRow('skin', SKIN, 'Skin'), swatchRow('hair', HAIR, 'Hair colour'), styleRow('hairStyle', HAIR_STYLES, 'Hair style'),
+    styleRow('outfit', OUTFITS, 'Outfit'), swatchRow('shirt', SHIRT, 'Top colour'), swatchRow('pants', PANTS, 'Trousers and skirt'), swatchRow('shoes', SHOES, 'Shoes'),
     styleRow('hat', HATS, 'Hat', 'hat'), swatchRow('hatColor', HATC, 'Hat colour', () => look.hat === 'cap' || look.hat === 'beanie'),
     styleRow('backpack', PACKS, 'Backpack', 'backpack'), petRow)
 
@@ -233,7 +235,8 @@ export function install(G) {
         const x = p.x + Math.sin(G.player.h + da) * d, z = p.z + Math.cos(G.player.h + da) * d
         if (!cs.some(k => (x - k.x) * (x - k.x) + (z - k.z) * (z - k.z) < (k.r + 1) * (k.r + 1))) { best = da; break }
       }
-      o.yaw = G.player.h + best - c.yaw; o.pitch = 0.16 - c.pitch
+      if (G.walker && G.modes.current.id === 'walk') G.player.h += best // turn the figure to the camera as well
+      o.yaw = G.player.h + (G.modes.current.id === 'walk' ? 0 : best) - c.yaw; o.pitch = 0.16 - c.pitch
  c.lookY = 1.05; cam.zoom = cam.aspect < 1 ? 0.8 : 1.25
       offset()
       cam.updateProjectionMatrix()

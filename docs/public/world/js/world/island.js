@@ -78,12 +78,23 @@ export function install(G) {
   G.isLand = (x, z) => T.heightAt(x, z) > 0.15
   G.waterAt = T.waterAt
   const platforms = []
+  // Paving lies on the terrain: the plaza discs (areas.js) and the road ribbons (below). Feet stand on top of it.
+  const paving = (x, z) => {
+    const d = Math.hypot(x - L.PLAZA.x, z - L.PLAZA.z)
+    if (d < L.PLAZA.r) return d < 4.2 ? 0.17 : d < 8 ? 0.14 : 0.1
+    for (const r of T.roads) for (let i = 1; i < r.pts.length; i++) {
+      const [ax, az] = r.pts[i - 1], ex = r.pts[i][0] - ax, ez = r.pts[i][1] - az
+      const k = Math.min(1, Math.max(0, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1)))
+      if (Math.hypot(x - ax - ex * k, z - az - ez * k) < r.width / 2) return 0.07
+    }
+    return 0
+  }
   G.groundAt = (x, z, fromY) => {
     if (fromY !== undefined && fromY > 6) for (let i = 0; i < platforms.length; i++) {
       const p = platforms[i]
       if (fromY > p.y - 3 && Math.hypot(x - p.x, z - p.z) < p.r) return p.y
     }
-    return T.heightAt(x, z)
+    return T.heightAt(x, z) + paving(x, z)
   }
   // nearest platform whose altitude is close to y (so a walker up there stays on it)
   const platformFor = y => { for (let i = 0; i < platforms.length; i++) if (Math.abs(platforms[i].y - y) < 3) return platforms[i]; return null }

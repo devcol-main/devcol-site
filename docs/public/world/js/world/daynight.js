@@ -179,6 +179,7 @@ export function install(G) {
     cloudMat2.color.copy(cur.cc); cloudMat2.emissive.copy(cur.cc); cloudMat2.emissiveIntensity = cur.ce * 0.58
     // night dressing
     const n = cur.n
+    G.kit.personNight.value = n
     lampMat.emissiveIntensity = 1 + n * 1.6
     winMat.emissiveIntensity = n * n * 1.5
     poolMat.opacity = n * n * 0.42

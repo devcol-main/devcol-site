@@ -24,21 +24,21 @@ export function install(G) {
 
   // loop: walk the points in a circle; otherwise ping-pong along them.
   const DEFS = [
-    { name: 'Mira', look: { hairStyle: 'long', pants: '#6b4a8a' }, loop: true, pts: ring(PL.x, PL.z, PL.r - 3, 8, 0.4), shirt: '#e8a13a', hair: '#7a4a2a', skin: '#f6cfa6',
+    { name: 'Mira', look: { hairStyle: 'long', pants: '#6b4a8a', outfit: 'skirt', face: 'happy' }, loop: true, pts: ring(PL.x, PL.z, PL.r - 3, 8, 0.4), shirt: '#e8a13a', hair: '#7a4a2a', skin: '#f6cfa6',
       lines: ['Welcome to devcol World! The golden rings are doors to the site. Stand in one and press E.', 'Press M for the map. Click anywhere on it to drop your own marker, then follow the arrow.', 'You can jump with Space. It does nothing, but it is fun.'] },
-    { name: 'Tobi', look: { backpack: 'small', hat: 'cap', hatColor: '#e2574c' }, pts: stretch(spur('garage')), shirt: '#4a8fd8', hair: '#2b2320', skin: '#e0ac80',
+    { name: 'Tobi', look: { backpack: 'small', hat: 'cap', hatColor: '#e2574c', outfit: 'hoodie', face: 'rascal' }, pts: stretch(spur('garage')), shirt: '#4a8fd8', hair: '#2b2320', skin: '#e0ac80',
       lines: ['That building to the west is the Garage. Step into its ring and a car is yours.', 'Press C anywhere on foot and your car drives over to you.', 'Hold Shift to sprint. Handy on the long roads.'] },
-    { name: 'Hana', look: { hairStyle: 'bun', pants: '#2f3d5a' }, pts: stretch(spur('discord')), shirt: '#e2574c', hair: '#1f1a1a', skin: '#f2c9a0',
+    { name: 'Hana', look: { hairStyle: 'bob', pants: '#2f3d5a', outfit: 'coat', face: 'aloof' }, pts: stretch(spur('discord')), shirt: '#e2574c', hair: '#1f1a1a', skin: '#f2c9a0',
       lines: ['The cabinet east of the plaza is a portal to Arcade Planet. Gravity is different up there.', 'Seven games live on the planet. Every building is a game you can really play.', 'The glowing portal on the planet brings you straight back to the plaza.'] },
-    { name: 'Ben', look: { pants: '#5a4a38', hat: 'beanie', hatColor: '#d8503f' }, pts: [[0, 66], [0, 86]], shirt: '#57b36a', hair: '#c9a13a', skin: '#f6cfa6',
+    { name: 'Ben', look: { pants: '#5a4a38', hat: 'beanie', hatColor: '#d8503f', outfit: 'overalls', face: 'wow' }, pts: [[0, 66], [0, 86]], shirt: '#57b36a', hair: '#c9a13a', skin: '#f6cfa6',
       lines: ['The train circles the whole island. Reach any station and the pass is yours.', 'The Village station is just south of here. Stand on the platform ring to get on.', 'The tunnels under the hill hide the train. It comes out the other side, promise.'] },
-    { name: 'Captain Oli', look: { hat: 'cap', hatColor: '#1f3a5a', pants: '#e8e8e8' }, pts: [harborRoad[1], harborRoad[2], [dock.x + 2, dock.z]], shirt: '#2f6f9f', hair: '#d8d8d8', skin: '#d9a47a',
+    { name: 'Captain Oli', look: { hat: 'cap', hatColor: '#1f3a5a', pants: '#e8e8e8', outfit: 'coat', face: 'bold' }, pts: [harborRoad[1], harborRoad[2], [dock.x + 2, dock.z]], shirt: '#2f6f9f', hair: '#d8d8d8', skin: '#d9a47a',
       lines: ['Boats leave from the end of this pier. Reach the Harbor Dock and a boat is waiting.', 'Two small isles lie out east. Someone left a fuel cell on each, I hear.', 'Three fuel cells power the rocket on the Launch Pad. Study Isle, Lighthouse Isle and Sky Isle.'] },
-    { name: 'Juno', look: { hairStyle: 'long', hat: 'straw' }, pts: harborStation ? [[harborStation[0] - 18, harborStation[1] + 8], [harborStation[0] - 4, harborStation[1] + 8]] : harborRoad, shirt: '#8a63d2', hair: '#3a2a22', skin: '#f6cfa6',
+    { name: 'Juno', look: { hairStyle: 'tail', hat: 'straw', outfit: 'overalls', face: 'wink' }, pts: harborStation ? [[harborStation[0] - 18, harborStation[1] + 8], [harborStation[0] - 4, harborStation[1] + 8]] : harborRoad, shirt: '#8a63d2', hair: '#3a2a22', skin: '#f6cfa6',
       lines: ['Pilots need a licence. Visit all five village signs, then go to the Airstrip in the west.', 'Fuel cells glow green. Find three and the rocket is yours.', 'The Sky Isle is high up in the north-west. Land on the pad to find a cell and the observatory.'] },
-    { name: 'Pip', look: { hairStyle: 'bun', pants: '#c9a13a' }, pts: [[-44, 46], [-30, 48], [-12, 50]], shirt: '#f08aa8', hair: '#5a3a22', skin: '#f2c9a0',
+    { name: 'Pip', look: { hairStyle: 'bun', pants: '#c9a13a', outfit: 'skirt', face: 'shy' }, pts: [[-44, 46], [-30, 48], [-12, 50]], shirt: '#f08aa8', hair: '#5a3a22', skin: '#f2c9a0',
       lines: ['Nice pet! Pets follow you around, and sit when you stop.', 'Say hi on Discord. The beacon is south-east of the plaza. Feedback is very welcome.', 'The PSEUDO obelisk is to the west. It opens the wiki for my favourite game.'] },
-    { name: 'Sage', look: { hairStyle: 'none', hat: 'beanie', hatColor: '#3fb5a0', backpack: 'big' }, pts: [[-24, 18], [-12, 36], [0, 44], [12, 36], [24, 18]], shirt: '#3fb5a0', hair: '#e8e0d0', skin: '#e0ac80',
+    { name: 'Sage', look: { hairStyle: 'none', hat: 'beanie', hatColor: '#3fb5a0', backpack: 'big', outfit: 'coat', face: 'logo' }, pts: [[-24, 18], [-12, 36], [0, 44], [12, 36], [24, 18]], shirt: '#3fb5a0', hair: '#e8e0d0', skin: '#e0ac80',
       lines: ['DevLog and Projects are the two buildings up north. Worth a visit.', 'Purple crystals are waypoints. Touch one and it joins your map for fast travel.', 'The lake in the middle has a few ducks. Okay, no ducks yet.'] },
   ]
 
@@ -55,13 +55,6 @@ export function install(G) {
     return !!(c.isNight || c.night === true)
   }
 
-  // The wave arm: the character's right-hand arm group (x about +0.63, y about 1.72). Missing -> bounce instead.
-  const findArm = root => {
-    let arm = null
-    root.traverse(o => { if (!arm && o.isGroup && o.parent && Math.abs(o.position.x - 0.63) < 0.05 && Math.abs(o.position.y - 1.72) < 0.1) arm = o })
-    return arm
-  }
-
   const npcs = DEFS.map((d, i) => {
     const ch = K.character(Object.assign({ shirt: d.shirt, hair: d.hair, skin: d.skin, backpack: 'none', hairStyle: 'short' }, d.look))
     const g = ch.group
@@ -69,7 +62,7 @@ export function install(G) {
     group.add(g)
     const start = d.loop ? d.pts[0] : d.pts[Math.floor(d.pts.length / 2)]
     const n = {
-      def: d, ch, g, arm: findArm(g), x: start[0], z: start[1], h: i * 1.3, idx: d.loop ? 0 : Math.min(1, d.pts.length - 1), dir: 1,
+      def: d, ch, g, arm: ch.pivots.a2, x: start[0], z: start[1], h: i * 1.3, idx: d.loop ? 0 : Math.min(1, d.pts.length - 1), dir: 1,
       state: 'walk', timer: 0, idleKind: 0, phase: i * 2, amt: 0, speed: 1.35 + (i % 3) * 0.12, stuck: 0, lineI: 0,
       collider: G.addCollider(start[0], start[1], BODY_R), night: i % 2 === 1, hidden: false, active: true,
       look: 0, wave: 0, y: 0, rnd: K.rng(77 + i * 31),
@@ -191,8 +184,8 @@ export function install(G) {
 
       n.y += (G.groundAt(n.x, n.z, n.y) - n.y) * (1 - Math.exp(-15 * dt))
       n.ch.pose(n.phase, n.amt)
-      if (n.arm && n.wave) n.arm.rotation.x = -2.7 + Math.sin(t * 9) * 0.35
-      n.g.position.set(n.x, n.y + (n.arm || !n.wave ? 0 : Math.abs(Math.sin(t * 7)) * 0.08), n.z)
+      if (n.wave) n.arm.rotation.x = -2.7 + Math.sin(t * 9) * 0.35
+      n.g.position.set(n.x, n.y, n.z)
       n.g.rotation.y = n.h + n.look
       n.collider.x = n.x; n.collider.z = n.z
       n.handle.def.x = n.x; n.handle.def.z = n.z

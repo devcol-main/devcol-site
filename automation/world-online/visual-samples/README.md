@@ -32,3 +32,7 @@ Each person is one skinned mesh and one draw call, with elbows, knees, soft skir
 - Speed was measured on one Mac at phone size, not on a phone.
 
 Sources are in `src/`; `build.sh` writes `dist/samples.js` and `dist/cast.js` (the characters). It needs esbuild, which `npm install` in the repository root brings in.
+
+## Status
+
+The chosen character is in the World now: `docs/public/world/js/engine/person.js`. This folder is the record of the samples; change the World file, not these.
