@@ -94,3 +94,5 @@ Tested with a listen server and one client: hits from both the client and the ho
 ## Left for later
 
 The hit cue runs on the enemy's ability system, so the attacker's own hit feedback waits for the server. Predicted local feedback needs a cue on the attacker's side inside the prediction window. And the finisher's hit window covered mostly its windup; it needed retuning with the feel pass.
+
+Related: a later change to the server check, [measuring the impact to the capsule surface so hits on big enemies are not refused](./2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface).

@@ -123,3 +123,5 @@ Other open points: an object covering only the legs (a low crate close to the ca
 3. Set fade objects to ignore your camera channel, and find them with per-component traces (`LineTraceComponent`, `OverlapComponent`), plus a separate "camera inside" overlap.
 4. Keep the materials Masked all the time and change only a custom primitive data value, so nothing is compiled or swapped during play and the fade stays local.
 5. Check your aim trace. If it starts at the camera, start it at the shooter's depth along the view ray instead, or a prop behind the player can become the aim point.
+
+Update: on a map with hundreds of small unmarked props, marking each one by hand did not happen, so the default later flipped: small props and pillars are now sorted out by size when the level loads and fade on their own, and this marker component became the exception. See [fading props automatically by size](./2027-01-01-pseudo-camera-fade-props-by-size-object-type-trace-nanite-pixel-programmable-distance).
