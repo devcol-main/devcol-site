@@ -300,6 +300,9 @@ Each group is folded; open the one you want.
 - [Making a UE5 Boss Fair to Fight: a Recovery Montage Inside the Attack Ability, a Leap Slam Whose Landing Spot Is Pulled Back Toward the Boss Until It Fits, and Attack Choice by Distance in a StateTree Task](./2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance)
 - [An End-of-Level Narration With a Rigged 3D Die in UE5: Rolling Inside the Answer's Range, One Unlock Gameplay Tag Per Item, Carrying the Pick Across ServerTravel on the Save Object, and a 1.8 cm Die Hidden by the Near Clip Plane](./2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane)
 - [UE5 Server-Side Melee Hit Validation Rejects Hits on Big Enemies: Measure the Impact Point to the Capsule Surface, Not the Actor Location](./2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface)
+- [A Frontal Shield Guard for UE5 Enemies: Blocking Inside the Server Hit Path, the Same Front Test on the Predicting Client, a Guard Gauge That Breaks Into Groggy, and a Turn-Rate Cap That Lets Players Flank](./2027-01-03-pseudo-enemy-frontal-shield-guard-server-hit-path-predicted-block-cue-turn-rate-flank)
+- [A Sniper Aim Line That Tells the Truth Under Lag in UE5: Locking the Shot When the AI Stops Turning, Replicating the Lock Point, a Stretched-Cylinder GameplayCue Cut at Cover, and Impact Effects at the Swept Touch Point](./2027-01-03-pseudo-sniper-aim-line-replicated-lock-point-gameplay-cue-projectile-sweep-impact)
+- [Cone Attacks, Summoned Turrets and Stationary Enemies in UE5: Filtering a Sphere Query to a Sector, a Sector Decal Telegraph, Summons That Die With Their Owner, and a Static Prop Turned Into a One-Bone Skeletal Mesh](./2027-01-03-pseudo-cone-aoe-summoned-turret-single-bone-skeletal-mesh-stationary-enemy)
 :::
 
 ::: details Putting a MetaHuman Face on a Paragon Body (a five-part debugging series)

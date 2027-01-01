@@ -43,6 +43,7 @@ Each group is folded; open the one you want.
 - [DevLog #3: Five Minigames on One Match Flow](./2026-10-24-tumble-teams-devlog-03-minigame-playlist)
 - [DevLog #4: Two Bots Playing the Whole Series Through Enhanced Input Injection, Fall Respawn, and a Jump Pad That Braked Mid-Air](./2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection)
 - [DevLog #5: HUD Widgets Gone After Seamless Travel, Rebuilding Them in ClientSetHUD, and Menus Built in C++ UMG](./2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus)
+- [DevLog #6: Game Sounds and Effects Over the Network Without Losing Events to net.MaxRPCPerNetUpdate, a Replicated Snow Grid at 2 Bytes per Cell, and Item Boxes](./2027-01-03-tumble-teams-devlog-06-batched-unreliable-multicast-feedback-snow-grid-item-boxes)
 :::
 
 ::: details Debugging notes and write-ups (in order of when they happened)

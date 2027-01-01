@@ -15,6 +15,9 @@ Optional per-post frontmatter for the cards: `tags: [A, B]` and `image: /path.jp
 
 A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
+- 2027-01-03: [Cone Attacks, Summoned Turrets and Stationary Enemies in UE5: Filtering a Sphere Query to a Sector, a Sector Decal Telegraph, Summons That Die With Their Owner, and a Static Prop Turned Into a One-Bone Skeletal Mesh](./2027-01-03-pseudo-cone-aoe-summoned-turret-single-bone-skeletal-mesh-stationary-enemy)
+- 2027-01-03: [A Sniper Aim Line That Tells the Truth Under Lag in UE5: Locking the Shot When the AI Stops Turning, Replicating the Lock Point, a Stretched-Cylinder GameplayCue Cut at Cover, and Impact Effects at the Swept Touch Point](./2027-01-03-pseudo-sniper-aim-line-replicated-lock-point-gameplay-cue-projectile-sweep-impact)
+- 2027-01-03: [A Frontal Shield Guard for UE5 Enemies: Blocking Inside the Server Hit Path, the Same Front Test on the Predicting Client, a Guard Gauge That Breaks Into Groggy, and a Turn-Rate Cap That Lets Players Flank](./2027-01-03-pseudo-enemy-frontal-shield-guard-server-hit-path-predicted-block-cue-turn-rate-flank)
 - 2027-01-02: [UE5 Server-Side Melee Hit Validation Rejects Hits on Big Enemies: Measure the Impact Point to the Capsule Surface, Not the Actor Location](./2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface)
 - 2027-01-02: [An End-of-Level Narration With a Rigged 3D Die in UE5: Rolling Inside the Answer's Range, One Unlock Gameplay Tag Per Item, Carrying the Pick Across ServerTravel on the Save Object, and a 1.8 cm Die Hidden by the Near Clip Plane](./2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane)
 - 2027-01-02: [Making a UE5 Boss Fair to Fight: a Recovery Montage Inside the Attack Ability, a Leap Slam Whose Landing Spot Is Pulled Back Toward the Boss Until It Fits, and Attack Choice by Distance in a StateTree Task](./2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance)
@@ -205,6 +208,7 @@ A solo Unreal Engine 5 stylish action RPG built around a 2d6 dice mechanic.
 
 An Unreal Engine 5 multiplayer game.
 
+- 2027-01-03: [Tumble Teams DevLog #6: Game Sounds and Effects Over the Network in UE5 Without Losing Events to net.MaxRPCPerNetUpdate, a Replicated Snow Grid at 2 Bytes per Cell, and Item Boxes](./2027-01-03-tumble-teams-devlog-06-batched-unreliable-multicast-feedback-snow-grid-item-boxes)
 - 2026-12-26: [Tumble Teams DevLog #5: HUD Widgets Gone After Seamless Travel in UE5, Rebuilding Them in ClientSetHUD, and Menus Built in C++ UMG](./2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus)
 - 2026-12-23: [Tumble Teams DevLog #4: Two Bots Playing the Whole Series in UE5 Through Enhanced Input Injection, Fall Respawn, and a Jump Pad That Braked Mid-Air](./2026-12-23-tumble-teams-devlog-04-bot-playtest-enhanced-input-injection)
 - 2026-11-04: [Tumble Teams DevLog #3: Five Minigames on One Match Flow](./2026-10-24-tumble-teams-devlog-03-minigame-playlist)

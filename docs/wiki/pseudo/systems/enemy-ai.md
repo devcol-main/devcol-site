@@ -122,6 +122,8 @@ Per stage, the plan is one required grunt, elite and boss, with optional extras.
 | Stage 3 (both) | Mixed | Squads | Melee front line, ranged back line, reusing earlier enemies |
 | | Boss | Heavy melee | Big swings and phases |
 
+The shield elite and the sniper are built. The shield's frontal guard is shared by every enemy (a data switch) and is described in [the frontal guard build log](/blog/2027-01-03-pseudo-enemy-frontal-shield-guard-server-hit-path-predicted-block-cue-turn-rate-flank). The sniper's aim line locks when the enemy stops turning and works on any enemy shot: [the aim line build log](/blog/2027-01-03-pseudo-sniper-aim-line-replicated-lock-point-gameplay-cue-projectile-sweep-impact). Cone attacks, summons and enemies that never move (such as placed turrets) came with a Stage 2 area-denial elite: [the cone and turret build log](/blog/2027-01-03-pseudo-cone-aoe-summoned-turret-single-bone-skeletal-mesh-stationary-enemy).
+
 <figure>
   <img src="/blog/pseudo-training-map-02.jpg" alt="Inside the boss arena: the boss close to the camera with motion blur, its health bar at the top of the screen." loading="lazy">
   <figcaption>Rampage in the test map: the fight starts inside the engage radius and the boss bar appears at the top.</figcaption>
