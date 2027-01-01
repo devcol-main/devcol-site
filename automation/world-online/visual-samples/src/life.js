@@ -84,7 +84,7 @@ function shell(edge, ridge, amp) { // one solid piece of hair with a rolled lowe
   for (let j = 0; j <= J + 2; j++) for (let i = 0; i <= I; i++) { const a = (i / I - 0.5) * 6.28319, q = Math.min(1, j / J), th = edge(a) * (j > J ? (j === J + 1 ? 1.015 : 0.97) : q), R2 = (j > J ? (j === J + 1 ? 0.345 : 0.31) : R) * (1 + amp * Math.cos(a * ridge) * smooth(0.25, 1, q)); pos.push(Math.sin(th) * Math.sin(a) * R2, Math.cos(th) * R2, Math.sin(th) * Math.cos(a) * R2); if (i && j) { const n = I + 1, d = j * n + i, c = d - 1, b = d - n, e = b - 1; idx.push(e, c, b, b, c, d) } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return weld(g)
 }
-export function hair(b, o) {
+function hair(b, o) {
   const [c, hi] = o.hc, H = { s: [1.07, 1, 1.04], to: hi }
   if (o.hair === 'curly') { const r = rng(5); for (let i = 0; i < 46; i++) { const y = 1 - (i + 0.5) / 46 * 1.5, a = i * 2.39996, q = Math.sqrt(1 - y * y), fr = Math.cos(a); if (fr > 0.35 && y < 0.42) continue; b.put(sph(0.105 + r() * 0.03, 7, 5), c, Math.sin(a) * q * 0.335, 0.27 + y * 0.32, fr * q * 0.32 - 0.02, { to: hi }) } b.put(shell(EDGE.short, 1, 0), c, 0, 0.255, -0.03, { s: [1, 0.96, 0.98] }); return }
   b.put(shell(EDGE[o.hair], o.hair === 'bob' ? 16 : 11, o.hair === 'bob' ? 0.012 : 0.024), c, 0, 0.262, -0.012, H)

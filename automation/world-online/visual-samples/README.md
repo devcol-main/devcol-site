@@ -10,7 +10,9 @@ Drafts for how the World could look and what players could do on their island. O
 
 ## Characters
 
-`chars.html` shows four candidates in the same clothes: today's F figure, a shorter and rounder one, a taller one, and one with a rounded-square head. Person, hat, bag, pose, time of day and viewing distance can be switched. None is chosen yet. Hair and hats are modelled once and bent to each head, so a new candidate is one entry in `STYLES` in `src/cast.js`.
+`chars.html` shows the two candidates still in play: F, and one with a rounded-square head. Two others (shorter and rounder, taller) were dropped on 2027-01-01. Person, hat, bag, pose, time of day and viewing distance can be switched.
+
+Each person is one skinned mesh and one draw call, with elbows, knees, soft skirt and coat hems, and a swinging ponytail or scarf. Everything on the head is modelled once on F and bent onto the square head. A person is 24,000 to 36,000 triangles, so the World needs a lighter version for people far away. Sources are in `src/cast.js`.
 
 ## What works in F
 
