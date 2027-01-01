@@ -1,4 +1,5 @@
-// World characters: six takes on the rounded square (the round F heads are in git history, commit cb7c268). Opened by chars.html.
+// World characters: one body and rounded-square head (chosen 2027-01-01), nine faces to put on it, six people.
+// Dropped heads are in git history: round F in cb7c268, other square ones in 539f065. Opened by chars.html.
 // One skinned mesh per person, one draw call. Everything on the head is authored on F's head and bent onto the square one.
 import { THREE, U, Bag, col, material, rng, smooth, cyl, sph, cap, torus, rbox, lathe, blob, tube, frame, weld } from './art.js'
 import { LOOKS } from './life.js'
@@ -119,6 +120,7 @@ const EYES = { // every one takes its place and size from the style
   },
   pill(b, o, y0, st) { // one tall rounded bar, like the gap in the logo
     two(s => {
+      if (st.wink && s > 0) return arc(b, st.ex, y0)
       const k = st.es || 1, x = s * st.ex, y = st.eyeY, D = col(DARK), I = mix(DARK, o.iris, 0.75), q = { y0, gloss: 1 }
       const cut = st.lidCut, sq = st.pn > 5, shape = cut ? (u, v) => [u, Math.min(v, cut)] : undefined
       decal(b, FACE, x, y, 0.029 * k, 0.056 * k, 0.002, DARK, { ...q, n: st.pn || 3, puff: 0.009, shape, tone: (u, v) => D.clone().lerp(I, smooth(-0.15, -1, v)) }); decal(b, FACE, x + 0.006 * k, y + (cut ? 0.006 : 0.027) * k, 0.0105 * k, (sq ? 0.0115 : 0.014) * k, 0.0125, '#ffffff', { ...q, n: sq ? 6 : 2.6, rings: 2, seg: 20, glow: 2 })
@@ -127,6 +129,7 @@ const EYES = { // every one takes its place and size from the style
     })
   },
 }
+const arc = (b, x, y) => stroke(b, FACE, [[x - 0.044, y - 0.016], [x - 0.024, y + 0.017], [x, y + 0.027], [x + 0.024, y + 0.017], [x + 0.044, y - 0.016]], taper(0.0095, 0.35), 0.003, DARK, { y0: y }) // closed, happy eye
 function lashes(b, x, y, s, y0) { for (const [d, e] of [[0.036, 0.014], [0.02, 0.022]]) stroke(b, FACE, [[x + s * 0.024, y + d], [x + s * 0.038, y + d + 0.006], [x + s * 0.05, y + d + e]], t => 0.0062 * (1 - t * 0.9), 0.005, DARK, { y0, n: 6 }) }
 
 // ---- hair ----
@@ -163,7 +166,7 @@ function hair(b, o, hat) {
     for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.235; L(a * 0.5, 0.2, a, 1.2 + 0.03 * Math.abs(i - 3) + (i % 2) * 0.015, 0.06, { tip: 1, flick: 0.008, lift: 0.018, h: 0.024 }) }
   }
   if (o.hair === 'tail') {
-    two(s => { for (let i = 0; i < 6; i++) { const e = i / 5; L(s * (0.42 + 0.95 * e), 0.56 + 0.82 * e, s * 3.05, 0.78 + 0.5 * e, 0.082, { lift: 0.016, h: 0.018, tip: 0.5, root: 0.15, sweep: 0.95, n: 14 }) } for (let i = 0; i < 4; i++) L(s * (1.62 + i * 0.36), 1.44 + i * 0.13, s * 3.05, 1.3 + i * 0.05, 0.07, { h: 0.02, tip: 0.5, root: 0.05 }) })
+    two(s => { for (let i = 0; i < 6; i++) { const e = i / 5; L(s * (0.42 + 0.95 * e), 0.56 + 0.82 * e, s * 3.05, 0.78 + 0.5 * e, 0.082, { lift: 0.016, h: 0.018, tip: 0.5, root: 0.15, sweep: 0.95, n: 14 }) } })
     for (const [a, t, w, f] of [[-0.98, 1.46, 0.07, 0.014], [-0.7, 1.34, 0.085, 0.022], [-0.36, 1.24, 0.09, 0.027], [-0.02, 1.15, 0.08, 0.03]]) L(0.38, 0.45, a, t, w, { flick: f, sweep: 0.8, lift: 0.024, h: 0.034 })
     L(0.44, 0.45, 0.88, 1.4, 0.075, { flick: 0.016, sweep: 0.9, h: 0.03 }); two(s => L(s * 1.1, 1, s * 1.12, 1.78, 0.03, { h: 0.014, flick: 0.006 }))
   }
@@ -190,7 +193,7 @@ const HATS = {
 }
 const press = ([, , line, tilt]) => v => { const x = v.x / 1.07, y = v.y - 0.262, z = (v.z + 0.012) / 1.04, r = Math.hypot(x, y, z), s = smooth(-0.035, 0.03, v.y - line - tilt * v.z), k = r > 0.345 ? 1 + (0.345 / r - 1) * s : 1; v.x *= k; v.y = 0.262 + y * k; v.z = (v.z + 0.012) * k - 0.012; return v }
 
-// ---- the six candidates ----
+// ---- the chosen body and head ----
 const square = (n, m) => v => { const r = Math.hypot(v.x, v.z); if (r > 1e-4) { const k = m * r / Math.pow(Math.abs(v.x) ** n + Math.abs(v.z) ** n, 1 / n); v.x *= k; v.z *= k } return v }
 const block = (n, m, sx = 1, sy = 1) => ({ // squared head of power n
   head: v => { const x = v.x / 0.35, y = (v.y - HY) / 0.3135, z = v.z / 0.33, a = Math.hypot(x, y, z); if (a < 1e-4) return v; const k = m * a / Math.pow(Math.abs(x) ** n + Math.abs(y) ** n + Math.abs(z) ** n, 1 / n); v.x *= k * sx; v.z *= k; v.y = HY + (v.y - HY) * k * sy; return v },
@@ -198,15 +201,21 @@ const block = (n, m, sx = 1, sy = 1) => ({ // squared head of power n
     const r = Math.hypot(v.x, v.z), y = v.y - HY; if (r < 1e-4 && Math.abs(y) < 1e-4) return v
     const q = r < 1e-4 ? 1 : r / Math.pow(Math.abs(v.x) ** n + Math.abs(v.z) ** n, 1 / n), k = (m + 0.025) * Math.hypot(r, y) / Math.pow(r ** n + Math.abs(y) ** n, 1 / n); v.x *= q * k * sx; v.z *= q * k; v.y = HY + y * k * sy; return v },
 })
-const ROUND = { hs: 1, leg: 0, bw: 1, bh: 1, arm: 0, eye: 'big', ex: 0.125, eyeY: 0.232, mouthY: 0.135, smile: 0.036, brow: [0.345, 0.032, 0.0075], nose: [0.024, 0.02, 0.0095], noseY: 0.186, blush: 1, head: v => v, limb: v => v }
-const BLOCK = { ...ROUND, hs: 1.02, leg: -0.02, bw: 1.05, bh: 0.95, arm: -0.02, eye: 'pill', ex: 0.13, eyeY: 0.224, mouthY: 0.132, smile: 0.029, brow: [0.325, 0.024, 0.0085], noseY: 0.178, limb: square(3, 0.95), ...block(4, 0.935) }
-const STYLES = [
-  { ...BLOCK, set: 'A', name: '1 기본', line: '지금의 네모1' },
-  { ...BLOCK, set: 'A', name: '2 꼬마', line: '머리가 더 크고 다리가 짧음. 크고 낮은 눈', hs: 1.17, leg: -0.065, bw: 1.06, bh: 0.84, arm: -0.045, es: 1.14, ex: 0.142, eyeY: 0.196, mouthY: 0.112, smile: 0.024, brow: [0.305, 0.02, 0.0085], noseY: 0.15, nose: [0.019, 0.015, 0.008], blush: 1.2, ...block(3.6, 0.945, 1.02, 0.97) },
-  { ...BLOCK, set: 'A', name: '3 길쭉', line: '위아래로 긴 네모 머리에 긴 팔다리', hs: 0.93, leg: 0.07, bw: 0.96, bh: 1.05, arm: 0.03, es: 1.04, ex: 0.122, eyeY: 0.232, mouthY: 0.128, smile: 0.034, brow: [0.338, 0.026, 0.0085], noseY: 0.18, blush: 0.75, ...block(4, 0.935, 0.95, 1.13) },
-  { ...BLOCK, set: 'B', name: '4 식빵', line: '옆으로 넓은 머리, 작고 멀리 떨어진 눈, 늘 벌린 입. 눈썹과 코 없음', hs: 1.03, leg: -0.035, bw: 1.1, bh: 0.92, es: 0.8, ex: 0.168, eyeY: 0.206, mouthY: 0.168, mouth: 'open', brow: null, nose: null, blush: 1.3, limb: square(2.8, 0.97), ...block(3.6, 0.94, 1.12, 0.92) },
-  { ...BLOCK, set: 'B', name: '5 로고', line: '모서리가 가장 또렷함. 눈과 반짝임도 네모, 굵은 일자 눈썹', pn: 7, bw: 1.05, es: 1.02, ex: 0.136, eyeY: 0.222, mouthY: 0.128, smile: 0.034, brow: [0.322, 0.03, 0.0125, 0, 0, 1], nose: null, blush: 0.45, limb: square(4.2, 0.92), ...block(6.5, 0.9) },
-  { ...BLOCK, set: 'B', name: '6 장난꾸러기', line: '반쯤 뜬 눈, 한쪽만 올라간 눈썹과 입꼬리, 주근깨', hs: 0.99, leg: 0.01, bh: 0.98, lidCut: 0.52, es: 1.1, ex: 0.13, eyeY: 0.222, mouthY: 0.124, smile: 0.036, mouth: 'smirk', brow: [0.308, 0.028, 0.0095, -0.007, 0.026], freckles: 1, blush: 0.8 },
+const BASE = { hs: 1.02, leg: -0.02, bw: 1.05, bh: 0.95, arm: -0.02, limb: square(3, 0.95), ...block(4, 0.935) }
+
+// ---- faces: everything that may differ between people on the same head ----
+// brow: height, half length, half width, tilt (+ worried, - stern), lift of one side, straight
+const PLAIN = { eye: 'pill', ex: 0.13, eyeY: 0.224, mouthY: 0.132, smile: 0.029, brow: [0.325, 0.024, 0.0085], nose: [0.024, 0.02, 0.0095], noseY: 0.178, blush: 1 }
+const FACES = [
+  { ...PLAIN, name: '기본' },
+  { ...PLAIN, name: '로고', pn: 7, es: 1.02, ex: 0.136, mouthY: 0.128, smile: 0.034, brow: [0.322, 0.03, 0.0125, 0, 0, 1], nose: null, blush: 0.45 },
+  { ...PLAIN, name: '장난꾸러기', lidCut: 0.52, es: 1.1, mouthY: 0.124, smile: 0.036, mouth: 'smirk', brow: [0.308, 0.028, 0.0095, -0.007, 0.026], freckles: 1, blush: 0.8 },
+  { ...PLAIN, name: '방긋', es: 0.84, ex: 0.146, eyeY: 0.214, mouthY: 0.148, mouth: 'open', brow: [0.3, 0.018, 0.008], nose: null, blush: 1.3 },
+  { ...PLAIN, name: '새침', lidCut: 0.3, es: 1.1, ex: 0.132, eyeY: 0.228, mouthY: 0.13, mouth: 'pout', brow: [0.318, 0.03, 0.007, 0.004], blush: 0.9 },
+  { ...PLAIN, name: '씩씩', es: 1.02, mouthY: 0.14, mouth: 'grin', brow: [0.313, 0.032, 0.0125, -0.013], blush: 0.7 },
+  { ...PLAIN, name: '깜짝', es: 1.16, ex: 0.136, eyeY: 0.226, mouthY: 0.122, mouth: 'o', brow: [0.36, 0.024, 0.0085], noseY: 0.17, blush: 0.9 },
+  { ...PLAIN, name: '수줍', es: 0.96, ex: 0.136, eyeY: 0.21, mouthY: 0.126, smile: 0.019, brow: [0.303, 0.024, 0.008, 0.012], noseY: 0.166, blush: 1.9 },
+  { ...PLAIN, name: '윙크', es: 1.06, wink: 1, mouthY: 0.136, smile: 0.034, mouth: 'tongue', brow: [0.322, 0.025, 0.009, 0, -0.012], blush: 1.1 },
 ]
 
 // ---- clothes ----
@@ -283,9 +292,13 @@ export function build(st, o, hat, bag) {
       const H = HATS[hat], dome = st.brim && !H[2] ? 0.05 : 0, top = v => { st.head(v); if (dome) v.y += dome * smooth(HY + 0.06, HY + 0.3, v.y) * Math.max(0, 1 - (v.x * v.x + v.z * v.z) / 0.15); return v }; face(0, b => hair(b, o, hat), top, H[2] && press(H))(B); if (H[1]) face(0, b => H[1](b, o), hat === 'crown' ? top : st.brim || st.head)(B)
     }, 'body'],
     eye: [0, EY * st.hs, 0, face(EY, b => EYES[st.eye](b, o, EY, st)), 'head'],
-    lid: [0, EY * st.hs, 0, face(EY, b => two(s => stroke(b, FACE, [[s * st.ex - 0.044, EY - 0.016], [s * st.ex - 0.024, EY + 0.017], [s * st.ex, EY + 0.027], [s * st.ex + 0.024, EY + 0.017], [s * st.ex + 0.044, EY - 0.016]], taper(0.0095, 0.35), 0.003, DARK, { y0: EY }))), 'head'],
+    lid: [0, EY * st.hs, 0, face(EY, b => two(s => arc(b, s * st.ex, EY))), 'head'],
     smile: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile
       if (st.mouth === 'open') { const q = { y0: MY, n: 2.3, shape: (u, v) => [u, v > 0 ? v * 0.22 : v] }; decal(b, FACE, 0, MY + 0.006, 0.033, 0.034, 0.002, '#7a2c2e', q); decal(b, FACE, 0, MY - 0.014, 0.02, 0.0115, 0.0035, '#ee8a80', { y0: MY }); return }
+      if (st.mouth === 'o') { decal(b, FACE, 0, MY, 0.019, 0.025, 0.002, '#7a2c2e', { y0: MY, n: 2.3 }); decal(b, FACE, 0, MY - 0.011, 0.012, 0.01, 0.0035, '#ee8a80', { y0: MY, rings: 2 }); return }
+      if (st.mouth === 'pout') return stroke(b, FACE, [[-0.02, MY - 0.005], [-0.008, MY + 0.004], [0.008, MY + 0.004], [0.02, MY - 0.005]], taper(0.0072, 0.35), 0.002, '#8a3a34', { y0: MY })
+      if (st.mouth === 'grin') { const q = { y0: MY, n: 2.6, shape: (u, v) => [u, v > 0 ? v * 0.25 : v] }; decal(b, FACE, 0, MY + 0.007, 0.046, 0.032, 0.002, '#7a2c2e', q); decal(b, FACE, 0, MY + 0.0055, 0.04, 0.0235, 0.004, '#fffaf0', q); stroke(b, FACE, [[-0.036, MY - 0.005], [0, MY - 0.007], [0.036, MY - 0.005]], 0.0016, 0.005, '#d8c9bd', { y0: MY }); return }
+      if (st.mouth === 'tongue') { const q = { y0: MY, n: 2.3, shape: (u, v) => [u, v > 0 ? v * 0.3 : v] }; decal(b, FACE, 0.01, MY - 0.008, 0.0165, 0.027, 0.002, '#ee8a80', { ...q, puff: 0.005 }); stroke(b, FACE, [[0.01, MY - 0.012], [0.01, MY - 0.024]], 0.0016, 0.0075, '#cf6a64', { y0: MY, n: 5 }) }
       if (st.mouth === 'smirk') return stroke(b, FACE, [[-w * 0.75, MY - 0.005], [-w * 0.2, MY - 0.01], [w * 0.5, MY - 0.004], [w * 1.05, MY + 0.016]], taper(0.0072, 0.4), 0.002, '#8a3a34', { y0: MY })
       if (st.mouth === 'cat') return two(s => stroke(b, FACE, [[0, MY + 0.006], [s * 0.007, MY - 0.005], [s * 0.019, MY - 0.008], [s * 0.031, MY + 0.005]], t => 0.0062 * Math.sqrt(Math.max(0.05, 1 - t ** 3)), 0.002, '#8a3a34', { y0: MY })); stroke(b, FACE, [[-w, MY + 0.01], [-w * 0.55, MY - 0.006], [0, MY - 0.012], [w * 0.55, MY - 0.006], [w, MY + 0.01]], taper(0.0068, 0.4), 0.002, '#8a3a34', { y0: MY }) }), 'head'],
     laugh: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile + 0.014, y = MY + 0.008, sh = (u, v) => [u, v > 0 ? v * 0.22 : v], q = { y0: MY, shape: sh, n: 2.3 }; decal(b, FACE, 0, y, w, 0.046, 0.002, '#7a2c2e', q); decal(b, FACE, 0, y - 0.027, w * 0.62, 0.0155, 0.0035, '#ee8a80', { y0: MY }); decal(b, FACE, 0, y - 0.002, w * 0.78, 0.01, 0.0045, '#fffaf0', { y0: MY, n: 4, rings: 2 }) }), 'head'],
@@ -317,36 +330,44 @@ export function build(st, o, hat, bag) {
 const h = (tag, at, ...kids) => { const e = document.createElement(tag); for (const k in at || {}) k.startsWith('on') ? e.addEventListener(k.slice(2), at[k]) : e.setAttribute(k, at[k]); e.append(...kids); return e }
 const q = new URLSearchParams(location.search), clean = q.has('clean'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const GM = { skin: ['#f9cfae', '#fddcbf'], hair: 'short', hc: ['#35292a', '#5a463d'], top: ['#2a2826', '#46423d'], low: 'pants', bc: '#cfc5b2', shoe: PAPER, gm: 1 } // D: the owner's outfit
-const PEOPLE = [...LOOKS({ top: ['#3f8078', '#5d9f94'] }), GM].map((l, i) => ({ ...l, iris: ['#7a5236', '#8a5a2c', '#5b6fa0', '#5f8a5a', '#6a4a3a'][i] }))
-const S = { who: Math.min(5, +q.get('p') || 0), hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || (innerWidth < innerHeight ? 'A' : 'all'), night: q.has('eve'), zoom: q.get('z') || 'body' }
-const canvas = h('canvas', { 'aria-label': '캐릭터 후보 여섯 가지를 나란히 세운 3D 화면' }); document.body.append(canvas)
+const PEOPLE = [...LOOKS({ top: ['#3f8078', '#5d9f94'] }), GM, { skin: ['#e2aa7e', '#eebd94'], hair: 'bob', hc: ['#b98545', '#dcae6c'], top: ['#6f93ad', '#93b3c8'], low: 'overall', bc: '#a8584a', shoe: '#f4efe2' }].map((l, i) => ({ ...l, iris: ['#7a5236', '#8a5a2c', '#5b6fa0', '#5f8a5a', '#6a4a3a', '#4f7f86'][i] }))
+const WHO = ['코트', '멜빵', '치마', '묶은 머리', 'D 내 캐릭터', '단발'], OWN = [0, 2, 4, 5, 1, 3] // each person's own face
+const S = { who: Math.min(5, +q.get('p') || 0), face: q.has('f') ? +q.get('f') : 'own', hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || 'people', night: q.has('eve'), zoom: q.get('z') || 'body' }
+const canvas = h('canvas', { 'aria-label': 'World 캐릭터들을 나란히 세운 3D 화면' }); document.body.append(canvas)
 let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: true }) } catch (e) { document.body.append(h('p', { class: 'fail' }, '이 브라우저에서 WebGL을 켤 수 없어 3D 화면을 보여줄 수 없습니다.')) }
 if (R) {
   R.toneMapping = THREE.LinearToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, 0.1, 200), back = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight()
-  sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; sun.shadow.radius = 4; Object.assign(sun.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 30 }); back.position.set(4, 5, -8); scene.add(hemi, sun, sun.target, back)
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; sun.shadow.radius = 4; Object.assign(sun.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 0.5, far: 34 }); back.position.set(4, 5, -8); scene.add(hemi, sun, sun.target, back)
   const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial()); ground.receiveShadow = true; scene.add(ground)
   const light = () => {
     const n = S.night; U.uNight.value = n ? 1 : 0; const sky = n ? '#b98f8c' : '#dcecea'
     scene.background = new THREE.Color(sky); scene.fog = new THREE.Fog(sky, 22, 60); ground.material.color.set(n ? '#c4ea9a' : '#a9cf78')
-    sun.color.set(n ? '#ffa67e' : '#fff1d8'); sun.intensity = n ? 1.9 : 2.2; sun.position.set(...(n ? [-9, 5, 5.5] : [-5, 9.5, 8])); back.color.set(n ? '#9fb0ff' : '#fff8ea'); back.intensity = n ? 0.9 : 0.8; hemi.color.set(n ? '#b3acd8' : '#eef3f6'); hemi.groundColor.set(n ? '#b7968f' : '#f0e3c0'); hemi.intensity = n ? 1.7 : 1.8; R.toneMappingExposure = 1.1
+    sun.color.set(n ? '#ffa67e' : '#fff1d8'); sun.intensity = n ? 1.9 : 2.2; sun.position.set(...(n ? [-9, 7, 8] : [-5, 10.5, 9])); back.color.set(n ? '#9fb0ff' : '#fff8ea'); back.intensity = n ? 0.9 : 0.8; hemi.color.set(n ? '#b3acd8' : '#eef3f6'); hemi.groundColor.set(n ? '#b7968f' : '#f0e3c0'); hemi.intensity = n ? 1.7 : 1.8; R.toneMappingExposure = 1.1
   }
-  const slots = STYLES.map((st, i) => {
+  const slots = FACES.map((_, i) => { // nine places: people fill the first six, faces all nine
     const g = new THREE.Group(), b = new Bag(); b.put(lathe([[0.62, -0.02], [0.66, 0.02], [0.62, 0.06], [0, 0.06]], 72, false), '#d6c8aa', 0, 0, 0, { to: '#e6dabd' }); b.mesh(MAT, g)
     const seat = new Bag(); seat.put(rbox(0.56, 1, 0.42, 0.06, 2), WOOD, 0, 0.5, 0, { to: WOODL }); const sm = seat.mesh(MAT, g); scene.add(g)
-    const tag = h('button', { type: 'button', class: 'tag', onclick: () => set('view', S.view === String(i + 1) ? S.back || 'all' : String(i + 1)) }, h('b', {}, st.name), h('span', {}, '')); return { st, g, sm, tag, f: null }
+    const post = new Bag(); post.put(cyl(0.6, 0.6, 1, 56), '#e6dabd', 0, -0.5, 0, { to: '#f3ead4' }); const pm = post.mesh(MAT, g); pm.position.y = -0.01
+    const tag = h('button', { type: 'button', class: 'tag', onclick: () => set('view', +S.view ? S.back || 'people' : String(i + 1)) }, h('b', {}, ''), h('span', {}, '')); return { g, sm, pm, tag, f: null, key: '' }
   })
-  const dress = () => { for (const s of slots) { if (s.f) { s.g.remove(s.f.group); s.f.group.traverse(o => o.geometry && o.geometry.dispose()) } const who = S.who === 5 ? [0, 2, 1, 3, 4, 2][slots.indexOf(s)] : S.who; s.f = build(s.st, PEOPLE[who], S.who === 5 && who === 4 && S.hat === 'none' ? 'beanie' : S.hat, S.bag); s.f.group.position.y = 0.06; s.g.add(s.f.group); const H = s.f.hip - 0.085; s.sm.scale.y = H; s.sm.position.y = 0.06; s.tag.lastChild.textContent = `키 ${s.f.tall.toFixed(2)} m, 머리 ${Math.round((1 - s.f.chin / s.f.tall) * 100)}%` } window.__tall = slots.map(s => [+s.f.tall.toFixed(2), s.f.tris]) }
+  const many = () => +S.view ? S.back || 'people' : S.view
+  const cast = i => many() === 'faces' ? [S.who, i] : [i, S.face === 'own' ? OWN[i] : S.face]
+  const dress = () => slots.forEach((s, i) => { // only what is on show is built, and only when it changed
+    if (!s.g.visible) return; const [w, f] = cast(i), hat = S.hat === 'none' && w === 4 ? 'beanie' : S.hat, key = [w, f, hat, S.bag].join(); if (key === s.key) return
+    if (s.f) { s.g.remove(s.f.group); s.f.group.traverse(o => o.geometry && o.geometry.dispose()) }
+    s.key = key; s.f = build({ ...BASE, ...FACES[f] }, PEOPLE[w], hat, S.bag); s.f.group.position.y = 0.06; s.g.add(s.f.group); const H = s.f.hip - 0.085; s.sm.scale.y = H; s.sm.position.y = 0.06
+    s.tag.firstChild.textContent = many() === 'faces' ? FACES[f].name : WHO[w]; s.tag.lastChild.textContent = many() === 'faces' ? '' : FACES[f].name
+  })
   const rig = { yaw: 0, pitch: 0.12, dist: 8, x: 0, y: 0.75, z: 0 }, want = { ...rig }
   const aim = snap => {
-    const a = innerWidth / innerHeight, one = +S.view || 0, near = S.zoom === 'face', on = slots.filter((s, i) => one ? one === i + 1 : S.view === 'all' || s.st.set === S.view), n = on.length, gap = near ? 1.04 : 1.44, rows = n > 3 && a < 1.3 ? 2 : 1, per = n / rows, fit = w => w / 2 / Math.tan(cam.fov * Math.PI / 360) / a
-    for (const s of slots) s.g.visible = on.includes(s)
-    on.forEach((s, i) => s.g.position.set((i % per - (per - 1) / 2) * gap, 0, rows > 1 ? (i < per ? -1.9 : 1.9) : 0))
-    const c = sun.shadow.camera, e = Math.max(2, per * gap / 2 + 1); Object.assign(c, { left: -e, right: e, top: e, bottom: -e }); c.updateProjectionMatrix()
-    const wide = fit(per * gap + (near ? 0.05 : 0.1))
-    if (S.zoom === 'far') Object.assign(want, { yaw: 0.35, pitch: 0.42, x: 0, y: 0.6, z: 0, dist: 28 })
-    else if (near) Object.assign(want, { yaw: one ? 0.28 : 0, pitch: rows > 1 ? 0.3 : 0.03, x: 0, y: 1.04, z: 0, dist: Math.max(3.1, wide) })
-    else Object.assign(want, { yaw: one ? 0.28 : 0, pitch: rows > 1 ? 0.6 : 0.1, x: 0, y: clean ? 0.68 : 0.58, z: 0, dist: Math.max(clean ? 6 : 7.2, wide) })
+    const a = innerWidth / innerHeight, one = +S.view || 0, near = S.zoom === 'face', n = one ? 1 : S.view === 'faces' ? 9 : 6, rows = one ? 1 : a < 1.3 ? n / 3 : n > 6 ? 2 : 1, per = Math.ceil(n / rows), gap = near ? 1.1 : 1.44, up = near ? 1.82 : 1.95, T = Math.tan(cam.fov * Math.PI / 360)
+    let k = 0; slots.forEach((s, i) => { if (!(s.g.visible = one ? one === i + 1 : i < n)) return; const r = rows - 1 - Math.floor(k / per), c = k % per, m = Math.min(per, n - (rows - 1 - r) * per); k++; s.g.position.set((c - (m - 1) / 2) * gap, r * up, -r * 0.9); s.pm.visible = r > 0; s.pm.scale.y = Math.max(0.01, r * up) })
+    const c = sun.shadow.camera, e = Math.max(2, per * gap / 2 + 1, rows * up * 0.9); Object.assign(c, { left: -e, right: e, top: e, bottom: -e }); c.updateProjectionMatrix(); const mid = (rows - 1) * up / 2; sun.target.position.y = mid
+    const high = ((near && rows === 1 ? 1 : clean ? 1.9 : 2.3) + (rows - 1) * up) / 2 / T * (clean || rows === 1 ? 1 : a < 1.3 ? 1.2 : 1.32), dist = Math.max(high, (per * gap + 0.1) / 2 / T / a) + (rows - 1) * 0.5
+    if (S.zoom === 'far') Object.assign(want, { yaw: 0.35, pitch: 0.42, x: 0, y: 0.6 + mid, z: 0, dist: 28 })
+    else Object.assign(want, { yaw: one ? 0.28 : 0, pitch: rows > 1 ? 0.04 : near ? 0.03 : 0.1, x: 0, y: (near && rows === 1 ? 1.04 : clean ? 0.68 : rows === 1 ? 0.58 : a < 1.3 ? 0.66 : 0.47) + mid, z: 0, dist })
+    dress()
     if (snap && q.has('yaw')) want.yaw = +q.get('yaw'); if (snap) Object.assign(rig, want)
   }
   const ptr = new Map()
@@ -356,14 +377,18 @@ if (R) {
   canvas.addEventListener('wheel', e => { e.preventDefault(); want.dist = Math.min(36, Math.max(1.6, want.dist * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.0022))) }, { passive: false })
 
   const rows = [], group = (key, label, list) => { const bs = list.map(([v, n]) => [v, h('button', { type: 'button', onclick: () => set(key, v) }, n)]); rows.push([key, bs]); return h('div', { class: 'grp', role: 'group', 'aria-label': label }, h('span', { class: 'lb' }, label), ...bs.map(b => b[1])) }
-  const ui = h('div', { class: 'ui' }, h('header', {}, h('div', { class: 'head' }, h('a', { href: 'index.html', class: 'back' }, '비교 목록')), h('h1', {}, 'World 캐릭터 후보'), h('p', { class: 'note' }, '')),
+  const ui = h('div', { class: 'ui' }, h('header', {}, h('div', { class: 'head' }, h('a', { href: 'index.html', class: 'back' }, '비교 목록')), h('h1', {}, 'World 캐릭터'), h('p', { class: 'note' }, '')),
     ...slots.map(s => s.tag),
-    h('div', { class: 'bar' }, group('view', '보기', [['all', '여섯 모두'], ['A', '1~3'], ['B', '4~6']]), group('zoom', '거리', [['body', '전신'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('who', '사람', [[0, '코트'], [1, '멜빵'], [2, '치마'], [3, '묶은 머리'], [4, 'D 내 캐릭터'], [5, '모두 다르게']]), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
-  const sync = () => { document.body.classList.toggle('far', S.zoom === 'far'); for (const [k, bs] of rows) for (const [v, b] of bs) b.setAttribute('aria-pressed', String(S[k] === v)); const one = +S.view || 0; ui.querySelector('.note').textContent = one ? `${STYLES[one - 1].name}: ${STYLES[one - 1].line}` : S.zoom === 'far' ? '섬에서 놀 때와 비슷하게 작게 보이는 거리입니다.' : '이름표를 누르면 한 명만 크게 보입니다. 끌어서 돌려 보세요.' }
-  function set(k, v) { if (k === 'view' && +v && !+S.view) S.back = S.view; S[k] = v; if (k === 'view' || k === 'zoom') aim(still); if (k === 'who') S.hat = v === 4 ? 'beanie' : S.hat; if (k === 'who' || k === 'hat' || k === 'bag') dress(); if (k === 'night') light(); sync() }
+    h('div', { class: 'bar' }, group('view', '보기', [['people', '사람 여섯'], ['faces', '표정 아홉']]), group('zoom', '거리', [['body', '전신'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('face', '표정', [['own', '각자 다르게'], ...FACES.map((f, i) => [i, f.name])]), group('who', '사람', WHO.map((n, i) => [i, n])), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
+  const sync = () => {
+    document.body.classList.toggle('far', S.zoom === 'far'); const m = many()
+    for (const [k, bs] of rows) { for (const [v, b] of bs) b.setAttribute('aria-pressed', String((k === 'view' ? m : S[k]) === v)); if (k === 'face' || k === 'who') bs[0][1].parentNode.hidden = (k === 'face') === (m === 'faces') }
+    ui.querySelector('.note').textContent = +S.view ? '이름표를 다시 누르면 모두 보입니다.' : S.zoom === 'far' ? '섬에서 놀 때와 비슷하게 작게 보이는 거리입니다.' : '이름표를 누르면 한 명만 크게 보입니다. 끌어서 돌려 보세요.'
+  }
+  function set(k, v) { if (k === 'view' && +v && !+S.view) S.back = S.view; S[k] = v; if (k === 'view' || k === 'zoom') aim(still); else if (k === 'night') light(); else if (k !== 'act') dress(); sync() }
   if (!clean) document.body.append(ui); else document.body.append(h('div', { class: 'ui' }, ...slots.map(s => s.tag)))
   const size = () => { R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); aim(true) }
-  addEventListener('resize', size); light(); dress(); size(); sync()
+  addEventListener('resize', size); light(); size(); sync()
   let last = performance.now(), t = +q.get('t') || 1; const V = new THREE.Vector3()
   const frame = now => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt * (still ? 0 : 1); U.uT.value = t

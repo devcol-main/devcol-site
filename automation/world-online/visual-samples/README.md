@@ -10,7 +10,7 @@ Drafts for how the World could look and what players could do on their island. O
 
 ## Characters
 
-`chars.html` shows six takes on the rounded-square head with tall eyes, picked on 2027-01-01 as the base. They differ in head proportions, corners, eyes, brows and mouth; each is one entry in `STYLES`. None is final yet. The round F heads are in git history (cb7c268). Person, hat, bag, pose, time of day and viewing distance can be switched.
+`chars.html` shows the World character. Body and head are final (chosen 2027-01-01: rounded square, `BASE` in `src/cast.js`). What may differ between people is the look (`PEOPLE`) and the face (`FACES`, nine: plain, logo, rascal, beaming, aloof, spirited, surprised, shy, wink); `OWN` gives each person a default face. Waving and blinking replace the face for a moment. Dropped heads are in git history (round F in cb7c268, other square ones in 539f065). Face, hat, bag, pose, time of day and viewing distance can be switched.
 
 Each person is one skinned mesh and one draw call, with elbows, knees, soft skirt and coat hems, and a swinging ponytail or scarf. Everything on the head is modelled once on F and bent onto the square head. A person is 23,000 to 38,000 triangles, so the World needs a lighter version for people far away. Sources are in `src/cast.js`.
 
