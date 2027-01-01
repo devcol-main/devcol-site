@@ -1,4 +1,4 @@
-// World characters: three takes on F and three on the rounded square. Opened by chars.html.
+// World characters: six takes on the rounded square (the round F heads are in git history, commit cb7c268). Opened by chars.html.
 // One skinned mesh per person, one draw call. Everything on the head is authored on F's head and bent onto the square one.
 import { THREE, U, Bag, col, material, rng, smooth, cyl, sph, cap, torus, rbox, lathe, blob, tube, frame, weld } from './art.js'
 import { LOOKS } from './life.js'
@@ -120,7 +120,9 @@ const EYES = { // every one takes its place and size from the style
   pill(b, o, y0, st) { // one tall rounded bar, like the gap in the logo
     two(s => {
       const k = st.es || 1, x = s * st.ex, y = st.eyeY, D = col(DARK), I = mix(DARK, o.iris, 0.75), q = { y0, gloss: 1 }
-      decal(b, FACE, x, y, 0.029 * k, 0.056 * k, 0.002, DARK, { ...q, n: 3, puff: 0.009, tone: (u, v) => D.clone().lerp(I, smooth(-0.15, -1, v)) }); decal(b, FACE, x + 0.006 * k, y + 0.027 * k, 0.0105 * k, 0.014 * k, 0.0125, '#ffffff', { ...q, n: 2.6, rings: 2, seg: 16, glow: 2 })
+      const cut = st.lidCut, sq = st.pn > 5, shape = cut ? (u, v) => [u, Math.min(v, cut)] : undefined
+      decal(b, FACE, x, y, 0.029 * k, 0.056 * k, 0.002, DARK, { ...q, n: st.pn || 3, puff: 0.009, shape, tone: (u, v) => D.clone().lerp(I, smooth(-0.15, -1, v)) }); decal(b, FACE, x + 0.006 * k, y + (cut ? 0.006 : 0.027) * k, 0.0105 * k, (sq ? 0.0115 : 0.014) * k, 0.0125, '#ffffff', { ...q, n: sq ? 6 : 2.6, rings: 2, seg: 20, glow: 2 })
+      if (cut) stroke(b, FACE, [[x - s * 0.035 * k, y + 0.056 * k * cut - 0.001], [x, y + 0.056 * k * cut + 0.003], [x + s * 0.04 * k, y + 0.056 * k * cut - 0.001]], taper(0.0078, 0.3), 0.007, DARK, { y0, n: 10 })
       if (o.lash) lashes(b, x, y, s, y0)
     })
   },
@@ -199,12 +201,12 @@ const block = (n, m, sx = 1, sy = 1) => ({ // squared head of power n
 const ROUND = { hs: 1, leg: 0, bw: 1, bh: 1, arm: 0, eye: 'big', ex: 0.125, eyeY: 0.232, mouthY: 0.135, smile: 0.036, brow: [0.345, 0.032, 0.0075], nose: [0.024, 0.02, 0.0095], noseY: 0.186, blush: 1, head: v => v, limb: v => v }
 const BLOCK = { ...ROUND, hs: 1.02, leg: -0.02, bw: 1.05, bh: 0.95, arm: -0.02, eye: 'pill', ex: 0.13, eyeY: 0.224, mouthY: 0.132, smile: 0.029, brow: [0.325, 0.024, 0.0085], noseY: 0.178, limb: square(3, 0.95), ...block(4, 0.935) }
 const STYLES = [
-  { ...ROUND, set: 'F', name: 'F1 기본', line: '둥근 머리에 색이 있는 큰 눈' },
-  { ...ROUND, set: 'F', name: 'F2 순둥이', line: '볼이 통통하고 구슬 같은 눈. 코 없음', hs: 1.05, leg: -0.03, bw: 1.05, bh: 0.94, arm: -0.02, eye: 'bead', es: 1.08, ex: 0.148, eyeY: 0.206, mouthY: 0.143, smile: 0.024, brow: [0.3, 0.02, 0.008], nose: null, blush: 1.15, head: v => { const k = smooth(0.4, 0.08, v.y); v.x *= 1 + 0.09 * k; v.z *= 1 + 0.03 * k; v.y = HY + (v.y - HY) * 0.95; return v } },
-  { ...ROUND, set: 'F', name: 'F3 차분', line: '머리가 조금 작고 키가 큼. 반쯤 내려온 눈꺼풀', hs: 0.9, leg: 0.08, bw: 0.95, bh: 1.06, arm: 0.035, lidCut: 0.03, es: 1.04, ex: 0.128, eyeY: 0.228, mouthY: 0.122, smile: 0.03, brow: [0.315, 0.034, 0.007], nose: [0.02, 0.024, 0.0115], noseY: 0.178, blush: 0.6, head: v => { const k = smooth(0.22, -0.06, v.y); v.x *= 1 - 0.1 * k; v.z *= 1 - 0.04 * k; v.y = HY + (v.y - HY) * 1.03; return v } },
-  { ...BLOCK, set: 'N', name: '네모1 기본', line: '로고처럼 둥근 네모 머리에 세로로 긴 눈' },
-  { ...BLOCK, set: 'N', name: '네모2 조약돌', line: '모서리가 더 둥글고 납작함. 구슬 눈에 고양이 입', hs: 1.06, leg: -0.035, bw: 1.08, bh: 0.92, eye: 'bead', ex: 0.15, eyeY: 0.212, mouthY: 0.15, mouth: 'cat', brow: [0.305, 0.018, 0.0085], nose: null, blush: 1.15, limb: square(2.6, 0.97), ...block(3, 0.95, 1.06, 0.94) },
-  { ...BLOCK, set: 'N', name: '네모3 큰 눈', line: '네모 머리에 F의 큰 눈. 머리가 조금 작고 키가 큼', hs: 0.95, leg: 0.04, bw: 0.99, bh: 1.01, arm: 0.01, eye: 'big', es: 0.96, ex: 0.132, eyeY: 0.226, mouthY: 0.128, smile: 0.032, brow: [0.336, 0.03, 0.008], ...block(3.8, 0.94, 0.97, 1.02) },
+  { ...BLOCK, set: 'A', name: '1 기본', line: '지금의 네모1' },
+  { ...BLOCK, set: 'A', name: '2 꼬마', line: '머리가 더 크고 다리가 짧음. 크고 낮은 눈', hs: 1.17, leg: -0.065, bw: 1.06, bh: 0.84, arm: -0.045, es: 1.14, ex: 0.142, eyeY: 0.196, mouthY: 0.112, smile: 0.024, brow: [0.305, 0.02, 0.0085], noseY: 0.15, nose: [0.019, 0.015, 0.008], blush: 1.2, ...block(3.6, 0.945, 1.02, 0.97) },
+  { ...BLOCK, set: 'A', name: '3 길쭉', line: '위아래로 긴 네모 머리에 긴 팔다리', hs: 0.93, leg: 0.07, bw: 0.96, bh: 1.05, arm: 0.03, es: 1.04, ex: 0.122, eyeY: 0.232, mouthY: 0.128, smile: 0.034, brow: [0.338, 0.026, 0.0085], noseY: 0.18, blush: 0.75, ...block(4, 0.935, 0.95, 1.13) },
+  { ...BLOCK, set: 'B', name: '4 식빵', line: '옆으로 넓은 머리, 작고 멀리 떨어진 눈, 늘 벌린 입. 눈썹과 코 없음', hs: 1.03, leg: -0.035, bw: 1.1, bh: 0.92, es: 0.8, ex: 0.168, eyeY: 0.206, mouthY: 0.168, mouth: 'open', brow: null, nose: null, blush: 1.3, limb: square(2.8, 0.97), ...block(3.6, 0.94, 1.12, 0.92) },
+  { ...BLOCK, set: 'B', name: '5 로고', line: '모서리가 가장 또렷함. 눈과 반짝임도 네모, 굵은 일자 눈썹', pn: 7, bw: 1.05, es: 1.02, ex: 0.136, eyeY: 0.222, mouthY: 0.128, smile: 0.034, brow: [0.322, 0.03, 0.0125, 0, 0, 1], nose: null, blush: 0.45, limb: square(4.2, 0.92), ...block(6.5, 0.9) },
+  { ...BLOCK, set: 'B', name: '6 장난꾸러기', line: '반쯤 뜬 눈, 한쪽만 올라간 눈썹과 입꼬리, 주근깨', hs: 0.99, leg: 0.01, bh: 0.98, lidCut: 0.52, es: 1.1, ex: 0.13, eyeY: 0.222, mouthY: 0.124, smile: 0.036, mouth: 'smirk', brow: [0.308, 0.028, 0.0095, -0.007, 0.026], freckles: 1, blush: 0.8 },
 ]
 
 // ---- clothes ----
@@ -271,16 +273,21 @@ export function build(st, o, hat, bag) {
       face(0, b => {
         let n0 = b.n; b.put(skull(), SK, 0, 0, 0, { gloss: 0.12 }); paint(b, n0, sk)
         if (st.nose) { const [w, h, d] = st.nose, y0 = st.noseY; n0 = b.n; b.put(bump(0, y0, w, h, d), SK, 0, 0, 0, { gloss: 0.12 }); paint(b, n0, (x, y, z) => sk(x, y, z).lerp(pink, 0.3 * Math.max(0, 1 - Math.hypot(x / w, (y - y0) / h)))) } // grows out of the face, no edge
+        if (st.freckles) two(s => { for (const [x, y, r] of [[0.085, 0.172, 0.0062], [0.108, 0.158, 0.0054], [0.126, 0.175, 0.0058], [0.148, 0.16, 0.005]]) decal(b, FACE, s * x, y, r, r, 0.0016, mix(SK, '#8a4a2c', 0.5), { rings: 1, seg: 10 }) })
         two(s => {
           n0 = b.n; b.put(EAR(s), SK, s * 0.338, 0.208, -0.004, { r: [-0.1, -s * 0.42, 0], gloss: 0.1 }); paint(b, n0, (x, y, z) => sk(x, y, 0).lerp(pink, 0.4 * smooth(0.042, 0.008, Math.hypot(y - 0.208, (z - 0.01) * 1.3)) * smooth(0.335, 0.35, s * x)))
-          const [by, bl, bw] = st.brow; stroke(B, FACE, [[s * (st.ex - bl), by - 0.004], [s * st.ex, by + 0.009], [s * (st.ex + bl), by - 0.006]], taper(bw, 0.45), 0.003, dim(o.hc[0], 0.85), { n: 10 })
+          if (!st.brow) return; const [by, bl, bw, tilt = 0, up = 0, flat = 0] = st.brow, Y = by + (s > 0 ? up : 0), m = flat ? 0.001 : 0.009
+          stroke(B, FACE, [[s * (st.ex - bl), Y - (flat ? 0 : 0.004) + tilt], [s * st.ex, Y + m], [s * (st.ex + bl), Y - (flat ? 0 : 0.006) - tilt]], flat ? bw : taper(bw, 0.45), 0.003, dim(o.hc[0], 0.85), { n: 10 })
         })
       })(B)
       const H = HATS[hat], dome = st.brim && !H[2] ? 0.05 : 0, top = v => { st.head(v); if (dome) v.y += dome * smooth(HY + 0.06, HY + 0.3, v.y) * Math.max(0, 1 - (v.x * v.x + v.z * v.z) / 0.15); return v }; face(0, b => hair(b, o, hat), top, H[2] && press(H))(B); if (H[1]) face(0, b => H[1](b, o), hat === 'crown' ? top : st.brim || st.head)(B)
     }, 'body'],
     eye: [0, EY * st.hs, 0, face(EY, b => EYES[st.eye](b, o, EY, st)), 'head'],
     lid: [0, EY * st.hs, 0, face(EY, b => two(s => stroke(b, FACE, [[s * st.ex - 0.044, EY - 0.016], [s * st.ex - 0.024, EY + 0.017], [s * st.ex, EY + 0.027], [s * st.ex + 0.024, EY + 0.017], [s * st.ex + 0.044, EY - 0.016]], taper(0.0095, 0.35), 0.003, DARK, { y0: EY }))), 'head'],
-    smile: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile; if (st.mouth === 'cat') return two(s => stroke(b, FACE, [[0, MY + 0.006], [s * 0.007, MY - 0.005], [s * 0.019, MY - 0.008], [s * 0.031, MY + 0.005]], t => 0.0062 * Math.sqrt(Math.max(0.05, 1 - t ** 3)), 0.002, '#8a3a34', { y0: MY })); stroke(b, FACE, [[-w, MY + 0.01], [-w * 0.55, MY - 0.006], [0, MY - 0.012], [w * 0.55, MY - 0.006], [w, MY + 0.01]], taper(0.0068, 0.4), 0.002, '#8a3a34', { y0: MY }) }), 'head'],
+    smile: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile
+      if (st.mouth === 'open') { const q = { y0: MY, n: 2.3, shape: (u, v) => [u, v > 0 ? v * 0.22 : v] }; decal(b, FACE, 0, MY + 0.006, 0.033, 0.034, 0.002, '#7a2c2e', q); decal(b, FACE, 0, MY - 0.014, 0.02, 0.0115, 0.0035, '#ee8a80', { y0: MY }); return }
+      if (st.mouth === 'smirk') return stroke(b, FACE, [[-w * 0.75, MY - 0.005], [-w * 0.2, MY - 0.01], [w * 0.5, MY - 0.004], [w * 1.05, MY + 0.016]], taper(0.0072, 0.4), 0.002, '#8a3a34', { y0: MY })
+      if (st.mouth === 'cat') return two(s => stroke(b, FACE, [[0, MY + 0.006], [s * 0.007, MY - 0.005], [s * 0.019, MY - 0.008], [s * 0.031, MY + 0.005]], t => 0.0062 * Math.sqrt(Math.max(0.05, 1 - t ** 3)), 0.002, '#8a3a34', { y0: MY })); stroke(b, FACE, [[-w, MY + 0.01], [-w * 0.55, MY - 0.006], [0, MY - 0.012], [w * 0.55, MY - 0.006], [w, MY + 0.01]], taper(0.0068, 0.4), 0.002, '#8a3a34', { y0: MY }) }), 'head'],
     laugh: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile + 0.014, y = MY + 0.008, sh = (u, v) => [u, v > 0 ? v * 0.22 : v], q = { y0: MY, shape: sh, n: 2.3 }; decal(b, FACE, 0, y, w, 0.046, 0.002, '#7a2c2e', q); decal(b, FACE, 0, y - 0.027, w * 0.62, 0.0155, 0.0035, '#ee8a80', { y0: MY }); decal(b, FACE, 0, y - 0.002, w * 0.78, 0.01, 0.0045, '#fffaf0', { y0: MY, n: 4, rings: 2 }) }), 'head'],
     a1: [-0.205 * st.bw, 0.325 * st.bh, 0, arm, 'body', (x, y) => ({ e1: smooth(EL + 0.035, EL - 0.035, y) })], a2: [0.205 * st.bw, 0.325 * st.bh, 0, arm, 'body', (x, y) => ({ e2: smooth(EL + 0.035, EL - 0.035, y) })],
     e1: [0, EL, 0, fore(-1), 'a1'], e2: [0, EL, 0, fore(1), 'a2'],
@@ -311,7 +318,7 @@ const h = (tag, at, ...kids) => { const e = document.createElement(tag); for (co
 const q = new URLSearchParams(location.search), clean = q.has('clean'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const GM = { skin: ['#f9cfae', '#fddcbf'], hair: 'short', hc: ['#35292a', '#5a463d'], top: ['#2a2826', '#46423d'], low: 'pants', bc: '#cfc5b2', shoe: PAPER, gm: 1 } // D: the owner's outfit
 const PEOPLE = [...LOOKS({ top: ['#3f8078', '#5d9f94'] }), GM].map((l, i) => ({ ...l, iris: ['#7a5236', '#8a5a2c', '#5b6fa0', '#5f8a5a', '#6a4a3a'][i] }))
-const S = { who: Math.min(5, +q.get('p') || 0), hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || (innerWidth < innerHeight ? 'F' : 'all'), night: q.has('eve'), zoom: q.get('z') || 'body' }
+const S = { who: Math.min(5, +q.get('p') || 0), hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || (innerWidth < innerHeight ? 'A' : 'all'), night: q.has('eve'), zoom: q.get('z') || 'body' }
 const canvas = h('canvas', { 'aria-label': '캐릭터 후보 여섯 가지를 나란히 세운 3D 화면' }); document.body.append(canvas)
 let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: true }) } catch (e) { document.body.append(h('p', { class: 'fail' }, '이 브라우저에서 WebGL을 켤 수 없어 3D 화면을 보여줄 수 없습니다.')) }
 if (R) {
@@ -351,7 +358,7 @@ if (R) {
   const rows = [], group = (key, label, list) => { const bs = list.map(([v, n]) => [v, h('button', { type: 'button', onclick: () => set(key, v) }, n)]); rows.push([key, bs]); return h('div', { class: 'grp', role: 'group', 'aria-label': label }, h('span', { class: 'lb' }, label), ...bs.map(b => b[1])) }
   const ui = h('div', { class: 'ui' }, h('header', {}, h('div', { class: 'head' }, h('a', { href: 'index.html', class: 'back' }, '비교 목록')), h('h1', {}, 'World 캐릭터 후보'), h('p', { class: 'note' }, '')),
     ...slots.map(s => s.tag),
-    h('div', { class: 'bar' }, group('view', '보기', [['all', '여섯 모두'], ['F', 'F 셋'], ['N', '네모 셋']]), group('zoom', '거리', [['body', '전신'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('who', '사람', [[0, '코트'], [1, '멜빵'], [2, '치마'], [3, '묶은 머리'], [4, 'D 내 캐릭터'], [5, '모두 다르게']]), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
+    h('div', { class: 'bar' }, group('view', '보기', [['all', '여섯 모두'], ['A', '1~3'], ['B', '4~6']]), group('zoom', '거리', [['body', '전신'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('who', '사람', [[0, '코트'], [1, '멜빵'], [2, '치마'], [3, '묶은 머리'], [4, 'D 내 캐릭터'], [5, '모두 다르게']]), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
   const sync = () => { document.body.classList.toggle('far', S.zoom === 'far'); for (const [k, bs] of rows) for (const [v, b] of bs) b.setAttribute('aria-pressed', String(S[k] === v)); const one = +S.view || 0; ui.querySelector('.note').textContent = one ? `${STYLES[one - 1].name}: ${STYLES[one - 1].line}` : S.zoom === 'far' ? '섬에서 놀 때와 비슷하게 작게 보이는 거리입니다.' : '이름표를 누르면 한 명만 크게 보입니다. 끌어서 돌려 보세요.' }
   function set(k, v) { if (k === 'view' && +v && !+S.view) S.back = S.view; S[k] = v; if (k === 'view' || k === 'zoom') aim(still); if (k === 'who') S.hat = v === 4 ? 'beanie' : S.hat; if (k === 'who' || k === 'hat' || k === 'bag') dress(); if (k === 'night') light(); sync() }
   if (!clean) document.body.append(ui); else document.body.append(h('div', { class: 'ui' }, ...slots.map(s => s.tag)))
