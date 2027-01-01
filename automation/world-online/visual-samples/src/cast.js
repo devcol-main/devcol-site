@@ -1,4 +1,4 @@
-// World characters: the two candidates still in play, F and the rounded square, modelled properly. Opened by chars.html.
+// World characters: three takes on F and three on the rounded square. Opened by chars.html.
 // One skinned mesh per person, one draw call. Everything on the head is authored on F's head and bent onto the square one.
 import { THREE, U, Bag, col, material, rng, smooth, cyl, sph, cap, torus, rbox, lathe, blob, tube, frame, weld } from './art.js'
 import { LOOKS } from './life.js'
@@ -23,6 +23,16 @@ const spline = pts => y => { // radius through [[r, y], ...], bottom to top
   let i = 0; while (i < pts.length - 2 && y > pts[i + 1][1]) i++; const [r0, a] = pts[Math.max(0, i - 1)], [r1, b] = pts[i], [r2, c] = pts[i + 1], [r3, d] = pts[Math.min(pts.length - 1, i + 2)], h = c - b, t = Math.min(1, Math.max(0, (y - b) / h)), m1 = (r2 - r0) / (c - a || 1) * h, m2 = (r3 - r1) / (d - b || 1) * h, u = t * t, w = u * t
   return (2 * w - 3 * u + 1) * r1 + (w - 2 * u + t) * m1 + (3 * u - 2 * w) * r2 + (w - u) * m2
 }
+// Solid around 0 from a distance function: each ray finds its own surface, so joined shapes melt together like clay.
+function clay(f, max, I = 20, J = 14) {
+  const pos = [], idx = [], d = new THREE.Vector3(), p = new THREE.Vector3()
+  for (let j = 0; j <= J; j++) for (let i = 0; i <= I; i++) { const a = i / I * 2 * PI, q = j / J * PI; d.set(Math.sin(q) * Math.sin(a), Math.cos(q), Math.sin(q) * Math.cos(a)); let lo = 0, hi = max; for (let k = 0; k < 16; k++) { const m = (lo + hi) / 2; f(p.copy(d).multiplyScalar(m)) < 0 ? lo = m : hi = m } pos.push(d.x * lo, d.y * lo, d.z * lo); if (i && j) { const n = I + 1, e = j * n + i; idx.push(e - n - 1, e - 1, e - n, e - n, e - 1, e) } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return weld(g)
+}
+const _p = new THREE.Vector3(), _q = new THREE.Vector3(), rod = (a, b, r0, r1) => p => { _q.subVectors(b, a); const t = Math.min(1, Math.max(0, _p.subVectors(p, a).dot(_q) / _q.lengthSq())); return _p.addScaledVector(_q, -t).length() - r0 - (r1 - r0) * t }, V3 = (...a) => new THREE.Vector3(...a)
+const melt = (a, b, k) => { const h = Math.min(1, Math.max(0, 0.5 + 0.5 * (b - a) / k)); return b + (a - b) * h - k * h * (1 - h) }
+const PALM = rod(V3(0, 0.012, 0), V3(0, -0.04, 0.004), 0.041, 0.037), THUMB = rod(V3(0, 0.004, 0.02), V3(0, -0.012, 0.056), 0.021, 0.0185)
+const MITT = () => clay(p => { const x = p.x; p.x *= 1.28; const d = melt(PALM(p), THUMB(p), 0.03); p.x = x; return d }, 0.12, 28, 22)
 const org = b => new THREE.Vector3().setFromMatrixPosition(b.m)
 function paint(b, n0, fn) { const o = org(b); for (let i = n0; i < b.n; i++) { const j = i * 3, c = fn(b.pos[j] - o.x, b.pos[j + 1] - o.y, b.pos[j + 2] - o.z, i - n0); if (c) { b.col[j] = c.r; b.col[j + 1] = c.g; b.col[j + 2] = c.b } } }
 // Flat pieces laid on a surface S(x, y) = z. y0: height of the part they are drawn in.
@@ -40,12 +50,12 @@ function stroke(b, S, pts, w, off, c, o = {}) { // rounded line, w(t) half width
   b.put(mesh(pos, idx), c, 0, 0, 0, o)
 }
 function lock(b, at, w, h, c, hi, o = {}) { // a tapered lock of hair; at(t) gives [point, outward normal]
-  const N = o.n || 10, K = o.k || 6, P = [], pos = [], idx = [], tt = [], tip = o.tip === undefined ? 0 : o.tip, S = new THREE.Vector3(), T = new THREE.Vector3()
+  const N = o.n || 12, K = o.k || 8, P = [], pos = [], idx = [], tt = [], tip = o.tip === undefined ? 0 : o.tip, S = new THREE.Vector3(), T = new THREE.Vector3()
   for (let j = 0; j <= N; j++) P.push(at(j / N))
   for (let j = 0; j <= N; j++) {
-    const t = j / N, [p, n] = P[j], s = smooth(0.35 + tip * 0.35, 1, t), q = Math.min(1, 0.5 + t * 2.2) * (tip ? Math.sqrt(Math.max(0, 1 - s ** 3)) : Math.pow(Math.max(0, 1 - s), 0.75)) + 0.02
+    const t = j / N, [p, n] = P[j], s = smooth(0.35 + tip * 0.35, 1, t), q = Math.min(1, (o.root === undefined ? 0.5 : o.root) + t * 2.2) * (tip ? Math.sqrt(Math.max(0, 1 - s ** 3)) : Math.pow(Math.max(0, 1 - s), 0.75)) + 0.02
     T.subVectors(P[Math.min(N, j + 1)][0], P[Math.max(0, j - 1)][0]).normalize(); S.crossVectors(T, n).normalize()
-    for (let k = 0; k < K; k++) { const a = k / K * 2 * PI, u = Math.cos(a) * w * q, v = Math.sin(a) * h * (0.35 + 0.65 * q); pos.push(p.x + S.x * u + n.x * v, p.y + S.y * u + n.y * v, p.z + S.z * u + n.z * v); tt.push([t, Math.sin(a)]) }
+    for (let k = 0; k < K; k++) { const a = k / K * 2 * PI, u = Math.cos(a) * w * q, v = Math.sin(a) * h * Math.min(1, 1.5 * Math.sqrt(q)) * smooth(1.02, 0.8, t); pos.push(p.x + S.x * u + n.x * v, p.y + S.y * u + n.y * v, p.z + S.z * u + n.z * v); tt.push([t, Math.sin(a)]) }
   }
   for (let j = 0; j < N; j++) for (let k = 0; k < K; k++) { const a = j * K + k, d = j * K + (k + 1) % K; idx.push(a, a + K, d, d, a + K, d + K) }
   const n0 = b.n, A = col(c), B = col(hi), D = dim(c, 0.72); b.put(mesh(pos, idx), c, 0, 0, 0, { k: 0.3, gloss: 0.3 }); paint(b, n0, (x, y, z, i) => { const [t, v] = tt[i]; return A.clone().lerp(B, 0.9 * g4(t - 0.5, 0.33) * Math.max(0, v)).lerp(D, 0.75 * Math.max(0, -v + 0.15)) })
@@ -81,34 +91,49 @@ function skull() { // finer in front, where the face is
   const pos = [], idx = [], I = 40, J = 26; for (let j = 0; j <= J; j++) for (let i = 0; i <= I; i++) { const u = (i / I - 0.5) * 2 * PI, a = u - 0.4 * Math.sin(u), t = j / J * PI, x = Math.sin(t) * Math.sin(a) * 0.35, y = HY + Math.cos(t) * 0.3135, z = Math.sin(t) * Math.cos(a) * 0.33; pos.push(x, y, z + relief(x, y) * smooth(0, 0.14, z)); if (i && j) { const n = I + 1, d = j * n + i, c = d - 1, b = d - n, e = b - 1; idx.push(e, c, b, b, c, d) } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return weld(g)
 }
+function bump(cx, cy, w, h, d) { // soft swelling of the face, flush at its rim
+  const pos = [], idx = [], R = 6, K = 20; for (let j = 0; j <= R; j++) for (let i = 0; i < K; i++) { const r = j / R, a = i / K * 2 * PI, x = cx + Math.cos(a) * r * w, y = cy + Math.sin(a) * r * h; pos.push(x, y, FACE(x, y) + 0.0006 + d * (1 - r * r) ** 2); if (j) { const m = (i + 1) % K, e = (j - 1) * K; idx.push(e + i, e + K + i, e + K + m, e + i, e + K + m, e + m) } } return weld(mesh(pos, idx))
+}
+function EAR(s) { // a cupped shell, wider at the top; its inner half sits inside the head
+  const g = sph(1, 24, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const o = p.getX(i) * s, y = p.getY(i), z = p.getZ(i), r = Math.hypot(y * 0.95, z - 0.12); let x = o * 0.04; if (o > 0) x -= 0.02 * smooth(0.78, 0.1, r); p.setXYZ(i, s * (x + 0.006), y * 0.06, z * (0.044 + 0.008 * y) - 0.006 * y) } return weld(g)
+}
 const taper = (w, p = 0.5) => t => w * Math.pow(Math.max(0.02, Math.sin(PI * t)), p)
-const EYES = {
-  big(b, o, y0) { // layered iris, two lights, a lash line
+const EYES = { // every one takes its place and size from the style
+  big(b, o, y0, st) { // layered iris, two lights, a lash line; st.lidCut lowers a straight upper lid
     two(s => {
-      const x = s * 0.125, y = 0.232, D = col(DARK), I = col(o.iris), L = mix(o.iris, '#ffe2b0', 0.45), q = { y0, gloss: 1 }
-      decal(b, FACE, x, y, 0.046, 0.065, 0.002, DARK, { ...q, n: 2.2, puff: 0.006, tone: (u, v) => D.clone().lerp(I, 0.5 * smooth(0, -1, v)) })
-      decal(b, FACE, x, y - 0.009, 0.036, 0.048, 0.0095, o.iris, { ...q, tone: (u, v) => D.clone().lerp(I, smooth(0.75, -0.1, v)).lerp(L, 0.9 * smooth(-0.05, -0.95, v)) }); decal(b, FACE, x, y - 0.002, 0.019, 0.028, 0.0115, '#1a1114', { ...q, rings: 2 })
-      decal(b, FACE, x + 0.014, y + 0.027, 0.0155, 0.018, 0.0135, '#ffffff', { ...q, rings: 2, seg: 16, glow: 2 }); decal(b, FACE, x - 0.015, y - 0.027, 0.0075, 0.0085, 0.0135, '#ffffff', { ...q, rings: 2, seg: 12, glow: 1.5 })
-      stroke(b, FACE, [[x - s * 0.047, y + 0.027], [x - s * 0.026, y + 0.06], [x + s * 0.012, y + 0.069], [x + s * 0.043, y + 0.046], [x + s * (o.lash ? 0.07 : 0.053), y + (o.lash ? 0.052 : 0.026)]], t => 0.0085 * Math.pow(Math.sin(PI * Math.min(1, t * 0.93 + 0.05)), 0.6), 0.006, DARK, { y0 })
-      if (o.lash) stroke(b, FACE, [[x + s * 0.046, y + 0.03], [x + s * 0.06, y + 0.031], [x + s * 0.071, y + 0.037]], t => 0.005 * (1 - t), 0.005, DARK, { y0, n: 6 })
+      const k = st.es || 1, x = s * st.ex, y = st.eyeY, D = col(DARK), I = col(o.iris), L = mix(o.iris, '#ffe2b0', 0.45), cutY = st.lidCut === undefined ? 9 : st.lidCut * k, q = (dy, h) => ({ y0, gloss: 1, shape: (u, v) => [u, Math.min(v, (cutY - dy * k) / (h * k))] }), P = (dx, dy, w, h, off, c, e = {}) => decal(b, FACE, x + dx * k, y + dy * k, w * k, h * k, off, c, { ...q(dy, h), ...e })
+      P(0, 0, 0.046, 0.065, 0.002, DARK, { n: 2.2, puff: 0.006, tone: (u, v) => D.clone().lerp(I, 0.5 * smooth(0, -1, v)) })
+      P(0, -0.009, 0.036, 0.048, 0.0095, o.iris, { tone: (u, v) => D.clone().lerp(I, smooth(0.75, -0.1, v)).lerp(L, 0.9 * smooth(-0.05, -0.95, v)) }); P(0, -0.002, 0.019, 0.028, 0.0115, '#1a1114', { rings: 2 })
+      const hy = st.lidCut === undefined ? 0.027 : 0.008; P(0.014, hy, 0.0155, 0.018, 0.0135, '#ffffff', { rings: 2, seg: 16, glow: 2, shape: undefined }); P(-0.015, -0.027, 0.0075, 0.0085, 0.0135, '#ffffff', { rings: 2, seg: 12, glow: 1.5 })
+      const line = st.lidCut === undefined ? [[-0.047, 0.027], [-0.026, 0.06], [0.012, 0.069], [0.043, 0.046], [o.lash ? 0.07 : 0.053, o.lash ? 0.052 : 0.026]] : [[-0.05, cutY / k - 0.008], [-0.02, cutY / k + 0.004], [0.02, cutY / k + 0.004], [0.05, cutY / k - 0.004], [o.lash ? 0.072 : 0.06, cutY / k + (o.lash ? 0.008 : -0.014)]]
+      stroke(b, FACE, line.map(([u, v]) => [x + s * u * k, y + v * k]), t => 0.0088 * Math.pow(Math.sin(PI * Math.min(1, t * 0.93 + 0.05)), 0.6), 0.006, DARK, { y0 })
+      if (o.lash) stroke(b, FACE, [[0.046, 0.03], [0.06, 0.031], [0.071, 0.037]].map(([u, v]) => [x + s * u * k, y + Math.min(v, cutY / k - 0.012) * k]), t => 0.005 * (1 - t), 0.005, DARK, { y0, n: 6 })
     })
   },
-  pill(b, o, y0) { // one tall rounded bar, like the gap in the logo
+  bead(b, o, y0, st) { // one glossy dark bead
     two(s => {
-      const x = s * 0.13, y = 0.224, D = col(DARK), I = mix(DARK, o.iris, 0.75), q = { y0, gloss: 1 }
-      decal(b, FACE, x, y, 0.029, 0.056, 0.002, DARK, { ...q, n: 3, puff: 0.009, tone: (u, v) => D.clone().lerp(I, smooth(-0.15, -1, v)) }); decal(b, FACE, x + 0.006, y + 0.027, 0.0105, 0.014, 0.0125, '#ffffff', { ...q, n: 2.6, rings: 2, seg: 16, glow: 2 })
-      if (o.lash) for (const [d, e] of [[0.036, 0.014], [0.02, 0.022]]) stroke(b, FACE, [[x + s * 0.024, y + d], [x + s * 0.038, y + d + 0.006], [x + s * 0.05, y + d + e]], t => 0.0062 * (1 - t * 0.9), 0.005, DARK, { y0, n: 6 })
+      const k = st.es || 1, x = s * st.ex, y = st.eyeY, D = col(DARK), I = mix(DARK, o.iris, 0.7), q = { y0, gloss: 1 }
+      decal(b, FACE, x, y, 0.034 * k, 0.042 * k, 0.002, DARK, { ...q, puff: 0.011, tone: (u, v) => D.clone().lerp(I, smooth(-0.1, -1, v)) }); decal(b, FACE, x + 0.009 * k, y + 0.015 * k, 0.0115 * k, 0.0125 * k, 0.0135, '#ffffff', { ...q, rings: 2, seg: 16, glow: 2 }); decal(b, FACE, x - 0.011 * k, y - 0.017 * k, 0.005 * k, 0.005 * k, 0.0125, '#ffffff', { ...q, rings: 2, seg: 10, glow: 1 })
+      if (o.lash) lashes(b, x + s * 0.005, y - 0.006, s, y0)
+    })
+  },
+  pill(b, o, y0, st) { // one tall rounded bar, like the gap in the logo
+    two(s => {
+      const k = st.es || 1, x = s * st.ex, y = st.eyeY, D = col(DARK), I = mix(DARK, o.iris, 0.75), q = { y0, gloss: 1 }
+      decal(b, FACE, x, y, 0.029 * k, 0.056 * k, 0.002, DARK, { ...q, n: 3, puff: 0.009, tone: (u, v) => D.clone().lerp(I, smooth(-0.15, -1, v)) }); decal(b, FACE, x + 0.006 * k, y + 0.027 * k, 0.0105 * k, 0.014 * k, 0.0125, '#ffffff', { ...q, n: 2.6, rings: 2, seg: 16, glow: 2 })
+      if (o.lash) lashes(b, x, y, s, y0)
     })
   },
 }
+function lashes(b, x, y, s, y0) { for (const [d, e] of [[0.036, 0.014], [0.02, 0.022]]) stroke(b, FACE, [[x + s * 0.024, y + d], [x + s * 0.038, y + d + 0.006], [x + s * 0.05, y + d + e]], t => 0.0062 * (1 - t * 0.9), 0.005, DARK, { y0, n: 6 }) }
 
 // ---- hair ----
 const scalp = (a, t, r) => { const d = new THREE.Vector3(Math.sin(t) * Math.sin(a) * 1.07, Math.cos(t), Math.sin(t) * Math.cos(a) * 1.04); return [new THREE.Vector3(d.x * r, 0.262 + d.y * r, d.z * r - 0.012), d.normalize()] }
 const F1 = (a, x, y) => smooth(x, y, a)
 const EDGE = { // lower edge by angle from the face
-  short: a => { const s = Math.abs(a); return 0.9 * (1 - F1(s, 0.7, 1.05)) + 1.42 * F1(s, 0.7, 1.05) + 0.52 * F1(s, 1.7, 2.3) },
+  short: a => { const s = Math.abs(a); return 0.9 * (1 - F1(s, 0.7, 1.05)) + 1.16 * F1(s, 0.7, 1.05) + 0.5 * F1(s, 1.5, 2.5) },
   bob: a => { const s = Math.abs(a); return 0.95 + 1.13 * F1(s, 0.68, 0.95) },
-  tail: a => { const s = Math.abs(a); return 1.02 + 0.45 * F1(s, 0.7, 1.1) + 0.42 * F1(s, 1.7, 2.4) },
+  tail: a => { const s = Math.abs(a); return 1.02 + 0.33 * F1(s, 0.7, 1.15) + 0.42 * F1(s, 1.5, 2.9) },
 }
 function shell(edge) {
   const I = 48, J = 9, R = 0.35, pos = [], idx = []
@@ -123,20 +148,20 @@ function hair(b, o, hat) {
   }
   b.put(shell(EDGE[o.hair]), c, 0, 0, 0, { to: mix(c, hi, 0.5), k: 0.3, gloss: 0.2 })
   if (o.hair === 'short') {
-    for (const [a, t, w, f] of [[2.35, 2.02, 0.085, 0.012], [-2.35, 2.02, 0.085, 0.012], [2.8, 2.12, 0.085, 0.014], [-2.8, 2.12, 0.085, 0.014], [3.14, 2.05, 0.08, 0.01], [1.9, 1.86, 0.08, 0.01], [-1.9, 1.86, 0.08, 0.01]]) L(a * 0.9, 0.7, a, t, w, { flick: f })
-    for (const [a, t, w] of [[1.5, 1.5, 0.08], [-1.5, 1.5, 0.08], [2.1, 1.55, 0.095], [-2.1, 1.6, 0.095], [2.7, 1.68, 0.1], [-2.7, 1.62, 0.1]]) L(a + 0.25, 0.25, a, t, w, { flick: 0.016, h: 0.03 })
-    two(s => L(s * 1.25, 0.8, s * 1.2, 1.66, 0.045, { flick: -0.004, h: 0.018 })) // sideburns
-    for (const [a, t, w, f] of [[1.14, 1.42, 0.08, 0.014], [0.86, 1.27, 0.08, 0.02], [0.6, 1.16, 0.062, 0.026]]) L(0.5, 0.32, a, t, w, { flick: f, sweep: 0.8, h: 0.032 })
-    for (const [a, t, w, f] of [[-1.14, 1.46, 0.085, 0.012], [-0.84, 1.35, 0.092, 0.018], [-0.5, 1.27, 0.098, 0.024], [-0.13, 1.2, 0.095, 0.028], [0.22, 1.13, 0.08, 0.03]]) L(0.52, 0.28, a, t, w, { flick: f, sweep: 0.75, lift: 0.02, h: 0.034 })
-    if (hat === 'none') { const C = new THREE.CatmullRomCurve3([[0.02, 0.58, -0.05], [0.03, 0.66, -0.06], [0.08, 0.72, -0.04], [0.15, 0.715, 0]].map(p => new THREE.Vector3(...p))); lock(b, t => [C.getPoint(t), new THREE.Vector3(0, 0.3, 1).normalize()], 0.03, 0.018, c, hi); const C2 = new THREE.CatmullRomCurve3([[-0.01, 0.58, -0.08], [-0.03, 0.645, -0.1], [-0.085, 0.67, -0.1]].map(p => new THREE.Vector3(...p))); lock(b, t => [C2.getPoint(t), new THREE.Vector3(0, 0.3, 1).normalize()], 0.024, 0.016, c, hi, { n: 9 }) }
+    for (let i = 0; i < 9; i++) { const a = PI + (i - 4) * 0.36, e = Math.abs(i - 4) / 4; L(PI + (a - PI) * 0.8, 0.8, a, 2.1 - 0.22 * e - (i % 2) * 0.07, 0.082, { flick: 0.004 + (i % 2) * 0.008, h: 0.024, tip: 0.45 }) } // nape
+    two(s => { for (const [a, t, w, f] of [[1.2, 1.62, 0.046, 0.002], [1.42, 1.5, 0.068, 0.012], [1.72, 1.62, 0.076, 0.008], [2.02, 1.78, 0.08, 0.01]]) L(s * (a + 0.2), 0.55, s * a, t, w * 1.12, { flick: f, h: 0.024, tip: 0.45 }) }) // over and behind the ear
+    for (let i = 0; i < 7; i++) { const a = PI + (i - 3) * 0.56; L(PI + (a - PI) * 0.75, 0.2, a, 1.52 + (i % 2) * 0.13, 0.105, { flick: 0.012, h: 0.032, lift: 0.018 }) } // crown
+    two(s => L(s * 1.3, -0.12, s * 1.5, 1.36, 0.1, { flick: 0.01, lift: 0.024, h: 0.034, root: 0.2 })) // closes the parting
+    for (const [a, t, w, f] of [[1.2, 1.4, 0.08, 0.012], [0.9, 1.28, 0.084, 0.018], [0.64, 1.17, 0.07, 0.024], [0.44, 1.1, 0.07, 0.026]]) L(0.5, 0.12, a, t, w, { flick: f, sweep: 0.8, lift: 0.018, h: 0.034 })
+    for (const [a, t, w, f] of [[-1.2, 1.44, 0.088, 0.01], [-0.88, 1.36, 0.096, 0.016], [-0.53, 1.28, 0.1, 0.022], [-0.15, 1.21, 0.098, 0.026], [0.21, 1.14, 0.084, 0.028]]) L(0.52, 0.1, a, t, w, { flick: f, sweep: 0.75, lift: 0.022, h: 0.036 })
   }
   if (o.hair === 'bob') {
     for (let i = 0; i < 13; i++) { const a = PI - 2.1 + i * 0.35; L(a * 0.96 + 0.12, 0.2, a, 2.16, 0.088, { tip: 1, flick: -0.012, lift: 0.03, h: 0.022 }) }
     two(s => { L(s * 0.55, 0.3, s * 0.92, 2.1, 0.062, { tip: 0.7, flick: -0.004, lift: 0.034, h: 0.03, sweep: 0.6 }) })
-    for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.235; L(a * 0.5, 0.2, a, 1.2 + 0.025 * Math.abs(i - 3) + (i % 2) * 0.03, 0.05, { tip: 0.8, flick: 0.008, lift: 0.018, h: 0.024 }) }
+    for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.235; L(a * 0.5, 0.2, a, 1.2 + 0.03 * Math.abs(i - 3) + (i % 2) * 0.015, 0.06, { tip: 1, flick: 0.008, lift: 0.018, h: 0.024 }) }
   }
   if (o.hair === 'tail') {
-    two(s => { for (let i = 0; i < 6; i++) { const e = i / 5; L(s * (0.42 + 0.95 * e), 0.56 + 0.82 * e, s * 3.05, 0.78 + 0.5 * e, 0.082, { lift: 0.016, h: 0.018, tip: 0.5, sweep: 0.95, n: 14 }) } for (let i = 0; i < 3; i++) L(s * (1.75 + i * 0.5), 1.72 + i * 0.12, s * 3.0, 1.36, 0.075, { h: 0.02, tip: 0.4 }) })
+    two(s => { for (let i = 0; i < 6; i++) { const e = i / 5; L(s * (0.42 + 0.95 * e), 0.56 + 0.82 * e, s * 3.05, 0.78 + 0.5 * e, 0.082, { lift: 0.016, h: 0.018, tip: 0.5, root: 0.15, sweep: 0.95, n: 14 }) } for (let i = 0; i < 4; i++) L(s * (1.62 + i * 0.36), 1.44 + i * 0.13, s * 3.05, 1.3 + i * 0.05, 0.07, { h: 0.02, tip: 0.5, root: 0.05 }) })
     for (const [a, t, w, f] of [[-0.98, 1.46, 0.07, 0.014], [-0.7, 1.34, 0.085, 0.022], [-0.36, 1.24, 0.09, 0.027], [-0.02, 1.15, 0.08, 0.03]]) L(0.38, 0.45, a, t, w, { flick: f, sweep: 0.8, lift: 0.024, h: 0.034 })
     L(0.44, 0.45, 0.88, 1.4, 0.075, { flick: 0.016, sweep: 0.9, h: 0.03 }); two(s => L(s * 1.1, 1, s * 1.12, 1.78, 0.03, { h: 0.014, flick: 0.006 }))
   }
@@ -163,15 +188,23 @@ const HATS = {
 }
 const press = ([, , line, tilt]) => v => { const x = v.x / 1.07, y = v.y - 0.262, z = (v.z + 0.012) / 1.04, r = Math.hypot(x, y, z), s = smooth(-0.035, 0.03, v.y - line - tilt * v.z), k = r > 0.345 ? 1 + (0.345 / r - 1) * s : 1; v.x *= k; v.y = 0.262 + y * k; v.z = (v.z + 0.012) * k - 0.012; return v }
 
-// ---- the two candidates ----
+// ---- the six candidates ----
 const square = (n, m) => v => { const r = Math.hypot(v.x, v.z); if (r > 1e-4) { const k = m * r / Math.pow(Math.abs(v.x) ** n + Math.abs(v.z) ** n, 1 / n); v.x *= k; v.z *= k } return v }
+const block = (n, m, sx = 1, sy = 1) => ({ // squared head of power n
+  head: v => { const x = v.x / 0.35, y = (v.y - HY) / 0.3135, z = v.z / 0.33, a = Math.hypot(x, y, z); if (a < 1e-4) return v; const k = m * a / Math.pow(Math.abs(x) ** n + Math.abs(y) ** n + Math.abs(z) ** n, 1 / n); v.x *= k * sx; v.z *= k; v.y = HY + (v.y - HY) * k * sy; return v },
+  brim: v => { // the same square, but every level ring stays level: for hats and bands
+    const r = Math.hypot(v.x, v.z), y = v.y - HY; if (r < 1e-4 && Math.abs(y) < 1e-4) return v
+    const q = r < 1e-4 ? 1 : r / Math.pow(Math.abs(v.x) ** n + Math.abs(v.z) ** n, 1 / n), k = (m + 0.025) * Math.hypot(r, y) / Math.pow(r ** n + Math.abs(y) ** n, 1 / n); v.x *= q * k * sx; v.z *= q * k; v.y = HY + y * k * sy; return v },
+})
+const ROUND = { hs: 1, leg: 0, bw: 1, bh: 1, arm: 0, eye: 'big', ex: 0.125, eyeY: 0.232, mouthY: 0.135, smile: 0.036, brow: [0.345, 0.032, 0.0075], nose: [0.024, 0.02, 0.0095], noseY: 0.186, blush: 1, head: v => v, limb: v => v }
+const BLOCK = { ...ROUND, hs: 1.02, leg: -0.02, bw: 1.05, bh: 0.95, arm: -0.02, eye: 'pill', ex: 0.13, eyeY: 0.224, mouthY: 0.132, smile: 0.029, brow: [0.325, 0.024, 0.0085], noseY: 0.178, limb: square(3, 0.95), ...block(4, 0.935) }
 const STYLES = [
-  { name: 'F', line: '둥근 머리, 색이 있는 큰 눈', hs: 1, leg: 0, bw: 1, bh: 1, arm: 0, eye: 'big', ex: 0.125, eyeY: 0.232, mouthY: 0.135, smile: 0.036, brow: [0.345, 0.032, 0.0075], head: v => v, limb: v => v },
-  { name: '네모', line: '로고처럼 둥근 네모 머리, 세로로 긴 눈. 몸과 팔다리도 살짝 각짐', hs: 1.02, leg: -0.02, bw: 1.05, bh: 0.95, arm: -0.02, eye: 'pill', ex: 0.13, eyeY: 0.224, mouthY: 0.132, smile: 0.029, brow: [0.325, 0.024, 0.0085],
-    head: v => { const x = v.x / 0.35, y = (v.y - HY) / 0.3135, z = v.z / 0.33, a = Math.hypot(x, y, z); if (a < 1e-4) return v; const k = 0.935 * a / Math.pow(x ** 4 + y ** 4 + z ** 4, 0.25); v.x *= k; v.z *= k; v.y = HY + (v.y - HY) * k; return v }, limb: square(3, 0.95),
-    brim: v => { // the same square, but every level ring stays level: for wide hats and bands
-      const r = Math.hypot(v.x, v.z), y = v.y - HY; if (r < 1e-4 && Math.abs(y) < 1e-4) return v
-      const q = r < 1e-4 ? 1 : r / Math.pow(v.x ** 4 + v.z ** 4, 0.25), k = 0.96 * Math.hypot(r, y) / Math.pow(r ** 4 + y ** 4, 0.25); v.x *= q * k; v.z *= q * k; v.y = HY + y * k; return v } },
+  { ...ROUND, set: 'F', name: 'F1 기본', line: '둥근 머리에 색이 있는 큰 눈' },
+  { ...ROUND, set: 'F', name: 'F2 순둥이', line: '볼이 통통하고 구슬 같은 눈. 코 없음', hs: 1.05, leg: -0.03, bw: 1.05, bh: 0.94, arm: -0.02, eye: 'bead', es: 1.08, ex: 0.148, eyeY: 0.206, mouthY: 0.143, smile: 0.024, brow: [0.3, 0.02, 0.008], nose: null, blush: 1.15, head: v => { const k = smooth(0.4, 0.08, v.y); v.x *= 1 + 0.09 * k; v.z *= 1 + 0.03 * k; v.y = HY + (v.y - HY) * 0.95; return v } },
+  { ...ROUND, set: 'F', name: 'F3 차분', line: '머리가 조금 작고 키가 큼. 반쯤 내려온 눈꺼풀', hs: 0.9, leg: 0.08, bw: 0.95, bh: 1.06, arm: 0.035, lidCut: 0.03, es: 1.04, ex: 0.128, eyeY: 0.228, mouthY: 0.122, smile: 0.03, brow: [0.315, 0.034, 0.007], nose: [0.02, 0.024, 0.0115], noseY: 0.178, blush: 0.6, head: v => { const k = smooth(0.22, -0.06, v.y); v.x *= 1 - 0.1 * k; v.z *= 1 - 0.04 * k; v.y = HY + (v.y - HY) * 1.03; return v } },
+  { ...BLOCK, set: 'N', name: '네모1 기본', line: '로고처럼 둥근 네모 머리에 세로로 긴 눈' },
+  { ...BLOCK, set: 'N', name: '네모2 조약돌', line: '모서리가 더 둥글고 납작함. 구슬 눈에 고양이 입', hs: 1.06, leg: -0.035, bw: 1.08, bh: 0.92, eye: 'bead', ex: 0.15, eyeY: 0.212, mouthY: 0.15, mouth: 'cat', brow: [0.305, 0.018, 0.0085], nose: null, blush: 1.15, limb: square(2.6, 0.97), ...block(3, 0.95, 1.06, 0.94) },
+  { ...BLOCK, set: 'N', name: '네모3 큰 눈', line: '네모 머리에 F의 큰 눈. 머리가 조금 작고 키가 큼', hs: 0.95, leg: 0.04, bw: 0.99, bh: 1.01, arm: 0.01, eye: 'big', es: 0.96, ex: 0.132, eyeY: 0.226, mouthY: 0.128, smile: 0.032, brow: [0.336, 0.03, 0.008], ...block(3.8, 0.94, 0.97, 1.02) },
 ]
 
 // ---- clothes ----
@@ -197,14 +230,14 @@ function torso(b, o, bag) {
   if (o.low === 'overall') {
     const P = o.bc, P2 = mix(P, '#ffffff', 0.16), D = dim(P, 0.62), S = on(y => Math.max(PANTS(Math.min(0.14, y)), TORSO(y) + 0.014)); b.put(rev(PANTS, -0.1, 0.14, 7, 32), P, 0, 0, 0, { ...K, to: P2 }); ring(0.247, 0.135, 0.011, P2)
     decal(b, S, 0, 0.19, 0.118, 0.105, 0.004, P, { n: 6, puff: 0.014, k: 0.6, rings: 6, seg: 36, to: P2 }); decal(b, S, 0, 0.17, 0.062, 0.05, 0.019, P2, { n: 5, puff: 0.007, k: 0.6 }); stroke(b, S, [[-0.055, 0.2], [0, 0.198], [0.055, 0.2]], 0.0028, 0.026, D); stroke(b, S, [[0, 0.07], [0.002, 0], [0, -0.06]], 0.0035, 0.003, D); two(s => stroke(b, S, [[s * 0.1, 0.1], [s * 0.15, 0.06], [s * 0.2, 0.055]], 0.0035, 0.003, D))
-    two(s => { b.put(tube([[s * 0.088, 0.265, 0.205], [s * 0.1, 0.33, 0.163], [s * 0.112, 0.392, 0.05], [s * 0.1, 0.36, -0.11], [s * 0.06, 0.24, -0.212], [s * 0.03, 0.12, -0.25]], 0.021, 18, 6), P, 0, 0, 0, K); b.put(cyl(0.021, 0.023, 0.014, 18), GOLD, s * 0.088, 0.262, 0.226, { r: [PI / 2 - 0.3, 0, 0], gloss: 0.8 }) })
+    two(s => { b.put(tube([[s * 0.088, 0.265, 0.205], [s * 0.1, 0.33, 0.163], [s * 0.112, 0.392, 0.05], [s * 0.1, 0.36, -0.11], [s * 0.06, 0.24, -0.212], [s * 0.03, 0.12, -0.25]], 0.021, 18, 6), P, 0, 0, 0, K); b.put(cyl(0.021, 0.023, 0.014, 18), GOLD, s * 0.088, 0.262, 0.243, { r: [PI / 2 - 0.3, 0, 0], gloss: 0.8 }) })
   }
   if (o.low === 'skirt') { b.put(rev(y => 0.23, 0.05, 0.1, 2, 40), dim(o.bc, 0.7), 0, 0, 0, K); two(s => { b.put(sph(0.05, 16, 12), o.bc, s * 0.05, 0.362, 0.152, { s: [1.15, 0.78, 0.5], r: [0, s * 0.2, s * 0.35], k: 0.6 }); b.put(sph(0.03, 12, 8), o.bc, s * 0.026, 0.315, 0.178, { s: [0.6, 1.3, 0.35], r: [0, 0, s * 0.35], k: 0.6 }) }); b.put(sph(0.02, 12, 8), dim(o.bc, 0.8), 0, 0.36, 0.175, K); for (const y of [0.25, 0.17]) b.put(sph(0.014, 10, 8), '#d9c9a8', 0, y, TS(0, y), { s: [1, 1, 0.6], gloss: 0.5 }) }
   if (bag) {
     const [W1, W2, W3] = o.gm ? [PAPER2, '#d9d2c3', PAPER] : [WOODL, WOOD, '#ecd2a8'], dz = o.gm ? -0.035 : 0, q = { k: 0.6 }
     b.put(rbox(0.34, 0.35, 0.18, 0.085, 3), W1, 0, 0.18, -0.285 + dz, { ...q, to: mix(W1, '#ffffff', 0.15) }); b.put(rbox(0.3, 0.15, 0.19, 0.07, 2), W2, 0, 0.3, -0.292 + dz, q); b.put(rbox(0.22, 0.15, 0.09, 0.042, 2), W3, 0, 0.1, -0.375 + dz, q); b.put(rbox(0.2, 0.05, 0.095, 0.022, 2), W2, 0, 0.165, -0.378 + dz, q); b.put(rbox(0.035, 0.05, 0.02, 0.008, 1), GOLD, 0, 0.14, -0.426 + dz, { gloss: 0.8 }); two(s => { b.put(rbox(0.03, 0.12, 0.014, 0.006, 1), dim(W2, 0.75), s * 0.085, 0.24, -0.387 + dz); b.put(rbox(0.04, 0.03, 0.016, 0.007, 1), GOLD, s * 0.085, 0.215, -0.392 + dz, { gloss: 0.8 }) }); b.put(torus(0.035, 0.011, 7, 16, PI), W2, 0, 0.365, -0.27 + dz)
     b.put(cap(0.055, 0.24, 6, 18), o.gm ? '#c8453d' : '#8fa98b', 0, 0.42, -0.3 + dz, { r: [0, 0, PI / 2], k: 1 }); two(s => b.put(torus(0.057, 0.01, 7, 20), W2, s * 0.085, 0.42, -0.3 + dz, { r: [0, PI / 2, 0] }))
-    two(s => b.put(tube([[s * 0.12, 0.36, -0.17], [s * 0.13, 0.405, -0.04], [s * 0.15, 0.345, 0.12], [s * 0.172, 0.22, 0.188], [s * 0.2, 0.08, 0.16], [s * 0.25, 0.03, 0.02], [s * 0.225, 0.06, -0.14], [s * 0.12, 0.1, -0.275]], 0.019, 20, 6), W2, 0, 0, 0, q))
+    two(s => b.put(tube([[s * 0.1, 0.33, -0.25], [s * 0.115, 0.385, -0.14], [s * 0.13, 0.405, -0.04], [s * 0.15, 0.345, 0.12], [s * 0.172, 0.22, 0.188], [s * 0.2, 0.08, 0.16], [s * 0.25, 0.03, 0.02], [s * 0.225, 0.06, -0.14], [s * 0.12, 0.1, -0.275]], 0.019, 20, 6), W2, 0, 0, 0, q))
   }
 }
 function skirt(b, o) { // pleats
@@ -218,10 +251,11 @@ export function build(st, o, hat, bag) {
   const body = fn => bend(fn, v => { st.limb(v); v.x *= st.bw; v.y *= st.bh; v.z *= st.bw; return v }), limb = fn => bend(fn, st.limb)
   const face = (y, fn, by = st.head, pre) => bend(fn, v => { v.y += y; if (pre) pre(v); by(v).multiplyScalar(st.hs); v.y -= y * st.hs; return v })
   const EL = -0.115 - A / 2, WR = -0.225 - A, KN = -0.115 - L / 2, FT = -0.33 - L // joints, measured from the shoulder and the hip
+  const sk = (x, y, z) => { const q = col(SK).clone().lerp(col(SK2), smooth(0, 0.5, y)); if (z > 0) q.lerp(pink, 0.8 * st.blush * (g4(x - st.ex - 0.085, 0.062) + g4(x + st.ex + 0.085, 0.062)) * g4(y - st.mouthY - 0.014, 0.045)); return q.lerp(dim(SK, 0.8), 0.5 * smooth(0.02, -0.06, y)) }
   const arm = limb(b => { b.put(rev(y => 0.064 + 0.01 * g4(y + 0.02, 0.05) + 0.006 * smooth(EL, WR, y) + 0.0025 * Math.sin((y - EL) * 150) * g4(y - EL, 0.035), WR, 0.045, 11, 16), o.top[0], 0, 0, 0, { to: o.top[1], k: over(o) ? 1 : 0.6 }); b.put(sph(0.066, 14, 8), o.top[1], 0, 0.025, 0, { k: over(o) ? 1 : 0.6 }) })
-  const fore = s => b => { // cuff and a hand with three fingers and a thumb
+  const fore = s => b => { // cuff and a mitten hand, one piece
     limb(b => b.put(rev(ribs(y => 0.06 + 0.019 * Math.pow(Math.max(0, 1 - ((y - WR + EL) / 0.026) ** 4), 0.5), 10, 0.014), WR - EL - 0.026, WR - EL + 0.026, 4, 40), o.top[1], 0, 0, 0, { k: 1 }))(b)
-    b.rot(0, WR - EL - 0.05, 0, [-0.1, 0, 0], () => { b.put(sph(0.053, 14, 10), SK, 0, 0, 0, { s: [0.8, 1, 1.02], to: SK2 }); for (const z of [-0.031, 0.001, 0.032]) b.put(cap(0.0205, 0.03, 3, 8), SK, -s * 0.006, -0.046 + Math.abs(z) * 0.14, z, { r: [z * -2.4, 0, -s * 0.18] }); b.put(cap(0.0195, 0.03, 3, 8), SK, -s * 0.012, -0.002, 0.056, { r: [-0.75, 0, 0] }) })
+    b.put(MITT(), SK, 0, WR - EL - 0.046, 0.002, { to: SK2, r: [-0.12, 0, s * 0.1] })
   }
   const leg = limb(b => { if (bare) { b.put(rev(y => 0.07 + 0.007 * g4(y + 0.15, 0.05), FT + 0.06, 0.03, 12, 20), SK, 0, 0, 0, { to: SK2 }); b.put(rev(ribs(y => 0.076 + 0.006 * smooth(FT + 0.14, FT + 0.16, y), 11, 0.015), FT + 0.05, FT + 0.165, 5, 44), PAPER, 0, 0, 0, { k: 1 }) } else { b.put(rev(y => 0.082 + 0.006 * g4(y, 0.06) + 0.003 * Math.sin((y - KN) * 130) * g4(y - KN, 0.04), FT + 0.07, 0.04, 10, 16), o.bc, 0, 0, 0, { to: mix(o.bc, '#ffffff', 0.07), k: 0.6 }); b.put(rev(y => 0.083 + 0.012 * Math.pow(Math.max(0, 1 - ((y - FT - 0.095) / (over(o) ? 0.026 : 0.014)) ** 4), 0.5), FT + (over(o) ? 0.069 : 0.081), FT + (over(o) ? 0.121 : 0.109), 4, 18), over(o) ? mix(o.bc, '#ffffff', 0.3) : dim(o.bc, 0.88), 0, 0, 0, { k: 0.6 }) } })
   const shoe = s => b => {
@@ -235,16 +269,18 @@ export function build(st, o, hat, bag) {
     body: [0, 0, 0, body(b => torso(b, o, bag)), 'hip', o.low === 'pants' && !o.gm ? swing(0.16, 0.02, -0.14) : undefined],
     head: [0, 0.46 * st.bh, 0, B => {
       face(0, b => {
-        const n0 = b.n, a = col(SK), c = col(SK2), w = dim(SK, 0.8); b.put(skull(), SK, 0, 0, 0, { gloss: 0.12 })
-        paint(b, n0, (x, y, z) => { const q = a.clone().lerp(c, smooth(0, 0.5, y)); if (z > 0) q.lerp(pink, 0.85 * (g4(x - 0.212, 0.062) + g4(x + 0.212, 0.062)) * g4(y - 0.15, 0.045)).lerp(pink, 0.16 * g4(x, 0.05) * g4(y - 0.19, 0.04)); return q.lerp(w, 0.5 * smooth(0.02, -0.06, y)) })
-        b.put(sph(0.021, 12, 8), mix(SK, pink, 0.16), 0, 0.19, FACE(0, 0.19) - 0.004, { s: [1.1, 0.85, 0.75], gloss: 0.2 })
-        two(s => { b.put(sph(0.066, 18, 14), SK, s * 0.345, 0.2, -0.005, { s: [0.5, 1, 0.85], r: [0, s * 0.35, 0], to: SK2 }); b.put(sph(0.042, 14, 10), mix(SK, pink, 0.55), s * 0.366, 0.2, 0.006, { s: [0.38, 1, 0.8], r: [0, s * 0.35, 0] }); const [by, bl, bw] = st.brow; stroke(B, FACE, [[s * (st.ex - bl), by - 0.004], [s * st.ex, by + 0.009], [s * (st.ex + bl), by - 0.006]], taper(bw, 0.45), 0.003, dim(o.hc[0], 0.85), { n: 10 }) })
+        let n0 = b.n; b.put(skull(), SK, 0, 0, 0, { gloss: 0.12 }); paint(b, n0, sk)
+        if (st.nose) { const [w, h, d] = st.nose, y0 = st.noseY; n0 = b.n; b.put(bump(0, y0, w, h, d), SK, 0, 0, 0, { gloss: 0.12 }); paint(b, n0, (x, y, z) => sk(x, y, z).lerp(pink, 0.3 * Math.max(0, 1 - Math.hypot(x / w, (y - y0) / h)))) } // grows out of the face, no edge
+        two(s => {
+          n0 = b.n; b.put(EAR(s), SK, s * 0.338, 0.208, -0.004, { r: [-0.1, -s * 0.42, 0], gloss: 0.1 }); paint(b, n0, (x, y, z) => sk(x, y, 0).lerp(pink, 0.4 * smooth(0.042, 0.008, Math.hypot(y - 0.208, (z - 0.01) * 1.3)) * smooth(0.335, 0.35, s * x)))
+          const [by, bl, bw] = st.brow; stroke(B, FACE, [[s * (st.ex - bl), by - 0.004], [s * st.ex, by + 0.009], [s * (st.ex + bl), by - 0.006]], taper(bw, 0.45), 0.003, dim(o.hc[0], 0.85), { n: 10 })
+        })
       })(B)
-      const H = HATS[hat]; face(0, b => hair(b, o, hat), st.head, H[2] && press(H))(B); if (H[1]) face(0, b => H[1](b, o), hat !== 'crown' && st.brim || st.head)(B)
+      const H = HATS[hat], dome = st.brim && !H[2] ? 0.05 : 0, top = v => { st.head(v); if (dome) v.y += dome * smooth(HY + 0.06, HY + 0.3, v.y) * Math.max(0, 1 - (v.x * v.x + v.z * v.z) / 0.15); return v }; face(0, b => hair(b, o, hat), top, H[2] && press(H))(B); if (H[1]) face(0, b => H[1](b, o), hat === 'crown' ? top : st.brim || st.head)(B)
     }, 'body'],
-    eye: [0, EY * st.hs, 0, face(EY, b => EYES[st.eye](b, o, EY)), 'head'],
+    eye: [0, EY * st.hs, 0, face(EY, b => EYES[st.eye](b, o, EY, st)), 'head'],
     lid: [0, EY * st.hs, 0, face(EY, b => two(s => stroke(b, FACE, [[s * st.ex - 0.044, EY - 0.016], [s * st.ex - 0.024, EY + 0.017], [s * st.ex, EY + 0.027], [s * st.ex + 0.024, EY + 0.017], [s * st.ex + 0.044, EY - 0.016]], taper(0.0095, 0.35), 0.003, DARK, { y0: EY }))), 'head'],
-    smile: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile; stroke(b, FACE, [[-w, MY + 0.01], [-w * 0.55, MY - 0.006], [0, MY - 0.012], [w * 0.55, MY - 0.006], [w, MY + 0.01]], taper(0.0068, 0.4), 0.002, '#8a3a34', { y0: MY }) }), 'head'],
+    smile: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile; if (st.mouth === 'cat') return two(s => stroke(b, FACE, [[0, MY + 0.006], [s * 0.007, MY - 0.005], [s * 0.019, MY - 0.008], [s * 0.031, MY + 0.005]], t => 0.0062 * Math.sqrt(Math.max(0.05, 1 - t ** 3)), 0.002, '#8a3a34', { y0: MY })); stroke(b, FACE, [[-w, MY + 0.01], [-w * 0.55, MY - 0.006], [0, MY - 0.012], [w * 0.55, MY - 0.006], [w, MY + 0.01]], taper(0.0068, 0.4), 0.002, '#8a3a34', { y0: MY }) }), 'head'],
     laugh: [0, MY * st.hs, 0, face(MY, b => { const w = st.smile + 0.014, y = MY + 0.008, sh = (u, v) => [u, v > 0 ? v * 0.22 : v], q = { y0: MY, shape: sh, n: 2.3 }; decal(b, FACE, 0, y, w, 0.046, 0.002, '#7a2c2e', q); decal(b, FACE, 0, y - 0.027, w * 0.62, 0.0155, 0.0035, '#ee8a80', { y0: MY }); decal(b, FACE, 0, y - 0.002, w * 0.78, 0.01, 0.0045, '#fffaf0', { y0: MY, n: 4, rings: 2 }) }), 'head'],
     a1: [-0.205 * st.bw, 0.325 * st.bh, 0, arm, 'body', (x, y) => ({ e1: smooth(EL + 0.035, EL - 0.035, y) })], a2: [0.205 * st.bw, 0.325 * st.bh, 0, arm, 'body', (x, y) => ({ e2: smooth(EL + 0.035, EL - 0.035, y) })],
     e1: [0, EL, 0, fore(-1), 'a1'], e2: [0, EL, 0, fore(1), 'a2'],
@@ -257,7 +293,7 @@ export function build(st, o, hat, bag) {
   const f = rig(MAT, parts), p = f.p
   f.hip = HIP; f.chin = HIP + 0.46 * st.bh; f.tall = f.chin + st.head(new THREE.Vector3(0, 0.262 + 0.37, 0)).y * st.hs
   const mood = (t, joy) => { const q = t % 3.9, bl = q < 0.13 ? 0.08 : 1; p.eye.scale.set(1, joy ? 0.001 : bl, joy ? 0.001 : 1); p.lid.scale.setScalar(joy ? 1 : 0.001); p.laugh.scale.setScalar(joy ? 1 : 0.001); p.smile.scale.setScalar(joy ? 0.001 : 1) }
-  f.act = (k, t) => { // stand, walk, wave, sit
+  f.act = (k, t, late = 0) => { // stand, walk, wave, sit
     const a = k === 'walk' ? 1 : 0, D = bare ? 0.5 : 0.72, ph = t * 8.2, s = Math.sin(ph), c = Math.cos(ph), i = 1 - a, w = k === 'wave' ? 1 : 0, br = Math.sin(t * 2) * 0.01 * i
     p.hip.position.y = HIP + (Math.abs(c) * 0.045 - 0.012) * a; p.hip.rotation.y = -s * 0.12 * a; p.body.rotation.set(0.08 * a, s * 0.2 * a, s * 0.035 * a); p.body.scale.set(1 - br, 1 + br, 1 - br)
     p.l1.rotation.set(s * D * a, 0, 0); p.l2.rotation.set(-s * D * a, 0, 0); p.k1.rotation.x = a * (0.1 + 0.95 * Math.max(0, -c)); p.k2.rotation.x = a * (0.1 + 0.95 * Math.max(0, c))
@@ -265,7 +301,7 @@ export function build(st, o, hat, bag) {
     p.head.rotation.set(0.02 + Math.sin(t * 0.9) * 0.025 - 0.04 * a, Math.sin(t * 0.55) * 0.13 * i - s * 0.08 * a, Math.sin(t * 0.7) * 0.035 * i - w * 0.09)
     if (p.tail) p.tail.rotation.set(Math.sin(ph * 2 - 0.9) * 0.14 * a + Math.sin(t * 1.7) * 0.03 + (o.gm ? -0.12 - 0.1 * a : 0.12 * a), 0, (Math.sin(ph - 0.7) * 0.22) * a + Math.sin(t * 1.2) * 0.04)
     if (k === 'sit') { const q = Math.sin(t * 2.1) * 0.16; p.l1.rotation.set(-1.42, 0, -0.07); p.l2.rotation.set(-1.42, 0, 0.07); p.k1.rotation.x = 1.0 + q; p.k2.rotation.x = 1.0 - q; p.a1.rotation.set(-0.45, 0, -0.34); p.a2.rotation.set(-0.45, 0, 0.34); p.body.rotation.x = -0.04 }
-    mood(t, w)
+    mood(t + late, w)
   }
   return f
 }
@@ -275,8 +311,8 @@ const h = (tag, at, ...kids) => { const e = document.createElement(tag); for (co
 const q = new URLSearchParams(location.search), clean = q.has('clean'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const GM = { skin: ['#f9cfae', '#fddcbf'], hair: 'short', hc: ['#35292a', '#5a463d'], top: ['#2a2826', '#46423d'], low: 'pants', bc: '#cfc5b2', shoe: PAPER, gm: 1 } // D: the owner's outfit
 const PEOPLE = [...LOOKS({ top: ['#3f8078', '#5d9f94'] }), GM].map((l, i) => ({ ...l, iris: ['#7a5236', '#8a5a2c', '#5b6fa0', '#5f8a5a', '#6a4a3a'][i] }))
-const S = { who: Math.min(4, +q.get('p') || 0), hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || 'all', night: q.has('eve') }
-const canvas = h('canvas', { 'aria-label': '캐릭터 후보 두 가지를 나란히 세운 3D 화면' }); document.body.append(canvas)
+const S = { who: Math.min(5, +q.get('p') || 0), hat: HATS[q.get('hat')] ? q.get('hat') : 'none', bag: q.get('bag') !== '0', act: q.get('act') || 'stand', view: q.get('v') || (innerWidth < innerHeight ? 'F' : 'all'), night: q.has('eve'), zoom: q.get('z') || 'body' }
+const canvas = h('canvas', { 'aria-label': '캐릭터 후보 여섯 가지를 나란히 세운 3D 화면' }); document.body.append(canvas)
 let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: true }) } catch (e) { document.body.append(h('p', { class: 'fail' }, '이 브라우저에서 WebGL을 켤 수 없어 3D 화면을 보여줄 수 없습니다.')) }
 if (R) {
   R.toneMapping = THREE.LinearToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap
@@ -291,18 +327,19 @@ if (R) {
   const slots = STYLES.map((st, i) => {
     const g = new THREE.Group(), b = new Bag(); b.put(lathe([[0.62, -0.02], [0.66, 0.02], [0.62, 0.06], [0, 0.06]], 72, false), '#d6c8aa', 0, 0, 0, { to: '#e6dabd' }); b.mesh(MAT, g)
     const seat = new Bag(); seat.put(rbox(0.56, 1, 0.42, 0.06, 2), WOOD, 0, 0.5, 0, { to: WOODL }); const sm = seat.mesh(MAT, g); scene.add(g)
-    const tag = h('button', { type: 'button', class: 'tag', onclick: () => set('view', S.view === String(i + 1) ? 'all' : String(i + 1)) }, h('b', {}, st.name), h('span', {}, '')); return { st, g, sm, tag, f: null }
+    const tag = h('button', { type: 'button', class: 'tag', onclick: () => set('view', S.view === String(i + 1) ? S.back || 'all' : String(i + 1)) }, h('b', {}, st.name), h('span', {}, '')); return { st, g, sm, tag, f: null }
   })
-  const dress = () => { for (const s of slots) { if (s.f) { s.g.remove(s.f.group); s.f.group.traverse(o => o.geometry && o.geometry.dispose()) } s.f = build(s.st, PEOPLE[S.who], S.hat, S.bag); s.f.group.position.y = 0.06; s.g.add(s.f.group); const H = s.f.hip - 0.085; s.sm.scale.y = H; s.sm.position.y = 0.06; s.tag.lastChild.textContent = `키 ${s.f.tall.toFixed(2)} m, 머리 ${Math.round((1 - s.f.chin / s.f.tall) * 100)}%` } window.__tall = slots.map(s => [+s.f.tall.toFixed(2), s.f.tris]) }
+  const dress = () => { for (const s of slots) { if (s.f) { s.g.remove(s.f.group); s.f.group.traverse(o => o.geometry && o.geometry.dispose()) } const who = S.who === 5 ? [0, 2, 1, 3, 4, 2][slots.indexOf(s)] : S.who; s.f = build(s.st, PEOPLE[who], S.who === 5 && who === 4 && S.hat === 'none' ? 'beanie' : S.hat, S.bag); s.f.group.position.y = 0.06; s.g.add(s.f.group); const H = s.f.hip - 0.085; s.sm.scale.y = H; s.sm.position.y = 0.06; s.tag.lastChild.textContent = `키 ${s.f.tall.toFixed(2)} m, 머리 ${Math.round((1 - s.f.chin / s.f.tall) * 100)}%` } window.__tall = slots.map(s => [+s.f.tall.toFixed(2), s.f.tris]) }
   const rig = { yaw: 0, pitch: 0.12, dist: 8, x: 0, y: 0.75, z: 0 }, want = { ...rig }
   const aim = snap => {
-    const a = innerWidth / innerHeight, tall = a < 0.9, far = S.view === 'far', near = S.view === 'face', gap = near ? 0.52 : 0.72, one = +S.view || 0
-    slots.forEach((s, i) => { s.g.position.set(i ? gap : -gap, 0, 0); s.g.visible = !one || one === i + 1 })
-    const fit = w => w / 2 / Math.tan(cam.fov * Math.PI / 360) / a
-    if (one) { const p = slots[one - 1].g.position; Object.assign(want, { yaw: 0.28, pitch: 0.06, x: p.x, y: clean ? 0.7 : 0.58, z: p.z, dist: Math.max(clean ? 5.9 : 7, fit(1.5)) }) }
-    else if (far) Object.assign(want, { yaw: 0.35, pitch: 0.42, x: 0, y: 0.6, z: 0, dist: 28 })
-    else if (near) Object.assign(want, { yaw: 0, pitch: 0.03, x: 0, y: 1.06, z: 0, dist: Math.max(2.9, fit(2.05)) })
-    else Object.assign(want, { yaw: 0, pitch: 0.1, x: 0, y: clean ? 0.68 : 0.58, z: 0, dist: Math.max(clean ? 6 : 7.2, fit(2.9)) })
+    const a = innerWidth / innerHeight, one = +S.view || 0, near = S.zoom === 'face', on = slots.filter((s, i) => one ? one === i + 1 : S.view === 'all' || s.st.set === S.view), n = on.length, gap = near ? 1.04 : 1.44, rows = n > 3 && a < 1.3 ? 2 : 1, per = n / rows, fit = w => w / 2 / Math.tan(cam.fov * Math.PI / 360) / a
+    for (const s of slots) s.g.visible = on.includes(s)
+    on.forEach((s, i) => s.g.position.set((i % per - (per - 1) / 2) * gap, 0, rows > 1 ? (i < per ? -1.9 : 1.9) : 0))
+    const c = sun.shadow.camera, e = Math.max(2, per * gap / 2 + 1); Object.assign(c, { left: -e, right: e, top: e, bottom: -e }); c.updateProjectionMatrix()
+    const wide = fit(per * gap + (near ? 0.05 : 0.1))
+    if (S.zoom === 'far') Object.assign(want, { yaw: 0.35, pitch: 0.42, x: 0, y: 0.6, z: 0, dist: 28 })
+    else if (near) Object.assign(want, { yaw: one ? 0.28 : 0, pitch: rows > 1 ? 0.3 : 0.03, x: 0, y: 1.04, z: 0, dist: Math.max(3.1, wide) })
+    else Object.assign(want, { yaw: one ? 0.28 : 0, pitch: rows > 1 ? 0.6 : 0.1, x: 0, y: clean ? 0.68 : 0.58, z: 0, dist: Math.max(clean ? 6 : 7.2, wide) })
     if (snap && q.has('yaw')) want.yaw = +q.get('yaw'); if (snap) Object.assign(rig, want)
   }
   const ptr = new Map()
@@ -314,9 +351,9 @@ if (R) {
   const rows = [], group = (key, label, list) => { const bs = list.map(([v, n]) => [v, h('button', { type: 'button', onclick: () => set(key, v) }, n)]); rows.push([key, bs]); return h('div', { class: 'grp', role: 'group', 'aria-label': label }, h('span', { class: 'lb' }, label), ...bs.map(b => b[1])) }
   const ui = h('div', { class: 'ui' }, h('header', {}, h('div', { class: 'head' }, h('a', { href: 'index.html', class: 'back' }, '비교 목록')), h('h1', {}, 'World 캐릭터 후보'), h('p', { class: 'note' }, '')),
     ...slots.map(s => s.tag),
-    h('div', { class: 'bar' }, group('view', '보기', [['all', '나란히'], ['1', 'F'], ['2', '네모'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('who', '사람', [[0, '코트'], [1, '멜빵'], [2, '치마'], [3, '묶은 머리'], [4, 'D 내 캐릭터']]), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
-  const sync = () => { document.body.classList.toggle('far', S.view === 'far'); for (const [k, bs] of rows) for (const [v, b] of bs) b.setAttribute('aria-pressed', String(S[k] === v)); const one = +S.view || 0; ui.querySelector('.note').textContent = one ? `${STYLES[one - 1].name}: ${STYLES[one - 1].line}` : S.view === 'far' ? '섬에서 놀 때와 비슷하게 작게 보이는 거리입니다.' : '끌어서 돌려 보세요.' }
-  function set(k, v) { S[k] = v; if (k === 'view') aim(still); if (k === 'who') S.hat = v === 4 ? 'beanie' : S.hat; if (k === 'who' || k === 'hat' || k === 'bag') dress(); if (k === 'night') light(); sync() }
+    h('div', { class: 'bar' }, group('view', '보기', [['all', '여섯 모두'], ['F', 'F 셋'], ['N', '네모 셋']]), group('zoom', '거리', [['body', '전신'], ['face', '얼굴'], ['far', '게임 거리']]), group('act', '동작', [['stand', '서기'], ['walk', '걷기'], ['wave', '인사'], ['sit', '앉기']]), group('who', '사람', [[0, '코트'], [1, '멜빵'], [2, '치마'], [3, '묶은 머리'], [4, 'D 내 캐릭터'], [5, '모두 다르게']]), group('hat', '모자', Object.keys(HATS).map(k => [k, HATS[k][0]])), group('bag', '가방', [[true, '멤'], [false, '안 멤']]), group('night', '시간', [[false, '낮'], [true, '저녁']])))
+  const sync = () => { document.body.classList.toggle('far', S.zoom === 'far'); for (const [k, bs] of rows) for (const [v, b] of bs) b.setAttribute('aria-pressed', String(S[k] === v)); const one = +S.view || 0; ui.querySelector('.note').textContent = one ? `${STYLES[one - 1].name}: ${STYLES[one - 1].line}` : S.zoom === 'far' ? '섬에서 놀 때와 비슷하게 작게 보이는 거리입니다.' : '이름표를 누르면 한 명만 크게 보입니다. 끌어서 돌려 보세요.' }
+  function set(k, v) { if (k === 'view' && +v && !+S.view) S.back = S.view; S[k] = v; if (k === 'view' || k === 'zoom') aim(still); if (k === 'who') S.hat = v === 4 ? 'beanie' : S.hat; if (k === 'who' || k === 'hat' || k === 'bag') dress(); if (k === 'night') light(); sync() }
   if (!clean) document.body.append(ui); else document.body.append(h('div', { class: 'ui' }, ...slots.map(s => s.tag)))
   const size = () => { R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); aim(true) }
   addEventListener('resize', size); light(); dress(); size(); sync()
@@ -325,8 +362,7 @@ if (R) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt * (still ? 0 : 1); U.uT.value = t
     const k = 1 - Math.exp(-9 * dt); for (const n in rig) rig[n] += (want[n] - rig[n]) * k
     const c = Math.cos(rig.pitch); cam.position.set(rig.x + Math.sin(rig.yaw) * c * rig.dist, Math.max(0.15, rig.y + Math.sin(rig.pitch) * rig.dist), rig.z + Math.cos(rig.yaw) * c * rig.dist); cam.lookAt(rig.x, rig.y, rig.z); cam.updateMatrixWorld()
-    const one = +S.view || 0
-    slots.forEach((s, i) => { s.f.act(S.act, t); s.sm.visible = S.act === 'sit'; V.copy(s.g.position).project(cam); const X = V.x; V.copy(s.g.position); V.x += Math.sin(rig.yaw) * 0.72; V.z += Math.cos(rig.yaw) * 0.72; V.project(cam); V.x = X; s.tag.hidden = V.z > 1 || !!one && one !== i + 1; s.tag.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,0)` })
+    slots.forEach((s, i) => { if ((s.tag.hidden = !s.g.visible)) return; s.f.act(S.act, t, i * 1.37); s.sm.visible = S.act === 'sit'; V.copy(s.g.position).project(cam); const X = V.x; V.copy(s.g.position); V.x += Math.sin(rig.yaw) * 0.72; V.z += Math.cos(rig.yaw) * 0.72; V.project(cam); V.x = X; s.tag.hidden = V.z > 1; s.tag.style.transform = `translate(${((V.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - V.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%,0)` })
     R.render(scene, cam); window.__ready = 1; requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)
