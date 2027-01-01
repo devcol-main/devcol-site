@@ -1,0 +1,4 @@
+.site .ui button.tag{position:absolute;left:0;top:0;min-height:44px;padding:5px 12px;background:#fdfcfaf2;box-shadow:inset 0 0 0 1px #12121224;line-height:1.3;text-align:center}
+.tag b{display:block;font-size:15px}.tag span{display:block;font-size:12px;font-weight:500;color:#4b4843;font-variant-numeric:tabular-nums}.tag[hidden]{display:none}.tag i{font-style:normal}.far .tag i,.far .tag span{display:none}.site.far .ui button.tag{min-width:44px;padding:5px 8px}
+.grp{align-items:center}.lb{padding:0 4px 0 9px;font-weight:500;color:#5b5750;white-space:nowrap}
+@media(max-width:699px){header .head{margin:0}.bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;pointer-events:auto;padding-bottom:4px}.grp{flex:none}.tag span{display:none}}

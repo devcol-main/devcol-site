@@ -2,11 +2,15 @@
 
 Drafts for how the World could look and what players could do on their island. Open `index.html` by double click; no server is needed. Nothing here is part of the published site or used by `docs/public/world/`.
 
-| Sample | What it is | State on 2026-12-28 |
+| Sample | What it is | State on 2027-01-01 |
 |---|---|---|
-| D | Round shapes in the site's ink, paper and red, with the logo sculpture | Liked. For the main trailer and the GM island only |
-| F | The same shapes for other players' islands, with one small mark on the mailbox | Being refined. Players choose colours and house |
+| D | Round shapes in the site's ink, paper and red, with the logo sculpture | Chosen for the main trailer and the GM island only |
+| F | The same shapes for other players' islands, with one small mark on the mailbox | Chosen for other players' islands. Players choose colours and house |
 | A, B, E | Earlier directions | Kept for comparison. C was dropped |
+
+## Characters
+
+`chars.html` shows four candidates in the same clothes: today's F figure, a shorter and rounder one, a taller one, and one with a rounded-square head. Person, hat, bag, pose, time of day and viewing distance can be switched. None is chosen yet. Hair and hats are modelled once and bent to each head, so a new candidate is one entry in `STYLES` in `src/cast.js`.
 
 ## What works in F
 
@@ -25,4 +29,4 @@ Drafts for how the World could look and what players could do on their island. O
 - Characters are about 1.5 m tall with large heads, so today's hats, hair and bags need refitting.
 - Speed was measured on one Mac at phone size, not on a phone.
 
-Sources are in `src/`; `build.sh` writes `dist/samples.js`.
+Sources are in `src/`; `build.sh` writes `dist/samples.js` and `dist/cast.js` (the characters). It needs esbuild, which `npm install` in the repository root brings in.
