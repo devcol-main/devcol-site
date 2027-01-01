@@ -4,7 +4,7 @@
 
 ## 저장하는 것
 
-- Discord 사용자 ID(숫자), 탐험 진행 32비트, 내 섬 저장본, 마지막 저장 시각. 스코프는 `identify`만 쓴다.
+- Discord 사용자 ID(숫자), 탐험 진행 32비트, 내 섬 저장본, 마지막 저장 시각, 직접 정한 닉네임. 스코프는 `identify`만 쓴다.
 - 세션 토큰과 한 번 쓰는 로그인 코드는 해시만 저장한다. Discord 액세스 토큰은 ID를 읽자마자 폐기를 요청한다.
 
 ## 직접 할 일
@@ -24,7 +24,7 @@
 
 - 끄기: `ACCOUNT_ENABLED = false`로 되돌린다. 메뉴와 요청이 모두 사라진다. 브라우저 저장은 그대로다.
 - 모두 로그아웃: `npx wrangler d1 execute devcol-world --remote --command "DELETE FROM sessions"`
-- 메뉴를 쓸 수 없는 사람이 삭제를 요청하면 Discord ID로 `saves`, `sessions`, `logins`에서 지운다. 요청이 그 Discord 계정에서 왔는지 먼저 확인한다(예: Discord 메시지).
+- 메뉴를 쓸 수 없는 사람이 삭제를 요청하면 Discord ID로 `saves`, `sessions`, `logins`, `nicknames`에서 지운다(받은 신고는 다음 날 정리 작업이 지운다). 요청이 그 Discord 계정에서 왔는지 먼저 확인한다(예: Discord 메시지).
 
 ## 남은 위험
 

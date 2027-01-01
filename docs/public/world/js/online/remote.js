@@ -1,7 +1,7 @@
 // One other player: a short buffer of received positions, drawn DELAY behind so movement between them is smooth.
 import { person, petFigure, vehicle, gesture, rest, GESTURE_S } from './figure.js'
 import { isPanelLook } from '../world/character.js'
-import { EMOTES, PHRASES, nameText } from './words.js'
+import { EMOTES, PHRASES, isNick, nameText } from './words.js'
 
 const DELAY = 240 // ms: the 200 ms send interval plus up to two frames on the sender's side
 const SEE = { walk: 170, other: 420 } // metres: beyond this no meshes exist
@@ -27,8 +27,9 @@ export function createRemote(G, d, home) {
   let act = -1, actT = 0, bubbleT = 0
   const dogAt = { x: cur.x, z: cur.z, y: cur.y, h: cur.h, phase: 0, amt: 0, sit: 0 }
 
+  const called = nick => (isNick(nick) ? nick : nameText(d.name, G.lang))
   const r = {
-    id: d.id, name: d.name, label: nameText(d.name, G.lang), hidden: false, named: true, cur, // named = close enough for a name tag (online.js)
+    id: d.id, name: d.name, nick: d.nick || '', label: called(d.nick), hidden: false, reported: false, named: true, cur, // named = close enough for a name tag (online.js)
     get kind() { return MODES[cur.m] },
     get scene() { return at },
     move(m) {
@@ -40,6 +41,7 @@ export function createRemote(G, d, home) {
       buf.push({ t, x: m.p[0], y: m.p[1], z: m.p[2], h: m.p[3], m: m.m, j: m.j ? 1 : 0, tp: m.tp ? 1 : 0 })
       if (buf.length > 24) buf.splice(0, buf.length - 24)
     },
+    rename(nick) { r.nick = nick; r.label = called(nick); r.reported = false; if (tag) tag.set({ text: r.label }) },
     dress(l, p) { look = looks(l); pet = p; strip() },
     emote(i) { act = i; actT = 0; bubble('emote', EMOTES[i] ? EMOTES[i][0] : ''); heard('emote') },
     say(i) { bubble('say', PHRASES[i] || ''); heard('say') },
@@ -128,7 +130,7 @@ export function createRemote(G, d, home) {
     }
 
     if (!r.named && bubbleT <= 0) { untag(); return }
-    if (!tag) tag = G.ui.label3d('player-' + r.id, { scene: at, text: r.label, sub: '', cls: 'player', x: cur.x, y: 0, z: cur.z, ...r.pending })
+    if (!tag) tag = G.ui.label3d('player-' + r.id, { scene: at, raw: true, text: r.label, sub: '', cls: 'player', x: cur.x, y: 0, z: cur.z, ...r.pending })
     place.x = cur.x; place.y = cur.y + top; place.z = cur.z; place.max = kind === 'walk' ? 70 : 160
     tag.set(place)
   }

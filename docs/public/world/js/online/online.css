@@ -30,6 +30,11 @@
 #panel-online .on-link { min-width: 0; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; }
 #panel-online .on-list { list-style: none; margin: 0; padding: 0; }
 #panel-online .on-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 700; }
+#panel-online .on-list li { flex-wrap: wrap; }
+#panel-online .on-list li span { overflow-wrap: anywhere; }
+#panel-online button:disabled, #panel-nickname button:disabled { opacity: 0.55; cursor: default; }
+#panel-nickname .row input { font-family: inherit; text-transform: none; } /* the shared style is for codes */
+#panel-nickname .msg.err { color: #b3372c; }
 #panel-online .row.setting { margin-top: 18px; }
 /* On a phone the hint card needs the same place. */
 @media (max-width: 759px) { #hint:not([hidden]) ~ #online { display: none; } }

@@ -107,7 +107,7 @@ export function createUI(G, root) {
       if (o.boost) tBoost.textContent = t(typeof o.boost === 'string' ? o.boost : 'Boost')
       if (o.slow) tSlow.textContent = t(typeof o.slow === 'string' ? o.slow : 'Slow') // slow may be a label ('Brake')
     },
-    // Floating name tag. Same id updates it. Returns { remove(), set(partial) }.
+    // Floating name tag. Same id updates it. Returns { remove(), set(partial) }. raw: text is a name and is never translated.
     label3d(id, o) {
       let l = labels.get(id)
       if (!l) {
@@ -118,7 +118,7 @@ export function createUI(G, root) {
       }
       const set = p => {
         Object.assign(l, p)
-        if (p.text !== undefined) l.el.firstChild.textContent = t(p.text)
+        if (p.text !== undefined) l.el.firstChild.textContent = l.raw ? p.text : t(p.text)
         if (p.sub !== undefined) { l.el.lastChild.textContent = t(p.sub); l.el.lastChild.hidden = !p.sub }
         if (p.cls !== undefined) l.el.className = 'tag ' + p.cls
       }
