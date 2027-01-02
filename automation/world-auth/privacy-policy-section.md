@@ -8,6 +8,9 @@
   2. "Data We Do Not Collect": replace "We do not collect payment information, passwords, or account credentials, as the
      site has no login system." with "We do not collect payment information or passwords. The only sign-in is the optional
      Discord one for DevCol World, and we never see its password."
+  CHANGED 2027-01-02, rewrite before use: islands can be visited while the owner is away (PLAN.md section 13), so the "Personal
+  islands" item below (copy deleted when the gate closes) is no longer true for signed-in owners, and sign-in will probably
+  not be Discord only. The live policy is still correct while all switches are off.
   Always update the "Last updated" date. This file is not published.
 -->
 
