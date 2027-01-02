@@ -96,3 +96,5 @@ The maps also got a shared look: the same sky, light and backdrop everywhere, a 
 ## Where it stands
 
 The game builds with the new screens and the bots' series passes with the HUD present on every map. None of this has been looked at by human players yet: whether the score bar reads at a glance with four or more players, whether nothing overlaps at 1440p, 4K and ultrawide, and how gamepad navigation feels in menus and dialogs are all on the list for the first real playtest. A minigame title card and round and series result screens come next.
+
+Next: [DevLog #6](./2027-01-03-tumble-teams-devlog-06-batched-unreliable-multicast-feedback-snow-grid-item-boxes) adds sound and effects, and found the chat box had the same seamless travel problem as this HUD.

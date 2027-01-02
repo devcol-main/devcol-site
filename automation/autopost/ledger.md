@@ -390,6 +390,14 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - PSEUDO: DBG-057 still Open (checked 2027-01-01); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-577 on left for later runs (three-per-day limit; ISS-613 / ISS-614 / ISS-622 / ISS-707 already handled)
 - TumbleTeams: no new Devlogs and no commits after 8ec2719 (checked 2027-01-01) -> nothing to post
 
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-577 Lane Minion Variants.md -> skipped: chore (data and asset variants of existing minions, recolors)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-578 Buff Green and White.md -> skipped: chore (enemy variants built from existing clips and data, no new system)
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-579 Steel.md -> 2027-01-03-pseudo-enemy-frontal-shield-guard-server-hit-path-predicted-block-cue-turn-rate-flank
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-580 Wraith.md -> 2027-01-03-pseudo-sniper-aim-line-replicated-lock-point-gameplay-cue-projectile-sweep-impact
+- PSEUDO: Documents/Issues/Done/2026-11/ISS-581 IggyScorch.md -> 2027-01-03-pseudo-cone-aoe-summoned-turret-single-bone-skeletal-mesh-stationary-enemy
+- PSEUDO: DBG-057 still Open (checked 2027-01-02); no DBG note after DBG-061; ISS-008 and ISS-252 still open; issue records from ISS-582 on left for later runs (three-per-day limit; ISS-613 / ISS-614 / ISS-622 / ISS-707 already handled)
+- TumbleTeams: commits 8ec2719..96a1959 (placeholder sounds and feedback data asset, batched feedback multicast, Niagara feedback effects, Snowball item boxes, snow field and footprints, chat after travel, lowered maximums) -> 2027-01-03-tumble-teams-devlog-06-batched-unreliable-multicast-feedback-snow-grid-item-boxes
+
 ## Wiki follow-ups
 
 
@@ -467,6 +475,7 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2026-12-30: today's posts made two wiki pages wrong, fixed with facts from the records: /wiki/pseudo/systems/weapons (stowed melee weapon is hidden with a draw / stow dissolve, a stowed attack press only draws, status line) and /wiki/pseudo/systems/combo-and-cancels (current greatsword layout, forward step on every attack), both linking the new build logs. Linked in: 2026-11-15-pseudo-weapon-swap-auto-stow (closing line -> dissolve build log), 2026-12-22-pseudo-niagara-blood-droplets-lit-mesh-spheres-facing-velocity (Related -> melee hit feedback build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 - 2026-12-31: today's posts made the camera wiki page incomplete: /wiki/pseudo/systems/camera (fade objects paragraph: small props and pillars now fade automatically by size, role component forces either way; link to the auto fade build log). Linked in: 2026-12-03-pseudo-camera-fade-objects-custom-primitive-data (Update line: the default flipped to size-based), 2026-11-26-pseudo-training-dummies-combat-test-map (Related -> training room build log), 2026-12-08-pseudo-post-process-house-look-camera-owns (Related -> lighting presets build log). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture).
 - 2027-01-01: today's boss post made /wiki/pseudo/systems/rampage out of date: intro, patterns table (leap slam row, attack choice by distance), the recovery paragraph and the leap slam section now describe what was built, with facts from the record. Linked today's posts in: the rampage wiki page (Related pages + leap section), 2026-11-14-pseudo-melee-hit-detection-build (closing Related line -> capsule surface check), 2026-12-20-pseudo-boss-leap-slam-launchcharacter-arc-data-driven-patterns-arena-entrance (Related line -> recovery / safe-landing leap post). Media backfill: no published PSEUDO post left without captures that is not already in the list below.
+- 2027-01-02: linked today's posts in: /wiki/pseudo/systems/enemy-ai (paragraph under the roster: shield elite and sniper are built, links to the frontal guard, aim line and cone / turret build logs), 2026-12-05-pseudo-enemy-attack-telegraph-gameplay-cue-montage-flash (Related line -> aim line and cone telegraph), 2026-12-26-tumble-teams-devlog-05-hud-lost-after-seamless-travel-code-built-menus (Next line -> DevLog #6). Media backfill: nothing new to do (no open Screenshots wanted line has a usable capture; no unchecked published post left).
 
 ## Media backfill done
 
@@ -587,3 +596,6 @@ Format: `- PSEUDO: Documents/Issues/ISS-NNN <name>.md -> <post slug | skipped: r
 - 2027-01-02-pseudo-boss-recovery-step-safe-landing-leap-slam-attack-choice-by-distance: no captures
 - 2027-01-02-pseudo-narration-rigged-die-roll-unlock-tag-per-item-carry-choice-across-server-travel-near-clip-plane: no usable captures (see Screenshots wanted)
 - 2027-01-02-pseudo-server-melee-hit-validation-rejects-big-enemies-distance-to-capsule-surface: no captures
+- 2027-01-03-pseudo-enemy-frontal-shield-guard-server-hit-path-predicted-block-cue-turn-rate-flank: 1 still + cover (guard pose, front block)
+- 2027-01-03-pseudo-sniper-aim-line-replicated-lock-point-gameplay-cue-projectile-sweep-impact: 1 still + cover (line tracking, line locked)
+- 2027-01-03-pseudo-cone-aoe-summoned-turret-single-bone-skeletal-mesh-stationary-enemy: 1 still + cover (cone telegraph, flame breath)
