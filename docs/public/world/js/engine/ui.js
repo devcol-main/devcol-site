@@ -252,9 +252,11 @@ export function createUI(G, root) {
     const reloadTo = url => { s.flush(); location.assign(url) }
 
     const code = h('input', { type: 'text', id: 'code-in', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'DC-XXXX-XXXX', maxlength: '16', 'aria-label': t('Enter a continue code') })
-    const apply = h('button', { type: 'button', onclick: () => {
+    const apply = h('button', { type: 'button', onclick: async () => {
+      const typed = String(code.value).trim().toUpperCase()
       if (isDemoCode(code.value)) { msg.textContent = t('Starting demo...'); reloadTo(demoUrl(true)); return }
       if (String(code.value).trim().toLowerCase() === 'god' && G.unlockGod) { G.unlockGod(); code.value = ''; ui.toast('God mode is on. Switch it off under Settings.'); renderMenu(body); return }
+      if (typed.length === 16 && G.unlockOwner && await G.unlockOwner(typed)) { ui.toast('Owner mode is on. Switch it off under Settings.'); renderMenu(body); return }
       if (s.importCode(code.value)) { msg.textContent = t('Progress restored.'); renderMenu(body) } else msg.textContent = t('That code is not valid.')
     } }, t('Use code'))
     code.addEventListener('keydown', e => { if (e.key === 'Enter') apply.click() })

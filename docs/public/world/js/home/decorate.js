@@ -3,7 +3,7 @@
 import * as THREE from '../../vendor/three.module.min.js'
 import * as D from './data.js'
 import { piece, size, cells } from './furniture.js'
-import { ROOFS } from './isle.js'
+import { ROOFS } from './isle-art.js'
 import { el } from './panels.js'
 
 export function createDecorate(G, H) {

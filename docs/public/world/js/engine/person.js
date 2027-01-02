@@ -1,10 +1,10 @@
-// The World person: one body, one rounded-square head, nine faces, four outfits. One skinned mesh and one draw call each.
+// The World person: one body, one rounded-square head, nine faces, four outfits and the owner's. One skinned mesh and one draw call each.
 // Drawn at three levels of detail that share one skeleton; the mesh picks a level from its size on screen, and the drawing
 // of a level happens between frames. engine/kit.js wraps this as kit.character(). The look was designed in
 // automation/world-online/visual-samples (chars.html); this file is the one in use.
 import { THREE, PI, detail, fine, N, col, smooth, two, mix, dim, g4, cyl, cone, sph, cap, torus, tube, rbox, lathe, weld, blob, frame, Bag, mesh, rev, spline, clay, rod, V3, melt, org, paint, decal, stroke, lock } from './person-shapes.js'
 
-const PAPER = '#fbf9f3', PAPER2 = '#eae5d9', WOOD = '#c39a6d', WOODL = '#dcb88c', DARK = '#2b1e22', GOLD = '#f0c250', HY = 0.25, IRIS = '#7a5236'
+const PAPER = '#fbf9f3', PAPER2 = '#eae5d9', WOOD = '#c39a6d', WOODL = '#dcb88c', DARK = '#2b1e22', SCARF = '#c8453d', GOLD = '#f0c250', HY = 0.25, IRIS = '#7a5236'
 const rng = seed => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 
 // ---- one material for everybody. fx = glow, gloss, surface (1 knit, .6 woven cloth, .3 hair, 0 smooth) ----
@@ -173,11 +173,13 @@ function torso(b, o) {
     two(s => { decal(b, CT, s * 0.142, -0.005, 0.05, 0.05, 0.001, T, { n: 5, puff: 0.011, k: 0.6, to: T2 }); decal(b, CT, s * 0.142, 0.042, 0.055, 0.019, 0.006, T2, { n: 4, puff: 0.012, k: 0.6 }) })
     b.put(rev(ribs(y => 0.112 + 0.052 * Math.pow(Math.max(0, 1 - ((y - 0.405) / 0.056) ** 2), 0.5), 17, 0.018), 0.35, 0.46, 6, 68), T2, 0, 0, 0, { k: 1, to: mix(T2, '#ffffff', 0.12) }) // rolled knit collar
   } else {
-    b.put(rev(TORSO, over(o) ? 0.04 : -0.1, 0.43, 13, 32), T, 0, 0, 0, { k: over(o) ? 1 : 0.6, to: T2 }); b.put(rev(ribs(y => 0.1 + 0.04 * Math.pow(Math.max(0, 1 - ((y - 0.405) / 0.045) ** 2), 0.5), 15, 0.018), 0.362, 0.448, 5, 60), T2, 0, 0, 0, { k: 1 })
+    b.put(rev(TORSO, over(o) ? 0.04 : -0.1, 0.43, 13, 32), T, 0, 0, 0, { k: over(o) ? 1 : 0.6, to: T2 }); if (o.wear !== 'owner') b.put(rev(ribs(y => 0.1 + 0.04 * Math.pow(Math.max(0, 1 - ((y - 0.405) / 0.045) ** 2), 0.5), 15, 0.018), 0.362, 0.448, 5, 60), T2, 0, 0, 0, { k: 1 })
   }
-  if (o.wear === 'hoodie') { // hood at the back, one wide pocket, two cords
+  if (o.wear === 'hoodie' || o.wear === 'owner') { // hood at the back, one wide pocket, two cords
     ring(0.222, -0.088, 0.026, T2, { k: 1 }); decal(b, TS, 0, 0.005, 0.125, 0.062, 0.001, T2, { puff: 0.014, k: 0.6, shape: (u, v) => [u * (v > 0 ? 1 - 0.38 * v : 1), v], n: 5 }); b.put(sph(0.17, 26, 16), T, 0, 0.35, -0.13, { s: [1, 0.62, 0.72], r: [0.35, 0, 0], k: 0.6, to: T2 })
-    two(s => b.put(cap(0.008, 0.1, 3, 7), PAPER, s * 0.045, 0.27, TS(0.045, 0.27) + 0.006, { r: [-0.25, 0, s * 0.06] }))
+    if (o.wear === 'owner') { // the small square of the logo and a knitted scarf
+      b.rot(-0.095, 0.2, TS(0.095, 0.2) + 0.002, [-0.14, -0.42, 0], () => b.put(frame(0.075, 0.075, 0.02, 0.016, 0.014, 0.003, 1), PAPER)); b.put(rev(ribs(y => 0.118 + 0.072 * Math.pow(Math.max(0, 1 - ((y - 0.39) / 0.068) ** 2), 0.5), 18, 0.02), 0.324, 0.456, 7, 72), SCARF, 0, 0, 0, { k: 1, to: '#dc5d53' })
+    } else two(s => b.put(cap(0.008, 0.1, 3, 7), PAPER, s * 0.045, 0.27, TS(0.045, 0.27) + 0.006, { r: [-0.25, 0, s * 0.06] }))
   }
   if (o.wear === 'overalls') {
     const P = o.bc, P2 = mix(P, '#ffffff', 0.16), D = dim(P, 0.62), S = on(y => Math.max(PANTS(Math.min(0.14, y)), TORSO(y) + 0.014)); b.put(rev(PANTS, -0.1, 0.14, 7, 32), P, 0, 0, 0, { ...K, to: P2 }); ring(0.247, 0.135, 0.011, P2)
@@ -190,10 +192,10 @@ function skirt(b, o) { // pleats
   const P = fine() ? 0.035 : 0, R = spline([[0.355, -0.15], [0.345, -0.11], [0.285, 0], [0.236, 0.09]]); b.put(rev((y, a) => R(y) * (1 + P * smooth(0.09, -0.12, y) * Math.cos(a * 18)), -0.15, 0.09, 8, 108), o.bc, 0, 0, 0, { k: 0.6, to: mix(o.bc, '#ffffff', 0.1) })
   b.put(rev((y, a) => R(y) * (1.006 + P * smooth(0.09, -0.12, y) * Math.cos(a * 18)), -0.125, -0.108, 1, 108), PAPER2, 0, 0, 0, { k: 0.6 })
 }
-function pack(b, big) {
-  const [W1, W2, W3] = [WOODL, WOOD, '#ecd2a8'], k = big ? 1.12 : 0.9, q = { k: 0.6 }
+function pack(b, big, owner) {
+  const [W1, W2, W3] = owner ? [PAPER2, '#d9d2c3', PAPER] : [WOODL, WOOD, '#ecd2a8'], k = big ? 1.12 : 0.9, q = { k: 0.6 }
   b.in(0, 0.18 * (1 - k), -0.2 * (1 - k), 0, k, () => { b.put(rbox(0.34, 0.35, 0.18, 0.085, 3), W1, 0, 0.18, -0.285, { ...q, to: mix(W1, '#ffffff', 0.15) }); b.put(rbox(0.3, 0.15, 0.19, 0.07, 2), W2, 0, 0.3, -0.292, q); b.put(rbox(0.22, 0.15, 0.09, 0.042, 2), W3, 0, 0.1, -0.375, q); b.put(rbox(0.2, 0.05, 0.095, 0.022, 2), W2, 0, 0.165, -0.378, q); b.put(rbox(0.035, 0.05, 0.02, 0.008, 1), GOLD, 0, 0.14, -0.426, { gloss: 0.8 }); two(s => { b.put(rbox(0.03, 0.12, 0.014, 0.006, 1), dim(W2, 0.75), s * 0.085, 0.24, -0.387); b.put(rbox(0.04, 0.03, 0.016, 0.007, 1), GOLD, s * 0.085, 0.215, -0.392, { gloss: 0.8 }) }); b.put(torus(0.035, 0.011, 7, 16, PI), W2, 0, 0.365, -0.27) })
-  if (big) { b.put(cap(0.055, 0.24, 6, 18), '#8fa98b', 0, 0.42, -0.3, { r: [0, 0, PI / 2], k: 1 }); two(s => b.put(torus(0.057, 0.01, 7, 20), W2, s * 0.085, 0.42, -0.3, { r: [0, PI / 2, 0] })) }
+  if (big) { b.put(cap(0.055, 0.24, 6, 18), owner ? SCARF : '#8fa98b', 0, 0.42, -0.3, { r: [0, 0, PI / 2], k: 1 }); two(s => b.put(torus(0.057, 0.01, 7, 20), W2, s * 0.085, 0.42, -0.3, { r: [0, PI / 2, 0] })) }
   two(s => b.put(tube([[s * 0.1, 0.33, -0.25], [s * 0.115, 0.385, -0.14], [s * 0.13, 0.405, -0.04], [s * 0.15, 0.345, 0.12], [s * 0.172, 0.22, 0.188], [s * 0.2, 0.08, 0.16], [s * 0.25, 0.03, 0.02], [s * 0.225, 0.06, -0.14], [s * 0.12, 0.1, -0.275]], 0.019, 20, 6), W2, 0, 0, 0, q))
 }
 const swing = (k, y1, y0) => (x, y) => { const t = smooth(y1, y0, y) * k, s = smooth(-0.07, 0.07, x); return { l1: t * (1 - s), l2: t * s } } // cloth follows the thighs
@@ -223,7 +225,7 @@ function parts(o) {
     if (fine()) for (const [z, v] of [[0.082, 0.137], [0.108, 0.126]]) b.put(cap(0.0075, 0.05, 4, 8), pale ? '#c8453d' : PAPER, 0, y + v, z, { r: [0.4, 0, PI / 2] })
   }
   const out = {
-    body: [body(b => { torso(b, o); if (o.pack !== 'none') pack(b, o.pack === 'big') }), o.wear === 'coat' ? swing(0.16, 0.02, -0.14) : undefined],
+    body: [body(b => { torso(b, o); if (o.pack !== 'none') pack(b, o.pack === 'big', o.wear === 'owner') }), o.wear === 'coat' ? swing(0.16, 0.02, -0.14) : undefined],
     head: [B => {
       face(0, b => {
         let n0 = b.n; b.put(skull(), SK, 0, 0, 0, { gloss: 0.12 }); paint(b, n0, sk)
@@ -254,6 +256,7 @@ function parts(o) {
     k1: [shoe()], k2: [shoe()],
   }
   if (bare) out.skirt = [body(b => skirt(b, o)), swing(0.5, 0.07, -0.13)]
+  if (o.wear === 'owner') out.scarf = [body(b => { b.put(rbox(0.1, 0.22, 0.045, 0.02, 3), SCARF, 0, -0.1, 0, { k: 1, to: '#d4534a' }); for (let i = 0; i < 4; i++) b.put(cap(0.01, 0.03, 3, 7), '#dc5d53', -0.036 + i * 0.024, -0.225, 0) })]
   if (o.hair === 'tail') out.tail = [b => b.in(0, hat === 'none' || hat === 'crown' ? 0 : -0.1, 0, 0, 1, () => pony(b, o))]
   return out
 }
@@ -261,7 +264,7 @@ function parts(o) {
 // ---- skeleton: the same for every look, in metres of a 1.37 m person ----
 const B = BASE, TAIL = B.head(new THREE.Vector3(0, 0.37, -0.375)).multiplyScalar(B.hs), HIP = 0.33 + B.leg, ELBOW = -0.115 - B.arm / 2, KNEE = -0.115 - B.leg / 2
 const BONES = { // name: [parent, x, y, z]
-  hip: [null, 0, HIP, 0], body: ['hip', 0, 0, 0], head: ['body', 0, 0.46 * B.bh, 0], skirt: ['body', 0, 0, 0], tail: ['head', TAIL.x, TAIL.y, TAIL.z],
+  hip: [null, 0, HIP, 0], body: ['hip', 0, 0, 0], head: ['body', 0, 0.46 * B.bh, 0], skirt: ['body', 0, 0, 0], scarf: ['body', 0.09 * B.bw, 0.35 * B.bh, 0.19 * B.bw], tail: ['head', TAIL.x, TAIL.y, TAIL.z],
   eye: ['head', 0, EYE_Y * B.hs, 0], lid: ['head', 0, EYE_Y * B.hs, 0], smile: ['head', 0, MOUTH_Y * B.hs, 0], laugh: ['head', 0, MOUTH_Y * B.hs, 0],
   a1: ['body', -0.205 * B.bw, 0.325 * B.bh, 0], a2: ['body', 0.205 * B.bw, 0.325 * B.bh, 0], e1: ['a1', 0, ELBOW, 0], e2: ['a2', 0, ELBOW, 0],
   l1: ['hip', -0.103 * B.bw, 0, 0], l2: ['hip', 0.103 * B.bw, 0, 0], k1: ['l1', 0, KNEE, 0], k2: ['l2', 0, KNEE, 0],
@@ -377,6 +380,7 @@ export function person() {
     p.a1.rotation.set(a1.rotation.x + reach, 0, a1.rotation.z - 0.3 - 0.5 * up1 - Math.sin(t * 2) * 0.03 * i); p.a2.rotation.set(a2.rotation.x + reach, 0, a2.rotation.z + 0.3 + 0.5 * up2 + Math.sin(t * 2) * 0.03 * i)
     p.e1.rotation.set((-0.16 - 0.55 * a) * (1 - up1), 0, 0.1); p.e2.rotation.set((-0.16 - 0.55 * a) * (1 - up2), 0, -0.1)
     p.head.rotation.set(0.02 + Math.sin(t * 0.9) * 0.025 - 0.04 * a, Math.sin(t * 0.55) * 0.13 * i - s * 0.08 * a, Math.sin(t * 0.7) * 0.035 * i - (up2 - up1) * 0.09)
+    p.scarf.rotation.set(Math.sin(phase * 2 - 0.9) * 0.14 * a + Math.sin(t * 1.7) * 0.03 - 0.12 - 0.1 * a, 0, Math.sin(phase - 0.7) * 0.22 * a + Math.sin(t * 1.2) * 0.04)
     p.tail.rotation.set(Math.sin(phase * 2 - 0.9) * 0.14 * a + Math.sin(t * 1.7) * 0.03 + 0.12 * a, 0, Math.sin(phase - 0.7) * 0.22 * a + Math.sin(t * 1.2) * 0.04)
     const shut = t % 3.9 < 0.13 ? 0.08 : 1
     p.eye.scale.set(1, joy ? 0.001 : shut, joy ? 0.001 : 1); p.lid.scale.setScalar(joy ? 1 : 0.001); p.laugh.scale.setScalar(joy ? 1 : 0.001); p.smile.scale.setScalar(joy ? 0.001 : 1)

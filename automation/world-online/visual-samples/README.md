@@ -36,3 +36,5 @@ Sources are in `src/`; `build.sh` writes `dist/samples.js` and `dist/cast.js` (t
 ## Status
 
 The chosen character is in the World now: `docs/public/world/js/engine/person.js`. This folder is the record of the samples; change the World file, not these.
+
+Looks D and F are in the World too, in `docs/public/world/js/home/isle-art.js` and `furniture.js`: F for every personal island, D for the owner's. Left out: the wooden deck with the sofa, because players place their own furniture there.

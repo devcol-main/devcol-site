@@ -11,6 +11,10 @@ const SHOES = ['#8a6a46', '#3a2a22', '#14110f', '#f4f1ea', '#e2574c', '#3d62c9',
 const HATC = ['#d9473f', '#f08a3c', '#f2c230', '#5cbf5a', '#3a86d9', '#8e6bd9', '#ec7fb0', '#14110f', '#f4f1ea']
 const HAIR_STYLES = [['short', 'Short'], ['long', 'Long'], ['bob', 'Bob'], ['tail', 'Ponytail'], ['bun', 'Bun'], ['curly', 'Curly'], ['none', 'Bald']]
 const OUTFITS = [['coat', 'Coat'], ['overalls', 'Overalls'], ['skirt', 'Skirt'], ['hoodie', 'Hoodie']]
+// The site owner's outfit and island (home/isle-art.js). A code typed under "Use code" switches it on in this browser. It is
+// decoration only: anyone could switch it on in their own browser, and isPanelLook() keeps it from showing to other players.
+const OWNER = ['owner', 'DevCol'], OWNER_HASH = '50c212adb77abd84c5d1df5fd8c5840da53fea1de143bf67c3b11b55e461bf74'
+const OWNER_LOOK = { skin: '#f6cfa6', hair: '#3a2a22', hairStyle: 'short', outfit: 'owner', face: 'plain', shirt: '#2a2826', pants: '#cfc5b2', shoes: '#f4f1ea', hat: 'beanie', hatColor: '#f4f1ea', backpack: 'big' }
 const FACE = [['plain', 'Calm'], ['logo', 'Logo'], ['rascal', 'Rascal'], ['happy', 'Happy'], ['aloof', 'Aloof'], ['bold', 'Bold'], ['wow', 'Surprised'], ['shy', 'Shy'], ['wink', 'Wink']]
 const HATS = [['none', 'No hat'], ['cap', 'Cap'], ['beanie', 'Beanie'], ['straw', 'Straw hat'], ['crown', 'Crown']]
 const PACKS = [['none', 'No backpack'], ['small', 'Small'], ['big', 'Big']]
@@ -39,7 +43,8 @@ export function install(G) {
   const K = G.kit, ui = G.ui, t = G.t || (x => x)
   installQuests(G)
   const Q = G.quests
-  const locked = item => Q.itemLocked(item)
+  G.owner = !!G.save.setting('owner')
+  const locked = item => !G.owner && Q.itemLocked(item)
   // Items of a look that are still locked ('hat:crown', 'backpack:big', 'colours:night').
   const lockedItems = l => {
     const out = []
@@ -50,13 +55,14 @@ export function install(G) {
   }
   // A saved or imported look may use something still locked: those parts fall back to the default look.
   const clean = l => {
+    if (l.outfit === 'owner' && !G.owner) Object.assign(l, DEFAULT_LOOK)
     if (l.hat !== 'none' && locked('hat:' + l.hat)) l.hat = DEFAULT_LOOK.hat
     if (l.backpack !== 'small' && l.backpack !== 'none' && locked('backpack:' + l.backpack)) l.backpack = DEFAULT_LOOK.backpack
     if (locked('colours:night')) for (const k in NIGHT) if (NIGHT[k].indexOf(String(l[k]).toLowerCase()) >= 0) l[k] = DEFAULT_LOOK[k]
     return l
   }
   const look = Object.assign({}, DEFAULT_LOOK)
-  const allowed = { hairStyle: HAIR_STYLES, outfit: OUTFITS, face: FACE, hat: HATS, backpack: PACKS }
+  const allowed = { hairStyle: HAIR_STYLES, outfit: [...OUTFITS, OWNER], face: FACE, hat: HATS, backpack: PACKS }
   const isHex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
   // Saved value is untrusted (localStorage): keep only known fields with valid values.
   try {
@@ -77,6 +83,22 @@ export function install(G) {
   }
   apply(false)
   G.look = { get: () => Object.assign({}, look), set(l) { Object.assign(look, l); clean(look); apply(true); refresh() } }
+
+  const ownerSwitch = () => ui.addSetting({ id: 'owner', label: 'Owner mode', get: () => G.owner, set: setOwner })
+  function setOwner(v) {
+    G.owner = !!v; G.save.setting('owner', G.owner)
+    if (v) Object.assign(look, OWNER_LOOK)
+    clean(look); apply(true); refresh(); G.emit('owner', G.owner)
+  }
+  // -> true when `code` is the owner's code
+  G.unlockOwner = async code => {
+    if (!window.crypto || !crypto.subtle) return false
+    const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('devcol-world-owner:' + code)))
+    if (Array.from(d, b => b.toString(16).padStart(2, '0')).join('') !== OWNER_HASH) return false
+    if (!G.owner) { ownerSwitch(); setOwner(true) }
+    return true
+  }
+  if (G.owner) ownerSwitch()
 
   const h = (tag, attrs, ...kids) => {
     const el = document.createElement(tag)
@@ -114,7 +136,7 @@ export function install(G) {
         if (item && locked(item)) { showLock(note, item); return }
         note.hidden = true; look[key] = v; apply(true); refresh()
       } }, t(name))
-      row.append(b); btns.push({ el: b, test: () => isOn(key, v), lock: item })
+      row.append(b); btns.push({ el: b, test: () => isOn(key, v), lock: item, hide: v === 'owner' ? () => !G.owner : null })
     }
     return h('div', null, h('h3', null, t(label)), row, note)
   }
@@ -197,12 +219,13 @@ export function install(G) {
     h('div', { class: 'ch-top' }, h('h3', null, t('Looks')), h('button', { type: 'button', class: 'ghost', onclick: randomize }, t('Random'))),
     presetNote, presets,
     styleRow('face', FACE, 'Face'), swatchRow('skin', SKIN, 'Skin'), swatchRow('hair', HAIR, 'Hair colour'), styleRow('hairStyle', HAIR_STYLES, 'Hair style'),
-    styleRow('outfit', OUTFITS, 'Outfit'), swatchRow('shirt', SHIRT, 'Top colour'), swatchRow('pants', PANTS, 'Trousers and skirt'), swatchRow('shoes', SHOES, 'Shoes'),
+    styleRow('outfit', [...OUTFITS, OWNER], 'Outfit'), swatchRow('shirt', SHIRT, 'Top colour'), swatchRow('pants', PANTS, 'Trousers and skirt'), swatchRow('shoes', SHOES, 'Shoes'),
     styleRow('hat', HATS, 'Hat', 'hat'), swatchRow('hatColor', HATC, 'Hat colour', () => look.hat === 'cap' || look.hat === 'beanie'),
     styleRow('backpack', PACKS, 'Backpack', 'backpack'), petRow)
 
   function refresh() {
     for (const b of btns) {
+      if (b.hide) b.el.hidden = b.hide()
       if (b.vis) b.el.hidden = !b.vis()
       else {
         if (b.test) b.el.classList.toggle('on', !!b.test())

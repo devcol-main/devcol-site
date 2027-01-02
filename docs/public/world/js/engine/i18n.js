@@ -168,6 +168,7 @@ Object.assign(KO, {
 
 // Character panel (world/character.js)
 Object.assign(KO, {
+  'Owner mode': '주인장 모드', 'Owner mode is on. Switch it off under Settings.': '주인장 모드를 켰어요. 설정에서 끌 수 있어요.',
   'Character': '캐릭터', 'Looks': '외형', 'Random': '랜덤', 'Skin': '피부', 'Hair colour': '머리 색', 'Hair style': '머리 모양', 'Shirt': '상의', 'Pants': '하의', 'Shoes': '신발', 'Hat': '모자', 'Hat colour': '모자 색', 'Backpack': '배낭', 'Pet': '반려동물', 'Short': '짧은 머리', 'Bob': '단발', 'Ponytail': '묶은 머리', 'Curly': '곱슬머리', 'Outfit': '옷차림', 'Coat': '코트', 'Overalls': '멜빵바지', 'Skirt': '치마', 'Hoodie': '후드티', 'Top colour': '상의 색', 'Trousers and skirt': '바지·치마 색', 'Face': '표정', 'Calm': '기본', 'Logo': '로고', 'Rascal': '장난꾸러기', 'Happy': '방긋', 'Aloof': '새침', 'Bold': '씩씩', 'Surprised': '깜짝', 'Shy': '수줍', 'Wink': '윙크', 'Long': '긴 머리', 'Bun': '올림머리', 'Bald': '민머리', 'No hat': '모자 없음', 'Cap': '캡모자', 'Beanie': '비니', 'Straw hat': '밀짚모자', 'Crown': '왕관', 'No backpack': '배낭 없음', 'Small': '작은 배낭', 'Big': '큰 배낭', 'Dog': '강아지', 'Cat': '고양이', 'Fox': '여우', 'None': '없음', 'Explorer': '탐험가', 'Farmer': '농부', 'Royal': '왕족', 'Ninja': '닌자', 'Sunny': '써니',
   'Sailor': '선원',
 })
