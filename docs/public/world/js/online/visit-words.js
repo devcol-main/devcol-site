@@ -11,7 +11,7 @@ export const KO = {
   'The island gate was closed.': '섬의 문이 닫혔어요.', 'That island is closed. Ask your friend for a new link.': '닫힌 섬이에요. 친구에게 새 링크를 받아 주세요.',
   'Your gate is open. It closes when you leave the island.': '문이 열려 있어요. 섬을 떠나면 닫혀요.', 'Close the gate': '문 닫기', 'Open the gate': '문 열기', 'Opening...': '여는 중...',
   'Turn solo play off to invite friends.': '친구를 초대하려면 혼자 플레이를 끄세요.', 'Opening your island is not available here.': '여기서는 섬을 열 수 없어요.',
-  'Sign in to open your island to friends. They do not need an account.': '친구에게 섬을 열려면 로그인하세요. 친구는 계정이 없어도 돼요.', 'Sign in with Discord': 'Discord로 로그인',
+  'Sign in to open your island to friends. They do not need an account.': '친구에게 섬을 열려면 로그인하세요. 친구는 계정이 없어도 돼요.', 'Sign in or sign up': '로그인 · 회원가입',
   'Open the gate and share the link. Up to 7 friends can look around and water your crops. They cannot move or take anything.': '문을 열고 링크를 보내세요. 친구 7명까지 구경하고 물을 줄 수 있어요. 물건을 옮기거나 가져갈 수는 없어요.',
   'Friends who open the link visit this island while its gate is open.': '문이 열려 있는 동안 링크를 연 친구가 이 섬에 와요.',
   'Solo play is on. Turn it off under Online and open the link again.': '혼자 플레이가 켜져 있어요. 온라인 메뉴에서 끄고 링크를 다시 여세요.',

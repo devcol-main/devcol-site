@@ -7,7 +7,7 @@
 | `SOUND_ENABLED` | 음악과 효과음 | 아니요 |
 | `HOME_ENABLED` | 채집, 상점, 내 섬 | 아니요 |
 | `ONLINE_ENABLED` | 같이 놀기, 경주, 술래잡기 | 예. 섬 방문에는 `HOME_ENABLED`도 필요 |
-| `ACCOUNT_ENABLED` | Discord 로그인, 기기 간 저장, 내 섬 열기 | 예. Discord 앱도 필요 |
+| `ACCOUNT_ENABLED` | 이메일·Google 로그인, 기기 간 저장, 내 섬 열기 | 예. Resend와 Google 설정도 필요 |
 
 **서버 없이 소리와 내 섬부터 켤 수 있다.** 비용과 장애 위험이 없으므로 이 둘을 먼저 공개하는 순서를 권한다.
 
@@ -23,7 +23,7 @@ npm run dev
 node scripts/static.mjs ../devcol-site/world-stage-1/docs/public
 ```
 
-`http://localhost:4180/world/?online=1&home=1&sound=1`을 창 두 개(하나는 시크릿 창)로 연다. 로그인은 Discord 앱을 만들기 전에는 시험할 수 없다.
+`http://localhost:4180/world/?online=1&home=1&sound=1`을 창 두 개(하나는 시크릿 창)로 연다. 로그인은 비밀값을 넣기 전에는 시험할 수 없다.
 
 ## 2. 서버 배포
 
@@ -40,7 +40,7 @@ node scripts/static.mjs ../devcol-site/world-stage-1/docs/public
    npm run release
    ```
 4. `https://w.devcol.net/`이 `Not found`라고 답하면 된 것이다. 이때까지 사이트는 그대로다.
-5. 로그인까지 켤 때만: `automation/world-auth/README.md`의 Discord 앱과 비밀값.
+5. 로그인까지 켤 때만: `automation/world-auth/README.md`의 Resend, Google, 비밀값.
 
 ## 3. 켜기
 

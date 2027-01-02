@@ -1,5 +1,5 @@
-// Optional Discord sign-in: exploration progress and the personal island follow the player to other devices.
-// Loaded by main.js only while switched on, after js/home. Server: src/account.ts in devcol-world-server.
+// Optional sign-in (a code by email, or Google): exploration progress and the personal island follow the player to other devices.
+// Loaded by main.js only while switched on, after js/home. Server: src/signin.ts and src/account.ts in devcol-world-server.
 //
 // Exploration progress only ever grows, so both copies are merged without asking. The island cannot be merged: when it was
 // changed here and elsewhere since the last sync, the player picks one copy (dates and contents are shown).
@@ -48,7 +48,7 @@ export function install(G) {
   const trouble = r => say(r.status === 429 ? 'Too many requests. Trying again later.' : 'Could not reach the save server. Everything is still saved on this device.', true)
   function signedOut(s) {
     clearTimeout(timer); timer = 0; ready = false; sent = ''; choice = null; sure = false
-    store('localStorage', TOKEN_KEY, ''); store('localStorage', SYNC_KEY, '')
+    store('localStorage', TOKEN_KEY, ''); store('localStorage', SYNC_KEY, ''); me = null
     say(s || '', !!s); G.emit('account')
   }
 
@@ -131,26 +131,91 @@ export function install(G) {
   }
 
   // ---- signing in and out ----
-  async function signIn() {
+  // The panel: an address, then the six digits sent to it. Closing it keeps the step, the code stays good for 10 minutes.
+  const door = G.ui.createPanel('signin', 'Sign in')
+  let step = null // { txn, email, at } once a code was sent
+  let note = '', noteBad = false
+  const form = { email: '', age: false, news: false }
+  const WHY = { email: 'Check the email address.', wait: 'Wait a minute before asking for another code.', busy: 'Too many tries. Please come back in an hour.', full: 'We cannot send more emails today. Please use Google or come back tomorrow.', mail: 'The email could not be sent. Please try again.', code: 'That code is not right.', expired: 'That code no longer works. Ask for a new one.' }
+  const why = r => (r.data && WHY[r.data.error]) || (r.status ? 'Sign-in did not work. Please try again.' : 'Could not reach the save server. Everything is still saved on this device.')
+  function tell(s, isBad) { note = s; noteBad = !!isBad; const n = door.body.querySelector('.acct-line'); if (n) { n.textContent = t(s); n.classList.toggle('err', noteBad) } }
+  function lock(on) { busy = on; for (const b of door.body.querySelectorAll('button,input')) b.disabled = on; draw() }
+  function paint(focus) {
+    const tick = (id, key, label) => el('label', { class: 'acct-tick' }, el('input', { type: 'checkbox', id, checked: form[key] ? '' : false, onchange: e => { form[key] = e.target.checked } }), el('span', null, t(label)))
+    const line = el('p', { class: 'acct-line' + (noteBad ? ' err' : ''), role: 'status' }, t(note))
+    const kids = step
+      ? [el('form', { onsubmit: e => { e.preventDefault(); check() } },
+          el('label', { for: 'acct-code' }, t('We sent six digits to') + ' ', el('b', null, step.email)),
+          el('input', { id: 'acct-code', class: 'acct-in acct-code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7', placeholder: '000000' }),
+          el('button', { type: 'submit', id: 'acct-check', class: 'acct-main' }, t('Sign in'))),
+        line, el('p', { class: 'small' }, t('Nothing there? Look in the spam folder.')),
+        el('div', { class: 'row' }, el('button', { type: 'button', id: 'acct-again', class: 'ghost', onclick: send }, t('Send a new code')), el('button', { type: 'button', id: 'acct-other', class: 'ghost', onclick: () => { step = null; note = ''; paint(true) } }, t('Use another address')))]
+      : [el('p', null, t('One step for new and returning players. There is no password.')),
+        el('form', { novalidate: '', onsubmit: e => { e.preventDefault(); send() } },
+          el('label', { for: 'acct-mail' }, t('Email')),
+          el('input', { id: 'acct-mail', class: 'acct-in', type: 'email', autocomplete: 'email', maxlength: '254', placeholder: 'you@example.com', oninput: e => { form.email = e.target.value } }),
+          tick('acct-age', 'age', 'I am 14 or older. (Needed)'), tick('acct-news', 'news', 'Send me news about DevCol games by email. (Optional)'),
+          el('button', { type: 'submit', id: 'acct-send', class: 'acct-main' }, t('Email me a code'))),
+        el('button', { type: 'button', id: 'acct-google', class: 'acct-main acct-alt', onclick: google }, t('Continue with Google')),
+        line, el('p', { class: 'small' }, t('Younger than 14? You can play everything as a guest.'), ' ', el('a', { href: '/privacy-policy', target: '_blank', rel: 'noopener' }, t('Privacy policy')))]
+    door.body.replaceChildren(el('div', { class: 'acct' }, ...kids))
+    const first = door.body.querySelector('.acct-in')
+    if (!step) first.value = form.email
+    if (focus) first.focus({ preventScroll: true })
+  }
+  door.onOpen = () => { if (step && Date.now() - step.at > 600000) step = null; note = ''; noteBad = false; paint() }
+  function signIn() { if (!busy && !token()) door.open() }
+  function may() {
+    if (busy) return false
+    if (!form.age) { tell('Please confirm that you are 14 or older.', true); return false }
+    if (navigator.onLine === false) { tell('You are offline. Try again when you are connected.', true); return false }
+    return true
+  }
+  async function send() {
+    if (!may()) return
+    const email = form.email.trim()
+    if (!/^\S+@\S+\.\S+$/.test(email)) { tell(WHY.email, true); return }
+    lock(true); tell('Sending...')
+    const r = await call('POST', '/auth/email', { email, age: true, news: form.news, lang: G.lang })
+    lock(false)
+    if (r.ok && r.data && r.data.txn) { step = { txn: r.data.txn, email, at: Date.now() }; note = ''; noteBad = false; paint(true) } else tell(why(r), true)
+  }
+  async function check() {
+    const code = door.body.querySelector('#acct-code').value.replace(/\s/g, '')
     if (busy) return
-    if (navigator.onLine === false) { say('You are offline. Try again when you are connected.', true); return }
-    busy = true; say('Opening Discord...')
+    if (!/^\d{6}$/.test(code)) { tell(WHY.code, true); return }
+    lock(true); tell('Signing in...')
+    const r = await call('POST', '/auth/email/verify', { txn: step.txn, code })
+    lock(false)
+    if (r.ok && r.data && r.data.token) { step = null; door.close(); entered(r.data.token) } else tell(why(r), true)
+  }
+  async function google() {
+    if (!may()) return
+    lock(true); tell('Opening Google...')
     const key = b64u(crypto.getRandomValues(new Uint8Array(32)))
     store('sessionStorage', TX_KEY, key)
     const bind = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)))
     G.save.flush(); if (home()) home().write()
-    location.assign(API + '/auth/start?bind=' + bind + '&return=' + encodeURIComponent(location.origin + location.pathname + location.search))
+    location.assign(API + '/auth/google?bind=' + bind + '&age=1' + (form.news ? '&news=1' : '') + '&return=' + encodeURIComponent(location.origin + location.pathname + location.search))
   }
+  addEventListener('pageshow', e => { if (e.persisted) { lock(false); tell('') } }) // back from Google without choosing
   async function finish(code) {
     const key = store('sessionStorage', TX_KEY); store('sessionStorage', TX_KEY, '')
     busy = true; say('Signing in...')
     const r = await call('POST', '/auth/session', { code, key })
     busy = false
     if (!r.ok || !r.data || !r.data.token) { if (r.status) say('Sign-in did not work. Please try again.', true); else trouble(r); return }
-    store('localStorage', SYNC_KEY, ''); store('localStorage', TOKEN_KEY, r.data.token)
-    G.ui.toast('Signed in. Your progress now follows you to other devices.'); G.emit('account')
-    queue(pull)
+    entered(r.data.token)
   }
+  function entered(tk) {
+    store('localStorage', SYNC_KEY, ''); store('localStorage', TOKEN_KEY, tk); me = null
+    G.ui.toast('Signed in. Your progress now follows you to other devices.'); G.emit('account')
+    queue(pull); draw()
+  }
+  // The address and the choice about news, for the menu.
+  let me = null
+  async function who() { const tk = token(), r = await call('GET', '/account'); if (r.ok && r.data && tk === token()) { me = r.data; draw() } }
+  async function setNews(on) { const r = await call('PUT', '/account', { news: on }); if (r.ok && me) me.news = on; else trouble(r); draw() }
   async function signOut() {
     busy = true; draw()
     await queue(push)
@@ -171,21 +236,25 @@ export function install(G) {
   function draw() {
     if (!box) return
     const b = (id, label, fn, more) => el('button', { type: 'button', id, disabled: busy ? '' : false, onclick: fn, ...more }, t(label)), kids = [el('h3', null, t('Play on other devices'))]
-    if (!token()) kids.push(el('p', { class: 'small' }, t('Optional. Sign in to keep your progress and island on every device. Everything works without it.')), el('div', { class: 'row' }, b('acct-in', 'Sign in with Discord', signIn)))
+    if (!token()) kids.push(el('p', { class: 'small' }, t('Optional. Sign in to keep your progress and island on every device. Everything works without it.')), el('div', { class: 'row' }, b('acct-in', 'Sign in or sign up', signIn)))
     else {
       kids.push(el('p', { class: 'acct-state' }, t(choice ? 'Two islands are waiting for your choice.' : 'Signed in. Syncs automatically.')))
+      if (me) {
+        kids.push(el('p', { class: 'small acct-who' }, me.email || t('Google account')))
+        if (me.email) kids.push(el('label', { class: 'acct-tick' }, el('input', { type: 'checkbox', id: 'acct-mynews', checked: me.news ? '' : false, onchange: e => setNews(e.target.checked) }), el('span', null, t('News about DevCol games by email'))))
+      }
       if (choice) kids.push(el('div', { class: 'row' }, b('acct-which', 'Choose an island', () => ask.open())))
       kids.push(sure ? el('div', { class: 'confirm' }, el('span', null, t('Delete your progress and island from our server and sign out everywhere?')), b('acct-yes', 'Yes, delete', erase, { class: 'danger' }), b('acct-no', 'Cancel', () => { sure = false; draw() }))
         : el('div', { class: 'row' }, b('acct-out', 'Sign out', signOut), b('acct-del', 'Delete my data', () => { sure = true; draw() }, { class: 'ghost' })))
     }
-    kids.push(el('p', { class: 'acct-line' + (bad ? ' err' : ''), role: 'status' }, t(line)), el('p', { class: 'small' }, t('We store your Discord user ID, your World progress and your island. No email, no username.'), ' ', el('a', { href: '/privacy-policy', target: '_blank', rel: 'noopener' }, t('Privacy policy'))))
+    kids.push(el('p', { class: 'acct-line' + (bad ? ' err' : ''), role: 'status' }, t(line)), el('p', { class: 'small' }, t('We store your email address or Google account number, your World progress and your island. No password, no real name.'), ' ', el('a', { href: '/privacy-policy', target: '_blank', rel: 'noopener' }, t('Privacy policy'))))
     box.replaceChildren(...kids)
   }
-  G.ui.addMenuControl({ id: 'account', label: 'Account', render(c) { c.className = 'acct'; box = c; draw() } })
+  G.ui.addMenuControl({ id: 'account', label: 'Account', render(c) { c.className = 'acct'; box = c; draw(); if (token() && !me) who() } })
 
   G.account = { call, token, api: API, signIn, get signedIn() { return !!token() }, get choosing() { return !!choice }, sync: () => queue(pull), flush: () => queue(push) }
   const m = /^#dcw(-error)?=([A-Za-z0-9_-]{1,128})$/.exec(location.hash)
   if (m) history.replaceState(null, '', location.pathname + location.search)
   if (m && !m[1]) finish(m[2])
-  else if (m) { const s = m[2] === 'denied' ? 'Sign-in was cancelled.' : 'Sign-in did not work. Please try again.'; say(s, true); G.ui.toast(s) } else if (token()) queue(pull)
+  else if (m) { const s = m[2] === 'denied' ? 'Sign-in was cancelled.' : m[2] === 'busy' ? WHY.busy : 'Sign-in did not work. Please try again.'; say(s, true); G.ui.toast(s) } else if (token()) queue(pull)
 }

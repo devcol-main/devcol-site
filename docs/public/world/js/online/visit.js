@@ -124,7 +124,7 @@ export function install(G) {
     if (opened()) kids.push(h('p', null, t('Your gate is open. It closes when you leave the island.')), h('div', { class: 'row' }, h('button', { type: 'button', id: 'gate-shut', onclick: () => { shut(); G.ui.toast('Your island gate is closed.') } }, t('Close the gate'))))
     else if (solo()) kids.push(h('p', null, t('Turn solo play off to invite friends.')))
     else if (!G.account) kids.push(h('p', null, t('Opening your island is not available here.')))
-    else if (!G.account.signedIn) kids.push(h('p', null, t('Sign in to open your island to friends. They do not need an account.')), h('div', { class: 'row' }, h('button', { type: 'button', id: 'gate-in', onclick: G.account.signIn }, t('Sign in with Discord'))))
+    else if (!G.account.signedIn) kids.push(h('p', null, t('Sign in to open your island to friends. They do not need an account.')), h('div', { class: 'row' }, h('button', { type: 'button', id: 'gate-in', onclick: G.account.signIn }, t('Sign in or sign up'))))
     else kids.push(h('p', null, t('Open the gate and share the link. Up to 7 friends can look around and water your crops. They cannot move or take anything.')), h('div', { class: 'row' }, h('button', { type: 'button', id: 'gate-open', ...(busy && { disabled: '' }), onclick: () => { open().then(render) } }, t(busy ? 'Opening...' : 'Open the gate'))))
     if (note) kids.push(h('p', { class: 'msg', role: 'status' }, t(note)))
     return kids

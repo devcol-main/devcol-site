@@ -112,7 +112,7 @@ const ONLINE_ENABLED = false
 const SOUND_ENABLED = false
 // Gathering, shop and the personal island (js/home): ?home=1 on a local host. OFF until the public release.
 const HOME_ENABLED = false
-// Optional Discord sign-in (js/account): ?account=1 on a local host. OFF until the public release; change the privacy policy
+// Optional sign-in by email or Google (js/account): ?account=1 on a local host. OFF until the public release; change the privacy policy
 // in the same commit (automation/world-online/PLAN.md).
 const ACCOUNT_ENABLED = false
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)

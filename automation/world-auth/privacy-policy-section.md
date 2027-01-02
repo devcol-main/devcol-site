@@ -3,14 +3,13 @@
   Turning on only HOME_ENABLED (and SOUND_ENABLED): use the section below up to "Continue code", keep the old opening
   sentence and the old "What is sent to a server" item, and leave the rest of the policy alone.
   Turning on ONLINE_ENABLED: also add "Playing together". Turning on ACCOUNT_ENABLED: also add "Optional sign-in" and
-  1. "Information We Collect", first sentence: add "Signing in with Discord is optional and only used to keep DevCol World
-     progress across devices."
+  1. "Information We Collect", first sentence: add "An account is optional and only used for DevCol World (see below)."
   2. "Data We Do Not Collect": replace "We do not collect payment information, passwords, or account credentials, as the
-     site has no login system." with "We do not collect payment information or passwords. The only sign-in is the optional
-     Discord one for DevCol World, and we never see its password."
-  CHANGED 2027-01-02, rewrite before use: islands can be visited while the owner is away (PLAN.md section 13), so the "Personal
-  islands" item below (copy deleted when the gate closes) is no longer true for signed-in owners, and sign-in will probably
-  not be Discord only. The live policy is still correct while all switches are off.
+     site has no login system." with "We do not collect payment information or passwords. The only account is the optional
+     DevCol World one, which has no password."
+  3. "Children's Privacy": add "A DevCol World account is only for people aged 14 or older. Younger visitors can play as guests."
+  Islands that can be visited while the owner is away are described below but NOT BUILT yet (PLAN.md section 13): check that
+  paragraph against the code before use.
   Always update the "Last updated" date. This file is not published.
 -->
 
@@ -28,17 +27,19 @@ When World is open and **Solo play** is off, you share the island with other vis
 - **What others see**: a name made from a fixed word list (for example "Quiet Otter 12"), your character's look and pet, where you are, the vehicle you are in, and the emotes and ready-made phrases you pick. There is no free text and no voice.
 - **What the server keeps**: this information is held only while you are connected, and the state of a running game until it ends. It is not saved afterwards and is not linked to the site analytics.
 - **Your IP address** is used to limit how many connections one address can open. The room keeps only a one-way hash of it, and only while you are connected.
-- **Personal islands**: if you open your island to friends, the server holds a copy of its crops, furniture, house and roof so that visitors can see it. It is deleted when the gate closes. If the owner sends a visitor home, a one-way hash of the visitor's IP address and a random number from their browser (`devcol-world-visitor`) are kept until the gate closes, so they cannot come straight back.
+- **Personal islands**: if you have an account, other players can visit your island with its link, also while you are away. They see its crops, furniture, house and roof, never your email address, coins, bag or collection. You can make your island private in the World menu. If you send a visitor home, a one-way hash of the visitor's IP address and a random number from their browser (`devcol-world-visitor`) are kept for a short time, so they cannot come straight back.
 - **Not taking part**: turn on **Solo play** under Online in the World menu. The connection is closed and nothing about your play is sent to other visitors.
 
-### Optional sign-in with Discord
+### Optional account
 
-If you choose **Sign in with Discord** in the World menu, your progress and your personal island are also saved on our server, so you can carry on on another device and open your island to friends.
+You can make an account with an emailed code or with Google. It keeps your progress and your personal island on our server, so you can carry on on another device and have friends visit your island. Accounts are for people aged 14 or older.
 
-- **How it works**: you are sent to Discord's own sign-in page. We ask Discord only for the basic `identify` permission and use it to read your numeric Discord user ID. Discord's answer to that request can also contain your username and avatar; we do not store or use them. We do not ask for your email address, your servers or your friends. Discord's own use of your data is covered by [Discord's Privacy Policy](https://discord.com/privacy).
-- **What we store**: your Discord user ID, the progress contained in the continue code, your personal island as listed above, and the time of the last save. We also store one-way hashes of your sign-in tokens.
-- **What your browser keeps**: a sign-in token (`devcol-world-session`) and a note of the last sync (`devcol-world-sync`) in local storage. A cookie is set for up to 10 minutes to protect the sign-in step itself.
-- **What we do not store**: your Discord access token (we ask Discord to cancel it right after reading your ID), your email address and your username.
-- **Signing out and deleting**: **Sign out** ends the sign-in on that device. **Delete my data** removes your user ID, progress and island from our server and signs you out everywhere. The copies in your own browsers stay until you erase them. If you cannot use the menu, contact us (see [Contact](/contact)). You can also remove DevCol World in Discord under Settings, Authorized Apps.
-- **Retention**: a sign-in lasts 60 days. Saved data that has not been updated for 12 months is deleted.
-- **Where it is stored**: Cloudflare (Workers, Durable Objects and D1), the same company that runs the site analytics.
+- **Signing in by email**: we send a six-digit code to your address. The code works for 10 minutes and is stored only as a one-way hash. There is no password.
+- **Signing in with Google**: you are sent to Google's own page. We ask only for your Google account number and your email address, not your name, picture, contacts or files. We do not keep Google's access token. Google's own use of your data is covered by [Google's Privacy Policy](https://policies.google.com/privacy).
+- **What we store**: your email address (or only the Google account number, when Google cannot confirm the address), the dates you joined and last signed in, whether and when you agreed to news, your World progress, your personal island, and the time of the last save. We also store one-way hashes of your sign-in tokens.
+- **News by email**: only if you tick the box. You can stop it at any time in the World menu or with the link in every email. It has no effect on your game.
+- **Limits against abuse**: we count sign-in requests by a one-way hash of your IP address and email address. These counts are deleted within two days.
+- **What your browser keeps**: a sign-in token (`devcol-world-session`) and a note of the last sync (`devcol-world-sync`) in local storage. A cookie is set for up to 10 minutes while you sign in with Google.
+- **Signing out and deleting**: **Sign out** ends the sign-in on that device. **Delete my data** removes your account, email address, progress and island from our server and signs you out everywhere. The copies in your own browsers stay until you erase them. If you cannot use the menu, contact us (see [Contact](/contact)).
+- **Retention**: a sign-in lasts 60 days. An account that has not been used for 12 months is deleted with its data.
+- **Who handles it for us**: Cloudflare (Workers, Durable Objects and D1) stores the data, and Resend delivers our emails and sees your address and the message. Both companies may process data in the United States.
